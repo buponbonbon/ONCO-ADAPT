@@ -1,0 +1,7 @@
+{
+  "generated_utc": "2026-12-10T17:14:00.525835+00:00",
+  "primary_reference_type": "clinical_ftv_tier_b",
+  "quality_tier": "Tier B (Clinical VOLSER / UCSF Functional Tumor Volume Analysis Mask)",
+  "supervision_vs_inference_boundary": "Reference masks reside in physically isolated data/v4_references/ and are used ONLY for training supervision and post-inference evaluation \u2014 NEVER as inference inputs!",
+  "expert_stv_availability": "MAMA-MIA (syn60868042) requires Synapse login and I-SPY1-Tumor-SEG-Radiomics uses TCIA faspex; per strict no-auth-bypass policy and V4 Fallback Row 2, target is explicitly scoped as clinical FTV-like enhancement target with zero expert-STV overclaim."
+}

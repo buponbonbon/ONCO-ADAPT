@@ -1,0 +1,376 @@
+{
+  "generated_utc": "2026-12-10T15:52:04.371564+00:00",
+  "elapsed_sec": 4021.5,
+  "device": "cuda",
+  "net_grid_dhw": [
+    32,
+    96,
+    96
+  ],
+  "eval_canonical_grid_dhw": [
+    48,
+    128,
+    128
+  ],
+  "split_policy": "Trained strictly on I-SPY2 train; thresholds & checkpoints chosen strictly on val; calibration/test/external 100% untouched",
+  "thresholds_val": {
+    "S0b_pe": 0.85,
+    "S1": {
+      "best_threshold_val": 0.5,
+      "best_val_mean_dice": 0.5918,
+      "sweep": {
+        "0.30": {
+          "mean_dice": 0.5762,
+          "median_dice": 0.6054
+        },
+        "0.40": {
+          "mean_dice": 0.5866,
+          "median_dice": 0.6116
+        },
+        "0.50": {
+          "mean_dice": 0.5918,
+          "median_dice": 0.6167
+        },
+        "0.60": {
+          "mean_dice": 0.5879,
+          "median_dice": 0.6211
+        },
+        "0.70": {
+          "mean_dice": 0.5775,
+          "median_dice": 0.6104
+        }
+      }
+    },
+    "S2": {
+      "best_threshold_val": 0.5,
+      "best_val_mean_dice": 0.6056,
+      "sweep": {
+        "0.30": {
+          "mean_dice": 0.5959,
+          "median_dice": 0.609
+        },
+        "0.40": {
+          "mean_dice": 0.6028,
+          "median_dice": 0.6224
+        },
+        "0.50": {
+          "mean_dice": 0.6056,
+          "median_dice": 0.6261
+        },
+        "0.60": {
+          "mean_dice": 0.605,
+          "median_dice": 0.6323
+        },
+        "0.70": {
+          "mean_dice": 0.5961,
+          "median_dice": 0.6238
+        }
+      }
+    },
+    "S3_S4": {
+      "best_threshold_val": 0.5,
+      "best_val_mean_dice": 0.6037,
+      "sweep": {
+        "0.30": {
+          "mean_dice": 0.5972,
+          "median_dice": 0.6172
+        },
+        "0.40": {
+          "mean_dice": 0.6024,
+          "median_dice": 0.6205
+        },
+        "0.50": {
+          "mean_dice": 0.6037,
+          "median_dice": 0.6267
+        },
+        "0.60": {
+          "mean_dice": 0.5996,
+          "median_dice": 0.6276
+        },
+        "0.70": {
+          "mean_dice": 0.5893,
+          "median_dice": 0.6148
+        }
+      }
+    },
+    "S6_full_phase": {
+      "best_threshold_val": 0.5,
+      "best_val_mean_dice": 0.5862,
+      "sweep": {
+        "0.30": {
+          "mean_dice": 0.5752,
+          "median_dice": 0.5949
+        },
+        "0.40": {
+          "mean_dice": 0.5821,
+          "median_dice": 0.6099
+        },
+        "0.50": {
+          "mean_dice": 0.5862,
+          "median_dice": 0.6177
+        },
+        "0.60": {
+          "mean_dice": 0.5861,
+          "median_dice": 0.6249
+        },
+        "0.70": {
+          "mean_dice": 0.5808,
+          "median_dice": 0.6205
+        }
+      }
+    }
+  },
+  "train_logs": {
+    "S0b_val_sweep": {
+      "0.40": {
+        "mean_dice": 0.0676,
+        "median_dice": 0.0179,
+        "det_iou10": 0.1071
+      },
+      "0.55": {
+        "mean_dice": 0.0806,
+        "median_dice": 0.0,
+        "det_iou10": 0.15
+      },
+      "0.70": {
+        "mean_dice": 0.0788,
+        "median_dice": 0.0,
+        "det_iou10": 0.1429
+      },
+      "0.85": {
+        "mean_dice": 0.0933,
+        "median_dice": 0.0,
+        "det_iou10": 0.1571
+      },
+      "1.00": {
+        "mean_dice": 0.0826,
+        "median_dice": 0.0,
+        "det_iou10": 0.1429
+      },
+      "1.20": {
+        "mean_dice": 0.0635,
+        "median_dice": 0.0,
+        "det_iou10": 0.1071
+      }
+    },
+    "S0b_best_pe_thresh_val": 0.85,
+    "runs": [
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S3_3d_gaininv_seed17.pt",
+        "arch": "3d",
+        "mode": "gain_inv",
+        "seed": 17,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 12,
+        "best_val_dice_raw50": 0.5522,
+        "elapsed_sec": 1224.78,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S3_3d_gaininv_seed29.pt",
+        "arch": "3d",
+        "mode": "gain_inv",
+        "seed": 29,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 14,
+        "best_val_dice_raw50": 0.5414,
+        "elapsed_sec": 719.67,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S3_3d_gaininv_seed43.pt",
+        "arch": "3d",
+        "mode": "gain_inv",
+        "seed": 43,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 11,
+        "best_val_dice_raw50": 0.556,
+        "elapsed_sec": 714.49,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S2_3d_zscore_seed17.pt",
+        "arch": "3d",
+        "mode": "zscore",
+        "seed": 17,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 9,
+        "best_val_dice_raw50": 0.5589,
+        "elapsed_sec": 724.81,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S2_3d_zscore_seed29.pt",
+        "arch": "3d",
+        "mode": "zscore",
+        "seed": 29,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 14,
+        "best_val_dice_raw50": 0.5469,
+        "elapsed_sec": 734.06,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S2_3d_zscore_seed43.pt",
+        "arch": "3d",
+        "mode": "zscore",
+        "seed": 43,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 471809,
+        "best_epoch": 15,
+        "best_val_dice_raw50": 0.5467,
+        "elapsed_sec": 721.7,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S1_25d_gaininv_seed17.pt",
+        "arch": "25d",
+        "mode": "gain_inv",
+        "seed": 17,
+        "base_ch": 12,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 284977,
+        "best_epoch": 14,
+        "best_val_dice_raw50": 0.5291,
+        "elapsed_sec": 966.5,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S1_25d_gaininv_seed29.pt",
+        "arch": "25d",
+        "mode": "gain_inv",
+        "seed": 29,
+        "base_ch": 12,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 284977,
+        "best_epoch": 13,
+        "best_val_dice_raw50": 0.5281,
+        "elapsed_sec": 9405.28,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_early_only\\S1_25d_gaininv_seed43.pt",
+        "arch": "25d",
+        "mode": "gain_inv",
+        "seed": 43,
+        "base_ch": 12,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 284977,
+        "best_epoch": 12,
+        "best_val_dice_raw50": 0.531,
+        "elapsed_sec": 878.53,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_fullphase_authorized\\S6_3d_fullphase6ch_seed17.pt",
+        "arch": "3d",
+        "mode": "full_phase",
+        "seed": 17,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 472257,
+        "best_epoch": 10,
+        "best_val_dice_raw50": 0.534,
+        "elapsed_sec": 553.56,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_fullphase_authorized\\S6_3d_fullphase6ch_seed29.pt",
+        "arch": "3d",
+        "mode": "full_phase",
+        "seed": 29,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 472257,
+        "best_epoch": 9,
+        "best_val_dice_raw50": 0.5416,
+        "elapsed_sec": 590.04,
+        "train_n": 570,
+        "val_n": 140
+      },
+      {
+        "checkpoint": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\artifacts\\v4_seg_fullphase_authorized\\S6_3d_fullphase6ch_seed43.pt",
+        "arch": "3d",
+        "mode": "full_phase",
+        "seed": 43,
+        "base_ch": 8,
+        "net_grid_dhw": [
+          32,
+          96,
+          96
+        ],
+        "n_params": 472257,
+        "best_epoch": 8,
+        "best_val_dice_raw50": 0.5452,
+        "elapsed_sec": 523.69,
+        "train_n": 570,
+        "val_n": 140
+      }
+    ]
+  }
+}

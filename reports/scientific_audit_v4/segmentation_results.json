@@ -1,0 +1,645 @@
+{
+  "generated_utc": "2026-12-10T16:57:50.398599+00:00",
+  "previously_viewed_disclosure": "Both I-SPY2 internal_test and I-SPY1 are previously_viewed_exploratory for pCR; full-FOV segmentation models were trained strictly on I-SPY2 train/val with zero exposure to internal_test or I-SPY1.",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "previously_viewed_status": "previously_viewed_for_pcr_new_fullfov_seg_eval",
+      "models": {
+        "S0b_70": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 18,
+          "detection_sensitivity_iou10": 0.12857142857142856,
+          "centroid_in_ref_rate": 0.10714285714285714,
+          "dice_mean_all": 0.07983862202336682,
+          "dice_mean_ci95": [
+            0.04883159058472098,
+            0.11476267707072312
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            3.828523481165226e-05
+          ],
+          "iou_mean_all": 0.05650600585986142,
+          "surface_dice_2mm_mean": 0.08801567088035311,
+          "surface_dice_5mm_mean": 0.11702799618663669,
+          "fp_components_per_scan_mean": 0.7428571428571429,
+          "hd95_n_finite": 140,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 112.3244850909376,
+          "hd95_mm_mean_conditional_finite": 112.49394273300179,
+          "vol_mae_cc": 431.5581819099516,
+          "vol_rel_err_median": 20.253677872075755,
+          "vol_pearson_r": 0.044565773321919876,
+          "vol_spearman_rho": 0.14523627298768887,
+          "vol_icc_2_1": 0.0024365095302097176
+        },
+        "S0b_val": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 21,
+          "detection_sensitivity_iou10": 0.15,
+          "centroid_in_ref_rate": 0.1,
+          "dice_mean_all": 0.07690316293352698,
+          "dice_mean_ci95": [
+            0.045701169209110284,
+            0.10986896459544737
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            0.0
+          ],
+          "iou_mean_all": 0.054109384132134265,
+          "surface_dice_2mm_mean": 0.08353747726600919,
+          "surface_dice_5mm_mean": 0.11023302407756072,
+          "fp_components_per_scan_mean": 0.8,
+          "hd95_n_finite": 140,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 112.24322674300484,
+          "hd95_mm_mean_conditional_finite": 110.50644919983681,
+          "vol_mae_cc": 345.3614948033007,
+          "vol_rel_err_median": 14.610749605800816,
+          "vol_pearson_r": 0.026543929342365623,
+          "vol_spearman_rho": 0.12449760556296606,
+          "vol_icc_2_1": 0.0018190888186725642
+        },
+        "S1": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 137,
+          "detection_sensitivity_iou10": 0.9785714285714285,
+          "centroid_in_ref_rate": 0.6,
+          "dice_mean_all": 0.6055709402201233,
+          "dice_mean_ci95": [
+            0.5792416276453176,
+            0.6301556310435632
+          ],
+          "dice_median_all": 0.6408600930464908,
+          "dice_median_ci95": [
+            0.5956801818870784,
+            0.6658747675352548
+          ],
+          "dice_iqr_all": [
+            0.5238626572144438,
+            0.7228136149564721
+          ],
+          "iou_mean_all": 0.44994773795028853,
+          "surface_dice_2mm_mean": 0.5295244699110544,
+          "surface_dice_5mm_mean": 0.802064349760893,
+          "fp_components_per_scan_mean": 0.4357142857142857,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 13.415464054467632,
+          "hd95_mm_mean_conditional_finite": 23.955564891532095,
+          "vol_mae_cc": 6.706250288108545,
+          "vol_rel_err_median": 0.24320097061291784,
+          "vol_pearson_r": 0.867000601266908,
+          "vol_spearman_rho": 0.9243182961229801,
+          "vol_icc_2_1": 0.8414177644956542
+        },
+        "S2": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.6642857142857143,
+          "dice_mean_all": 0.6127524785794214,
+          "dice_mean_ci95": [
+            0.5880237005518818,
+            0.6360786287171329
+          ],
+          "dice_median_all": 0.6381226965387008,
+          "dice_median_ci95": [
+            0.6152003419359414,
+            0.6556232549638422
+          ],
+          "dice_iqr_all": [
+            0.5445621051878098,
+            0.7195606742083503
+          ],
+          "iou_mean_all": 0.4558524360029124,
+          "surface_dice_2mm_mean": 0.5219892914403201,
+          "surface_dice_5mm_mean": 0.8158094645409179,
+          "fp_components_per_scan_mean": 0.2642857142857143,
+          "hd95_n_finite": 140,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 11.292201196079027,
+          "hd95_mm_mean_conditional_finite": 18.083561087622996,
+          "vol_mae_cc": 6.061462855422527,
+          "vol_rel_err_median": 0.27176083325737915,
+          "vol_pearson_r": 0.9113521604808013,
+          "vol_spearman_rho": 0.9229363014147953,
+          "vol_icc_2_1": 0.9062303924982844
+        },
+        "S3_seed17": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 137,
+          "detection_sensitivity_iou10": 0.9785714285714285,
+          "centroid_in_ref_rate": 0.6571428571428571,
+          "dice_mean_all": 0.6050479103460115,
+          "dice_mean_ci95": [
+            0.5794493467075267,
+            0.6291781282766787
+          ],
+          "dice_median_all": 0.6330816167504617,
+          "dice_median_ci95": [
+            0.6141732283464567,
+            0.6546595012567744
+          ],
+          "dice_iqr_all": [
+            0.5247509019529795,
+            0.7161223259859629
+          ],
+          "iou_mean_all": 0.4494610242519963,
+          "surface_dice_2mm_mean": 0.5198807994620226,
+          "surface_dice_5mm_mean": 0.7973771143122236,
+          "fp_components_per_scan_mean": 0.25,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 12.377636111567565,
+          "hd95_mm_mean_conditional_finite": 17.816430131597357,
+          "vol_mae_cc": 5.786284246296954,
+          "vol_rel_err_median": 0.20539662802950473,
+          "vol_pearson_r": 0.9122401767236875,
+          "vol_spearman_rho": 0.9171415451225648,
+          "vol_icc_2_1": 0.9126666499352898
+        },
+        "S4": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.6642857142857143,
+          "dice_mean_all": 0.6122367439657767,
+          "dice_mean_ci95": [
+            0.5869807758601467,
+            0.6359014431546983
+          ],
+          "dice_median_all": 0.6389844646022312,
+          "dice_median_ci95": [
+            0.6137348143634848,
+            0.6635504702937203
+          ],
+          "dice_iqr_all": [
+            0.5425073095310589,
+            0.7252517806908881
+          ],
+          "iou_mean_all": 0.45612877715246714,
+          "surface_dice_2mm_mean": 0.5256945693960517,
+          "surface_dice_5mm_mean": 0.8038968899349764,
+          "fp_components_per_scan_mean": 0.2642857142857143,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 11.958374134925716,
+          "hd95_mm_mean_conditional_finite": 17.874835977181437,
+          "vol_mae_cc": 5.773438607759262,
+          "vol_rel_err_median": 0.22093254430239195,
+          "vol_pearson_r": 0.9117543533300647,
+          "vol_spearman_rho": 0.9290634361811463,
+          "vol_icc_2_1": 0.9095026524455151
+        },
+        "S6": {
+          "n_total": 140,
+          "reference_type": "ucsf_volser_ftv_analysis_mask",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.65,
+          "dice_mean_all": 0.5979621326288763,
+          "dice_mean_ci95": [
+            0.5734162061030164,
+            0.6203999402295158
+          ],
+          "dice_median_all": 0.6167464844912456,
+          "dice_median_ci95": [
+            0.5924333861411923,
+            0.6506322885712577
+          ],
+          "dice_iqr_all": [
+            0.5238287162302813,
+            0.701153942803908
+          ],
+          "iou_mean_all": 0.44005187765928166,
+          "surface_dice_2mm_mean": 0.49400637564528266,
+          "surface_dice_5mm_mean": 0.8012755426131828,
+          "fp_components_per_scan_mean": 0.35714285714285715,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 11.467838283696315,
+          "hd95_mm_mean_conditional_finite": 19.096615799312357,
+          "vol_mae_cc": 6.353509864224056,
+          "vol_rel_err_median": 0.29427557701452134,
+          "vol_pearson_r": 0.9234880241651439,
+          "vol_spearman_rho": 0.9316131289497278,
+          "vol_icc_2_1": 0.9126298957080035
+        }
+      },
+      "paired_contrasts": {
+        "S4_vs_S0b_val_mean": {
+          "point_diff": 0.5353335810322497,
+          "ci95_low": 0.5000803485044387,
+          "ci95_high": 0.5705322097833028,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        },
+        "S4_vs_S0b_val_median": {
+          "point_diff": 0.6389844646022312,
+          "ci95_low": 0.6137348143634848,
+          "ci95_high": 0.6635504702937203,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        },
+        "S4_vs_S2_zscore_mean": {
+          "point_diff": -0.000515734613644736,
+          "ci95_low": -0.008856197743287613,
+          "ci95_high": 0.008014589094590093,
+          "p_boot_two_sided": 0.884,
+          "n_paired": 140
+        },
+        "S4_vs_S1_25d_mean": {
+          "point_diff": 0.006665803745653398,
+          "ci95_low": -0.0020613330932169214,
+          "ci95_high": 0.016102285207458045,
+          "p_boot_two_sided": 0.14,
+          "n_paired": 140
+        },
+        "S3_single_vs_S2_zscore_mean": {
+          "point_diff": -0.007704568233409925,
+          "ci95_low": -0.018284833477972072,
+          "ci95_high": 0.0028840558809801508,
+          "p_boot_two_sided": 0.141,
+          "n_paired": 140
+        },
+        "S4_early_vs_S6_fullphase_mean": {
+          "point_diff": 0.014274611336900334,
+          "ci95_low": 0.008409308567736844,
+          "ci95_high": 0.019719063042125187,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        }
+      },
+      "subgroups": {
+        "scanner_vendor": {
+          "GE MEDICAL SYSTEMS": {
+            "n": 78,
+            "S4_mean_dice": 0.6487314622485303,
+            "S4_median_dice": 0.6669732247848471,
+            "S2_mean_dice": 0.6422884656807838
+          },
+          "Philips Medical Systems": {
+            "n": 22,
+            "S4_mean_dice": 0.6219311241621726,
+            "S4_median_dice": 0.6558584205750049,
+            "S2_mean_dice": 0.6152718413655079
+          },
+          "SIEMENS": {
+            "n": 40,
+            "S4_mean_dice": 0.5357401342063897,
+            "S4_median_dice": 0.5510489663778239,
+            "S2_mean_dice": 0.5537716541994171
+          }
+        },
+        "field_strength": {
+          "1.5": {
+            "n": 99,
+            "S4_mean_dice": 0.6062459599597744,
+            "S4_median_dice": 0.6436145689257723,
+            "S2_mean_dice": 0.6063848568422857
+          },
+          "3": {
+            "n": 40,
+            "S4_mean_dice": 0.6213526502871813,
+            "S4_median_dice": 0.619002613382531,
+            "S2_mean_dice": 0.6241981119896158
+          }
+        }
+      }
+    },
+    "ispy1": {
+      "previously_viewed_status": "previously_viewed_for_pcr_new_fullfov_seg_eval",
+      "models": {
+        "S0b_70": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 21,
+          "detection_sensitivity_iou10": 0.13125,
+          "centroid_in_ref_rate": 0.0625,
+          "dice_mean_all": 0.07111231920202299,
+          "dice_mean_ci95": [
+            0.04720234992869045,
+            0.09812472972255226
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            0.013136420732576856
+          ],
+          "iou_mean_all": 0.047618626492891857,
+          "surface_dice_2mm_mean": 0.06988155730562562,
+          "surface_dice_5mm_mean": 0.10814032173033165,
+          "fp_components_per_scan_mean": 0.725,
+          "hd95_n_finite": 160,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 110.40892418416985,
+          "hd95_mm_mean_conditional_finite": 104.84291872105405,
+          "vol_mae_cc": 333.935027008235,
+          "vol_rel_err_median": 11.711372632334763,
+          "vol_pearson_r": 0.5594478901789317,
+          "vol_spearman_rho": 0.2688972225477558,
+          "vol_icc_2_1": 0.09463297272408801
+        },
+        "S0b_val": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 28,
+          "detection_sensitivity_iou10": 0.175,
+          "centroid_in_ref_rate": 0.05625,
+          "dice_mean_all": 0.09600676894390964,
+          "dice_mean_ci95": [
+            0.06533621559258589,
+            0.13185410500887826
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            0.0
+          ],
+          "iou_mean_all": 0.0680292509025088,
+          "surface_dice_2mm_mean": 0.09656870813620644,
+          "surface_dice_5mm_mean": 0.13734480714324465,
+          "fp_components_per_scan_mean": 0.7625,
+          "hd95_n_finite": 160,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 104.97812485422625,
+          "hd95_mm_mean_conditional_finite": 99.51119642516886,
+          "vol_mae_cc": 238.73151781783355,
+          "vol_rel_err_median": 7.397935462445342,
+          "vol_pearson_r": 0.5343109421716571,
+          "vol_spearman_rho": 0.27759287472166877,
+          "vol_icc_2_1": 0.12397960896765199
+        },
+        "S1": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 4,
+          "empty_prediction_rate": 0.025,
+          "n_detected_iou10": 128,
+          "detection_sensitivity_iou10": 0.8,
+          "centroid_in_ref_rate": 0.26875,
+          "dice_mean_all": 0.43007915108907147,
+          "dice_mean_ci95": [
+            0.39283816875261374,
+            0.4675618072910036
+          ],
+          "dice_median_all": 0.47435192790227965,
+          "dice_median_ci95": [
+            0.3837619989668441,
+            0.5333104049378562
+          ],
+          "dice_iqr_all": [
+            0.23461616040459637,
+            0.6303332764041795
+          ],
+          "iou_mean_all": 0.30321222757046884,
+          "surface_dice_2mm_mean": 0.3643320573882509,
+          "surface_dice_5mm_mean": 0.598775056056552,
+          "fp_components_per_scan_mean": 2.40625,
+          "hd95_n_finite": 156,
+          "hd95_n_failed_infinite": 4,
+          "hd95_mm_median_conditional_finite": 41.445328257963595,
+          "hd95_mm_mean_conditional_finite": 48.53455049507664,
+          "vol_mae_cc": 40.58345960911053,
+          "vol_rel_err_median": 1.026431718061674,
+          "vol_pearson_r": 0.7433858991297568,
+          "vol_spearman_rho": 0.542480242017965,
+          "vol_icc_2_1": 0.6357039308833065
+        },
+        "S2": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 147,
+          "detection_sensitivity_iou10": 0.91875,
+          "centroid_in_ref_rate": 0.49375,
+          "dice_mean_all": 0.5621875571932679,
+          "dice_mean_ci95": [
+            0.5268726879512226,
+            0.5953800312796766
+          ],
+          "dice_median_all": 0.6300779279409141,
+          "dice_median_ci95": [
+            0.5951905290418054,
+            0.673478472186523
+          ],
+          "dice_iqr_all": [
+            0.44191423145808895,
+            0.7207764999731724
+          ],
+          "iou_mean_all": 0.4202757038173761,
+          "surface_dice_2mm_mean": 0.5080638076934211,
+          "surface_dice_5mm_mean": 0.7637645114342121,
+          "fp_components_per_scan_mean": 0.55625,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 11.552807977506937,
+          "hd95_mm_mean_conditional_finite": 23.425738448361308,
+          "vol_mae_cc": 19.94655328503314,
+          "vol_rel_err_median": 0.5062172438038013,
+          "vol_pearson_r": 0.761398767750759,
+          "vol_spearman_rho": 0.7437146546605291,
+          "vol_icc_2_1": 0.7296121168664615
+        },
+        "S3_seed17": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 151,
+          "detection_sensitivity_iou10": 0.94375,
+          "centroid_in_ref_rate": 0.5125,
+          "dice_mean_all": 0.559334788747653,
+          "dice_mean_ci95": [
+            0.5269481557683884,
+            0.5916981016840411
+          ],
+          "dice_median_all": 0.6105040459056659,
+          "dice_median_ci95": [
+            0.5770789775860936,
+            0.6471388138898754
+          ],
+          "dice_iqr_all": [
+            0.425396489940921,
+            0.7143263687479371
+          ],
+          "iou_mean_all": 0.4151007602934488,
+          "surface_dice_2mm_mean": 0.4974284994096174,
+          "surface_dice_5mm_mean": 0.7538709326203564,
+          "fp_components_per_scan_mean": 0.6625,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 13.288569890796403,
+          "hd95_mm_mean_conditional_finite": 25.870732114774352,
+          "vol_mae_cc": 20.855846948287574,
+          "vol_rel_err_median": 0.5052212697940092,
+          "vol_pearson_r": 0.7182384085748015,
+          "vol_spearman_rho": 0.7408229380223906,
+          "vol_icc_2_1": 0.7070506222812714
+        },
+        "S4": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 3,
+          "empty_prediction_rate": 0.01875,
+          "n_detected_iou10": 151,
+          "detection_sensitivity_iou10": 0.94375,
+          "centroid_in_ref_rate": 0.51875,
+          "dice_mean_all": 0.5746966027871597,
+          "dice_mean_ci95": [
+            0.5438873126834994,
+            0.6057302047565388
+          ],
+          "dice_median_all": 0.6345181747472408,
+          "dice_median_ci95": [
+            0.5926583777383067,
+            0.663347607719583
+          ],
+          "dice_iqr_all": [
+            0.47926273396570424,
+            0.7151302877109925
+          ],
+          "iou_mean_all": 0.42845704058132783,
+          "surface_dice_2mm_mean": 0.5073862100804358,
+          "surface_dice_5mm_mean": 0.7706425938221119,
+          "fp_components_per_scan_mean": 0.65625,
+          "hd95_n_finite": 157,
+          "hd95_n_failed_infinite": 3,
+          "hd95_mm_median_conditional_finite": 12.456957142496718,
+          "hd95_mm_mean_conditional_finite": 23.44762591668646,
+          "vol_mae_cc": 19.46820974136397,
+          "vol_rel_err_median": 0.5089884367377974,
+          "vol_pearson_r": 0.7789283952774853,
+          "vol_spearman_rho": 0.7817086069077465,
+          "vol_icc_2_1": 0.7685755169640749
+        },
+        "S6": {
+          "n_total": 160,
+          "reference_type": "ucsf_ftv_analysis_mask",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 152,
+          "detection_sensitivity_iou10": 0.95,
+          "centroid_in_ref_rate": 0.51875,
+          "dice_mean_all": 0.5706304979611663,
+          "dice_mean_ci95": [
+            0.5409334866105469,
+            0.600144560804859
+          ],
+          "dice_median_all": 0.6173671650154715,
+          "dice_median_ci95": [
+            0.5928007047707108,
+            0.648583542108306
+          ],
+          "dice_iqr_all": [
+            0.48939985886744336,
+            0.7078264343748999
+          ],
+          "iou_mean_all": 0.4217653433389109,
+          "surface_dice_2mm_mean": 0.47896496596070043,
+          "surface_dice_5mm_mean": 0.777611772443358,
+          "fp_components_per_scan_mean": 0.61875,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 10.723682030432101,
+          "hd95_mm_mean_conditional_finite": 21.170852311117926,
+          "vol_mae_cc": 21.085260782783035,
+          "vol_rel_err_median": 0.571811392307097,
+          "vol_pearson_r": 0.7398103821715442,
+          "vol_spearman_rho": 0.8155270827430136,
+          "vol_icc_2_1": 0.7125629729184992
+        }
+      },
+      "paired_contrasts": {
+        "S4_vs_S0b_val_mean": {
+          "point_diff": 0.4786898338432501,
+          "ci95_low": 0.4352833599528554,
+          "ci95_high": 0.5211187844801579,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "S4_vs_S0b_val_median": {
+          "point_diff": 0.6345181747472408,
+          "ci95_low": 0.5926583777383067,
+          "ci95_high": 0.663347607719583,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "S4_vs_S2_zscore_mean": {
+          "point_diff": 0.012509045593891877,
+          "ci95_low": 0.00014894225869004364,
+          "ci95_high": 0.026556215801207792,
+          "p_boot_two_sided": 0.047,
+          "n_paired": 160
+        },
+        "S4_vs_S1_25d_mean": {
+          "point_diff": 0.14461745169808826,
+          "ci95_low": 0.11663909519806492,
+          "ci95_high": 0.1736885328041195,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "S3_single_vs_S2_zscore_mean": {
+          "point_diff": -0.002852768445614884,
+          "ci95_low": -0.01886014661263965,
+          "ci95_high": 0.014925501092511971,
+          "p_boot_two_sided": 0.786,
+          "n_paired": 160
+        },
+        "S4_early_vs_S6_fullphase_mean": {
+          "point_diff": 0.004066104825993455,
+          "ci95_low": -0.011797235351090918,
+          "ci95_high": 0.020177232241396524,
+          "p_boot_two_sided": 0.591,
+          "n_paired": 160
+        }
+      },
+      "subgroups": {}
+    }
+  }
+}

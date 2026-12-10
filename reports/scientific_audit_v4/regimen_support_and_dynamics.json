@@ -1,0 +1,1076 @@
+{
+  "gate_id": "G5",
+  "track_scope": "Separate feature-based longitudinal conditional secondary track (NOT automated T1 segmentation)",
+  "generated_utc": "2026-12-10T08:38:12.296192+00:00",
+  "elapsed_sec": 582.63,
+  "gate_decision": "PASS_SECONDARY_SUPPORT_AWARE_TRACK",
+  "hypothesis_H_Dyn_supported_on_dev": true,
+  "dev_summary": {
+    "val_0pct_D1_LogReg_auroc": 0.8259493670886076,
+    "val_0pct_D5_ODE_auroc": 0.8047468354430379,
+    "val_0pct_D6_SDE_auroc": 0.8177215189873417,
+    "val_0pct_D10_SupportODE_auroc": 0.8164556962025316,
+    "val_0pct_D11_AdaptiveODESDE_auroc": 0.8066455696202531,
+    "val_25pct_missingT1_D1_auroc": 0.8215189873417721,
+    "val_25pct_missingT1_D11_auroc": 0.8120253164556962,
+    "val_50pct_missingT1_D1_auroc": 0.8158227848101266,
+    "val_50pct_missingT1_D11_auroc": 0.8025316455696203,
+    "lodco_D11_ge_D5_count": "3/3"
+  },
+  "primary_and_previously_viewed_exploratory": {
+    "train_support": {
+      "n_train": 488,
+      "n_train_exposed": {
+        "drug_taxane": 457,
+        "drug_platinum": 33,
+        "drug_immunotherapy": 29,
+        "drug_anti_her2": 161,
+        "drug_anthracycline": 0,
+        "drug_targeted_other": 300
+      },
+      "supported_classes": [
+        "drug_taxane",
+        "drug_platinum",
+        "drug_immunotherapy",
+        "drug_anti_her2",
+        "drug_targeted_other"
+      ],
+      "unsupported_classes": [
+        "drug_anthracycline"
+      ]
+    },
+    "evaluations": {
+      "dev_val_0pct_missing": {
+        "n": 119,
+        "n_pos": 40,
+        "unsupported_drug_rate": 0.0,
+        "missing_regimen_rate": 0.0,
+        "mean_g_support": 1.0,
+        "missing_t1_rate_applied": 0.0,
+        "metrics": {
+          "D0_ClinicalFTVPrior": {
+            "auroc": 0.8009493670886076,
+            "brier": 0.17503992864573278,
+            "ece": 0.1021897267864527,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D1_LogReg": {
+            "auroc": 0.8259493670886076,
+            "brier": 0.16291887019213885,
+            "ece": 0.11437269562756601,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D2_GBDT": {
+            "auroc": 0.7819620253164556,
+            "brier": 0.18033974194372693,
+            "ece": 0.07897835517572047,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D3_DeltaMLP": {
+            "auroc": 0.8446202531645569,
+            "brier": 0.15875069735620392,
+            "ece": 0.08840191764209199,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D4_TimeGRU": {
+            "auroc": 0.8496835443037974,
+            "brier": 0.1582223085387963,
+            "ece": 0.11297626190764062,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D5_NeuralODE": {
+            "auroc": 0.8047468354430379,
+            "brier": 0.18176629464161845,
+            "ece": 0.10708530843473128,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D6_StandardSDE": {
+            "auroc": 0.8177215189873417,
+            "brier": 0.17988408506457154,
+            "ece": 0.11907343794246882,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D7_NoDrugODE": {
+            "auroc": 0.8155063291139241,
+            "brier": 0.1767550382079728,
+            "ece": 0.12675908226525404,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D8_ShuffledDrugODE": {
+            "auroc": 0.7933544303797468,
+            "brier": 0.1902902188175269,
+            "ece": 0.130802641154982,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D10_SupportMaskedODE": {
+            "auroc": 0.8164556962025316,
+            "brier": 0.17724053899541306,
+            "ece": 0.10879861300629211,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D11_AdaptiveODESDE": {
+            "auroc": 0.8066455696202531,
+            "brier": 0.182460623618649,
+            "ece": 0.10897450526235154,
+            "n": 119,
+            "n_pos": 40
+          }
+        },
+        "paired_contrasts": {
+          "D11_vs_D5_ODE": {
+            "delta_auroc": 0.0018987341772152,
+            "ci95_low": -0.024097424179476495,
+            "ci95_high": 0.029933673469387738,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D6_SDE": {
+            "delta_auroc": -0.011075949367088556,
+            "ci95_low": -0.03560481212920235,
+            "ci95_high": 0.011381733831879258,
+            "n_valid_boot": 2000
+          },
+          "D10_vs_D5_ODE": {
+            "delta_auroc": 0.011708860759493622,
+            "ci95_low": -0.018369389031409937,
+            "ci95_high": 0.0419535896543295,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D1_LogReg": {
+            "delta_auroc": -0.019303797468354422,
+            "ci95_low": -0.0704195478455061,
+            "ci95_high": 0.03095312647141915,
+            "n_valid_boot": 2000
+          }
+        }
+      },
+      "previously_viewed_ispy2_internal_test": {
+        "n": 114,
+        "n_pos": 35,
+        "unsupported_drug_rate": 0.0,
+        "missing_regimen_rate": 0.0,
+        "mean_g_support": 1.0,
+        "missing_t1_rate_applied": 0.0,
+        "metrics": {
+          "D0_ClinicalFTVPrior": {
+            "auroc": 0.6951175406871609,
+            "brier": 0.192073138639103,
+            "ece": 0.07357418622372475,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D1_LogReg": {
+            "auroc": 0.7262206148282097,
+            "brier": 0.18875251528228104,
+            "ece": 0.10468772300341841,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D2_GBDT": {
+            "auroc": 0.7160940325497287,
+            "brier": 0.19082876352721603,
+            "ece": 0.07828799447719523,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D3_DeltaMLP": {
+            "auroc": 0.7309222423146473,
+            "brier": 0.19096717884008063,
+            "ece": 0.12307204089633988,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D4_TimeGRU": {
+            "auroc": 0.7106690777576854,
+            "brier": 0.1970123079681253,
+            "ece": 0.1321821323546924,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D5_NeuralODE": {
+            "auroc": 0.7103074141048824,
+            "brier": 0.20819193679901032,
+            "ece": 0.1652855846107725,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D6_StandardSDE": {
+            "auroc": 0.7092224231464739,
+            "brier": 0.20414860608186766,
+            "ece": 0.15252309871363665,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D7_NoDrugODE": {
+            "auroc": 0.7103074141048824,
+            "brier": 0.2026353075241202,
+            "ece": 0.16907542610779433,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D8_ShuffledDrugODE": {
+            "auroc": 0.7023508137432187,
+            "brier": 0.21828086626943785,
+            "ece": 0.16266318900804771,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D10_SupportMaskedODE": {
+            "auroc": 0.7291139240506329,
+            "brier": 0.19208486949685205,
+            "ece": 0.12184303061497447,
+            "n": 114,
+            "n_pos": 35
+          },
+          "D11_AdaptiveODESDE": {
+            "auroc": 0.7005424954792043,
+            "brier": 0.20971911215953784,
+            "ece": 0.15255282462264097,
+            "n": 114,
+            "n_pos": 35
+          }
+        },
+        "paired_contrasts": {
+          "D11_vs_D5_ODE": {
+            "delta_auroc": -0.009764918625678076,
+            "ci95_low": -0.038087855398001746,
+            "ci95_high": 0.0176641689223387,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D6_SDE": {
+            "delta_auroc": -0.008679927667269549,
+            "ci95_low": -0.04219434071019952,
+            "ci95_high": 0.025132779229577993,
+            "n_valid_boot": 2000
+          },
+          "D10_vs_D5_ODE": {
+            "delta_auroc": 0.018806509945750505,
+            "ci95_low": -0.011817046294050216,
+            "ci95_high": 0.050692330493016406,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D1_LogReg": {
+            "delta_auroc": -0.025678119349005324,
+            "ci95_low": -0.09188561670352516,
+            "ci95_high": 0.040880602240896284,
+            "n_valid_boot": 2000
+          }
+        }
+      },
+      "previously_viewed_ispy1": {
+        "n": 144,
+        "n_pos": 39,
+        "unsupported_drug_rate": 0.9236111044883728,
+        "missing_regimen_rate": 0.0763888880610466,
+        "mean_g_support": 0.0,
+        "missing_t1_rate_applied": 0.0,
+        "metrics": {
+          "D0_ClinicalFTVPrior": {
+            "auroc": 0.7601953601953603,
+            "brier": 0.1622093500367297,
+            "ece": 0.07562740484167359,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D1_LogReg": {
+            "auroc": 0.7221001221001221,
+            "brier": 0.20628114772540637,
+            "ece": 0.16420886294344658,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D2_GBDT": {
+            "auroc": 0.7057387057387058,
+            "brier": 0.17507841341884267,
+            "ece": 0.08795298292307308,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D3_DeltaMLP": {
+            "auroc": 0.7736263736263737,
+            "brier": 0.19173170853093788,
+            "ece": 0.1543672575143218,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D4_TimeGRU": {
+            "auroc": 0.7792429792429793,
+            "brier": 0.17875362368096454,
+            "ece": 0.10985766071098624,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D5_NeuralODE": {
+            "auroc": 0.7514041514041514,
+            "brier": 0.2073268535462574,
+            "ece": 0.18442436742447577,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D6_StandardSDE": {
+            "auroc": 0.7345543345543346,
+            "brier": 0.20300901315794403,
+            "ece": 0.1687787412814082,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D7_NoDrugODE": {
+            "auroc": 0.7787545787545788,
+            "brier": 0.18937450331524203,
+            "ece": 0.16840722131779431,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D8_ShuffledDrugODE": {
+            "auroc": 0.7599511599511599,
+            "brier": 0.1996098760731149,
+            "ece": 0.17109039603640971,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D10_SupportMaskedODE": {
+            "auroc": 0.7423687423687424,
+            "brier": 0.2053863047267341,
+            "ece": 0.17977595389028367,
+            "n": 144,
+            "n_pos": 39
+          },
+          "D11_AdaptiveODESDE": {
+            "auroc": 0.7462759462759463,
+            "brier": 0.20827219152816567,
+            "ece": 0.1850096487711805,
+            "n": 144,
+            "n_pos": 39
+          }
+        },
+        "paired_contrasts": {
+          "D11_vs_D5_ODE": {
+            "delta_auroc": -0.00512820512820511,
+            "ci95_low": -0.034380742453902546,
+            "ci95_high": 0.022274498961812703,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D6_SDE": {
+            "delta_auroc": 0.01172161172161168,
+            "ci95_low": -0.03480355130946636,
+            "ci95_high": 0.06679391133557784,
+            "n_valid_boot": 2000
+          },
+          "D10_vs_D5_ODE": {
+            "delta_auroc": -0.009035409035409003,
+            "ci95_low": -0.030703441295546544,
+            "ci95_high": 0.01256105741831307,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D1_LogReg": {
+            "delta_auroc": 0.0241758241758242,
+            "ci95_low": -0.05885155474180736,
+            "ci95_high": 0.10726362919979923,
+            "n_valid_boot": 2000
+          }
+        }
+      }
+    }
+  },
+  "missing_t1_25pct_stress_test": {
+    "train_support": {
+      "n_train": 488,
+      "n_train_exposed": {
+        "drug_taxane": 457,
+        "drug_platinum": 33,
+        "drug_immunotherapy": 29,
+        "drug_anti_her2": 161,
+        "drug_anthracycline": 0,
+        "drug_targeted_other": 300
+      },
+      "supported_classes": [
+        "drug_taxane",
+        "drug_platinum",
+        "drug_immunotherapy",
+        "drug_anti_her2",
+        "drug_targeted_other"
+      ],
+      "unsupported_classes": [
+        "drug_anthracycline"
+      ]
+    },
+    "evaluations": {
+      "dev_val_25pct_missing_t1": {
+        "n": 119,
+        "n_pos": 40,
+        "unsupported_drug_rate": 0.0,
+        "missing_regimen_rate": 0.0,
+        "mean_g_support": 1.0,
+        "missing_t1_rate_applied": 0.1932772994041443,
+        "metrics": {
+          "D0_ClinicalFTVPrior": {
+            "auroc": 0.8012658227848102,
+            "brier": 0.17242853586620388,
+            "ece": 0.06712016238110574,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D1_LogReg": {
+            "auroc": 0.8215189873417721,
+            "brier": 0.16104525925228985,
+            "ece": 0.09107034047257867,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D2_GBDT": {
+            "auroc": 0.7686708860759494,
+            "brier": 0.1886574455103115,
+            "ece": 0.08381680761982971,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D3_DeltaMLP": {
+            "auroc": 0.8449367088607594,
+            "brier": 0.15670381975849648,
+            "ece": 0.07151184346088592,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D4_TimeGRU": {
+            "auroc": 0.8443037974683544,
+            "brier": 0.15850526038808666,
+            "ece": 0.12211105780002951,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D5_NeuralODE": {
+            "auroc": 0.8031645569620253,
+            "brier": 0.17322800115322134,
+            "ece": 0.10616284369260168,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D6_StandardSDE": {
+            "auroc": 0.8142405063291139,
+            "brier": 0.17339162530207336,
+            "ece": 0.11502872772053563,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D7_NoDrugODE": {
+            "auroc": 0.8196202531645569,
+            "brier": 0.1692550034120247,
+            "ece": 0.12089620969808332,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D8_ShuffledDrugODE": {
+            "auroc": 0.7949367088607595,
+            "brier": 0.18242594916404203,
+            "ece": 0.10684086943713914,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D10_SupportMaskedODE": {
+            "auroc": 0.8113924050632911,
+            "brier": 0.1747762546265182,
+            "ece": 0.10627064885358335,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D11_AdaptiveODESDE": {
+            "auroc": 0.8120253164556962,
+            "brier": 0.17484149835030346,
+            "ece": 0.09391507879633283,
+            "n": 119,
+            "n_pos": 40
+          }
+        },
+        "paired_contrasts": {
+          "D11_vs_D5_ODE": {
+            "delta_auroc": 0.008860759493670933,
+            "ci95_low": -0.017275454807118076,
+            "ci95_high": 0.0359625350639472,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D6_SDE": {
+            "delta_auroc": -0.0022151898734177333,
+            "ci95_low": -0.029376205140452694,
+            "ci95_high": 0.023471698348862233,
+            "n_valid_boot": 2000
+          },
+          "D10_vs_D5_ODE": {
+            "delta_auroc": 0.008227848101265867,
+            "ci95_low": -0.019588990597908317,
+            "ci95_high": 0.03886794814732386,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D1_LogReg": {
+            "delta_auroc": -0.009493670886075889,
+            "ci95_low": -0.05591396935491182,
+            "ci95_high": 0.03911482131896609,
+            "n_valid_boot": 2000
+          }
+        }
+      }
+    }
+  },
+  "missing_t1_50pct_stress_test": {
+    "train_support": {
+      "n_train": 488,
+      "n_train_exposed": {
+        "drug_taxane": 457,
+        "drug_platinum": 33,
+        "drug_immunotherapy": 29,
+        "drug_anti_her2": 161,
+        "drug_anthracycline": 0,
+        "drug_targeted_other": 300
+      },
+      "supported_classes": [
+        "drug_taxane",
+        "drug_platinum",
+        "drug_immunotherapy",
+        "drug_anti_her2",
+        "drug_targeted_other"
+      ],
+      "unsupported_classes": [
+        "drug_anthracycline"
+      ]
+    },
+    "evaluations": {
+      "dev_val_50pct_missing_t1": {
+        "n": 119,
+        "n_pos": 40,
+        "unsupported_drug_rate": 0.0,
+        "missing_regimen_rate": 0.0,
+        "mean_g_support": 1.0,
+        "missing_t1_rate_applied": 0.4957982897758484,
+        "metrics": {
+          "D0_ClinicalFTVPrior": {
+            "auroc": 0.7952531645569619,
+            "brier": 0.17385392548759512,
+            "ece": 0.05734570571784702,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D1_LogReg": {
+            "auroc": 0.8158227848101266,
+            "brier": 0.1615682414629335,
+            "ece": 0.08064779911955666,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D2_GBDT": {
+            "auroc": 0.770253164556962,
+            "brier": 0.18343605100623497,
+            "ece": 0.07320579915760475,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D3_DeltaMLP": {
+            "auroc": 0.8414556962025317,
+            "brier": 0.1557888861928013,
+            "ece": 0.08099261468605083,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D4_TimeGRU": {
+            "auroc": 0.8379746835443038,
+            "brier": 0.1608085521770774,
+            "ece": 0.10638984269266873,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D5_NeuralODE": {
+            "auroc": 0.7863924050632911,
+            "brier": 0.17755547049216597,
+            "ece": 0.09108732209713079,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D6_StandardSDE": {
+            "auroc": 0.8037974683544304,
+            "brier": 0.17507662883796235,
+            "ece": 0.11005017056803419,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D7_NoDrugODE": {
+            "auroc": 0.7968354430379747,
+            "brier": 0.17587259820869014,
+            "ece": 0.10253894929494607,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D8_ShuffledDrugODE": {
+            "auroc": 0.7708860759493671,
+            "brier": 0.1898828204573703,
+            "ece": 0.09639695989926239,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D10_SupportMaskedODE": {
+            "auroc": 0.8012658227848102,
+            "brier": 0.17519437333488327,
+            "ece": 0.10761831851310229,
+            "n": 119,
+            "n_pos": 40
+          },
+          "D11_AdaptiveODESDE": {
+            "auroc": 0.8025316455696203,
+            "brier": 0.1736733007194303,
+            "ece": 0.12250149606271184,
+            "n": 119,
+            "n_pos": 40
+          }
+        },
+        "paired_contrasts": {
+          "D11_vs_D5_ODE": {
+            "delta_auroc": 0.0161392405063292,
+            "ci95_low": -0.011499734570465756,
+            "ci95_high": 0.04364100052246607,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D6_SDE": {
+            "delta_auroc": -0.0012658227848101333,
+            "ci95_low": -0.028481108553893294,
+            "ci95_high": 0.025443396226415036,
+            "n_valid_boot": 2000
+          },
+          "D10_vs_D5_ODE": {
+            "delta_auroc": 0.014873417721519067,
+            "ci95_low": -0.014305567028761125,
+            "ci95_high": 0.044186071207908496,
+            "n_valid_boot": 2000
+          },
+          "D11_vs_D1_LogReg": {
+            "delta_auroc": -0.013291139240506289,
+            "ci95_low": -0.0685825596816975,
+            "ci95_high": 0.04762196188144773,
+            "n_valid_boot": 2000
+          }
+        }
+      }
+    }
+  },
+  "leave_one_drug_class_out_dev": {
+    "drug_platinum": {
+      "train_support": {
+        "n_train": 566,
+        "n_train_exposed": {
+          "drug_taxane": 530,
+          "drug_platinum": 0,
+          "drug_immunotherapy": 36,
+          "drug_anti_her2": 190,
+          "drug_anthracycline": 0,
+          "drug_targeted_other": 336
+        },
+        "supported_classes": [
+          "drug_taxane",
+          "drug_immunotherapy",
+          "drug_anti_her2",
+          "drug_targeted_other"
+        ],
+        "unsupported_classes": [
+          "drug_platinum",
+          "drug_anthracycline"
+        ]
+      },
+      "evaluations": {
+        "held_out_drug_platinum": {
+          "n": 41,
+          "n_pos": 14,
+          "unsupported_drug_rate": 1.0,
+          "missing_regimen_rate": 0.0,
+          "mean_g_support": 0.0,
+          "missing_t1_rate_applied": 0.0,
+          "metrics": {
+            "D0_ClinicalFTVPrior": {
+              "auroc": 0.8888888888888888,
+              "brier": 0.14456112015845346,
+              "ece": 0.12999332443274741,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D1_LogReg": {
+              "auroc": 0.917989417989418,
+              "brier": 0.12951743759269446,
+              "ece": 0.10996595010115119,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D2_GBDT": {
+              "auroc": 0.843915343915344,
+              "brier": 0.16507456670092757,
+              "ece": 0.11389056087184968,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D3_DeltaMLP": {
+              "auroc": 0.91005291005291,
+              "brier": 0.13430067666964843,
+              "ece": 0.16337728066506182,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D4_TimeGRU": {
+              "auroc": 0.9126984126984127,
+              "brier": 0.13098822940231988,
+              "ece": 0.14398636028352305,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D5_NeuralODE": {
+              "auroc": 0.8465608465608465,
+              "brier": 0.17179372189024653,
+              "ece": 0.1120110053807588,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D6_StandardSDE": {
+              "auroc": 0.8253968253968254,
+              "brier": 0.1780151420378666,
+              "ece": 0.20763834413402235,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D7_NoDrugODE": {
+              "auroc": 0.8597883597883599,
+              "brier": 0.16096593394016698,
+              "ece": 0.15252820875427528,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D8_ShuffledDrugODE": {
+              "auroc": 0.8571428571428572,
+              "brier": 0.16767316596816592,
+              "ece": 0.158020577984067,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D10_SupportMaskedODE": {
+              "auroc": 0.8809523809523809,
+              "brier": 0.1378814151508047,
+              "ece": 0.14011938906297453,
+              "n": 41,
+              "n_pos": 14
+            },
+            "D11_AdaptiveODESDE": {
+              "auroc": 0.888888888888889,
+              "brier": 0.1483734253472447,
+              "ece": 0.1363582321238227,
+              "n": 41,
+              "n_pos": 14
+            }
+          },
+          "paired_contrasts": {
+            "D11_vs_D5_ODE": {
+              "delta_auroc": 0.04232804232804244,
+              "ci95_low": -0.002566137566137558,
+              "ci95_high": 0.10001196172248805,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D6_SDE": {
+              "delta_auroc": 0.0634920634920636,
+              "ci95_low": 0.0,
+              "ci95_high": 0.14287545787545783,
+              "n_valid_boot": 2000
+            },
+            "D10_vs_D5_ODE": {
+              "delta_auroc": 0.03439153439153442,
+              "ci95_low": -0.024732142857142987,
+              "ci95_high": 0.10256410256410253,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D1_LogReg": {
+              "delta_auroc": -0.02910052910052907,
+              "ci95_low": -0.0862068965517242,
+              "ci95_high": 0.01291133299197814,
+              "n_valid_boot": 2000
+            }
+          }
+        }
+      }
+    },
+    "drug_immunotherapy": {
+      "train_support": {
+        "n_train": 571,
+        "n_train_exposed": {
+          "drug_taxane": 535,
+          "drug_platinum": 41,
+          "drug_immunotherapy": 0,
+          "drug_anti_her2": 190,
+          "drug_anthracycline": 0,
+          "drug_targeted_other": 377
+        },
+        "supported_classes": [
+          "drug_taxane",
+          "drug_platinum",
+          "drug_anti_her2",
+          "drug_targeted_other"
+        ],
+        "unsupported_classes": [
+          "drug_immunotherapy",
+          "drug_anthracycline"
+        ]
+      },
+      "evaluations": {
+        "held_out_drug_immunotherapy": {
+          "n": 36,
+          "n_pos": 15,
+          "unsupported_drug_rate": 1.0,
+          "missing_regimen_rate": 0.0,
+          "mean_g_support": 0.0,
+          "missing_t1_rate_applied": 0.0,
+          "metrics": {
+            "D0_ClinicalFTVPrior": {
+              "auroc": 0.7587301587301587,
+              "brier": 0.22380748758848867,
+              "ece": 0.1764300289179627,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D1_LogReg": {
+              "auroc": 0.765079365079365,
+              "brier": 0.21437880079832872,
+              "ece": 0.17940517177082257,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D2_GBDT": {
+              "auroc": 0.6888888888888889,
+              "brier": 0.23973277467419546,
+              "ece": 0.19023879086892925,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D3_DeltaMLP": {
+              "auroc": 0.7428571428571429,
+              "brier": 0.2375948450716144,
+              "ece": 0.2241486912438025,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D4_TimeGRU": {
+              "auroc": 0.7238095238095239,
+              "brier": 0.2394412118482907,
+              "ece": 0.20947328441414156,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D5_NeuralODE": {
+              "auroc": 0.6666666666666667,
+              "brier": 0.2933867875620412,
+              "ece": 0.3094827615035077,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D6_StandardSDE": {
+              "auroc": 0.7174603174603175,
+              "brier": 0.2630146566493287,
+              "ece": 0.25302392377893235,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D7_NoDrugODE": {
+              "auroc": 0.7047619047619047,
+              "brier": 0.26758092376281023,
+              "ece": 0.26882768852455124,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D8_ShuffledDrugODE": {
+              "auroc": 0.6888888888888889,
+              "brier": 0.26428412933220596,
+              "ece": 0.2433944304033907,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D10_SupportMaskedODE": {
+              "auroc": 0.7015873015873015,
+              "brier": 0.23443768863320547,
+              "ece": 0.18445215997700062,
+              "n": 36,
+              "n_pos": 15
+            },
+            "D11_AdaptiveODESDE": {
+              "auroc": 0.7238095238095238,
+              "brier": 0.24747308805794596,
+              "ece": 0.24088196297331402,
+              "n": 36,
+              "n_pos": 15
+            }
+          },
+          "paired_contrasts": {
+            "D11_vs_D5_ODE": {
+              "delta_auroc": 0.05714285714285705,
+              "ci95_low": -0.006191950464396245,
+              "ci95_high": 0.13003415401248222,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D6_SDE": {
+              "delta_auroc": 0.006349206349206327,
+              "ci95_low": -0.052643914473684265,
+              "ci95_high": 0.06193401702786386,
+              "n_valid_boot": 2000
+            },
+            "D10_vs_D5_ODE": {
+              "delta_auroc": 0.0349206349206348,
+              "ci95_low": -0.0312624007936509,
+              "ci95_high": 0.10033444816053505,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D1_LogReg": {
+              "delta_auroc": -0.041269841269841234,
+              "ci95_low": -0.1320052083333334,
+              "ci95_high": 0.046875,
+              "n_valid_boot": 2000
+            }
+          }
+        }
+      }
+    },
+    "drug_anti_her2": {
+      "train_support": {
+        "n_train": 417,
+        "n_train_exposed": {
+          "drug_taxane": 417,
+          "drug_platinum": 41,
+          "drug_immunotherapy": 36,
+          "drug_anti_her2": 0,
+          "drug_anthracycline": 0,
+          "drug_targeted_other": 274
+        },
+        "supported_classes": [
+          "drug_taxane",
+          "drug_platinum",
+          "drug_immunotherapy",
+          "drug_targeted_other"
+        ],
+        "unsupported_classes": [
+          "drug_anti_her2",
+          "drug_anthracycline"
+        ]
+      },
+      "evaluations": {
+        "held_out_drug_anti_her2": {
+          "n": 190,
+          "n_pos": 84,
+          "unsupported_drug_rate": 1.0,
+          "missing_regimen_rate": 0.0,
+          "mean_g_support": 0.0,
+          "missing_t1_rate_applied": 0.0,
+          "metrics": {
+            "D0_ClinicalFTVPrior": {
+              "auroc": 0.6900269541778976,
+              "brier": 0.2467596241949286,
+              "ece": 0.16184161929614213,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D1_LogReg": {
+              "auroc": 0.7507861635220127,
+              "brier": 0.23313620598104176,
+              "ece": 0.18479705132491586,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D2_GBDT": {
+              "auroc": 0.7138364779874214,
+              "brier": 0.23160437711942258,
+              "ece": 0.14482992631268465,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D3_DeltaMLP": {
+              "auroc": 0.7449460916442049,
+              "brier": 0.22654799380855645,
+              "ece": 0.15341489088574523,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D4_TimeGRU": {
+              "auroc": 0.7324797843665769,
+              "brier": 0.2392835368353132,
+              "ece": 0.17494036713369973,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D5_NeuralODE": {
+              "auroc": 0.7013701707097935,
+              "brier": 0.2562669045687584,
+              "ece": 0.21025254315953995,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D6_StandardSDE": {
+              "auroc": 0.6968778077268644,
+              "brier": 0.2610275894778424,
+              "ece": 0.20054137601590286,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D7_NoDrugODE": {
+              "auroc": 0.6997978436657681,
+              "brier": 0.2681919447711061,
+              "ece": 0.2477562922821969,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D8_ShuffledDrugODE": {
+              "auroc": 0.7095687331536388,
+              "brier": 0.24031414121700415,
+              "ece": 0.17621851686826154,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D10_SupportMaskedODE": {
+              "auroc": 0.7101302785265049,
+              "brier": 0.23759860706468017,
+              "ece": 0.16934159377246702,
+              "n": 190,
+              "n_pos": 84
+            },
+            "D11_AdaptiveODESDE": {
+              "auroc": 0.7072102425876011,
+              "brier": 0.24823606937589301,
+              "ece": 0.1776955577354927,
+              "n": 190,
+              "n_pos": 84
+            }
+          },
+          "paired_contrasts": {
+            "D11_vs_D5_ODE": {
+              "delta_auroc": 0.005840071877807662,
+              "ci95_low": -0.02955143852335377,
+              "ci95_high": 0.04103069365660067,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D6_SDE": {
+              "delta_auroc": 0.010332434860736761,
+              "ci95_low": -0.029639753628724213,
+              "ci95_high": 0.05303504634899977,
+              "n_valid_boot": 2000
+            },
+            "D10_vs_D5_ODE": {
+              "delta_auroc": 0.008760107816711438,
+              "ci95_low": -0.025127273797294798,
+              "ci95_high": 0.04352537931251556,
+              "n_valid_boot": 2000
+            },
+            "D11_vs_D1_LogReg": {
+              "delta_auroc": -0.04357592093441154,
+              "ci95_low": -0.0886459720390789,
+              "ci95_high": 0.0019001443365102837,
+              "n_valid_boot": 2000
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "generated_utc": "2026-12-10T17:12:59.531281+00:00",
+  "fresh_confirmatory_cohort_status": "NO_FRESH_CONFIRMATORY_COHORT",
+  "rationale": "All 4 existing cohorts (I-SPY2 internal_test, I-SPY1, Duke NAT, NACT-Pilot) had pCR labels previously evaluated in V1-V3 and are explicitly labeled previously_viewed_exploratory. Public QIN-Breast outcomes remain 100% unread and untouched.",
+  "duke_full_fov_note": "Local Duke archive (BreastDCEDL MinCrop) was verified tumor-centered in Gate G1 (rel_center=0.502) and excluded from full-FOV automated localization claims.",
+  "ispy1_full_fov_summary": {
+    "n_total": 160,
+    "reference_type": "ucsf_ftv_analysis_mask",
+    "n_empty_predictions": 3,
+    "empty_prediction_rate": 0.01875,
+    "n_detected_iou10": 151,
+    "detection_sensitivity_iou10": 0.94375,
+    "centroid_in_ref_rate": 0.51875,
+    "dice_mean_all": 0.5746966027871597,
+    "dice_mean_ci95": [
+      0.5438873126834994,
+      0.6057302047565388
+    ],
+    "dice_median_all": 0.6345181747472408,
+    "dice_median_ci95": [
+      0.5926583777383067,
+      0.663347607719583
+    ],
+    "dice_iqr_all": [
+      0.47926273396570424,
+      0.7151302877109925
+    ],
+    "iou_mean_all": 0.42845704058132783,
+    "surface_dice_2mm_mean": 0.5073862100804358,
+    "surface_dice_5mm_mean": 0.7706425938221119,
+    "fp_components_per_scan_mean": 0.65625,
+    "hd95_n_finite": 157,
+    "hd95_n_failed_infinite": 3,
+    "hd95_mm_median_conditional_finite": 12.456957142496718,
+    "hd95_mm_mean_conditional_finite": 23.44762591668646,
+    "vol_mae_cc": 19.46820974136397,
+    "vol_rel_err_median": 0.5089884367377974,
+    "vol_pearson_r": 0.7789283952774853,
+    "vol_spearman_rho": 0.7817086069077465,
+    "vol_icc_2_1": 0.7685755169640749
+  },
+  "ispy1_pcr_summary": {
+    "ClinicalOnly": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.7271747648902821,
+      "auroc_ci95": [
+        0.639601443372686,
+        0.8091269005010736
+      ],
+      "brier": 0.18774036389955323,
+      "brier_ci95": [
+        0.1664869808911704,
+        0.2091939574188097
+      ],
+      "ece": 0.1305793585442569
+    },
+    "S2_ZScore_Early": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.7115987460815048,
+      "auroc_ci95": [
+        0.6187128660926722,
+        0.7937222186171765
+      ],
+      "brier": 0.18693500367657037,
+      "brier_ci95": [
+        0.16285607509017988,
+        0.2129664442157531
+      ],
+      "ece": 0.10221744331742211
+    },
+    "S5_PKSegStop_Early_Automated": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.6953369905956113,
+      "auroc_ci95": [
+        0.6018186007086641,
+        0.7808813075060531
+      ],
+      "brier": 0.1949843151930693,
+      "brier_ci95": [
+        0.16968463349532387,
+        0.22108951699366988
+      ],
+      "ece": 0.11879766356943386
+    },
+    "S6_Authorized_FullPhase_Automated": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.7137539184952978,
+      "auroc_ci95": [
+        0.624683958973212,
+        0.7980944212255421
+      ],
+      "brier": 0.1934080718604628,
+      "brier_ci95": [
+        0.16712533510559344,
+        0.22113013072906734
+      ],
+      "ece": 0.11558621301476427
+    },
+    "S7_OracleRef_Early_Ceiling": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.7378526645768025,
+      "auroc_ci95": [
+        0.6454726597187795,
+        0.820629375
+      ],
+      "brier": 0.18106501447602458,
+      "brier_ci95": [
+        0.15763691264936341,
+        0.20557127162480218
+      ],
+      "ece": 0.11325600319042844
+    },
+    "S7_OracleRef_FullPhase_Ceiling": {
+      "n": 160,
+      "n_pos": 44,
+      "auroc": 0.697884012539185,
+      "auroc_ci95": [
+        0.6024877764910926,
+        0.7830093911514908
+      ],
+      "brier": 0.1997978368794744,
+      "brier_ci95": [
+        0.17248906899381394,
+        0.22934660777928567
+      ],
+      "ece": 0.1203200580763703
+    }
+  },
+  "elapsed_sec": 909.18
+}

@@ -1,0 +1,35 @@
+{
+  "canonical_grid_dhw": [
+    48,
+    128,
+    128
+  ],
+  "physical_directory_isolation": {
+    "early_only_dir": "data/v4_early_only",
+    "late_authorized_dir": "data/v4_late_authorized",
+    "references_only_dir": "data/v4_references"
+  },
+  "ispy2": {
+    "n_eligible_t0": 942,
+    "n_extracted_full_fov": 942,
+    "n_skipped": 0,
+    "by_split": {
+      "train": 570,
+      "val": 140,
+      "internal_test": 140,
+      "calibration": 92
+    },
+    "by_fov_type": {
+      "unilateral_breast_full_fov": 757,
+      "bilateral_axial_full_fov": 185
+    },
+    "reference_type": "ucsf_volser_ftv_analysis_mask (Quality Tier B; full-exam supervision only, NEVER inference input)"
+  },
+  "ispy1": {
+    "n_eligible_t0": 172,
+    "n_extracted_full_fov": 160,
+    "n_skipped": 12,
+    "fov_type": "unilateral_sagittal_full_fov",
+    "reference_type": "ucsf_ftv_analysis_mask (Quality Tier B; previously viewed external exploratory)"
+  }
+}

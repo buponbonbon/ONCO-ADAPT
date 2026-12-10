@@ -1,0 +1,76 @@
+{
+  "generated_utc": "2026-12-10T16:57:25.503689+00:00",
+  "early_store_total_reads": 300,
+  "early_store_all_paths_in_early_only": true,
+  "late_policy_total_authorized_reads": 299,
+  "late_s6_comparator_authorized_reads": 1,
+  "sample_early_reads": [
+    {
+      "role": "early_only",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-103939",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-103939.npz"
+    },
+    {
+      "role": "early_only",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-115987",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-115987.npz"
+    },
+    {
+      "role": "early_only",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-118307",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-118307.npz"
+    },
+    {
+      "role": "early_only",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-130580",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-130580.npz"
+    },
+    {
+      "role": "early_only",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-138027",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-138027.npz"
+    }
+  ],
+  "sample_late_policy_reads": [
+    {
+      "role": "late_authorized",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-103939",
+      "token": "AUTH_P6_propagated_mask_pred_ACRIN-6698-103939",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_late_authorized\\ispy2\\ACRIN-6698-103939.npz"
+    },
+    {
+      "role": "late_authorized",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-115987",
+      "token": "AUTH_P6_propagated_mask_pred_ACRIN-6698-115987",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_late_authorized\\ispy2\\ACRIN-6698-115987.npz"
+    },
+    {
+      "role": "late_authorized",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-118307",
+      "token": "AUTH_P6_propagated_mask_pred_ACRIN-6698-118307",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_late_authorized\\ispy2\\ACRIN-6698-118307.npz"
+    },
+    {
+      "role": "late_authorized",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-130580",
+      "token": "AUTH_P6_propagated_mask_pred_ACRIN-6698-130580",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_late_authorized\\ispy2\\ACRIN-6698-130580.npz"
+    },
+    {
+      "role": "late_authorized",
+      "cohort": "ispy2",
+      "patient_key": "ACRIN-6698-138027",
+      "token": "AUTH_P6_propagated_mask_pred_ACRIN-6698-138027",
+      "path": "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_late_authorized\\ispy2\\ACRIN-6698-138027.npz"
+    }
+  ]
+}

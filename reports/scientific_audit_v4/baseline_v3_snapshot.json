@@ -1,0 +1,33 @@
+{
+  "snapshot_utc": "2026-12-10T07:51:00Z",
+  "v3_baseline_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+  "v3_branch": "fix/scientific-audit-v3-remediation",
+  "v3_main_before_remediation": "7be8ebab52d052d085a277270b492bbf17d8ba0b",
+  "v3_tests_rerun_on_v4_branch_start": "27/27 PASS",
+  "v3_reports_preserved_unmodified": [
+    "reports/scientific_audit_v3/ablation_results.json",
+    "reports/scientific_audit_v3/g5_v3_external_evaluation_results.json",
+    "reports/scientific_audit_v3/g5_edge_latency_v3_matched.json",
+    "reports/scientific_audit_v3/issue_register.json",
+    "reports/scientific_audit_v3/claim_evidence_matrix.csv",
+    "reports/scientific_audit_v3/regimen_time_availability.json",
+    "reports/scientific_audit_v3/g1_sci07_and_nact_audit.json"
+  ],
+  "v3_key_negative_and_baseline_facts_preserved": {
+    "track1_ispy1_t0_abbrev_auroc": 0.7646,
+    "track1_duke_t0_full_auroc": 0.6695,
+    "track1_duke_aimi_qa_reviewed": "12/20 reviewed cases Major edits (8) or Unusable (4); applies to 20 reviewed cases, not all 240",
+    "track1_early_pe70_5vol_median_dice_vs_ftv": 0.2579,
+    "track2_ispy2_internal_sde_auroc": 0.7324,
+    "track2_ispy2_siemens_ood_sde_auroc": 0.7536,
+    "track2_ispy2_3t_ood_sde_auroc": 0.7935,
+    "track2_ispy1_longitudinal_sde_vs_ode": "SDE 0.7665 vs ODE 0.8070 (Delta -0.0405, 95% CI [-0.0671, -0.0160])",
+    "track2_nact_pilot_sde_vs_t0": "SDE 0.6069 vs Clinical T0 0.7610 (N=59, 6 pCR+)",
+    "v3_p4_weighted_coverage_collapse": {
+      "ispy1_t0_pct": 1.9,
+      "duke_t0_pct": 0.4,
+      "ispy1_long_pct": 4.5,
+      "nact_pilot_pct": 0.0
+    }
+  }
+}

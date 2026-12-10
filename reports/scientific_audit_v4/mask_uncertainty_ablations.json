@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-10T16:57:50.399143+00:00",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "mean_u_mask": 0.0006854029074491477,
+      "median_u_mask": 0.00014916742331772285,
+      "mean_u_pred": 0.016728532104842608,
+      "mean_u_total": 0.017413935012291756,
+      "mean_mask_variance_share": 0.044552066438598895,
+      "max_identity_residual_abs": 1.3877787807814457e-17,
+      "spearman_u_mask_vs_pcr_sq_error": 0.3808445037283244,
+      "spearman_u_total_vs_pcr_sq_error": 0.333668627408104,
+      "spearman_seg_disagreement_vs_pcr_sq_error": -0.12362729876888763
+    },
+    "ispy1": {
+      "mean_u_mask": 0.0028752865642044613,
+      "median_u_mask": 0.0007685698834183369,
+      "mean_u_pred": 0.03397875385266309,
+      "mean_u_total": 0.03685404041686756,
+      "mean_mask_variance_share": 0.08484194861572472,
+      "max_identity_residual_abs": 4.163336342344337e-17,
+      "spearman_u_mask_vs_pcr_sq_error": 0.23020918785890074,
+      "spearman_u_total_vs_pcr_sq_error": 0.5274112270010548,
+      "spearman_seg_disagreement_vs_pcr_sq_error": 0.18378647603422008
+    }
+  }
+}
