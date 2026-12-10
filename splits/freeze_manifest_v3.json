@@ -1,0 +1,121 @@
+{
+  "gate": "G4_FROZEN_DEVELOPMENT_MANIFEST_V3",
+  "frozen_utc": "2026-12-10T06:49:39.676805+00:00",
+  "external_cohorts_accessed": false,
+  "nact_pilot_outcomes_accessed": false,
+  "temperature_scaling_split": "val",
+  "conformal_calibration_split": "calibration",
+  "ispy2_dev_counts": {
+    "train": 488,
+    "val": 119,
+    "calibration": 80
+  },
+  "track2_with_3dhab": {
+    "temperatures_val": {
+      "M1_LogReg": {
+        "t1": 1.5998
+      },
+      "M2_GBDT": {
+        "t1": 1.1324
+      },
+      "M3_DeltaMLP": {
+        "t0": 0.9749,
+        "t1": 1.1345
+      },
+      "M4_TimeGRU": {
+        "t0": 0.9657,
+        "t1": 1.0826
+      },
+      "M5_NeuralODE": {
+        "t0": 1.0446,
+        "t1": 1.3365
+      },
+      "M6_NeuralSDE": {
+        "t0": 0.9424,
+        "t1": 1.1627
+      }
+    },
+    "train_median_dt": 37.0
+  },
+  "track2_universal": {
+    "temperatures_val": {
+      "M1_LogReg": {
+        "t1": 1.4573
+      },
+      "M2_GBDT": {
+        "t1": 1.1768
+      },
+      "M3_DeltaMLP": {
+        "t0": 0.946,
+        "t1": 1.216
+      },
+      "M4_TimeGRU": {
+        "t0": 1.0811,
+        "t1": 1.45
+      },
+      "M5_NeuralODE": {
+        "t0": 1.1726,
+        "t1": 1.7802
+      },
+      "M6_NeuralSDE": {
+        "t0": 0.948,
+        "t1": 1.1765
+      }
+    },
+    "train_median_dt": 37.0
+  },
+  "track1_3d": {
+    "t_ab_val": 0.9242,
+    "t_fu_val": 0.9102
+  },
+  "sha256_manifest": {
+    "configs/protocol_v3.yaml": "cbf84365e9f86b3dabd21312b70c811a392b853127f199390b5ccbaa6a727f9c",
+    "track2_with_3dhab/M3_DeltaMLP_seed17.pt": "adcfe8c44e27a030d456a5d317fa4620f700ae377f65a82f62582dcb4694b05b",
+    "track2_with_3dhab/M3_DeltaMLP_seed29.pt": "44954de5e97308a5fc6f4d08db202da384955f35883dc2c6cdb644086a63488f",
+    "track2_with_3dhab/M3_DeltaMLP_seed43.pt": "8eb7ee4113753e7096531537fb51f0fbd9e7958a4ce971429e403bd60cba6a7a",
+    "track2_with_3dhab/M3_DeltaMLP_seed59.pt": "f9e010a0b1d7ebda279fdcc7d08fc89bf291a8e4d27cdab3910c332a1e799d9b",
+    "track2_with_3dhab/M3_DeltaMLP_seed71.pt": "1006df00d33ac81ace1a29b70b7c66faa86b76dc1766c1031b51913e5419bfc1",
+    "track2_with_3dhab/M4_TimeGRU_seed17.pt": "c4988b7129d4e0c8f35d696bbc7edc0fff442bf9c1d00f15dc3ba1fb14b47e5f",
+    "track2_with_3dhab/M4_TimeGRU_seed29.pt": "4ffbed128ee362fe676dab1d97d660d284e229cd375a15d2d24fa72091fe4c6c",
+    "track2_with_3dhab/M4_TimeGRU_seed43.pt": "79cfb0d80f6d20c1537f02ae95a9993c0b5fba463e4affbd070fba25719f13c8",
+    "track2_with_3dhab/M4_TimeGRU_seed59.pt": "058e8406194d2341db6a4ff246a5adc3f2bc001dea30287da05154d6ab959689",
+    "track2_with_3dhab/M4_TimeGRU_seed71.pt": "2b55c2e2d9fdf9e6e31d2e7278bbc8336ba48154d45689d0ea941aefbc0bbb0f",
+    "track2_with_3dhab/M5_NeuralODE_seed17.pt": "c3ede156b95d824252d2d463b24be37372322c5d7c6b60fbb6fdb897190391d1",
+    "track2_with_3dhab/M5_NeuralODE_seed29.pt": "404fb8cd4c55f8aaf75372a084ff76b1a47f4713436329ae051339dcc0cbd2d3",
+    "track2_with_3dhab/M5_NeuralODE_seed43.pt": "4e527b57e97b04041d3bd088557b2396aeae0214b7f40e3f66ad9920fdcaf20c",
+    "track2_with_3dhab/M5_NeuralODE_seed59.pt": "0a19814ecce746b29b449275d6cc9d370b8ba13e79638d527fb9f89cff7da31e",
+    "track2_with_3dhab/M5_NeuralODE_seed71.pt": "caab8d7105a89581a5f8106552e66e91e0270dcd5769f58469cdf1ab9cefad95",
+    "track2_with_3dhab/M6_NeuralSDE_seed17.pt": "93372c61e8ac2d3f9a4dbb5c72e5ca97f2d7ec1ada74e9f392db8ff124c512a8",
+    "track2_with_3dhab/M6_NeuralSDE_seed29.pt": "c0d31dd57f1ac2338f5ccb79dc77010e3e24811910fe2041c94434f9bf3857c9",
+    "track2_with_3dhab/M6_NeuralSDE_seed43.pt": "322eba117aa37d582004162cb989452d76d56dd931020b6534d9301426b1e086",
+    "track2_with_3dhab/M6_NeuralSDE_seed59.pt": "ab0a9fc281ecbdc1866128d6a2f37ed8b2030c1c2e2daef5b7cc358269869e83",
+    "track2_with_3dhab/M6_NeuralSDE_seed71.pt": "6f87465e8c650dee0da251452cf6de848c9ad6f287320601167fa0adcb3e63bf",
+    "track2_with_3dhab/preprocessors_and_calibration.pkl": "fb4ea86752b7c5602ff7354952eafb56e730d52d6d66fe4fbcecd0310dcf8593",
+    "track2_universal/M3_DeltaMLP_seed17.pt": "5ff96e513cf862280b9cb72c712b78d6d52e263857b5fb5cf0e6f65725f62f2f",
+    "track2_universal/M3_DeltaMLP_seed29.pt": "d19d77ff0c7864302ac1cf139232d9897c0cb67984fd29c1ba360e6cfb4f6791",
+    "track2_universal/M3_DeltaMLP_seed43.pt": "fbcff99aa9673f8a448ae7a83e65b2918982f0d957e8fab6e4f52678cc670ab3",
+    "track2_universal/M3_DeltaMLP_seed59.pt": "8293f972f61baef7991d74ae38efff944dac90dbaeefcb97fdb4eca1437cea40",
+    "track2_universal/M3_DeltaMLP_seed71.pt": "d50c7c1168cf3dc57ee6d5d0345c42e12837c4040a549ee7a741848c16ee81c3",
+    "track2_universal/M4_TimeGRU_seed17.pt": "a67ce31f17a3cb7102a8b58ed4dd670aff6312d18e4b9fe93351fec5b7dfe7c4",
+    "track2_universal/M4_TimeGRU_seed29.pt": "0f21c9e6d590b4d0ba3cacf918d79700f5d249d5db59abcf08c351fbe061ac3f",
+    "track2_universal/M4_TimeGRU_seed43.pt": "5505289732a5b7d8b66935fcdf836b66c5af2338da8a0466f804169e15d333a9",
+    "track2_universal/M4_TimeGRU_seed59.pt": "c42768bf50499c4084382e93cc2dcce665f9bba8cf332e6fbfe8e0cd815348da",
+    "track2_universal/M4_TimeGRU_seed71.pt": "43e9f015c002c44f6ad07a168207badb0f104da0f7799fde2ce751582bd960eb",
+    "track2_universal/M5_NeuralODE_seed17.pt": "45ad8c12f98d4d479666db65a4aa9cd54b9a236530d7832e192f43c31d3caded",
+    "track2_universal/M5_NeuralODE_seed29.pt": "e3e0e0fdd01b68f95db4755132286addd0c4816aa473dcfd7581e1b71966ee24",
+    "track2_universal/M5_NeuralODE_seed43.pt": "4489d6b78d608dc080f2f04d3b8742d0c6a0d645851943d92a776ce9dae06f84",
+    "track2_universal/M5_NeuralODE_seed59.pt": "0d554f3b85925f6e95cb8fa485e31423ffa277c58509d78a617befc4ce282731",
+    "track2_universal/M5_NeuralODE_seed71.pt": "7a8949411211a8e8f7a54babbdba203f6dd1f08dbb6c9b8fa8d508f92a69a8bc",
+    "track2_universal/M6_NeuralSDE_seed17.pt": "68f58daec91af63180868ec1d59cad7609cecd10b0499a9c14bd85bee1609083",
+    "track2_universal/M6_NeuralSDE_seed29.pt": "8d7552835fad43fcfe0810637ec82e938687e01fd0d79131bd303556b86b8f92",
+    "track2_universal/M6_NeuralSDE_seed43.pt": "8347a82fc77865615fc2dc42fd986079b95e8e3c0eb46bd192cbfd5f72d0283f",
+    "track2_universal/M6_NeuralSDE_seed59.pt": "9902b685f1333577d17e60a12e20271f1f5b372498f44c65bdba931f662cf9d7",
+    "track2_universal/M6_NeuralSDE_seed71.pt": "83d00d53cca5cc9e13b24c3067dce6e10db48a3f890d80ecdf092eb579be5f67",
+    "track2_universal/preprocessors_and_calibration.pkl": "94dc6591979f5c0a46092598205897b196291def11509f24b3cad53e842e12d3",
+    "checkpoints_g4/PK_STOP_full_seed17.pt": "6e43d46227b16f67003f54f41f7cd63ec5525d2ccdcada5e62cd1b01969bf111",
+    "checkpoints_g4/PK_STOP_full_seed29.pt": "590d76319f728cafab479fbd278b8b0192d9e9a66163ded784974127175d3a97",
+    "checkpoints_g4/PK_STOP_full_seed43.pt": "fb9fe514cc58dacfcf00858255dbede6b44c1a9a27f29d2688e436417975dadb",
+    "track1_3d/track1_val_cal_bundle.pkl": "f0b3af22e3b131a9af3e05e5ab4f6dbfbe1ee15440ea3329719013cb7d6f4642"
+  },
+  "elapsed_sec": 204.23
+}

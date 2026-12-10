@@ -1,0 +1,9 @@
+input_group,source_provenance,earliest_legal_landmark,contrast_phase_dependency,permitted_stages,audit_notes
+clinical_demographics_receptors,BreastDCEDL + IDC clinical,T0_pre_treatment,None (no MRI phase),Yes (all stages),"Age, menopause (missing 100% in I-SPY1 via mask), HR, HER2, subtype"
+real_randomized_drug_arm_6d,IDC v25 ispy2_clinical / ispy1 protocol / duke clinical,T0_pre_treatment,None (known at T0 assignment),Yes (all stages),100% patient-level real arms in I-SPY2; initial AC protocol in I-SPY1; anti-HER2 only in Duke with mask=0
+real_visit_delta_t_days,IDC v25 DICOM StudyDate (SeriesInstanceUID exact join),T1_early_treatment,None (DICOM header timestamp),T1 only (0 at T0),"801/801 I-SPY2 (med 37d, IQR 33-43d); 133/133 I-SPY1 (med 19d, IQR 15-24d)"
+ucsf_ftv_mask_and_tum_vol,BreastDCEDL / TCIA UCSF FTV,T0_full (DELAYED SER DEPENDENT!),pre + early + DELAYED (PE>=70% & SER>=0),Full-exam replay ONLY (NOT strict pre+early!),CRITICAL SCI-07 FINDING: Provided UCSF masks depend on delayed SER!
+early_only_pe70_mask_and_20d_feats,src/onco_adapt/data/extract_pk_features.py (V3),T0_abbreviated (STRICTLY EARLY-ONLY),pre + early ONLY (zero s_late input),T0_abbreviated & all later stages,Verified by raw-input delayed-phase perturbation test (0.000000 drift)
+delayed_25d_ser_washout_feats,src/onco_adapt/data/extract_pk_features.py,T0_full,pre + early + delayed,T0_full & later stages only,Strictly masked to 0 in abbreviated mode
+duke_aimi_ai_seg_mask,NCI IDC BAMF AIMI SEG,T0_full (AI multi-phase DCE),Multi-phase DCE-MRI,Full-exam replay ONLY,Audited against official BAMF AIMI radiologist QA table
+ispy1_long_ser_pe1_maps,NCI IDC ispy1 SER + PE1 parametric stacks,T1_full / T2_full,Derived from full multi-phase DCE (SER > 1e-4 mask),Full-exam inter-visit replay ONLY,pe_late reconstructed proxy = pe_early / ser_eff; explicitly disclosed (SCI-15)

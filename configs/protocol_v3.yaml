@@ -1,0 +1,125 @@
+study_id: pk_stop_v3_remediated
+method_name: PK-STOP
+repo_name: ONCO-ADAPT
+protocol_version: "3.0"
+replaces_protocol: configs/protocol_v1.yaml  # Original protocol preserved unmodified
+task: multimodal_breast_cancer_pcr
+endpoint: surgical_pcr_binary
+primary_landmark: early_treatment_T0_to_T1
+
+terminology_standards:
+  dce_descriptors: "semi-quantitative DCE-MRI enhancement descriptors (PE, SER); NOT tracer-kinetic Tofts parameters (Ktrans, ve, kep)"
+  background_shell: "local peritumoral background proxy (5-12 mm Euclidean shell); NOT verified segmented fibroglandular tissue"
+  invariance_domain: "exact common positive multiplicative gain invariance on non-degenerate positive signals (anchor > 1e-6) under consistent masks"
+  abbreviated_track1_framing: "abbreviated-input replay within a pre-localized 3D lesion ROI (plus strict pre+early PE>=0.70 early-mask sensitivity audit)"
+  conformal_allocation_name: "prespecified unequal alpha-allocation sequential conformal stopping (union-bound)"
+  p2_comparator_name: "Equal-Split Sequential Conformal"
+
+modalities:
+  imaging_4d_dce_mri:
+    phases: [pre_contrast, early_post_contrast, delayed_post_contrast]
+    visits: [baseline_T0, early_T1]
+    habitats: [intratumoral_core, peritumoral_rim_5mm_euclidean, local_background_proxy_5_12mm_euclidean]
+    roi_shape_dhw: [24, 48, 48]
+    physical_morphology: scipy_distance_transform_edt_3d_anisotropic
+    bpe_anchor_native_features: median_local_background_pe
+    bpe_anchor_3d_spatial_maps: mean_local_background_pe
+  clinical_molecular:
+    baseline_whitelist: [age, menopause, hr_status, her2_status, TripleNeg, HER2pos, HRposHER2neg]
+    volume_note: "full-exam tum_vol excluded from strict early-only abbreviated Stage 1; replaced by early-only PE>=0.70 FTV"
+    forbidden_future_columns: [pcr, label_pcr, rcb, rcb_class, surgery_pathology, rfs_days, rfs_event, post_surgery_treatment, post_T1_regimen]
+  real_treatment_regimen:
+    source: official_idc_v25_clinical_tables
+    drug_mechanism_classes: [drug_taxane, drug_anthracycline, drug_platinum, drug_anti_her2, drug_immunotherapy, drug_targeted_other]
+    infer_from_molecular_subtype: false
+    include_explicit_regimen_observed_mask: true
+    landmark_rule: "ONLY drugs administered during/known at prediction landmark (I-SPY2 T0 randomized arm; I-SPY1 initial-cycle AC; Duke recorded neoadjuvant anti-HER2 with cytotoxic detail masked; NACT-Pilot initial chemo)"
+  visit_timing:
+    source: official_idc_v25_dicom_study_dates
+    use_patient_specific_delta_t: true
+    normalization: divide_by_ispy2_train_median_days
+    include_observation_mask: true
+
+cohorts:
+  development:
+    name: TCIA_ISPY2_Cohort1_plus_ACRIN6698
+    license: CC-BY-4.0
+    n_t0: 942
+    n_longitudinal: 801
+    split_sha256: b326a97e80968bc5ae32fa4b71101b13e704a3bc395068b5ab8da968f3600341
+  external_previously_viewed_1:
+    name: TCIA_ISPY1_ACRIN6657
+    license: CC-BY-3.0
+    n_t0: 158
+    n_longitudinal: 133
+    overlap_note: "I-SPY1 T0 and I-SPY1 T1->T2 share 133 patients from one clinical trial (two benchmark regimes, one cohort)"
+    v3_status: post_audit_exploratory_reevaluation
+  external_previously_viewed_2:
+    name: TCIA_Duke_Breast_MRI_NAT
+    license: CC-BY-NC-4.0
+    n_t0: 240
+    mask_provenance: IDC_BAMF_AIMI_AI_SEG_with_radiologist_QA_audit
+    v3_status: post_audit_exploratory_reevaluation
+  external_fresh_confirmatory_candidate:
+    name: TCIA_Breast_MRI_NACT_Pilot
+    license: CC-BY-3.0
+    n_total: 64
+    v3_status: blinded_untouched_confirmatory_holdout_until_G4_freeze
+
+splits_and_calibration:
+  group_column: patient_key
+  stratify_column: label_pcr
+  ratios:
+    train: 0.60
+    val: 0.15
+    calibration: 0.10
+    internal_test: 0.15
+  temperature_scaling_split: val       # Strictly disjoint from conformal calibration (SCI-06)
+  conformal_calibration_split: calibration
+  seed: 2026
+
+conformal_stopping:
+  alpha_fn_global: 0.12
+  alpha_fp_global: 0.15
+  enforce_global_union_bound: true     # Hard assertion sum_j alpha_j <= alpha_global (SCI-03)
+  uncertainty_weight_beta: 0.25
+  two_stage_unequal_allocation:
+    stage1_alpha_fn: 0.04
+    stage1_alpha_fp: 0.05
+    stage2_alpha_fn: 0.08
+    stage2_alpha_fp: 0.10
+  two_stage_equal_split_comparator:
+    stage1_alpha_fn: 0.06
+    stage1_alpha_fp: 0.075
+    stage2_alpha_fn: 0.06
+    stage2_alpha_fp: 0.075
+  four_stage_bilevel_allocation:
+    T0_abbreviated: {alpha_fn: 0.02, alpha_fp: 0.025}
+    T0_full:        {alpha_fn: 0.03, alpha_fp: 0.035}
+    T1_abbreviated: {alpha_fn: 0.03, alpha_fp: 0.040}
+    T1_full:        {alpha_fn: 0.04, alpha_fp: 0.050}
+  weighted_conformal_p4:
+    use_per_test_point_weight_mass: true  # Tibshirani (2019) Theorem 1 (SCI-05)
+    stage_specific_covariates_only: true  # Zero T1 covariates in T0 stage weights
+    framing: exploratory_sensitivity_under_estimated_density_ratios
+  centralized_proxy_cost_oracle:
+    base_abbrev_cost: 1.00
+    phase_upgrade_cost: 0.15
+    visit_defer_cost: 0.40
+    referral_cost: 0.00
+  all_missing_action: ABSTAIN_REFER
+  abstain_decision_set: [0, 1]
+
+training:
+  track1_3d_seeds: [17, 29, 43]
+  track2_longitudinal_seeds: [17, 29, 43, 59, 71]
+  backbone_policy:
+    exclude_contaminated_weights: [Triad]
+  raw_ftv_delta_before_scaling: true   # SCI-11 fix
+
+evaluation:
+  bootstrap_replicates: 2000
+  wilson_ci_level: 0.95
+  dual_stopping_estimands: [population_wrong_singleton, decided_only_selective_error]
+  report_negative_results: true
+  strict_g4_g5_process_separation: true

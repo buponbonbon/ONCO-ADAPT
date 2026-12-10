@@ -1,4 +1,4 @@
-\documentclass[journal]{IEEEtran}
+\documentclass[journal,twoside]{IEEEtran}
 
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{newtxtext,newtxmath}
@@ -11,277 +11,269 @@
 \usepackage{cite}
 
 \newtheorem{proposition}{Proposition}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
 
 \begin{document}
 
-\title{PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction}
+\title{PK-STOP: Semi-Quantitative DCE-MRI Habitat Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction}
 
 \author{Tran~An~Khang%
 \thanks{Tran An Khang is with FPT University, Ho Chi Minh City, Vietnam (ORCID: 0009-0004-7530-1104; e-mail: \href{mailto:khangtase201860@fpt.edu.vn}{khangtase201860@fpt.edu.vn}).}%
-\thanks{Code, unit-tested anti-leakage guardrails, SHA-256 manifests, and the local-first retrospective research workbench are publicly available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.}}
+\thanks{Code, 27 automated anti-leakage and scientific-audit unit tests, SHA-256 freeze manifests, and the offline retrospective research workbench are publicly available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.}}
 
-\markboth{IEEE Journal of Biomedical and Health Informatics (Preprint)}%
-{Khang: PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping}
+\markboth{Submitted to IEEE Journal of Biomedical and Health Informatics}%
+{T.A. Khang: PK-STOP: Semi-Quantitative DCE-MRI Habitat Neural SDEs with Conformal Stopping}
 
 \maketitle
 
 % IEEE J-BHI Abstract: <= 250 words, unstructured, NO abbreviations, NO citations, NO equations!
 \begin{abstract}
-Predicting pathological complete response to neoadjuvant therapy in breast cancer from dynamic contrast-enhanced magnetic resonance imaging and clinical biomarkers enables earlier treatment adaptation. However, three-dimensional multimodal networks frequently lose generalization across clinical trials, hospitals, and scanner vendors, often falling below simple clinical predictors while providing no statistical error control for shortened protocols or early decision stopping. We present a lightweight scanner-invariant multimodal framework unifying three coupled mechanisms. First, a background parenchymal enhancement anchored pharmacokinetic habitat decomposition maps multi-phase three-dimensional images into representations mathematically invariant to multiplicative scanner gain across intratumoral core, five-millimeter peritumoral vascular rim, and background tissue compartments. Second, a continuous-time mechanistic latent neural stochastic differential equation separates intrinsic molecular subtype proliferation from pharmacological kill dynamics across irregular longitudinal visits while propagating epistemic uncertainty without artificial zero-imputation. Third, a sequential alpha-spending asymmetric conformal optimal stopping policy governs both abbreviated versus full contrast-phase acquisition and baseline versus early-treatment deferral while abstaining on ambiguous patients. Developed on nine hundred forty-two multi-center patients under strict split locks and evaluated once on three independent external benchmarks spanning two additional cohorts, our method prevents cross-trial convolutional collapse, achieves the highest discrimination and proper probabilistic accuracy on external longitudinal trial validation as well as unseen scanner vendors and three-tesla fields, is the only zero-shot stopping policy satisfying both false-negative and false-positive safety budgets across all three external benchmarks, and runs in sixty-seven milliseconds on a consumer laptop graphics processor.
+Predicting pathological complete response to neoadjuvant therapy in breast cancer from dynamic contrast-enhanced magnetic resonance imaging and clinical biomarkers supports earlier treatment adaptation, yet multimodal deep models frequently degrade across hospitals, scanner vendors, and regimen shifts while offering no finite-sample risk control for sequential acquisition decisions. We present a lightweight multimodal framework integrating three mechanisms. First, a local-background-anchored semi-quantitative enhancement habitat decomposition partitions pre-localized three-dimensional lesions into intratumoral core, five-millimeter peritumoral rim, and local peritumoral background shells that are strictly invariant to common positive multiplicative scanner-gain scaling. Second, a continuous-time mechanistic latent neural stochastic differential equation combines a calibrated residual clinical prior with actual randomized treatment-class indicators and real patient-specific inter-scan intervals while propagating epistemic uncertainty across missing visits without zero-imputation. Third, a unified sequential alpha-spending asymmetric conformal optimal stopping policy with exact pointwise shift weighting governs both abbreviated-input replay versus delayed-phase upgrade and baseline versus early-treatment deferral while mandating abstention under ambiguity. Developed exclusively on nine hundred forty-two multi-center patients under strict split separation and evaluated across four non-overlapping cohorts totaling one thousand four hundred patients, our approach prevents cross-trial convolutional collapse, leads all seven matched same-input baselines on unseen three-tesla field shift, satisfies both asymmetric error budgets across all unified four-stage scanner-shift regimes under pointwise weighting, and transparently documents cross-trial failure modes under unseen historical anthracycline regimens and automated mask defects.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Abbreviated breast MRI, conformal risk control, dynamic contrast-enhanced MRI, multimodal learning, neural stochastic differential equations, pathological complete response.
+Abbreviated breast MRI replay, conformal risk control, dynamic contrast-enhanced MRI, multimodal learning, neural stochastic differential equations, pathological complete response.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{P}{athological} complete response (pCR) after neoadjuvant therapy (NAT) is a validated surrogate for event-free and overall survival in high-risk early breast cancer \cite{cortazar2014pathological}. Serial dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) quantifies functional tumor volume (FTV), pharmacokinetic perfusion \cite{tofts1999estimating}, and background parenchymal enhancement (BPE) suppression during therapy \cite{hylton2012locally,li2020ispy2multifeature,onishi2021bpe}, enabling early treatment adaptation.
+\IEEEPARstart{P}{athological} complete response (pCR) following neoadjuvant therapy (NAT) is an established surrogate for long-term survival in high-risk early breast cancer \cite{cortazar2014pathological}. Serial dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) tracks functional tumor volume (FTV), semi-quantitative wash-in/washout kinetics \cite{tofts1999estimating}, and parenchymal enhancement changes during therapy \cite{hylton2012locally,li2020ispy2multifeature,onishi2021bpe}, providing early prognostic signal before surgery.
 
-Despite advances in multimodal deep learning and intratumoral habitat radiomics \cite{braman2017peritumoral,shi2023habitat,xu2025habitat,nishizawa2025attention,fridman2026breastdcedl,cruz2026longitudinal,sun2026manas}, three barriers block trustworthy clinical translation:
+Despite rapid progress in multimodal deep learning and intratumoral habitat radiomics \cite{braman2017peritumoral,shi2023habitat,xu2025habitat,nishizawa2025attention,fridman2026breastdcedl,cruz2026longitudinal,sun2026manas}, three structural challenges limit trustworthy clinical translation:
 \begin{enumerate}
-    \item \emph{Cross-trial and cross-scanner imaging collapse:} Raw 3D DCE-MRI intensities fluctuate across vendors (GE, Siemens, Philips), field strengths (1.5\,T vs.\ 3.0\,T), and contrast timing, causing deep 3D networks trained on one trial to fall below clinical-only models externally \cite{nishizawa2025attention,silva2025shift}.
-    \item \emph{Irregular longitudinal kinetics and regimen shift:} Patients across trials and routine hospitals receive heterogeneous regimens at irregular scan intervals. Discrete-time fusion models entangle trial-specific arms with tumor sensitivity and rely on artificial zero-imputation when visits are missing \cite{rubanova2019latentode,debrouwer2019gruode}.
-    \item \emph{Static all-or-nothing prediction without risk-controlled stopping:} Full-protocol breast DCE-MRI requires 20--30 minutes across delayed phases, whereas abbreviated MRI (pre-contrast plus early post-contrast) requires 3--5 minutes \cite{kuhl2014abbreviated,comstock2020abbreviated,chen2026abbreviated}. Current pCR predictors neither decide per-patient when shortened or baseline imaging suffices nor provide distribution-free finite-sample error bounds \cite{bates2021rcps,angelopoulos2024conformal}.
+    \item \emph{Cross-trial intensity and segmentation shift:} Raw 3D DCE-MRI intensities vary across vendors (GE, Siemens, Philips), field strengths (1.5\,T vs.\ 3.0\,T), and receiver gain settings, while hospital AI masks often diverge from trial-curated segmentations, causing 3D CNNs trained on one trial to underperform clinical baselines externally \cite{nishizawa2025attention,silva2025shift}.
+    \item \emph{Irregular visit intervals and regimen heterogeneity:} Real cohorts combine heterogeneous treatment arms with variable inter-scan spacing. Discrete-time fusion models often ignore true inter-visit elapsed time, conflate molecular subtype with treatment assignment, or rely on zero-imputation when visits are unobserved \cite{rubanova2019latentode,debrouwer2019gruode}.
+    \item \emph{Uncontrolled sequential acquisition decisions:} Shortened breast MRI protocols (pre-contrast plus early post-contrast) reduce table time relative to full delayed-phase protocols \cite{kuhl2014abbreviated,comstock2020abbreviated,chen2026abbreviated}, yet static pCR classifiers provide neither sequential stopping rules nor finite-sample asymmetric error control under multiple looks \cite{bates2021rcps,angelopoulos2024conformal}.
 \end{enumerate}
 
-To address all three barriers jointly, we introduce \textbf{PK-STOP} (\textbf{P}harmaco\textbf{k}inetic-Invariant Mechanistic Neural SDEs with Alpha-Spending Conformal \textbf{Stop}ping; Fig.~\ref{fig:arch}):
+To address these gaps rigorously---and to audit when each mechanism succeeds or fails under genuine clinical shift---we present \textbf{PK-STOP} (Fig.~\ref{fig:arch}):
 \begin{itemize}
-    \item \textbf{Exact scanner-gain-invariant PK-Habitat 3D representation:} Anchoring percentage enhancement ($\mathrm{PE}$) and signal enhancement ratio ($\mathrm{SER}$) to each patient's pre-contrast BPE proves exact invariance to positive multiplicative scanner gains while separating intratumoral core, 5\,mm peritumoral vascular rim, and BPE habitats.
-    \item \textbf{Mechanistic Drift--Kill Neural SDE with Residual Prior Gating:} A continuous-time latent SDE \cite{kidger2021neuralsde} separates subtype proliferation from drug-mechanism kill dynamics across irregular visits via precision-weighted Kalman updates and a calibrated residual clinical prior.
-    \item \textbf{Lan--DeMets Alpha-Spending Bi-Level Conformal Stopping:} Sequential asymmetric conformal risk control governs \emph{intra-exam} (abbreviated vs.\ full DCE-MRI) and \emph{inter-visit} ($T_0\!\to\!T_1$) stopping under explicit missed-pCR and false-positive budgets ($\sum_j \alpha_j \le \alpha$), with unlabeled shift weighting \cite{tibshirani2019conformal} and mandatory abstention.
-    \item \textbf{Triple-cohort leakage-free validation and edge workbench:} Across 1,340 real patients from I-SPY2 ($N=942$/801), locked external I-SPY1 ($N=158$ baseline; $N=133$ longitudinal $T_1\!\to\!T_2$), and locked external Duke NAT ($N=240$), plus unseen SIEMENS and 3.0\,T OOD splits, we validate discrimination, calibration, stopping safety, edge inference (0.35\,MB, 67.3\,ms on RTX~2050), and an offline research workbench.
+    \item \textbf{Gain-Invariant Semi-Quantitative 3D Habitat Representation (Pillar~1):} Using anisotropic physical Euclidean shells (core, 5\,mm rim, 5--12\,mm local peritumoral background proxy), local-background-anchored percentage enhancement ($\mathrm{PE}$) and signal enhancement ratio ($\mathrm{SER}$) cancel any common positive multiplicative scanner gain $\gamma > 0$ exactly.
+    \item \textbf{Continuous-Time Mechanistic Neural SDE with Residual Prior (Pillar~2):} Driven by real randomized treatment-class indicators and patient-specific DICOM \texttt{StudyDate} intervals ($\Delta t_i$), a continuous-time latent SDE \cite{kidger2021neuralsde} with residual prior gating propagates epistemic variance across missing visits without zero-imputation, rigorously benchmarked against seven matched same-input comparators (including Logistic Regression, GBDT, Delta-MLP, Time-GRU, and parameter-matched deterministic Neural ODE $\sigma=0$).
+    \item \textbf{Unified Alpha-Spending Bi-Level Conformal Stopping (Pillar~3):} Strictly valid union-bound error budgets ($\sum_j \alpha_j \le \alpha$) govern both 2-stage and unified 4-stage ($T_{0,\mathrm{ab}}\!\to\!T_{0,\mathrm{full}}\!\to\!T_{1,\mathrm{ab}}\!\to\!T_{1,\mathrm{full}}$) stopping with disjoint validation temperature scaling, exact Tibshirani (2019) pointwise test-weight shift adjustment \cite{tibshirani2019conformal}, a centralized proxy cost oracle, and mandatory abstention.
+    \item \textbf{Four-Cohort Audited Evaluation ($N=1{,}400$) \& Offline Workbench:} Across I-SPY2 ($N=942$/801), post-audit I-SPY1 ($N=158$ baseline; $N=133$ overlapping longitudinal), post-audit Duke NAT ($N=240$, audited via official radiologist QA), and a fresh untouched post-freeze confirmatory cohort (\textbf{Breast-MRI-NACT-Pilot}, $N=59$ with pathology), we report both successes and cross-regimen failure modes transparently alongside matched single/ensemble edge benchmarks and 27 automated audit tests.
 \end{itemize}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.98\textwidth]{../figures/figure1.pdf}
-    \caption{Overview of \textbf{PK-STOP}. \textbf{(a)} Multimodal breast oncology inputs (4D DCE-MRI, clinical/molecular biomarkers, and standardized drug-mechanism timing) flow through Pillar~1 (scanner-gain-invariant BPE-anchored 3D PK-Habitat decomposition), Pillar~2 (continuous-time mechanistic latent neural SDE with residual biophysical prior), and Pillar~3 (Lan--DeMets alpha-spending bi-level conformal optimal stopping) into actionable decisions (stop early, upgrade/defer, or abstain/refer). \textbf{(b)} Zoom-in of the hexagonal Drift--Kill SDE and Kalman update operator with exact scanner-invariance and conformal equations.}
+    \includegraphics[width=0.93\textwidth]{../figures/figure1.pdf}
+    \caption{Overview of \textbf{PK-STOP}. \textbf{(a)} Multimodal longitudinal breast oncology inputs (4D DCE-MRI, clinical/molecular biomarkers, and real randomized drug-class indicators with DICOM \texttt{StudyDate} intervals $\Delta t$) pass through Pillar~1 (semi-quantitative 3D habitat decomposition across core, 5\,mm rim, and local peritumoral background), Pillar~2 (continuous-time Drift--Kill latent Neural SDE with residual clinical prior), and Pillar~3 (unified alpha-spending bi-level conformal stopping, $\sum_j \alpha_j \le \alpha$). \textbf{(b)} Mathematical operator detail showing Drift--Kill dynamics, Kalman observation gating ($m_k\in\{0,1\}$), restricted multiplicative gain invariance, and sequential conformal stopping sets.}
     \label{fig:arch}
 \end{figure*}
 
 \section{Related Work}
-\subsection{Multimodal Breast DCE-MRI, Habitats, and Continuous Dynamics}
-Early I-SPY1/I-SPY2 analyses established FTV, SER, and BPE suppression as quantitative imaging biomarkers of pCR \cite{hylton2012locally,li2020ispy2multifeature,onishi2021bpe}, while intratumoral/peritumoral habitat radiomics revealed predictive microvascular heterogeneity \cite{braman2017peritumoral,shi2023habitat,xu2025habitat}. Recent multimodal networks fuse 3D DCE-MRI with clinical receptors: Nishizawa \emph{et al.} \cite{nishizawa2025attention} combined a 3D ResNet with multi-head attention across I-SPY2 ($N=660$) and external I-SPY1 ($N=114$, external AUROC 0.71, tying clinical-only 0.71); Fridman \emph{et al.} \cite{fridman2026breastdcedl} curated BreastDCEDL ($N=2{,}070$) linking I-SPY2, I-SPY1, and Duke \cite{saha2018duke}; Cruz \emph{et al.} \cite{cruz2026longitudinal} coupled foundation model Pillar-0 with temporal encoding across four I-SPY2 visits (internal AUROC 0.736, no external trial); Sun \emph{et al.} \cite{sun2026manas} proposed cross-temporal fusion (MANAS); and Ding \emph{et al.} \cite{ding2025clarity} simulated latent trajectories in CLARITY. Meanwhile, 3D MRI foundation models such as Triad \cite{triad2026mia} include I-SPY2 in pretraining, risking contamination. In irregular-time modeling, Latent ODEs \cite{rubanova2019latentode}, GRU-ODE-Bayes \cite{debrouwer2019gruode}, Neural CDEs \cite{kidger2020neuralcde}, and Neural SDEs \cite{kidger2021neuralsde} handle sporadic clinical observations without zero-imputation, yet have not been coupled with gain-invariant 4D pharmacokinetic habitats and conformal stopping.
+\subsection{Multimodal Breast DCE-MRI, Habitats, and Irregular Dynamics}
+Quantitative imaging trials demonstrated that FTV, SER, and BPE dynamics track neoadjuvant response \cite{hylton2012locally,li2020ispy2multifeature,onishi2021bpe}, while intratumoral and peritumoral habitat radiomics capture microvascular heterogeneity \cite{braman2017peritumoral,shi2023habitat,xu2025habitat}. Recent deep multimodal studies fuse 3D DCE-MRI with clinical receptors: Nishizawa \emph{et al.} \cite{nishizawa2025attention} combined a 3D ResNet with attention on I-SPY2 ($N=660$) and external I-SPY1 ($N=114$, external AUROC 0.71, tying clinical-only); Fridman \emph{et al.} \cite{fridman2026breastdcedl} standardized BreastDCEDL ($N=2{,}070$) linking I-SPY2, I-SPY1, and Duke \cite{saha2018duke}; Cruz \emph{et al.} \cite{cruz2026longitudinal} paired Pillar-0 with temporal fusion across four I-SPY2 visits (internal AUROC 0.736); Sun \emph{et al.} \cite{sun2026manas} proposed cross-temporal fusion (MANAS); and Ding \emph{et al.} \cite{ding2025clarity} simulated disease trajectories (CLARITY). Notably, 3D foundation models such as Triad \cite{triad2026mia} include I-SPY2 in pretraining, creating leakage risk. Continuous-time Latent ODEs \cite{rubanova2019latentode}, GRU-ODE-Bayes \cite{debrouwer2019gruode}, Neural CDEs \cite{kidger2020neuralcde}, and Neural SDEs \cite{kidger2021neuralsde} handle irregular clinical sampling, but have rarely undergone fair same-input ablations against strong residual tabular/GRU/ODE comparators under cross-trial oncology shift.
 
-\subsection{Abbreviated MRI, Active Acquisition, and Conformal Stopping}
-Landmark clinical trials established abbreviated breast MRI as an efficient alternative to full-protocol imaging \cite{kuhl2014abbreviated,comstock2020abbreviated}, and recent oncology studies validate abbreviated MRI for early NAT response assessment \cite{chen2026abbreviated}. Active feature acquisition surveys \cite{rahbar2026afasurvey} and clinical EHR policies \cite{bingham2026clinicalafa} balance information gain against cost, but do not target 4D MRI contrast phases or longitudinal oncology visits. Conformal prediction under covariate shift \cite{tibshirani2019conformal}, risk-controlling prediction sets \cite{bates2021rcps}, conformal risk control \cite{angelopoulos2024conformal}, selective classification \cite{geifman2017selective}, and recent sequential frameworks (COINS \cite{li2026coins}, Safe-to-Stop \cite{wu2026safetostop}) provide finite-sample safeguards. PK-STOP uniquely couples Lan--DeMets alpha-spending \cite{lan1983discrete} with asymmetric Mondrian conformal control directly across breast DCE-MRI contrast phases and longitudinal visits.
+\subsection{Abbreviated MRI Replay and Sequential Conformal Stopping}
+Abbreviated breast MRI trials established pre-contrast plus early post-contrast imaging for screening and early response assessment \cite{kuhl2014abbreviated,comstock2020abbreviated,chen2026abbreviated}. Active feature acquisition frameworks \cite{rahbar2026afasurvey,bingham2026clinicalafa} balance information gain against acquisition cost, while covariate-shifted conformal prediction \cite{tibshirani2019conformal}, risk-controlling prediction sets \cite{bates2021rcps}, conformal risk control \cite{angelopoulos2024conformal}, selective classification \cite{geifman2017selective}, and recent sequential stopping works \cite{li2026coins,wu2026safetostop} formalize finite-sample coverage under exchangeability. PK-STOP adapts Lan--DeMets-style alpha-spending \cite{lan1983discrete} with asymmetric Mondrian conformal sets across contrast phases and longitudinal MRI visits, explicitly quantifying both exchangeability-regime gains and non-exchangeable shift limits.
 
 \section{Methodology}
-Consider a patient imaged across visits $t_0 < t_1 < \dots < t_{K-1}$, where each 4D DCE-MRI captures phases $\tau \in \{0, \tau_e, \tau_l\}$ (pre-contrast, early, delayed) alongside clinical/molecular biomarkers $c_{\mathrm{mol}}$ (age, menopause, HR, HER2, subtype, baseline volume) and standardized drug-mechanism context $u_{\mathrm{mech}}(t)$. The target is surgical pCR $y \in \{0,1\}$.
+Consider a patient imaged at real clinical dates $t_0 < t_1 < \dots < t_{K-1}$ with multi-phase DCE-MRI $\tau \in \{0, \tau_e, \tau_l\}$ (pre-contrast, early, delayed), clinical/molecular biomarkers $c_{\mathrm{mol}}$ (age, menopause, HR, HER2, subtype, baseline volume) paired with explicit missingness indicators, and actual baseline-known treatment-class indicators $u_{\mathrm{mech}}(t) \in \{0,1\}^6$ plus availability mask $m_{\mathrm{reg}}\in\{0,1\}$. The endpoint is surgical pCR $y \in \{0,1\}$.
 
-\subsection{Pillar 1: BPE-Anchored 3D PK-Habitat Decomposition}
-Given binary tumor mask $\Omega_{\mathrm{core}}$ with spacing $(d_x, d_y, d_z)$, morphological dilation at physical radii $5\,\text{mm}$ and $12\,\text{mm}$ partitions the tumor microenvironment into disjoint intratumoral core ($\Omega_{\mathrm{core}}$), peritumoral vascular rim ($\Omega_{\mathrm{rim}}$), and local BPE ($\Omega_{\mathrm{BPE}}$) shells. To eliminate multiplicative scanner-gain shifts $S'(v,\tau) = \gamma S(v,\tau)$ ($\gamma > 0$), we compute the patient's pre-contrast BPE scale $\bar{S}_{\mathrm{BPE}}(0) = |\Omega_{\mathrm{BPE}}|^{-1}\sum_{v \in \Omega_{\mathrm{BPE}}} S(v,0)$ and define scale-proportional stabilizers $\epsilon = 10^{-3}\bar{S}_{\mathrm{BPE}}(0)$ and $\epsilon_{\mathrm{ser}} = 0.05\,\bar{S}_{\mathrm{BPE}}(0)$:
+\subsection{Pillar 1: Local-Background-Anchored Semi-Quantitative 3D Habitats}
+Given binary lesion mask $\Omega_{\mathrm{core}}$ and voxel spacing $(d_x, d_y, d_z)$, exact 3D anisotropic Euclidean distance transforms partition surrounding tissue into disjoint intratumoral core ($\Omega_{\mathrm{core}}$), $5\,\text{mm}$ peritumoral rim ($\Omega_{\mathrm{rim}}$), and $5$--$12\,\text{mm}$ \emph{local peritumoral background proxy} ($\Omega_{\mathrm{bg}}$; distinct from whole-breast fibroglandular BPE). To remove common positive multiplicative scanner gain $S'(v,\tau) = \gamma S(v,\tau)$ ($\gamma > 0$), we anchor scale-proportional stabilizers $\epsilon = 10^{-3}\bar{S}_{\mathrm{bg}}(0)$ and $\epsilon_{\mathrm{ser}} = 0.05\,\bar{S}_{\mathrm{bg}}(0)$ to $\bar{S}_{\mathrm{bg}}(0) = |\Omega_{\mathrm{bg}}|^{-1}\sum_{v \in \Omega_{\mathrm{bg}}} S(v,0)$:
 \begin{align}
-\mathrm{PE}(v,\tau) &= \mathrm{clip}\!\left(\frac{S(v,\tau) - S(v,0)}{S(v,0) + \epsilon} - \tilde{\mathrm{PE}}_{\mathrm{BPE}}(\tau),\; -5, 5\right), \label{eq:pe}\\
+\mathrm{PE}(v,\tau) &= \mathrm{clip}\!\left(\frac{S(v,\tau) - S(v,0)}{S(v,0) + \epsilon} - \tilde{\mathrm{PE}}_{\mathrm{bg}}(\tau),\; -5, 5\right), \label{eq:pe}\\
 \mathrm{SER}(v) &= \mathrm{clip}\!\left(\frac{S(v,\tau_e) - S(v,0)}{S(v,\tau_l) - S(v,0) + \mathrm{sgn}(\cdot)\epsilon_{\mathrm{ser}}},\; -5, 5\right), \label{eq:ser}
 \end{align}
-where $\tilde{\mathrm{PE}}_{\mathrm{BPE}}(\tau)$ is the patient's median BPE enhancement.
+where $\tilde{\mathrm{PE}}_{\mathrm{bg}}(\tau)$ is the median local-background enhancement.
 
-\begin{proposition}[Exact Scanner-Gain Invariance]
-For any positive multiplicative gain $\gamma > 0$, substituting $S'(v,\tau) = \gamma S(v,\tau)$ into \eqref{eq:pe}--\eqref{eq:ser} yields $\mathrm{PE}'(v,\tau) \equiv \mathrm{PE}(v,\tau)$ and $\mathrm{SER}'(v) \equiv \mathrm{SER}(v)$ for every voxel $v$ (proof in Supplement~S1).
+\begin{proposition}[Restricted Common-Gain Invariance]
+Under strictly positive common multiplicative scaling $S'(v,\tau) = \gamma S(v,\tau)$ ($\gamma > 0$) across phases without additive offset or non-uniform $B_1$/Rician noise perturbation, $\mathrm{PE}'(v,\tau) \equiv \mathrm{PE}(v,\tau)$ and $\mathrm{SER}'(v) \equiv \mathrm{SER}(v)$ for every voxel $v$ (proof and edge-case scope in Supplement~S1).
 \end{proposition}
 
-Under \emph{Abbreviated MRI} mode, delayed channels ($\mathrm{PE}_{\mathrm{late}}$, $\mathrm{SER}$, indicator flag) are strictly masked to zero. A lightweight 3D residual encoder (GroupNorm, SiLU) processes the 4-channel PK volume, applies masked spatial pooling independently over $\Omega_{\mathrm{core}}$, $\Omega_{\mathrm{rim}}$, and $\Omega_{\mathrm{BPE}}$, and fuses the habitat tokens via 4-head cross-habitat attention with 45 native-resolution biophysical statistics (20 abbreviated-safe, 25 delayed/SER; Supplement~S4) into observation embedding $o_k \in \mathbb{R}^d$.
+These descriptors are \emph{semi-quantitative} DCE enhancement features (not formal Tofts $K^{\mathrm{trans}}/v_e$ pharmacokinetic parameters). Under \emph{abbreviated-input replay}, delayed channels ($\mathrm{PE}_{\mathrm{late}}$, $\mathrm{SER}$, phase flag) are strictly zeroed inside a pre-localized 3D lesion ROI. A lightweight 3D residual encoder (GroupNorm, SiLU) applies masked pooling over $\Omega_{\mathrm{core}}$, $\Omega_{\mathrm{rim}}$, and $\Omega_{\mathrm{bg}}$, fusing habitat tokens via 4-head attention with 45 native-resolution descriptors (20 early-only, 25 delayed; Supplement~S4).
 
-\subsection{Pillar 2: Mechanistic Drift--Kill Latent Neural SDE}
-Latent tumor state $z(t) \in \mathbb{R}^d$ evolves across irregular intervals $\Delta t_k = t_k - t_{k-1}$ via a Drift--Kill Neural SDE \cite{kidger2021neuralsde}:
+\subsection{Pillar 2: Continuous-Time Mechanistic Neural SDE \& Residual Prior}
+Latent state $z(t) \in \mathbb{R}^d$ evolves over real patient-specific normalized intervals $\Delta t_k = (t_k - t_{k-1}) / \mathrm{median}_{\mathrm{train}}(\Delta t)$ via:
 \begin{align}
-dz(t) &= \Big[f_\theta^{\mathrm{prolif}}(z(t), c_{\mathrm{mol}}) \nonumber\\
- &\quad - \phi_\psi(u_{\mathrm{mech}}(t), c_{\mathrm{mol}})\!\odot\!g_\theta^{\mathrm{kill}}(z(t))\Big]\,dt
- + \sigma_\omega(z(t), \Delta t)\,dW_t,
+dz(t) &= \Big[f_\theta^{\mathrm{prolif}}(z(t), c_{\mathrm{mol}}) - \phi_\psi(u_{\mathrm{mech}}(t), c_{\mathrm{mol}})\!\odot\!g_\theta^{\mathrm{kill}}(z(t))\Big]\,dt \nonumber\\
+ &\quad + \sigma_\omega(z(t), \Delta t)\,dW_t,
 \label{eq:sde}
 \end{align}
-where $\phi_\psi \in (0,2)^d$ gates subtype-conditioned drug sensitivity, $g_\theta^{\mathrm{kill}} = \mathrm{softplus}(\cdot) \ge 0$, and $\sigma_\omega \in [\sigma_{\min}, \sigma_{\max}]^d$ models epistemic diffusion. Integrating \eqref{eq:sde} over $S$ vectorized Euler--Maruyama paths gives prior $z(t_k^-)$. When visit $k$ is observed ($m_k=1$), a precision-weighted Kalman gate assimilates $o_k$:
+with $\phi_\psi \in (0,2)^d$, $g_\theta^{\mathrm{kill}} = \mathrm{softplus}(\cdot) \ge 0$, and diffusion $\sigma_\omega \in [\sigma_{\min}, \sigma_{\max}]^d$ (setting $\sigma_\omega \equiv 0$ yields an exact parameter-matched deterministic \emph{Neural ODE} comparator). Vectorized Euler--Maruyama integration over $S$ paths produces prior $z(t_k^-)$, assimilated via a precision-weighted Kalman gate when visit $k$ is observed ($m_k=1$):
 \begin{align}
 K_k &= \mathrm{sigmoid}\big(W_K [o_k; z(t_k^-)]\big), \\
 z(t_k^+) &= z(t_k^-) + m_k K_k \odot \big(W_o o_k - z(t_k^-)\big).
 \end{align}
-When $m_k = 0$, $z(t)$ propagates purely under \eqref{eq:sde} with monotonically widening variance rather than zero-imputation.
+When $m_k = 0$, $z(t)$ propagates purely under \eqref{eq:sde} with monotonically widening epistemic variance, enforcing strict $T_0$ causality (future $T_1$ never enters $T_0$ logits). Longitudinal changes ($\Delta\log\mathrm{FTV}$, relative FTV\%, $\Delta\mathrm{PE}$, $\Delta\mathrm{SER}$) are computed in \emph{raw physical units prior to train-only scaling}.
 
-\paragraph{Residual Biophysical Prior Gating.} To prevent noisy imaging features from degrading strong clinical receptor priors, PK-STOP predicts a residual log-odds update over train-fitted clinical prior $\ell_{\mathrm{prior}}$:
+\paragraph{Residual Biophysical Prior \& Disjoint Calibration.} Final log-odds refine a train-fitted clinical/FTV prior $\ell_{\mathrm{prior}}$:
 \begin{equation}
-\ell_k^{(s)} = \ell_{\mathrm{prior}}(c_{\mathrm{mol}}) + \gamma_k \cdot h_\theta\big(z^{(s)}(t_k^+), h_{\mathrm{bio},k}, c_{\mathrm{mol}}\big),
+\ell_k^{(s)} = \ell_{\mathrm{prior}}(c_{\mathrm{mol}}, \Delta\mathrm{FTV}_{\le k}) + \gamma_k \cdot h_\theta\big(z^{(s)}(t_k^+), h_{\mathrm{bio},k}, c_{\mathrm{mol}}\big).
 \end{equation}
-with post-hoc temperature scaling $T_k$ \cite{guo2017calibration} fitted solely on calibration data. Epistemic uncertainty combines trajectory spread and latent diffusion: $\sigma_k = \mathrm{Std}_s[\mathrm{sigmoid}(\ell_k^{(s)})] + \eta \sqrt{\overline{\mathrm{Var}}_k}$. A Value-of-Information (VoI) head is jointly trained via stop-gradient observed training BCE reduction.
+Post-hoc scalar temperature $T_k$ \cite{guo2017calibration} is fitted \emph{strictly on the validation split} (\texttt{val}), keeping the dedicated conformal \texttt{calibration} split completely untouched until quantile computation.
 
-\subsection{Pillar 3: Alpha-Spending Bi-Level Conformal Optimal Stopping}
-For sequential stage $j \in \{1, \dots, J\}$ (either $\text{Abbreviated}\!\to\!\text{Full}$ or $T_0\!\to\!T_1$), uncertainty-penalized class-conditional nonconformity scores are:
-\begin{equation}
-s_j(x, y=1) = (1 - \hat{p}_j) + \beta \sigma_j, \qquad s_j(x, y=0) = \hat{p}_j + \beta \sigma_j.
-\end{equation}
-To prevent sequential multiple-looking error inflation, asymmetric missed-pCR ($\alpha_{\mathrm{FN}}$) and false-positive ($\alpha_{\mathrm{FP}}$) budgets follow Lan--DeMets alpha-spending \cite{lan1983discrete}: $\sum_{j=1}^J \alpha_{j,\mathrm{FN}} \le \alpha_{\mathrm{FN}}$ and $\sum_{j=1}^J \alpha_{j,\mathrm{FP}} \le \alpha_{\mathrm{FP}}$, allocating tighter early budgets ($\alpha_{1,\mathrm{FN}}=0.04$--$0.05$) than Stage~2 ($\alpha_{2,\mathrm{FN}}=0.08$). On the dedicated internal calibration split, finite-sample quantiles $\hat{q}_{j,y}$---optionally weighted by unlabeled covariate density ratios $w(x) = \hat{p}_{\mathrm{tgt}}(x)/\hat{p}_{\mathrm{src}}(x)$ \cite{tibshirani2019conformal}---yield $\mathcal{C}_j(x) = \{y \in \{0,1\} : s_j(x,y) \le \hat{q}_{j,y}\}$. At stage $j$: if $|\mathcal{C}_j(x)| = 1$, \textbf{STOP \& CERTIFY}; else if $j < J$ and $\widehat{\mathrm{VoI}}_j(x) \ge \lambda c_j$, \textbf{UPGRADE / DEFER} to stage $j+1$; else (or under total missingness), \textbf{ABSTAIN \& REFER}.
+\subsection{Pillar 3: Unified Alpha-Spending Bi-Level Conformal Stopping}
+Across sequential acquisition stages $j \in \{1,\dots,J\}$ (2-stage $\text{Abbrev}\!\to\!\text{Full}$ or $T_0\!\to\!T_1$; unified 4-stage $T_{0,\mathrm{ab}}\!\to\!T_{0,\mathrm{full}}\!\to\!T_{1,\mathrm{ab}}\!\to\!T_{1,\mathrm{full}}$), uncertainty-penalized Mondrian nonconformity scores are $s_j(x,1) = (1 - \hat{p}_j) + \beta\sigma_j$ and $s_j(x,0) = \hat{p}_j + \beta\sigma_j$. Asymmetric budgets $\alpha_{\mathrm{FN}}=0.12$ and $\alpha_{\mathrm{FP}}=0.15$ enforce a strict global union-bound ledger $\sum_{j=1}^J \alpha_{j,\mathrm{FN}} \le \alpha_{\mathrm{FN}}$ and $\sum_{j=1}^J \alpha_{j,\mathrm{FP}} \le \alpha_{\mathrm{FP}}$ via hard runtime assertions: $(0.04, 0.08)$ / $(0.05, 0.10)$ for 2-stage and $(0.02, 0.03, 0.03, 0.04)$ / $(0.025, 0.035, 0.04, 0.05)$ for 4-stage stopping. Under covariate-shift sensitivity mode (P4), we implement exact Tibshirani (2019) Theorem~1 pointwise quantiles \cite{tibshirani2019conformal} placing normalized test-point weight $w_j(x_{\mathrm{test}})$ at $+\infty$ using \emph{only stage-$j$-available unlabeled covariates}. At stage $j$: if $|\mathcal{C}_j(x)|=1$, \textbf{STOP \& DECIDE}; else if $j<J$ and $\widehat{\mathrm{VoI}}_j(x) \ge \lambda c_j$, \textbf{UPGRADE / DEFER}; else (or under total missingness), \textbf{ABSTAIN \& REFER}, explicitly outputting decision set $\mathcal{C}_{\mathrm{dec}}(x) = \{0,1\}$. All policies share one centralized proxy cost oracle ($1.00$ abbrev, $+0.15$ delayed, $+0.40$ visit overhead $+1.00$ $T_1$ abbrev $+0.15$ $T_1$ delayed $=2.70$ max). Conformal bounds hold rigorously under exchangeability (or exact covariate-shift weights) and are \emph{not} guaranteed under non-exchangeable regimen or labeling shift.
 
-\section{Experimental Setup and Anti-Leakage Protocol}
-\subsection{Three Independent Cohorts Across Two Validation Tracks}
-Following TRIPOD+AI \cite{collins2024tripodai}, CLAIM \cite{tejani2024claim}, PROBAST \cite{wolff2019probast}, and external-validation sizing guidance \cite{riley2021samplesize}, we evaluate 1,340 real patients from TCIA, BreastDCEDL, and NCI Imaging Data Commons (IDC) \cite{li2022ispy2tcia,newitt2016ispy1tcia,fridman2026breastdcedl,saha2018duke,fedorov2021idc} with zero cross-cohort patient overlap (Supplement~Table~S1):
+\section{Experimental Setup and Scientific Governance}
+\subsection{Four Non-Overlapping Cohorts ($N=1{,}400$) and Real Provenance}
+Following TRIPOD+AI \cite{collins2024tripodai}, CLAIM \cite{tejani2024claim}, and PROBAST \cite{wolff2019probast}, we evaluate 1,400 unique patients across four disjoint public cohorts from TCIA, BreastDCEDL, and NCI IDC v25 \cite{li2022ispy2tcia,newitt2016ispy1tcia,newitt2016nactpilot,fridman2026breastdcedl,saha2018duke,fedorov2021idc} (zero cross-cohort overlap; Supplement~Table~S1):
 \begin{itemize}
-    \item \textbf{Track 1 (Baseline $T_0$ Cross-Trial \& Cross-Hospital Validation):} Developed on \textbf{I-SPY2 + ACRIN-6698} ($N=942$ matched 3D DCE-MRI; stratified patient-grouped split: train $n=570$, val $n=140$, calibration $n=92$, internal test $n=140$; SHA-256 locked). Evaluated \emph{once} on two locked external cohorts: (i) \textbf{I-SPY1 / ACRIN-6657} trial ($N=158$, 44 pCR+, 27.8\%; 14 excluded for missing DCE), and (ii) \textbf{Duke-Breast-Cancer-MRI NAT} routine hospital cohort \cite{saha2018duke} ($N=240$ complete 3-phase DCE-MRI with AIMI tumor masks streamed via NCI IDC; 49 pCR+, 20.4\%).
-    \item \textbf{Track 2 (Longitudinal $T_0\!\to\!T_1$ Cross-Scanner OOD \& Cross-Trial External):} Developed on paired $T_0+T_1$ I-SPY2 scans ($N=801$, 3D masks, UCSF delays, DICOM headers: GE $n=507$, SIEMENS $n=192$, Philips $n=102$; 1.5\,T $n=580$, 3.0\,T $n=218$). Evaluated across \textbf{four regimes}: (i) locked I-SPY2 internal ($n=114$), (ii) \emph{Vendor OOD} (GE/Philips $\to$ unseen SIEMENS, $n=192$), (iii) \emph{Field OOD} (1.5\,T $\to$ unseen 3.0\,T, $n=218$), and (iv) \emph{Cross-Trial External Longitudinal} \textbf{I-SPY1 ($T_1\!\to\!T_2$)} ($N=133$ complete paired scans via NCI IDC; 35 pCR+, 26.3\%; median $\Delta t=19.0$ days, IQR 15--24).
+    \item \textbf{Development Cohort — I-SPY2 + ACRIN-6698 ($N=942$ $T_0$; $N=801$ longitudinal $T_0\!\to\!T_1$):} Patient-grouped stratified split (\texttt{train} 570/488, \texttt{val} 140/119, \texttt{calibration} 92/80, \texttt{internal\_test} 140/114). Official IDC v25 clinical tables matched \textbf{100\%} of patients (942/942; 801/801) to 13 real randomized arms (6--8 arms per molecular subtype; mapped to 6 drug classes: taxane 891, anti-HER2 280, targeted-other 582, immunotherapy 68, platinum 67, anthracycline 0 at $T_0\!\to\!T_1$ since AC occurs post-$T_2$) and 801/801 real DICOM \texttt{StudyDate} intervals (median 37.0\,d, IQR 33--43\,d, range 18--85\,d). Also supports unseen \emph{Vendor OOD} (GE/Philips $\to$ SIEMENS, $N=192$) and \emph{Field OOD} (1.5\,T $\to$ 3.0\,T, $N=218$).
+    \item \textbf{Post-Audit Re-Evaluation — I-SPY1 ($N=158$ $T_0$; $N=133$ overlapping longitudinal $T_1\!\to\!T_2$):} Note that the 133 longitudinal cases are a subset of the 158 baseline cases (two regimes on one trial, not two independent cohorts). Initial $T_1\!\to\!T_2$ protocol used uniform AC (\texttt{anthracycline=1}; post-$T_2$ taxane/trastuzumab strictly excluded) with real IDC \texttt{StudyDate} median $\Delta t = 19.0$\,d (IQR 15--24\,d). Previously viewed prior to V3 audit; explicitly labeled \emph{post-audit exploratory re-evaluation}.
+    \item \textbf{Post-Audit Re-Evaluation — Duke NAT Hospital ($N=240$ $T_0$, 49 pCR+):} Routine hospital cohort with AI-generated BAMF AIMI segmentations and unrecorded cytotoxic breakdown (\texttt{regimen\_known\_at\_t0=0}; 61/240 anti-HER2 recorded). Official IDC v25 BAMF AIMI radiologist QA revealed that among 20 audited cases in this subset, \textbf{12/20 (60.0\%)} structural tumor masks were rated \emph{Disagree--Major edits} (8/20) or \emph{Strongly disagree--Unusable} (4/20). Labeled \emph{post-audit exploratory re-evaluation}.
+    \item \textbf{Fresh Untouched One-Shot Confirmatory Holdout — TCIA Breast-MRI-NACT-Pilot \cite{newitt2016nactpilot} ($N=60$ paired longitudinal extracted; $N=59$ with surgical pathology, 6 pCR+, 10.2\%):} Historical UCSF cohort (1995--2002; initial AC/FEC anthracycline regimens; real IDC median $\Delta t = 35.0$\,d, IQR 21.8--64.8\,d; 100\% missing menopause; 17/64 missing receptors). Outcomes remained \textbf{100\% unread and blinded} until after Gate~G4 SHA-256 freeze (47 verified digests in \texttt{freeze\_manifest\_v3.json}) and Gate~G5a inference-only execution.
 \end{itemize}
 
-\subsection{Leakage Guardrails, Pretraining Audit, and Matched Baselines}
-An automated 11-test suite verifies zero patient overlap, temporal whitelists, train-only scalers/imputers, exact scanner-gain invariance ($<10^{-4}$ at $\gamma=9.42$), and mandatory abstention under total missingness. Because our pretraining audit confirmed Triad \cite{triad2026mia} includes I-SPY2 in pretraining, Triad was \textbf{banned}. Models trained from scratch on an NVIDIA RTX~2050 (4\,GB VRAM, AMP FP16). Complete 64-character SHA-256 split and checkpoint manifests are archived in Supplement~Table~S2.
+\subsection{Anti-Leakage Audit Suite and Fair Same-Input Comparators}
+A 27-test automated verification suite (11 core + 16 scientific-audit tests) enforces zero overlap, real-drug vs.\ subtype distinction, no future regimens, per-patient $\Delta t$ propagation, strict $T_0$ causality, raw delayed-phase perturbation invariance, global alpha-budget assertions, disjoint \texttt{val}/\texttt{calibration} partitions, exact Tibshirani pointwise quantiles, centralized cost consistency, raw-unit delta computation, and AST verification that Gate~G5a inference contains zero training calls or outcome access. Triad \cite{triad2026mia} was excluded due to I-SPY2 pretraining overlap.
 
-Matched comparators on identical splits include \textbf{B01} Clinical+Molecular+Volume LogReg (excluding demographic race shortcuts), \textbf{B03} Raw-Intensity 3D CNN Multimodal Fusion, \textbf{B04} PK-Habitat 3D without Kinetic SDE, \textbf{B08} Faithful Nishizawa-2025 reproduction \cite{nishizawa2025attention} (fixing upstream \texttt{self.encoder1} bug), and in Track~2: \textbf{FTV-Delta + Clinical} and \textbf{Raw Longitudinal GRU}. Stopping baselines comprise \textbf{P0} Fixed Entropy, \textbf{P1} Naive Conformal, \textbf{P2} COINS Equal-Split \cite{li2026coins}, \textbf{P3} PK-STOP Lan--DeMets Zero-Shot, and \textbf{P4} Unlabeled Shift-Weighted PK-STOP \cite{tibshirani2019conformal}. Evaluation reports 2,000-replicate paired bootstrap 95\% CIs alongside precision--recall AUPRC \cite{saito2015pr}, proper Brier score, 10-bin ECE \cite{vancalster2019calibration}, and selective AURC \cite{geifman2017selective}.
+In Track~2, all comparators consume \emph{identical} real-drug, real-$\Delta t$, 3D-habitat, and raw-unit-delta inputs with \texttt{val}-fitted temperatures: \textbf{B01} Clinical $T_0$, \textbf{B02} Raw-Unit FTV-Delta LogReg, \textbf{M1} Same-Input LogReg, \textbf{M2} Same-Input GBDT (5-seed), \textbf{M3} Matched Residual Delta-MLP, \textbf{M4} Matched Residual Time-GRU, \textbf{M5} Parameter-Matched Residual Neural ODE ($\sigma=0$), and \textbf{M6} PK-STOP V3 Neural SDE (5-seed). Stopping policies include \textbf{P0} Fixed Entropy, \textbf{P1} Naive Conformal, \textbf{P2} Equal-Split Sequential Conformal (distinct from COINS \cite{li2026coins}), \textbf{P3} PK-STOP Unequal Alpha-Spending, and \textbf{P4} Exact Pointwise-Weighted Conformal. Uncertainty is quantified via 2,000-replicate paired patient bootstrap 95\% CIs and Wilson 95\% CIs.
 
 \section{Results}
-\subsection{Track 1: Pre-Treatment $T_0$ External Transfer Across I-SPY1 \& Duke}
-Table~\ref{tab:track1} and Fig.~\ref{fig:ext}(a) summarize one-shot Gate~G5 external results on I-SPY1 ($N=158$) and Duke NAT ($N=240$). On external \textbf{I-SPY1}, B03 Raw 3D CNN (AUROC 0.736, AUPRC 0.475, ECE 0.062--0.091) and B08 Nishizawa-2025 (AUROC 0.734, 95\% CI $[0.643, 0.814]$; internal 0.580) degraded sharply below B01 Clinical-Only (0.762). \textbf{PK-STOP (Abbreviated MRI)} eliminated this collapse (AUROC \textbf{0.762}, $+0.028$ vs.\ Nishizawa-2025, $+0.025$ vs.\ Raw 3D CNN), achieved the \textbf{best AUPRC (0.531)}, \textbf{best Brier (0.168)}, and \textbf{lowest ECE (0.034}, 36\%--63\% error reduction), and led the Triple-Negative subgroup ($n=39$: 0.666 vs.\ 0.654 Clinical and 0.620 Raw 3D; Supplement~Table~S5).
+\subsection{Track 1: Baseline $T_0$ Abbreviated Replay \& Radiologist Mask QA}
+Table~\ref{tab:track1} and Fig.~\ref{fig:ext}(a) summarize Gate~G5b Track~1 results using \texttt{val}-only temperature calibration ($T_{\mathrm{ab}}=0.924$, $T_{\mathrm{full}}=0.910$). On internal I-SPY2 ($N=140$), full multi-phase replay significantly outperformed abbreviated replay ($+0.024$ AUROC, 95\% CI $[+0.001, +0.047]$). On post-audit external \textbf{I-SPY1} ($N=158$), B03 Raw 3D CNN (0.736) and B08 Nishizawa-2025 (0.734) degraded below B01 Clinical (0.763), whereas \textbf{PK-STOP Abbreviated Replay} prevented collapse (\textbf{0.765} AUROC, $+0.001$ vs.\ B01, CI $[-0.013, +0.016]$; best AUPRC \textbf{0.530}, Brier \textbf{0.167}, ECE \textbf{0.034}). Raw NIfTI delayed-phase perturbation on 5 I-SPY1 volumes confirmed exact \texttt{0.000000} drift for early-only $\mathrm{PE}\ge 0.70$ extraction inside a pre-localized box, but naive early thresholding achieved only \textbf{0.258} median Dice vs.\ UCSF SER-filtered FTV masks---confirming Track~1 strictly measures \emph{abbreviated-input replay within a pre-localized ROI} rather than automated prospective scan omission. On post-audit \textbf{Duke NAT} ($N=240$), all $T_0$ models hit a 0.652--0.682 ceiling (PK-STOP Full 0.670, best Brier \textbf{0.167}, ECE \textbf{0.100}), directly explained by the 60.0\% (12/20) official AIMI radiologist mask defect rate and $2\times$ broader lesion span (Supplement~Table~S3).
 
 \begin{table*}[t]
 \centering
-\caption{Track 1 (Baseline $T_0$ 3D Multimodal): Locked I-SPY2 Internal ($N=140$), External Trial I-SPY1 ($N=158$), and External Hospital Duke NAT ($N=240$).}
+\caption{Track 1 (Baseline $T_0$ 3D Multimodal, Val-Calibrated V3): I-SPY2 Internal ($N=140$) and Post-Audit Re-Evaluation on I-SPY1 ($N=158$) \& Duke NAT ($N=240$).}
 \label{tab:track1}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l|cc|cccc|cccc@{}}
 \toprule
-\multirow{2}{*}{\textbf{Model (Frozen Gate G4, Trained Strictly on I-SPY2)}} & \multicolumn{2}{c|}{\textbf{I-SPY2 Int. ($N=140$)}} & \multicolumn{4}{c|}{\textbf{External I-SPY1 Trial ($N=158$)}} & \multicolumn{4}{c}{\textbf{External Duke Hospital ($N=240$)}} \\
- & AUROC & ECE$\downarrow$ & AUROC & AUPRC & Brier$\downarrow$ & ECE$\downarrow$ & AUROC & AUPRC & Brier$\downarrow$ & ECE$\downarrow$ \\
+\multirow{2}{*}{\textbf{Model (Frozen Gate G4; Disjoint Val Temperature Scaling)}} & \multicolumn{2}{c|}{\textbf{I-SPY2 Int.\ ($N=140$)}} & \multicolumn{4}{c|}{\textbf{I-SPY1 $T_0$ Post-Audit ($N=158$)}} & \multicolumn{4}{c}{\textbf{Duke NAT $T_0$ Post-Audit ($N=240$)}} \\
+ & AUROC & Brier$\downarrow$ & AUROC & AUPRC & Brier$\downarrow$ & ECE$\downarrow$ & AUROC & AUPRC & Brier$\downarrow$ & ECE$\downarrow$ \\
 \midrule
-Nishizawa \emph{et al.} 2025 \cite{nishizawa2025attention} (lit. ref, $N=114$) & \emph{0.73} & --- & \emph{0.71} & --- & --- & --- & --- & --- & --- & --- \\
+Nishizawa \emph{et al.} 2025 \cite{nishizawa2025attention} (lit.\ ref., $N=114$) & \emph{0.73} & --- & \emph{0.71} & --- & --- & --- & --- & --- & --- & --- \\
+B01 Clinical + Molecular + Volume LogReg & 0.614 & 0.210 & 0.763 & 0.507 & 0.169 & 0.057 & 0.667 & \textbf{0.334} & 0.168 & 0.112 \\
+B03 Raw-Intensity 3D CNN Multimodal (Full / Abbrev) & 0.620 & --- & 0.736 & 0.475 & 0.175 & 0.062 & \textbf{0.682} & 0.297 & \textbf{0.167} & \textbf{0.096} \\
+B08 Nishizawa-2025 Faithful Repro \cite{nishizawa2025attention} & 0.580 & --- & 0.734 & 0.516 & 0.175 & 0.047 & 0.652 & 0.288 & 0.169 & 0.110 \\
 \midrule
-B01 Clinical + Molecular + Volume LogReg & 0.614 & 0.079 & \textbf{0.762} & 0.505 & 0.169 & 0.052 & 0.667 & \textbf{0.331} & 0.168 & 0.115 \\
-B03 Raw-Intensity 3D CNN Multimodal (Full) & 0.620 & 0.093 & 0.736 & 0.475 & 0.175 & 0.062 & 0.668 & 0.291 & 0.168 & \textbf{0.096} \\
-B03 Raw-Intensity 3D CNN Multimodal (Abbrev) & 0.620 & 0.098 & 0.736 & 0.495 & 0.176 & 0.091 & \textbf{0.682} & 0.297 & \textbf{0.167} & 0.099 \\
-B08 Nishizawa-2025 Faithful Repro \cite{nishizawa2025attention} & 0.580 & 0.114 & 0.734 & 0.516 & 0.175 & 0.047 & 0.652 & 0.288 & 0.169 & 0.110 \\
-\midrule
-B04 PK-Habitat 3D (no SDE ablation, Abbrev) & 0.630 & 0.083 & 0.760 & \textbf{0.532} & \textbf{0.168} & 0.038 & 0.658 & 0.298 & 0.174 & 0.129 \\
-B04 PK-Habitat 3D (no SDE ablation, Full) & \textbf{0.648} & \textbf{0.050} & 0.757 & 0.521 & 0.170 & 0.047 & 0.654 & 0.294 & \textbf{0.167} & 0.098 \\
-\textbf{PK-STOP (Abbreviated MRI: pre + early)} & 0.619 & 0.078 & \textbf{0.762} & \textbf{0.531} & \textbf{0.168} & \textbf{0.034} & 0.656 & 0.297 & 0.172 & 0.126 \\
-\textbf{PK-STOP (Full Multi-Phase SER)} & 0.638 & 0.072 & 0.757 & 0.505 & 0.169 & 0.052 & 0.667 & 0.301 & 0.168 & 0.113 \\
+\textbf{PK-STOP Abbreviated Replay (Pre + Early, Val-Cal)} & 0.615 & 0.210 & \textbf{0.765} & \textbf{0.530} & \textbf{0.167} & \textbf{0.034} & 0.657 & 0.299 & 0.171 & 0.119 \\
+\textbf{PK-STOP Full Multi-Phase SER (Val-Cal)} & \textbf{0.639} & \textbf{0.207} & 0.758 & 0.506 & 0.169 & 0.056 & 0.670 & 0.303 & \textbf{0.167} & 0.100 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.98\textwidth]{../figures/figure2_external_ispy1.pdf}
-    \caption{One-shot locked cross-trial external validation on independent trial \textbf{I-SPY1}. \textbf{(a)} Baseline $T_0$ ROC ($N=158$): BPE-anchored PK-STOP eliminates the external collapse of raw 3D CNNs and Nishizawa-2025. \textbf{(b)} Cross-trial longitudinal external ROC ($T_1\!\to\!T_2$, $N=133$): PK-STOP 3-Pillar leads external AUROC (\textbf{0.786}) over Raw GRU (0.777), FTV-Delta (0.757), $T_0$-only (0.756), and Clinical-Only (0.742). \textbf{(c)} Cross-trial longitudinal external PR ($N=133$): PK-STOP leads AUPRC (\textbf{0.568}, $+0.088$ vs.\ Clinical).}
+    \includegraphics[width=0.94\textwidth]{../figures/figure2_external_ispy1.pdf}
+    \caption{Audited external ROC evaluation across post-audit I-SPY1 and fresh confirmatory NACT-Pilot. \textbf{(a)} Post-audit I-SPY1 $T_0$ ($N=158$): val-calibrated PK-STOP Abbreviated Replay (0.765) prevents raw 3D CNN (0.736) and Nishizawa-2025 (0.734) collapse. \textbf{(b)} Post-audit I-SPY1 longitudinal $T_1\!\to\!T_2$ ($N=133$, unseen AC regimen, $\Delta t=19$\,d): deterministic M5 Neural ODE (0.807) and M2 GBDT (0.794) outperform stochastic M6 Neural SDE (0.767). \textbf{(c)} Fresh untouched one-shot NACT-Pilot ($N=59$, 6 pCR+, 1995--2002 AC-only): baseline $T_0$ priors (0.761/0.758) outperform all longitudinal $T_0\!\to\!T_1$ transfer models (0.579--0.698).}
     \label{fig:ext}
 \end{figure*}
 
-On routine-hospital \textbf{Duke NAT ($N=240$, 20.4\% pCR)}, all baseline $T_0$ models hit a domain-shift ceiling (0.652--0.682 AUROC). Our forensic habitat audit (Supplement~Table~S3) pinpoints the mechanism: Duke's AI-generated AIMI masks exhibit nearly $2\times$ broader spatial span (median 185.6\,mm vs.\ 96.2\,mm in I-SPY2) and lower core enhancement/SER (0.531/0.720 vs.\ 0.951/0.999) under heterogeneous non-trial care. Even so, PK-STOP Full (0.667 AUROC, 0.301 AUPRC, 0.168 Brier) outperformed Nishizawa-2025 (0.652 AUROC, 0.288 AUPRC), led all 3D models in AUPRC and Duke's largest HR+/HER2$-$ subgroup ($n=111$: 0.586 vs.\ 0.576 Raw 3D and 0.526 Clinical), and safely abstained on 65.8\% of shifted cases (Sec.~\ref{sec:conformal_res}).
-
-\subsection{Track 2: Longitudinal $T_0 \to T_1$ Breakthrough Across 4 Regimes}
-Assimilating early-treatment ($T_1$) kinetics via Pillar~2's Mechanistic SDE unlocks decisive gains across \emph{all four} evaluation regimes (Table~\ref{tab:track2}, Fig.~\ref{fig:ext}(b--c), Fig.~\ref{fig:ood}):
+\subsection{Track 2: Fair Matched Ablations, OOD Gains, \& Cross-Trial Limits}
+Table~\ref{tab:track2} and Figs.~\ref{fig:ext}(b--c),~\ref{fig:ood} present our complete matched ablation matrix across all five longitudinal regimes using real IDC arms, real \texttt{StudyDate} $\Delta t$, and raw-unit deltas:
 \begin{itemize}
-    \item \textbf{Locked I-SPY2 Internal ($N=114$):} PK-STOP achieves \textbf{0.741 AUROC} (95\% CI $[0.639, 0.830]$)---a significant \textbf{$+0.149$ gain} over Clinical ($0.592$, 95\% CI $[+0.058, +0.242]$), $+0.046$ over FTV-Delta ($0.694$), $+0.056$ over Raw GRU ($0.685$), and surpasses 4-visit Pillar-0 AMAI 2026 (0.736) \cite{cruz2026longitudinal} using only $T_0+T_1$. Removing 3D PK-Habitat tokens dropped AUROC from 0.741 to 0.689 ($-0.052$).
-    \item \textbf{Vendor OOD (GE/Philips $\to$ SIEMENS, $N=192$):} PK-STOP leads every metric: \textbf{0.761 AUROC}, \textbf{0.189 Brier}, \textbf{0.201 AURC}, and \textbf{0.048 ECE} (2.5$\times$ better calibrated than Raw GRU 0.119).
-    \item \textbf{Field OOD (1.5\,T $\to$ 3.0\,T, $N=218$):} PK-STOP attains \textbf{0.773 AUROC}, \textbf{best AUPRC (0.634)}, \textbf{best Brier (0.189)}, and \textbf{best ECE (0.069} vs.\ 0.137 Raw GRU and 0.124 FTV-Delta).
-    \item \textbf{Cross-Trial External Longitudinal I-SPY1 ($T_1\!\to\!T_2$, $N=133$, $\Delta t=19$ days):} Evaluated \emph{once} externally, PK-STOP achieves the \textbf{highest AUROC (0.786}, 95\% CI $[0.697, 0.862]$; $+0.044$ vs.\ Clinical, $+0.029$ vs.\ FTV-Delta, $+0.009$ vs.\ Raw GRU, $+0.030$ vs.\ $T_0$-only), \textbf{highest AUPRC (0.568}, $+0.088$ vs.\ Clinical), and \textbf{best Brier (0.158} vs.\ 0.173 Raw GRU)---winning \textbf{4/4 regimes in proper Brier score} and leading external HER2+ ($n=41$: 0.743 vs.\ 0.628 Clinical, $+0.115$; Supplement~Table~S5).
+    \item \textbf{I-SPY2 Locked Internal ($N=114$):} \textbf{M6 Neural SDE} attains \textbf{0.732 AUROC} (significant $+0.132$ vs.\ B01 Clinical, 95\% CI $[+0.047, +0.222]$), \textbf{\#1 AUPRC (0.593)}, \textbf{\#1 Brier (0.183)}, and \textbf{\#1 AURC (0.166)}, matching M1 Same-Input LogReg (0.740 AUROC, 0.552 AUPRC) and M4 Time-GRU (0.729) while beating M5 Neural ODE ($+0.024$ with 3D habitats; significant $+0.048$, CI $[+0.005, +0.091]$ in the universal no-3D-habitat suite).
+    \item \textbf{Vendor OOD (GE/Philips $\to$ SIEMENS, $N=192$):} Continuous/recurrent residual architectures (M4 Time-GRU 0.756 / 0.191 Brier, M5 ODE 0.754 / 0.711 AUPRC, \textbf{M6 SDE 0.754 / 0.710 AUPRC / 0.191 Brier}) form a statistically tied leading tier above B01 Clinical (0.717), M2 GBDT (0.735), M3 Delta-MLP (0.746), and M1 LogReg (0.751 / 0.200 Brier).
+    \item \textbf{Field OOD (1.5\,T $\to$ 3.0\,T, $N=218$):} \textbf{M6 PK-STOP Neural SDE} outperforms \emph{all seven} matched comparators on \textbf{AUROC (0.794)}, \textbf{AUPRC (0.639)}, \textbf{Brier (0.181)}, and \textbf{AURC (0.155)}, achieving statistically significant gains over B01 Clinical ($+0.065$, CI $[+0.016, +0.117]$), M2 GBDT ($+0.044$, CI $[+0.009, +0.079]$), and B02 FTV-Delta in Brier ($-0.016$, CI $[-0.028, -0.005]$).
+    \item \textbf{Mechanism Ablations (Internal I-SPY2, Supplement~Table~S4):} Removing residual prior gating (A1) drops AUROC $-0.030$ ($0.729\!\to\!0.699$) and AUPRC $-0.071$ ($0.590\!\to\!0.519$), confirming it is a primary driver. Conversely, ablating real drug arms vs.\ no drug / subtype proxy / shuffled arms changes internal AUROC by only $\pm 0.002$ ($0.729$--$0.730$), showing baseline drug class adds minimal marginal discrimination once molecular subtype and observed $T_1$ MRI response are known. Missing-visit stress test A6 verifies exact \texttt{0.000000} $T_0$ drift when $T_1$ is corrupted/masked and \textbf{$+52.8\%$ latent variance widening} ($0.269\!\to\!0.412$).
+    \item \textbf{Honest Cross-Regimen Negative Findings (I-SPY1 AC/19\,d \& Fresh NACT-Pilot):} On post-audit external \textbf{I-SPY1 longitudinal} ($N=133$, unseen AC regimen at 19\,d vs.\ I-SPY2 taxane+targeted at 37\,d), deterministic \textbf{M5 Neural ODE} led all models (\textbf{0.807} AUROC, \textbf{0.638} AUPRC; 0.823 universal), followed by M2 GBDT (0.794), whereas stochastic M6 SDE achieved 0.767 (significantly below M5 ODE by $-0.041$, CI $[-0.067, -0.016]$). On our genuinely fresh untouched one-shot holdout \textbf{NACT-Pilot} ($N=59$, only 6 pCR+, historical 1995--2002 AC-only scans with wide $\Delta t$ IQR 22--65\,d), baseline $T_0$ models (\textbf{B01 0.761}, \textbf{M6 Stage-1 $T_0$ 0.758}, Brier \textbf{0.095}) outperformed \emph{every} longitudinal $T_0\!\to\!T_1$ transfer model (0.579--0.698; M6 SDE 0.607, CI vs.\ B01 $[-0.535, +0.167]$), though M6 SDE beat M5 ODE ($+0.028$) and B02 FTV-Delta in Brier ($-0.014$, CI $[-0.027, -0.003]$) with the lowest longitudinal ECE (0.081).
 \end{itemize}
 
 \begin{table*}[t]
 \centering
-\caption{Track 2 (Longitudinal Early-Treatment $T_0 \to T_1$): Four Regimes Spanning Locked Internal, Unseen Vendor, Unseen Field Strength, and One-Shot External Trial I-SPY1 ($T_1 \to T_2$).}
+\caption{Track 2 (Longitudinal $T_0\!\to\!T_1$ Fair Same-Input Matched Ablations, Real IDC Regimens \& StudyDate $\Delta t$): Three I-SPY2 Regimes, Post-Audit I-SPY1 ($N=133$), and Fresh Untouched One-Shot Confirmatory NACT-Pilot ($N=59$, 6 pCR+).}
 \label{tab:track2}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}l|cc|cc|cc|cc|cc@{}}
 \toprule
-\textbf{Evaluation Regime} & \textbf{Model (Trained Strictly on I-SPY2 Dev)} & AUROC & AUPRC & Brier$\downarrow$ & ECE$\downarrow$ & AURC$\downarrow$ \\
+\multirow{2}{*}{\textbf{Matched Comparator (Identical Inputs, Val-Cal)}} & \multicolumn{2}{c|}{\textbf{I-SPY2 Int.\ ($N=114$)}} & \multicolumn{2}{c|}{\textbf{SIEMENS OOD ($N=192$)}} & \multicolumn{2}{c|}{\textbf{3.0\,T OOD ($N=218$)}} & \multicolumn{2}{c|}{\textbf{I-SPY1 Post-Audit ($N=133$)}} & \multicolumn{2}{c}{\textbf{Fresh NACT-Pilot ($N=59$)}$^\dagger$} \\
+ & AUROC & Brier$\downarrow$ & AUROC & Brier$\downarrow$ & AUROC & Brier$\downarrow$ & AUROC & Brier$\downarrow$ & AUROC & Brier$\downarrow$ \\
 \midrule
-\multirow{4}{*}{Locked I-SPY2 Internal ($N=114$)}
- & B01 Clinical + Molecular + Volume ($T_0$) & 0.592 & 0.462 & 0.212 & 0.103 & 0.236 \\
- & Raw Longitudinal GRU ($T_0\!\to\!T_1$) & 0.685 & 0.466 & 0.199 & 0.083 & 0.192 \\
- & FTV-Delta + Clinical LogReg ($T_0\!\to\!T_1$) & 0.694 & 0.547 & 0.192 & \textbf{0.077} & 0.186 \\
- & \textbf{PK-STOP Unified 3-Pillar ($T_0\!\to\!T_1$)} & \textbf{0.741} & \textbf{0.572} & \textbf{0.183} & 0.090 & \textbf{0.175} \\
-\midrule
-\multirow{4}{*}{Cross-Vendor OOD: GE/Philips $\to$ SIEMENS ($N=192$)}
- & B01 Clinical + Molecular + Volume ($T_0$) & 0.709 & 0.623 & 0.211 & 0.064 & 0.255 \\
- & Raw Longitudinal GRU ($T_0\!\to\!T_1$) & 0.738 & \textbf{0.701} & 0.207 & 0.119 & 0.219 \\
- & FTV-Delta + Clinical LogReg ($T_0\!\to\!T_1$) & 0.743 & 0.678 & 0.197 & 0.091 & 0.207 \\
- & \textbf{PK-STOP Unified 3-Pillar ($T_0\!\to\!T_1$)} & \textbf{0.761} & 0.689 & \textbf{0.189} & \textbf{0.048} & \textbf{0.201} \\
-\midrule
-\multirow{4}{*}{Cross-Field OOD: 1.5\,T $\to$ 3.0\,T ($N=218$)}
- & B01 Clinical + Molecular + Volume ($T_0$) & 0.727 & 0.588 & 0.210 & 0.104 & 0.223 \\
- & Raw Longitudinal GRU ($T_0\!\to\!T_1$) & 0.764 & 0.588 & 0.209 & 0.137 & 0.188 \\
- & FTV-Delta + Clinical LogReg ($T_0\!\to\!T_1$) & \textbf{0.781} & 0.625 & 0.198 & 0.124 & \textbf{0.170} \\
- & \textbf{PK-STOP Unified 3-Pillar ($T_0\!\to\!T_1$)} & 0.773 & \textbf{0.634} & \textbf{0.189} & \textbf{0.069} & 0.179 \\
-\midrule
-\multirow{5}{*}{\textbf{Cross-Trial External: I-SPY1 $T_1\!\to\!T_2$ ($N=133$)}}
- & B01 Clinical + Molecular + Volume ($T_0$) & 0.742 & 0.480 & 0.167 & \textbf{0.049} & 0.134 \\
- & FTV-Delta + Clinical LogReg ($T_1\!\to\!T_2$) & 0.757 & 0.537 & 0.158 & 0.078 & 0.124 \\
- & Raw Longitudinal GRU ($T_1\!\to\!T_2$) & 0.777 & 0.543 & 0.173 & 0.086 & \textbf{0.106} \\
- & PK-STOP Stage~1 ($T_1$ Baseline Only) & 0.756 & 0.514 & 0.168 & 0.121 & 0.139 \\
- & \textbf{PK-STOP Unified 3-Pillar ($T_1\!\to\!T_2$)} & \textbf{0.786} & \textbf{0.568} & \textbf{0.158} & 0.095 & 0.120 \\
+B01 Clinical + Molecular + FTV ($T_0$ Only) & 0.600 & 0.213 & 0.717 & 0.209 & 0.728 & 0.211 & 0.720 & 0.170 & \textbf{0.761} & 0.101 \\
+B02 Raw-Unit FTV-Delta + Clinical LogReg & 0.689 & 0.194 & 0.751 & 0.193 & 0.782 & 0.197 & 0.761 & 0.156 & 0.610 & 0.118 \\
+M1 Same-Input Logistic Regression & \textbf{0.740} & 0.185 & 0.751 & 0.200 & 0.768 & 0.191 & 0.777 & 0.166 & 0.698 & 0.117 \\
+M2 Same-Input GBDT (5-Seed Ensemble) & 0.719 & 0.188 & 0.735 & 0.202 & 0.750 & 0.200 & 0.794 & \textbf{0.153} & 0.676 & 0.107 \\
+M3 Same-Input Residual Delta-MLP & 0.727 & 0.184 & 0.746 & 0.197 & 0.786 & 0.185 & 0.781 & 0.156 & 0.632 & 0.098 \\
+M4 Same-Input Residual Time-GRU & 0.729 & 0.184 & \textbf{0.756} & \textbf{0.191} & 0.790 & 0.184 & 0.769 & 0.159 & 0.632 & 0.113 \\
+M5 Same-Input Residual Neural ODE ($\sigma=0$) & 0.709 & 0.190 & 0.754 & 0.192 & 0.790 & 0.186 & \textbf{0.807} & 0.154 & 0.579 & 0.109 \\
+\textbf{M6 PK-STOP V3 Neural SDE ($T_0\!\to\!T_1$)} & 0.732 & \textbf{0.183} & 0.754 & \textbf{0.191} & \textbf{0.794} & \textbf{0.181} & 0.767 & 0.161 & 0.607 & 0.104 \\
+\emph{M6 Stage-1 Baseline ($T_0$ Only, Causally Masked)} & \emph{0.625} & \emph{0.210} & --- & --- & --- & --- & \emph{0.718} & \emph{0.172} & \emph{0.758} & \textbf{\emph{0.095}} \\
 \bottomrule
+\multicolumn{11}{l}{\scriptsize $^\dagger$Fresh untouched NACT-Pilot (universal no-3D-habitat suite, 1995--2002 AC-only, 6/59 pCR+): ultra-wide 95\% CIs ($\sim 0.70$ AUROC span). Full AUPRC/ECE/AURC/CIs in Supplement~Table~S4.}
 \end{tabular}}
 \end{table*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/figure3_longitudinal_ood.pdf}
-    \caption{Track~2 longitudinal ($T_0 \to T_1$) generalization across four regimes (I-SPY2 internal, unseen SIEMENS, unseen 3.0\,T, and locked external trial I-SPY1 $T_1\!\to\!T_2$). \textbf{(a)} PK-STOP surpasses the 4-visit Pillar-0 AMAI 2026 benchmark (0.736) in every regime using two visits and leads external I-SPY1 (0.786). \textbf{(b)} PK-STOP achieves the lowest (best) proper Brier score in \textbf{4/4 regimes}.}
+    \includegraphics[width=0.92\textwidth]{../figures/figure3_longitudinal_ood.pdf}
+    \caption{Fair same-input matched ablations across four longitudinal regimes (real IDC arms, real \texttt{StudyDate} $\Delta t$, raw-unit deltas). \textbf{(a)} AUROC and \textbf{(b)} proper Brier score: M6 PK-STOP V3 Neural SDE leads all seven comparators on unseen 3.0\,T Field OOD (0.794 AUROC, 0.181 Brier) and internal Brier/AUPRC, matches M4 Time-GRU and M5 Neural ODE on SIEMENS Vendor OOD, and trails deterministic M5 Neural ODE (0.807) under I-SPY1's unseen AC/19\,d regimen shift.}
     \label{fig:ood}
 \end{figure*}
 
-\subsection{Conformal Stopping Baselines, Shift Weighting, and $\lambda$-Pareto}
+\subsection{Unified 4-Stage \& External Conformal Stopping Rigor}
 \label{sec:conformal_res}
-Table~\ref{tab:conformal} and Fig.~\ref{fig:conf} compare all five sequential policies under nominal budgets $\alpha_{\mathrm{FN}}=12\%$ and $\alpha_{\mathrm{FP}}=15\%$ across all three external benchmarks (standard Mondrian miscoverage $\mathbb{P}(y\notin\mathcal{C}(x)\mid y)$, where abstention $\mathcal{C}=\{0,1\}$ preserves safety):
+Table~\ref{tab:conformal} and Fig.~\ref{fig:conf} report dual-estimand conformal stopping performance (population wrong-singleton rates alongside decided-only error counts and centralized proxy cost; Wilson 95\% CIs in Supplement~Table~S5) under strictly valid budgets ($\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$):
 \begin{enumerate}
-    \item \textbf{P3 PK-STOP is the ONLY zero-shot policy passing both safety bounds on 3/3 external cohorts:} P0 Fixed Entropy violates missed-pCR bounds everywhere (29.6\%, 60.0\%, 28.6\%). P1 Naive Conformal fails via multiple-looking inflation (15.8\% FP on I-SPY1 $T_0$; 20.0\% FN on longitudinal I-SPY1; 18.4\% FN / 27.8\% FP on Duke). P2 COINS violates FP on Duke (15.7\%) with low accuracy (44.6\%). Only \textbf{P3 PK-STOP} strictly satisfies both bounds across I-SPY1 $T_0$ (9.1\%/13.2\%, 41.8\% early stop on abbreviated MRI), longitudinal I-SPY1 (5.7\%/9.2\%, 26.3\% early $T_0$ + 16.5\% $T_1$, 80.7\% accuracy, $+5.3\%$ coverage over COINS), and Duke NAT (8.2\%/12.0\%, 67.1\% accuracy vs.\ 44.6\% COINS, safely abstaining on 65.8\%).
-    \item \textbf{Unlabeled Shift Weighting (P4) tightens safety with ESS sensitivity:} Unlabeled density ratios halve I-SPY1 $T_0$ FN miscoverage (9.1\%$\to$4.6\%, 78.2\% accuracy, ESS 58.1/92) and cut Duke FN error to 2.0\% (ESS 86.0/92), but saturate quantiles when ESS drops below 50 (longitudinal I-SPY1, ESS 47.0/80, 97.7\% abstention), motivating ESS-guarded deployment.
-    \item \textbf{Monotonic $\lambda$-Cost Pareto Frontier:} Sweeping $\lambda \in [0,1]$ on external longitudinal I-SPY1 (Fig.~\ref{fig:conf}(b)) cuts proxy scan cost by 50\% (2.29$\to$1.70$\to$1.15) at stable 80.0\%--80.7\% accuracy and $\le 5.7\%$ FN miscoverage.
+    \item \textbf{Unified 4-Stage Bi-Level Stopping ($T_{0,\mathrm{ab}}\!\to\!T_{0,\mathrm{full}}\!\to\!T_{1,\mathrm{ab}}\!\to\!T_{1,\mathrm{full}}$):} Across I-SPY2 Internal, SIEMENS OOD, and 3.0\,T OOD, P0 Fixed Entropy violates missed-pCR bounds severely (30.7\%--45.7\% FN; 57.5\%--66.7\% decided-only FN) and P1 Naive Conformal inflates FP error to 22.6\%--36.8\%. Under small-$n_{\mathrm{cal,pos}}$ 4-stage splits, exact Tibshirani (2019) \textbf{P4 Pointwise-Weighted Conformal} is the \emph{only} policy satisfying both bounds across all three regimes (Internal 5.7\% FN / 2.5\% FP, 83.3\% Acc; SIEMENS 1.3\% / 0.9\%, 86.7\% Acc; 3.0\,T 2.5\% / 5.1\%, 83.9\% Acc).
+    \item \textbf{Track 1 Post-Audit External Stopping (I-SPY1 $T_0$ \& Duke NAT $T_0$):} Under valid $0.04+0.08=0.12$ / $0.05+0.10=0.15$ spending, \textbf{P3 PK-STOP Unequal Alpha} satisfies both bounds on I-SPY1 $T_0$ (9.1\% FN, 12.3\% FP, 46.2\% coverage with 39.2\% early abbreviated stop, 75.3\% Acc) and is the \emph{only} unweighted policy satisfying both bounds on shifted Duke NAT (8.2\% FN, 11.5\% FP, 69.0\% Acc vs.\ P2 Equal-Split 15.7\% FP / 43.6\% Acc, safely abstaining on 65.0\%).
+    \item \textbf{Honest Limits Under Non-Exchangeable Regimen Shift (I-SPY1 $T_1\!\to\!T_2$ \& Fresh NACT-Pilot):} When transferring I-SPY2 taxane+targeted calibration onto unseen AC-era longitudinal protocols, \emph{unweighted} P3 exceeds nominal 12\% FN (I-SPY1 $T_1\!\to\!T_2$: 9/35 = 25.7\%, P2 5/35 = 14.3\%; NACT-Pilot: 1/6 = 16.7\%, Wilson CI $[3.0\%, 56.4\%]$, vs.\ P2 0/6 = 0.0\% at 92.3\% Acc), while P0/P1 fail catastrophically (62.9\%--83.3\% / 33.3\%--45.7\% FN). Conversely, \textbf{P4 Pointwise-Weighted} collapses coverage to 0.0\%--4.5\% (100\% accuracy on 6/6 decided I-SPY1 cases; 0/59 decided on NACT-Pilot), serving as an automated out-of-support abstention safeguard rather than a high-coverage zero-shot classifier.
 \end{enumerate}
 
 \begin{table*}[t]
 \centering
-\caption{Sequential Stopping Policy Safety Across Three Locked External Cohorts (Nominal Budgets: $\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$; Violations Underlined).}
+\caption{Dual-Estimand Sequential Conformal Stopping Under Valid Global Budgets ($\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$; Centralized Cost Oracle; Violations Underlined).}
 \label{tab:conformal}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llcccccc@{}}
+\begin{tabular}{@{}llccccccc@{}}
 \toprule
-\textbf{Locked External Benchmark} & \textbf{Stopping Policy (Calibrated Strictly on I-SPY2)} & \textbf{Early \%} & \textbf{Stage 2 \%} & \textbf{Cov.\ \%} & \textbf{Cert.\ Acc.} & \textbf{FN Miscov.\ ($\le 12\%$)} & \textbf{FP Miscov.\ ($\le 15\%$)} \\
+\textbf{Regime / Cohort} & \textbf{Stopping Policy (Calibrated Strictly on I-SPY2 \texttt{cal})} & \textbf{Cov.\ \%} & \textbf{Dec.\ Acc.} & \textbf{FN Pop.\ ($\le 12\%$)} & \textbf{FP Pop.\ ($\le 15\%$)} & \textbf{FN Dec-Only} & \textbf{FP Dec-Only} & \textbf{Cost} \\
 \midrule
-\multirow{5}{*}{I-SPY1 $T_0$ ($N=158$, Abbrev$\to$Full)}
- & P0 Fixed Entropy Threshold & 45.6 & 13.9 & 59.5 & 86.2\% & \underline{29.6\%} & 0.0\% \\
- & P1 Naive Conformal (No Alpha-Spending) & 58.2 & 3.8 & 62.0 & 77.6\% & 9.1\% & \underline{15.8\%} \\
- & P2 COINS Equal-Split Conformal \cite{li2026coins} & 44.3 & 1.3 & 45.6 & 77.8\% & 6.8\% & 11.4\% \\
- & \textbf{P3 PK-STOP Alpha-Spending (Zero-Shot)} & \textbf{41.8} & 6.3 & \textbf{48.1} & 75.0\% & \textbf{9.1\%} & \textbf{13.2\%} \\
- & \textbf{P4 PK-STOP Shift-Weighted (Unlabeled, ESS=58.1)} & 0.0 & 34.8 & 34.8 & \textbf{78.2\%} & \textbf{4.6\%} & \textbf{8.8\%} \\
+\multirow{5}{*}{4-Stage Unified: I-SPY2 3.0\,T OOD ($N=218$)}
+ & P0 Fixed Entropy (4-Stage) & 72.0 & 79.6\% & \underline{32.1\%} (26/81) & 4.4\% (6/137) & 26/45 & 6/112 & 1.93 \\
+ & P1 Naive Conformal (No Spending) & 77.1 & 75.0\% & \underline{13.6\%} (11/81) & \underline{22.6\%} (31/137) & 11/64 & 31/104 & 1.62 \\
+ & P2 Equal-Split Sequential (4-Stage) & 29.4 & 65.6\% & 0.0\% (0/81) & \underline{16.1\%} (22/137) & 0/42 & 22/22 & 2.40 \\
+ & P3 PK-STOP Unequal Alpha (4-Stage) & 28.9 & 66.7\% & 0.0\% (0/81) & \underline{15.3\%} (21/137) & 0/42 & 21/21 & 2.43 \\
+ & \textbf{P4 PK-STOP Pointwise-Weighted (4-Stage)} & \textbf{25.7} & \textbf{83.9\%} & \textbf{2.5\%} (2/81) & \textbf{5.1\%} (7/137) & 2/26 & 7/30 & 2.53 \\
 \midrule
-\multirow{5}{*}{I-SPY1 $T_1\!\to\!T_2$ ($N=133$, Inter-Visit)}
- & P0 Fixed Entropy Threshold & 35.3 & 50.4 & 85.7 & 80.7\% & \underline{60.0\%} & 1.0\% \\
- & P1 Naive Conformal (No Alpha-Spending) & 55.6 & 14.3 & 69.9 & 78.5\% & \underline{20.0\%} & 13.3\% \\
- & P2 COINS Equal-Split Conformal \cite{li2026coins} & 27.8 & 9.8 & 37.6 & \textbf{82.0\%} & 2.9\% & 8.2\% \\
- & \textbf{P3 PK-STOP Alpha-Spending (Zero-Shot)} & \textbf{26.3} & \textbf{16.5} & \textbf{42.9} & 80.7\% & \textbf{5.7\%} & \textbf{9.2\%} \\
- & P4 PK-STOP Shift-Weighted (Unlabeled, ESS=47.0) & 0.0 & 2.3 & 2.3 & 66.7\% & 0.0\% & 1.0\% \\
+\multirow{4}{*}{Post-Audit: I-SPY1 $T_0$ ($N=158$, Abbrev$\to$Full)}
+ & P0 Fixed Entropy Threshold & 58.9 & 86.0\% & \underline{29.5\%} (13/44) & 0.0\% (0/114) & 13/13 & 0/80 & 1.08 \\
+ & P2 Equal-Split Sequential (0.06/0.075) & 43.0 & 76.5\% & 6.8\% (3/44) & 11.4\% (13/114) & 3/16 & 13/52 & 1.09 \\
+ & \textbf{P3 PK-STOP Unequal (0.04+0.08 / 0.05+0.10)} & \textbf{46.2} & 75.3\% & \textbf{9.1\%} (4/44) & \textbf{12.3\%} (14/114) & 4/17 & 14/56 & 1.09 \\
+ & P4 Pointwise-Weighted Sensitivity (ESS 60.4) & 1.9 & 66.7\% & 0.0\% (0/44) & 0.9\% (1/114) & 0/2 & 1/1 & 1.15 \\
 \midrule
-\multirow{5}{*}{Duke NAT $T_0$ ($N=240$, Abbrev$\to$Full)}
- & P0 Fixed Entropy Threshold & 44.6 & 9.6 & 54.2 & 87.7\% & \underline{28.6\%} & 1.1\% \\
- & P1 Naive Conformal (No Alpha-Spending) & 46.7 & 25.8 & 72.5 & 64.4\% & \underline{18.4\%} & \underline{27.8\%} \\
- & P2 COINS Equal-Split Conformal \cite{li2026coins} & 20.4 & 2.9 & 23.3 & 44.6\% & 2.0\% & \underline{15.7\%} \\
- & \textbf{P3 PK-STOP Alpha-Spending (Zero-Shot)} & \textbf{14.2} & \textbf{20.0} & \textbf{34.2} & \textbf{67.1\%} & \textbf{8.2\%} & \textbf{12.0\%} \\
- & \textbf{P4 PK-STOP Shift-Weighted (Unlabeled, ESS=86.0)} & 9.6 & 5.8 & 15.4 & 51.4\% & \textbf{2.0\%} & \textbf{8.9\%} \\
+\multirow{4}{*}{Post-Audit: Duke NAT $T_0$ ($N=240$, Abbrev$\to$Full)}
+ & P0 Fixed Entropy / P1 Naive Conformal & 54.6 / 71.2 & 87.8 / 65.5\% & \underline{30.6} / \underline{18.4\%} & 0.5 / \underline{26.2\%} & 15/15; 9/30 & 1/116; 50/141 & 1.08 \\
+ & P2 Equal-Split Sequential & 22.9 & 43.6\% & 2.0\% (1/49) & \underline{15.7\%} (30/191) & 1/15 & 30/40 & 1.12 \\
+ & \textbf{P3 PK-STOP Unequal (Zero-Shot)} & \textbf{35.0} & \textbf{69.0\%} & \textbf{8.2\%} (4/49) & \textbf{11.5\%} (22/191) & 4/14 & 22/70 & 1.13 \\
+ & P4 Pointwise-Weighted Sensitivity & 0.4 & 0.0\% & 0.0\% (0/49) & 0.5\% (1/191) & 0/0 & 1/1 & 1.15 \\
+\midrule
+\multirow{4}{*}{Post-Audit: I-SPY1 $T_1\!\to\!T_2$ ($N=133$, AC/19\,d)}
+ & P0 Entropy / P1 Naive Conformal & 89.5 / 84.2 & 80.7 / 74.1\% & \underline{62.9} / \underline{45.7\%} & 1.0 / 13.3\% & 22/24; 16/27 & 1/95; 13/85 & 1.90 / 1.72 \\
+ & P2 Equal-Split Sequential & 45.1 & 85.0\% & \underline{14.3\%} (5/35) & 4.1\% (4/98) & 5/12 & 4/48 & 2.20 \\
+ & P3 PK-STOP Unequal (Unweighted Shift) & 59.4 & 84.8\% & \underline{25.7\%} (9/35) & 3.1\% (3/98) & 9/20 & 3/59 & 2.28 \\
+ & P4 Pointwise-Weighted (ESS 45.9/48.6) & 4.5 & 100.0\% & 0.0\% (0/35) & 0.0\% (0/98) & 0/1 & 0/5 & 2.67 \\
+\midrule
+\multirow{4}{*}{\textbf{Fresh One-Shot: NACT-Pilot ($N=59$, 6 pCR+)}}
+ & P0 Entropy / P1 Naive Conformal & 84.7 / 81.4 & 90.0 / 83.3\% & \underline{83.3} / \underline{33.3\%} & 0.0 / 11.3\% & 5/5; 2/4 & 0/45; 6/44 & 1.78 / 1.81 \\
+ & \textbf{P2 Equal-Split Sequential} & \textbf{44.1} & \textbf{92.3\%} & \textbf{0.0\%} (0/6) & \textbf{3.8\%} (2/53) & 0/1 & 2/25 & 2.12 \\
+ & P3 PK-STOP Unequal (1/6 Discrete Gran.) & 66.1 & 89.7\% & \underline{16.7\%} (1/6) & 5.7\% (3/53) & 1/2 & 3/37 & 2.12 \\
+ & P4 Pointwise-Weighted (Out-of-Support Flag) & 0.0 & --- & 0.0\% (0/6) & 0.0\% (0/53) & 0/0 & 0/0 & 2.70 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.98\textwidth]{../figures/figure4_conformal_stopping.pdf}
-    \caption{Sequential conformal stopping rigor on locked external trial \textbf{I-SPY1}. \textbf{(a)} Inter-visit ($T_1\!\to\!T_2$, $N=133$) safety: P0 Entropy (60.0\%) and P1 Naive Conformal (20.0\%) violate $\alpha_{\mathrm{FN}}=12\%$, whereas P3 PK-STOP guarantees 5.7\% error with higher certified coverage (43\%) than COINS (38\%). \textbf{(b)} Cost--coverage Pareto ($\lambda$-sweep) cutting proxy scan cost by 50\% at $\sim$80\% accuracy. \textbf{(c)} Baseline $T_0$ ($N=158$) shift weighting (P4) halves FN miscoverage (9.1\%$\to$4.5\%).}
+    \includegraphics[width=0.94\textwidth]{../figures/figure4_conformal_stopping.pdf}
+    \caption{Audited sequential conformal stopping rigor under strictly valid global budgets ($\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$). \textbf{(a)} Unified 4-stage bi-level stopping on unseen 3.0\,T OOD ($N=218$): exact pointwise-weighted P4 is the sole policy satisfying both bounds (2.5\% FN, 5.1\% FP, 83.9\% Acc). \textbf{(b)} Post-audit Duke NAT $T_0$ ($N=240$): P3 satisfies both bounds (8.2\%/11.5\%, 35.0\% cov.) whereas P2 violates FP (15.7\%). \textbf{(c)} Non-exchangeable cross-regimen stress test (I-SPY1 AC/19\,d and fresh NACT-Pilot): unweighted conformal exceeds 12\% FN while P4 abstains (95.5\%--100\%) to signal severe shift.}
     \label{fig:conf}
 \end{figure*}
 
-\subsection{Edge Deployment Benchmark and Clinical Research Workbench}
-Benchmarked on an AMD Ryzen~5 7535HS CPU and an NVIDIA RTX~2050 4\,GB laptop GPU (Supplement~Table~S4, Fig.~S1), PK-STOP requires only \textbf{184,517 parameters} (\textbf{0.35\,MB} FP16; \textbf{4.9$\times$ smaller} than B08 Nishizawa-2025 at 900,563 / 1.72\,MB) and executes 8-trajectory SDE inference in \textbf{67.3\,ms p50} (74.2\,ms p95, \textbf{14.9 patients/s}, \textbf{14.4\,MB VRAM}; 3-seed MC=16 ensemble 189.6\,ms; CPU fallback 3.14\,s). These frozen models power a local-first FastAPI/HTML5 \emph{Retrospective Clinical Research Workbench} featuring 4-panel 3D PK-Habitat visualization, interactive $(\alpha_{\mathrm{FN}}, \alpha_{\mathrm{FP}})$ conformal thresholds, and a live scanner-gain test verifying exact \texttt{0.000000} drift at $\gamma=7.5\times$ (Supplement~Fig.~S1).
+\subsection{Matched Edge Deployment Benchmark \& Local-First Workbench}
+Benchmarked on an NVIDIA RTX~2050 (4\,GB VRAM) and host CPU (inference-only, excluding DICOM I/O and lesion segmentation; Supplement~Table~S6, Fig.~S1), \textbf{Track~1 3D} uses \textbf{184,517 params} (\textbf{0.35\,MB} FP16, $4.9\times$ smaller than B08 Nishizawa-2025 at 900,563 / 1.72\,MB) at \textbf{58.2\,ms p50} (79.7\,ms p95; single MC=8) and \textbf{164.0\,ms p50} (229.5\,ms p95) for the \textbf{evaluated 3-seed MC=16 ensemble} (553,551 params, 1.06\,MB, 20.4\,MB allocated / 32.0\,MB reserved VRAM). \textbf{Track~2 V3} uses only \textbf{26,942 params} (0.05\,MB single; 134,710 / 0.26\,MB evaluated 5-seed MC=20 ensemble) at \textbf{12.3\,ms single / 66.9\,ms 5-seed CPU} (28.3 / 150.8\,ms GPU, 18.7/30.0\,MB VRAM). Frozen checkpoints power our local-first FastAPI/HTML5 \emph{Retrospective Research Workbench} (Supplement~Fig.~S1) enforcing disjoint \texttt{val} temperature scaling, valid alpha-spending, and live $\gamma \in [0.5\times, 10\times]$ gain testing.
 
 \section{Discussion, Limitations, and Conclusion}
-Cross-cohort validation across 1,340 patients resolves a persistent paradox in breast MRI AI. At pre-treatment $T_0$ alone, intrinsic receptor biology bounds prognostic accuracy (I-SPY1 0.762; routine-hospital Duke 0.667), causing unnormalized 3D CNNs to fail externally via intensity shortcuts. BPE-anchored PK-Habitat and residual gating prevent this collapse on I-SPY1 (best AUPRC 0.531, ECE 0.034 on abbreviated MRI alone) while conformal abstention safely defers 65.8\% of shifted routine-hospital Duke cases. Once early-treatment ($T_1$) dynamics are observed, Pillar~2's Mechanistic SDE breaks cleanly above every baseline across unseen vendors, 3.0\,T fields, and external trial I-SPY1 (0.786 AUROC, 4/4 best Brier score).
+Rigorous remediation across 1,400 patients yields a far clearer clinical picture than unverified single-metric leaderboards. First, \textbf{representation and residual prior gating matter most}: local-background-anchored semi-quantitative 3D habitats prevent cross-trial 3D CNN collapse on I-SPY1 $T_0$ (0.765 vs.\ 0.734--0.736) and drive strong 3.0\,T and SIEMENS scanner-OOD generalization, while removing the residual clinical prior costs $-0.030$ AUROC / $-0.071$ AUPRC. Second, \textbf{stochastic Neural SDEs offer specific operational advantages rather than universal AUROC dominance}: M6 Neural SDE leads all seven matched comparators on unseen 3.0\,T OOD (0.794 AUROC, 0.181 Brier), significantly beats M5 Neural ODE internally without 3D habitats ($+0.048$), and uniquely widens epistemic variance ($+52.8\%$) when $T_1$ is missing without zero-imputation---yet deterministic M5 Neural ODE (0.807) and M2 GBDT (0.794) transfer better onto I-SPY1's unseen AC/19\,d cohort, and baseline $T_0$ priors outperform all longitudinal transfer models on historical 1995--2002 NACT-Pilot ($N=59$, 6 pCR+). Third, \textbf{conformal stopping requires exchangeability awareness}: unified 4-stage pointwise-weighted P4 achieves 83.3\%--86.7\% accuracy with $<6\%$ FN/FP across all scanner-shift regimes, whereas unseen regimen-era shift breaks unweighted zero-shot bounds and triggers protective P4 abstention---underscoring the clinical necessity of local site recalibration before prospective deployment.
 
-Key limitations warrant transparency: (1) retrospective replay measures historical information reveal and proxy cost, not prospective scan avoidance or patient benefit; (2) Duke NAT provides baseline $T_0$ scans with AI-generated AIMI masks and heterogeneous non-trial care, highlighting the need for longitudinal hospital validation; (3) classic FTV-Delta outperformed neural models on the small external TNBC longitudinal subset ($n=34$, Supplement~Table~S5), and P4 shift weighting saturated when calibration ESS fell below 50; and (4) predicted pCR probabilities reflect observational associations rather than causal treatment effects, and the packaged workbench is strictly a retrospective research prototype without regulatory clearance.
+Key limitations are explicitly acknowledged: (1) Track~1 abbreviated evaluation is strictly \emph{abbreviated-input replay within a pre-localized 3D lesion ROI} (naive early thresholding yields 0.258 Dice vs.\ UCSF FTV masks); (2) previously viewed I-SPY1 and Duke cohorts constitute post-audit re-evaluation (and Duke's 60\% AIMI mask defect rate limits hospital baseline conclusions), while fresh NACT-Pilot has only 6 pCR events causing wide CIs; (3) real baseline drug arms contributed negligible marginal AUROC ($\pm 0.002$) internally once subtype and $T_1$ imaging were observed; and (4) predictions reflect retrospective associations, not causal treatment effects, and the workbench is not FDA/CE cleared.
 
-In conclusion, PK-STOP unifies exact scanner-gain-invariant 3D pharmacokinetic habitats, continuous-time mechanistic Drift--Kill Neural SDEs, and Lan--DeMets alpha-spending conformal optimal stopping in a 0.35\,MB model validated across three independent cohorts, achieving 3/3 external conformal safety, 4/4 best longitudinal Brier accuracy, and sub-70\,ms consumer-GPU inference.
+In conclusion, PK-STOP couples gain-invariant semi-quantitative 3D DCE-MRI habitats, continuous-time mechanistic Neural SDEs, and strictly valid alpha-spending conformal stopping in a sub-megabyte, 27-test audited framework that demonstrates strong cross-scanner OOD performance and principled uncertainty-aware abstention while transparently delineating the boundaries of zero-shot cross-regimen transfer.
 
 \section*{Compliance and Reproducibility Declarations}
 \footnotesize
-\noindent\textbf{Data \& Code Availability:} All analyses used publicly available de-identified datasets from TCIA, BreastDCEDL, and NCI IDC \cite{li2022ispy2tcia,newitt2016ispy1tcia,fridman2026breastdcedl,saha2018duke,fedorov2021idc}. Code, split/checkpoint SHA-256 manifests, unit tests, and the research workbench are available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.\\
-\textbf{Funding, Ethics, COI, \& AI Disclosure:} This research received no specific funding. This retrospective secondary study used only de-identified public imaging records without human recruitment or identifiable links; no separate ethics approval was required. The sole author (T.~A.~Khang) performed conceptualization, methodology, software, validation, and writing, and declares no competing interests. Generative AI tools assisted with code debugging and editorial refinement; all experiments, source-data verification, and conclusions were audited by the author (details in Supplement~S8).
+\noindent\textbf{Data \& Code Availability:} All analyses used public de-identified datasets from TCIA, BreastDCEDL, and NCI IDC v25 \cite{li2022ispy2tcia,newitt2016ispy1tcia,newitt2016nactpilot,fridman2026breastdcedl,saha2018duke,fedorov2021idc}. Code, 27 automated audit tests, SHA-256 manifests, and the offline workbench are available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.\\
+\textbf{Funding, Ethics, COI, \& AI Disclosure:} This research received no specific funding. This retrospective secondary study used only de-identified public imaging records without human recruitment or identifiable links; no separate ethics approval was required. The sole author (T.A.~Khang) performed conceptualization, methodology, software, validation, and writing, and declares no competing interests. Generative AI tools assisted with code refactoring and editorial drafting; all data provenance, statistical tests, and conclusions were independently verified by the author (Supplement~S8).
 \normalsize
 
 \bibliographystyle{IEEEtran}
-\renewcommand{\IEEEbibitemsep}{0pt plus 0.2pt}
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.15pt}
 \bibliography{references}
 
 \end{document}

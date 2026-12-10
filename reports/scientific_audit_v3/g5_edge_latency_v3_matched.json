@@ -1,0 +1,153 @@
+{
+  "hardware_gpu": "NVIDIA GeForce RTX 2050",
+  "batch_size": 1,
+  "warmup_runs": 10,
+  "timed_runs": 50,
+  "note_scope": "Inference-only latency (excludes DICOM I/O and tumor segmentation preprocessing); reports BOTH single-model and exact evaluated 3-seed/5-seed ensemble configurations alongside allocated and reserved VRAM (SCI-16).",
+  "benchmarks": [
+    {
+      "track": "Track1_3D",
+      "config": "PK_STOP_3D_Single_MC8",
+      "device": "cuda",
+      "params": 184517,
+      "fp16_mb": 0.352,
+      "p50_ms": 58.21,
+      "p95_ms": 79.66,
+      "throughput_pts_per_sec": 17.2,
+      "peak_vram_allocated_mb": 20.38,
+      "peak_vram_reserved_mb": 32.0
+    },
+    {
+      "track": "Track1_3D",
+      "config": "PK_STOP_3D_Evaluated_3Seed_MC16_Ensemble",
+      "device": "cuda",
+      "params": 553551,
+      "fp16_mb": 1.056,
+      "p50_ms": 164.02,
+      "p95_ms": 229.5,
+      "throughput_pts_per_sec": 6.1,
+      "peak_vram_allocated_mb": 20.39,
+      "peak_vram_reserved_mb": 32.0
+    },
+    {
+      "track": "Track1_3D",
+      "config": "B03_Raw3DCNN_Single",
+      "device": "cuda",
+      "params": 153605,
+      "fp16_mb": 0.293,
+      "p50_ms": 39.03,
+      "p95_ms": 47.52,
+      "throughput_pts_per_sec": 25.6,
+      "peak_vram_allocated_mb": 20.38,
+      "peak_vram_reserved_mb": 32.0
+    },
+    {
+      "track": "Track1_3D",
+      "config": "B08_Nishizawa2025_Single",
+      "device": "cuda",
+      "params": 900563,
+      "fp16_mb": 1.718,
+      "p50_ms": 16.89,
+      "p95_ms": 30.37,
+      "throughput_pts_per_sec": 59.2,
+      "peak_vram_allocated_mb": 17.71,
+      "peak_vram_reserved_mb": 28.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "PK_STOP_V3_Single_MC20",
+      "device": "cpu",
+      "params": 26942,
+      "fp16_mb": 0.051,
+      "p50_ms": 12.25,
+      "p95_ms": 16.52,
+      "throughput_pts_per_sec": 81.6,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "PK_STOP_V3_Evaluated_5Seed_MC20_Ensemble",
+      "device": "cpu",
+      "params": 134710,
+      "fp16_mb": 0.257,
+      "p50_ms": 66.91,
+      "p95_ms": 240.75,
+      "throughput_pts_per_sec": 14.9,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "M5_NeuralODE_Evaluated_5Seed_Ensemble",
+      "device": "cpu",
+      "params": 134710,
+      "fp16_mb": 0.257,
+      "p50_ms": 23.37,
+      "p95_ms": 36.18,
+      "throughput_pts_per_sec": 42.8,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "M4_TimeGRU_Evaluated_5Seed_Ensemble",
+      "device": "cpu",
+      "params": 77260,
+      "fp16_mb": 0.147,
+      "p50_ms": 13.35,
+      "p95_ms": 58.24,
+      "throughput_pts_per_sec": 74.9,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "PK_STOP_V3_Single_MC20",
+      "device": "cuda",
+      "params": 26942,
+      "fp16_mb": 0.051,
+      "p50_ms": 28.3,
+      "p95_ms": 39.42,
+      "throughput_pts_per_sec": 35.3,
+      "peak_vram_allocated_mb": 18.65,
+      "peak_vram_reserved_mb": 30.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "PK_STOP_V3_Evaluated_5Seed_MC20_Ensemble",
+      "device": "cuda",
+      "params": 134710,
+      "fp16_mb": 0.257,
+      "p50_ms": 150.82,
+      "p95_ms": 299.57,
+      "throughput_pts_per_sec": 6.6,
+      "peak_vram_allocated_mb": 18.67,
+      "peak_vram_reserved_mb": 30.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "M5_NeuralODE_Evaluated_5Seed_Ensemble",
+      "device": "cuda",
+      "params": 134710,
+      "fp16_mb": 0.257,
+      "p50_ms": 114.19,
+      "p95_ms": 162.22,
+      "throughput_pts_per_sec": 8.8,
+      "peak_vram_allocated_mb": 18.65,
+      "peak_vram_reserved_mb": 30.0
+    },
+    {
+      "track": "Track2_Longitudinal",
+      "config": "M4_TimeGRU_Evaluated_5Seed_Ensemble",
+      "device": "cuda",
+      "params": 77260,
+      "fp16_mb": 0.147,
+      "p50_ms": 35.16,
+      "p95_ms": 61.35,
+      "throughput_pts_per_sec": 28.4,
+      "peak_vram_allocated_mb": 25.66,
+      "peak_vram_reserved_mb": 30.0
+    }
+  ]
+}

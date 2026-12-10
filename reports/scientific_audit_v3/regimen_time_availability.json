@@ -1,0 +1,116 @@
+{
+  "ispy2_t0": {
+    "n_patients": 942,
+    "n_real_arm_matched": 942,
+    "pct_real_arm_matched": 100.0,
+    "unique_arms": 13,
+    "arm_counts": {
+      "Paclitaxel": 167,
+      "Paclitaxel + AMG 386": 113,
+      "Paclitaxel + Neratinib": 105,
+      "Paclitaxel + Ganitumab": 102,
+      "Paclitaxel + Ganetespib": 91,
+      "Paclitaxel + Pembrolizumab": 68,
+      "Paclitaxel + ABT 888 + Carboplatin": 67,
+      "Paclitaxel + MK-2206": 54,
+      "T-DM1 + Pertuzumab": 51,
+      "Paclitaxel + Pertuzumab + Trastuzumab": 44,
+      "Paclitaxel + MK-2206 + Trastuzumab": 31,
+      "Paclitaxel + Trastuzumab": 30,
+      "Paclitaxel + AMG 386 + Trastuzumab": 19
+    },
+    "class_prevalence": {
+      "drug_taxane": 891,
+      "drug_anthracycline": 0,
+      "drug_platinum": 67,
+      "drug_anti_her2": 280,
+      "drug_immunotherapy": 68,
+      "drug_targeted_other": 582
+    }
+  },
+  "ispy2_longitudinal": {
+    "n_patients": 801,
+    "n_real_arm_matched": 801,
+    "pct_real_arm_matched": 100.0,
+    "unique_arms_per_molecular_subtype": {
+      "HER2pos": 6,
+      "HRposHER2neg": 8,
+      "TripleNeg": 8
+    },
+    "n_real_delta_t_days": 801,
+    "delta_t_days_median": 37.0,
+    "delta_t_days_iqr": [
+      33.0,
+      43.0
+    ],
+    "delta_t_days_min_max": [
+      18.0,
+      85.0
+    ]
+  },
+  "ispy1": {
+    "n_t0": 158,
+    "n_longitudinal": 133,
+    "regimen_provenance": "Protocol-uniform initial cycle AC (anthracycline=1) between T1 and T2 per ACRIN 6657/I-SPY1 protocol; subsequent taxane/trastuzumab after T2 excluded to prevent future leakage.",
+    "delta_t_days_median": 19.0,
+    "delta_t_days_iqr": [
+      15.0,
+      24.0
+    ],
+    "delta_t_days_min_max": [
+      3.0,
+      90.0
+    ]
+  },
+  "duke_nat": {
+    "n_t0": 240,
+    "regimen_provenance": "Patient-level neoadjuvant anti-HER2 recorded (n=61/240), but cytotoxic agent class breakdown (taxane/anthracycline/platinum) unrecorded in TCIA clinical table -> regimen_known_at_t0=0.",
+    "duke_aimi_radiologist_qa": {
+      "n_qa_records_total": 805,
+      "n_qa_records_in_duke_nat_240": 240,
+      "structural_tumor_label_accuracy_counts": {
+        "": 220,
+        "Disagree - Major edits. This category indicates that the necessary edit is required to ensure correctness, and sufficiently significant that user would prefer to start from the scratch": 8,
+        "Strongly Agree - Use-as-is (i.e., clinically acceptable, and could be used for treatment without change)": 4,
+        "Strongly disagree - Unusable. This category indicates that the quality of the automatic annotations is so bad that they are unusable.": 4,
+        "Agree - Minor edits that are not necessary. Stylistic differences, but not clinically important. The current segmentation is acceptable": 2,
+        "Neither agree nor disagree - Minor edits that are necessary. Minor edits are those that the review judges can be made in less time than starting from scratch or are expected to have minimal effect on treatment outcome": 2
+      },
+      "fgt_label_accuracy_counts": {
+        "": 220,
+        "Strongly disagree - Unusable. This category indicates that the quality of the automatic annotations is so bad that they are unusable.": 6,
+        "Strongly Agree - Use-as-is (i.e., clinically acceptable, and could be used for treatment without change)": 6,
+        "Neither agree nor disagree - Minor edits that are necessary. Minor edits are those that the review judges can be made in less time than starting from scratch or are expected to have minimal effect on treatment outcome": 4,
+        "Agree - Minor edits that are not necessary. Stylistic differences, but not clinically important. The current segmentation is acceptable": 3,
+        "Disagree - Major edits. This category indicates that the necessary edit is required to ensure correctness, and sufficiently significant that user would prefer to start from the scratch": 1
+      }
+    }
+  },
+  "breast_mri_nact_pilot_blinded": {
+    "n_patients_total": 64,
+    "n_patients_ge2_mri_dates": 64,
+    "n_patients_with_hr_her2": 47,
+    "chemo_counts": {
+      "AC": 42,
+      "AC/T": 17,
+      "FEC100": 2,
+      "AC (hd)": 1,
+      "AC ": 1,
+      "": 1
+    },
+    "delta_t_days_median": 35.0,
+    "delta_t_days_iqr": [
+      22.0,
+      64.75
+    ],
+    "outcomes_viewed": false
+  },
+  "overlap_audit": {
+    "ispy2_vs_ispy1": 0,
+    "ispy2_vs_duke": 0,
+    "ispy1_vs_duke": 0,
+    "nact_vs_all_existing": 0,
+    "ispy1_t0_vs_ispy1_long_overlap": 133,
+    "note_ispy1_overlap": "I-SPY1 T0 (N=158) and I-SPY1 Longitudinal (N=133) share 133 patients from the same clinical trial; they are two evaluation regimes on one external trial, NOT two independent external cohorts."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "ispy2_dev": {
+    "tcia_clinical_total": 985,
+    "breastdcedl_matched_splits": 982,
+    "usable_t0_3d_dce_mri": 942,
+    "excluded_t0_missing_or_corrupt_dce": 40,
+    "usable_longitudinal_t0_t1": 801,
+    "excluded_longitudinal_missing_t1_or_headers": 141,
+    "split_counts_t0": {
+      "train": 570,
+      "val": 140,
+      "internal_test": 140,
+      "calibration": 92
+    },
+    "split_counts_longitudinal": {
+      "train": 488,
+      "val": 119,
+      "internal_test": 114,
+      "calibration": 80
+    },
+    "pcr_definition": "Harmonized binary surgical pathology pCR (no invasive carcinoma in breast and axillary lymph nodes; I-SPY2 clinical `pcr` == 1)."
+  },
+  "ispy1_external_previously_viewed": {
+    "tcia_clinical_total": 221,
+    "breastdcedl_pcr_labeled": 172,
+    "usable_t0_3d_dce_mri": 158,
+    "excluded_t0_missing_dce_in_archive": 14,
+    "usable_longitudinal_t1_t2_idc": 133,
+    "excluded_longitudinal_missing_paired_ser_pe1": 25,
+    "pcr_definition": "I-SPY1 surgical pathology pCR (`ispy1_outcome.pcr` == 1)."
+  },
+  "duke_external_previously_viewed": {
+    "tcia_total_patients": 922,
+    "nat_subset_in_breastdcedl": 298,
+    "usable_t0_3phase_dce_with_aimi_seg": 240,
+    "excluded_missing_3phase_or_aimi_seg": 58,
+    "pcr_definition": "BreastDCEDL harmonized binary surgical pathology pCR (`tumor_response_pathologic_response_to_neoadjuvant_therapy_ == 1`)."
+  },
+  "nact_pilot_candidate_fresh_holdout_blinded": {
+    "tcia_total_patients": 64,
+    "patients_with_ge2_idc_studies": 64,
+    "usable_paired_longitudinal_blinded": 60,
+    "excluded_dicom_extract_failed": 4,
+    "outcomes_locked_until_g4_freeze": true
+  },
+  "unique_patients_existing_3_cohorts": 1340,
+  "unique_patients_all_4_cohorts_including_nact_pilot": 1400
+}

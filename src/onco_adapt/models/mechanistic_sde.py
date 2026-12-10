@@ -34,12 +34,14 @@ class MechanisticNeuralSDE(nn.Module):
         steps_per_interval: int = 4,
         min_diffusion: float = 0.01,
         max_diffusion: float = 0.50,
+        zero_diffusion: bool = False,
     ):
         super().__init__()
         self.latent_dim = latent_dim
         self.steps_per_interval = steps_per_interval
         self.min_diffusion = min_diffusion
         self.max_diffusion = max_diffusion
+        self.zero_diffusion = zero_diffusion
 
         # Prior initial latent state z(t=0) from baseline clinical/molecular context
         self.init_mean = nn.Sequential(
@@ -99,6 +101,8 @@ class MechanisticNeuralSDE(nn.Module):
         return torch.tanh(prolif - phi * kill)
 
     def _diffusion(self, z: torch.Tensor, dt_scalar: torch.Tensor) -> torch.Tensor:
+        if self.zero_diffusion:
+            return torch.zeros_like(z)
         raw = torch.sigmoid(self.diffusion_net(torch.cat([z, dt_scalar], dim=-1)))
         return self.min_diffusion + (self.max_diffusion - self.min_diffusion) * raw
 
@@ -111,7 +115,7 @@ class MechanisticNeuralSDE(nn.Module):
         stochastic: bool = True,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Euler-Maruyama integration from t_k to t_{k+1} with per-patient interval dt [B, 1]."""
-        dt_clamped = torch.clamp(dt, min=0.0, max=2.0)  # normalized time units (e.g. years or 100-day units)
+        dt_clamped = torch.clamp(dt, min=0.0, max=4.0)  # normalized time units (e.g. delta_t / train_median_days)
         step_dt = dt_clamped / float(self.steps_per_interval)
         accum_var = torch.zeros_like(z)
 
@@ -171,7 +175,10 @@ class MechanisticNeuralSDE(nn.Module):
         n_samples = mc_samples if mc_samples is not None else (2 if self.training else 8)
 
         z0_mu = self.init_mean(c_mol)
-        z0_std = torch.exp(0.5 * torch.clamp(self.init_logvar(c_mol), min=-6.0, max=1.0))
+        if self.zero_diffusion:
+            z0_std = torch.zeros_like(z0_mu)
+        else:
+            z0_std = torch.exp(0.5 * torch.clamp(self.init_logvar(c_mol), min=-6.0, max=1.0))
 
         # Vectorize all S Monte Carlo trajectories into [S * B, ...] for 10x+ faster CUDA execution
         sb = n_samples * bsz
