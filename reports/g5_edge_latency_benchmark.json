@@ -1,0 +1,73 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "roi_shape_dhw": [
+      24,
+      48,
+      48
+    ],
+    "batch_size": 1
+  },
+  "benchmarks": [
+    {
+      "model": "PK_STOP_SingleModel (MC=8)",
+      "device": "cpu",
+      "parameters": 184517,
+      "fp16_weights_mb": 0.35,
+      "latency_p50_ms": 3135.43,
+      "latency_p95_ms": 3717.43,
+      "throughput_pts_per_sec": 0.3,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "model": "B03_Raw3DCNN_SingleModel",
+      "device": "cpu",
+      "parameters": 153605,
+      "fp16_weights_mb": 0.29,
+      "latency_p50_ms": 3001.68,
+      "latency_p95_ms": 4630.83,
+      "throughput_pts_per_sec": 0.3,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "model": "B08_Nishizawa2025_SingleModel",
+      "device": "cpu",
+      "parameters": 900563,
+      "fp16_weights_mb": 1.72,
+      "latency_p50_ms": 15.21,
+      "latency_p95_ms": 21.77,
+      "throughput_pts_per_sec": 60.5,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "model": "PK_STOP_SingleModel (MC=8)",
+      "device": "cuda",
+      "parameters": 184517,
+      "fp16_weights_mb": 0.35,
+      "latency_p50_ms": 67.31,
+      "latency_p95_ms": 74.19,
+      "throughput_pts_per_sec": 14.9,
+      "peak_vram_mb": 14.4
+    },
+    {
+      "model": "B03_Raw3DCNN_SingleModel",
+      "device": "cuda",
+      "parameters": 153605,
+      "fp16_weights_mb": 0.29,
+      "latency_p50_ms": 37.75,
+      "latency_p95_ms": 42.97,
+      "throughput_pts_per_sec": 27.1,
+      "peak_vram_mb": 14.99
+    },
+    {
+      "model": "B08_Nishizawa2025_SingleModel",
+      "device": "cuda",
+      "parameters": 900563,
+      "fp16_weights_mb": 1.72,
+      "latency_p50_ms": 22.35,
+      "latency_p95_ms": 26.49,
+      "throughput_pts_per_sec": 44.5,
+      "peak_vram_mb": 16.27
+    }
+  ]
+}

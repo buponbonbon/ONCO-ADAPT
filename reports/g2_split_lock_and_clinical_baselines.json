@@ -1,0 +1,56 @@
+{
+  "cohort_flow": {
+    "total_csv_rows": 2070,
+    "ispy2_dev_usable_pcr": 982,
+    "ispy1_external_locked_usable_pcr": 172,
+    "duke_external_locked_usable_pcr": 298,
+    "cross_cohort_patient_overlap": 0
+  },
+  "ispy2_dev_split_hash_sha256": "b326a97e80968bc5ae32fa4b71101b13e704a3bc395068b5ab8da968f3600341",
+  "ispy2_split_counts": {
+    "calibration": {
+      "n_patients": 99,
+      "pcr_positive": 32,
+      "pcr_prevalence": 0.3232
+    },
+    "internal_test": {
+      "n_patients": 146,
+      "pcr_positive": 47,
+      "pcr_prevalence": 0.3219
+    },
+    "train": {
+      "n_patients": 590,
+      "pcr_positive": 190,
+      "pcr_prevalence": 0.322
+    },
+    "val": {
+      "n_patients": 147,
+      "pcr_positive": 47,
+      "pcr_prevalence": 0.3197
+    }
+  },
+  "external_lock_status": "LOCKED (ISPY1 + DUKE quarantined until G4 model freeze)",
+  "ispy2_val_clinical_baselines": {
+    "B00_prevalence": {
+      "auroc": 0.5,
+      "auprc": 0.3197,
+      "brier": 0.2175,
+      "ece": 0.0023,
+      "aurc": 0.3581
+    },
+    "B01_clinical_logreg": {
+      "auroc": 0.7511,
+      "auprc": 0.5902,
+      "brier": 0.1809,
+      "ece": 0.053,
+      "aurc": 0.1489
+    },
+    "B02_clinical_hgbdt": {
+      "auroc": 0.7074,
+      "auprc": 0.5461,
+      "brier": 0.1907,
+      "ece": 0.0736,
+      "aurc": 0.2014
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "g4_checkpoint_hash_sha256": "5e0b679b2c090940b37d6dea762a00cd2c958ca804e2c4b7d7ca8d722f3124eb",
+  "device": "cuda",
+  "ispy2_usable_matched_patients": 942,
+  "ispy2_split_sizes": {
+    "train": 570,
+    "val": 140,
+    "calibration": 92,
+    "internal_test": 140
+  },
+  "g4_ispy2_validation_summary": {
+    "B03_raw_3dcnn_multimodal": {
+      "seed_val_aurocs": [
+        0.7586,
+        0.7549,
+        0.7787
+      ],
+      "ensemble_val_full": {
+        "auroc": 0.7769,
+        "auprc": 0.6001,
+        "brier": 0.1856,
+        "ece": 0.0866,
+        "aurc": 0.147
+      },
+      "ensemble_val_abbreviated": {
+        "auroc": 0.767,
+        "auprc": 0.6047,
+        "brier": 0.1871,
+        "ece": 0.0803,
+        "aurc": 0.1491
+      },
+      "cal_temperatures": {
+        "ab": 0.981,
+        "full": 0.976
+      }
+    },
+    "B04_pk_habitat_no_sde": {
+      "seed_val_aurocs": [
+        0.7697,
+        0.7782,
+        0.7745
+      ],
+      "ensemble_val_full": {
+        "auroc": 0.775,
+        "auprc": 0.6145,
+        "brier": 0.1837,
+        "ece": 0.0932,
+        "aurc": 0.143
+      },
+      "ensemble_val_abbreviated": {
+        "auroc": 0.7754,
+        "auprc": 0.608,
+        "brier": 0.183,
+        "ece": 0.0716,
+        "aurc": 0.1411
+      },
+      "cal_temperatures": {
+        "ab": 1.06,
+        "full": 1.099
+      }
+    },
+    "PK_STOP_full": {
+      "seed_val_aurocs": [
+        0.7701,
+        0.7805,
+        0.7731
+      ],
+      "ensemble_val_full": {
+        "auroc": 0.7715,
+        "auprc": 0.6167,
+        "brier": 0.1817,
+        "ece": 0.0658,
+        "aurc": 0.1743
+      },
+      "ensemble_val_abbreviated": {
+        "auroc": 0.7741,
+        "auprc": 0.6179,
+        "brier": 0.1824,
+        "ece": 0.0687,
+        "aurc": 0.1701
+      },
+      "cal_temperatures": {
+        "ab": 1.0,
+        "full": 0.981
+      }
+    }
+  },
+  "g4_ispy2_internal_test": {
+    "n_patients": 140,
+    "pcr_positive": 45,
+    "pcr_prevalence": 0.3214,
+    "models": {
+      "B01_clinical_logreg": {
+        "auroc": 0.614,
+        "auprc": 0.4828,
+        "brier": 0.2095,
+        "ece": 0.0793,
+        "aurc": 0.2346
+      },
+      "B03_raw_3dcnn_multimodal_full": {
+        "auroc": 0.62,
+        "auprc": 0.4593,
+        "brier": 0.2092,
+        "ece": 0.0926,
+        "aurc": 0.2406
+      },
+      "B03_raw_3dcnn_multimodal_abbreviated": {
+        "auroc": 0.6196,
+        "auprc": 0.4583,
+        "brier": 0.2103,
+        "ece": 0.0983,
+        "aurc": 0.2356
+      },
+      "B04_pk_habitat_no_sde_full": {
+        "auroc": 0.6484,
+        "auprc": 0.5129,
+        "brier": 0.2042,
+        "ece": 0.0499,
+        "aurc": 0.2253
+      },
+      "B04_pk_habitat_no_sde_abbreviated": {
+        "auroc": 0.6302,
+        "auprc": 0.4925,
+        "brier": 0.2087,
+        "ece": 0.0827,
+        "aurc": 0.2386
+      },
+      "PK_STOP_full_full": {
+        "auroc": 0.6384,
+        "auprc": 0.4939,
+        "brier": 0.2065,
+        "ece": 0.0719,
+        "aurc": 0.229
+      },
+      "PK_STOP_full_abbreviated": {
+        "auroc": 0.6189,
+        "auprc": 0.4899,
+        "brier": 0.2092,
+        "ece": 0.0781,
+        "aurc": 0.2804
+      }
+    },
+    "paired_bootstrap_ci95": {
+      "pk_stop_vs_clinical_delta_auroc": [
+        0.0243,
+        -0.0096,
+        0.0561
+      ],
+      "pk_stop_vs_raw3dcnn_delta_auroc": [
+        0.0184,
+        -0.0147,
+        0.0526
+      ],
+      "pk_stop_auroc_ci95": [
+        0.6384,
+        0.5396,
+        0.7336
+      ],
+      "clinical_auroc_ci95": [
+        0.614,
+        0.5153,
+        0.7118
+      ],
+      "raw3dcnn_auroc_ci95": [
+        0.62,
+        0.5219,
+        0.721
+      ]
+    },
+    "bilevel_conformal_stopping": {
+      "certified_abbreviated_only_n": 74,
+      "certified_abbreviated_only_pct": 52.9,
+      "certified_after_full_phase_n": 12,
+      "abstained_for_review_n": 54,
+      "coverage_pct": 61.4,
+      "certified_accuracy": 0.6279,
+      "certified_fn_rate": 0.3333,
+      "certified_fp_rate": 0.3898,
+      "avg_proxy_cost_vs_full_1_15": 1.0707
+    }
+  },
+  "total_runtime_s": 1233.1
+}

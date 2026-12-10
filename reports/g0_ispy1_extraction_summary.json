@@ -1,0 +1,30 @@
+{
+  "cohort": "spy1_external_locked",
+  "total_expected": 172,
+  "extracted_ok": 158,
+  "failed_count": 14,
+  "failed_samples": [
+    {
+      "pid": "ISPY1_1038",
+      "reason": "missing_nifti_in_zip"
+    },
+    {
+      "pid": "ISPY1_1066",
+      "reason": "missing_nifti_in_zip"
+    },
+    {
+      "pid": "ISPY1_1117",
+      "reason": "missing_nifti_in_zip"
+    },
+    {
+      "pid": "ISPY1_1142",
+      "reason": "missing_nifti_in_zip"
+    },
+    {
+      "pid": "ISPY1_1160",
+      "reason": "missing_nifti_in_zip"
+    }
+  ],
+  "elapsed_s": 235.1,
+  "feature_columns": 45
+}

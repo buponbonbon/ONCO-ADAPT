@@ -1,0 +1,301 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.arrows,calc}
+
+% Clean academic palette matching reference style (grey banners, slate/teal accent, sage-green outputs)
+\definecolor{bannergray}{RGB}{158,158,158}
+\definecolor{subheadgray}{RGB}{212,212,212}
+\definecolor{arrowgray}{RGB}{210,210,210}
+\definecolor{deepblue}{RGB}{20,90,114}
+\definecolor{sageborder}{RGB}{118,160,92}
+\definecolor{sagefill}{RGB}{246,250,244}
+\definecolor{slateborder}{RGB}{52,73,94}
+\definecolor{circlegray}{RGB}{194,194,194}
+\definecolor{gategray}{RGB}{172,172,172}
+\definecolor{softbg}{RGB}{250,251,252}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\rmfamily,
+    >=Stealth,
+    headerbar/.style={
+        rectangle, fill=bannergray, text=white, font=\bfseries\normalsize,
+        minimum height=0.68cm, align=center, inner sep=3pt
+    },
+    panelhead/.style={
+        rectangle, fill=subheadgray, draw=black, line width=0.6pt,
+        text=black, font=\bfseries\small, minimum height=0.58cm, align=center, inner sep=3pt
+    },
+    pill/.style={
+        rectangle, rounded corners=3.5pt, draw=black, line width=0.75pt,
+        fill=white, font=\bfseries\scriptsize, align=center, inner xsep=7pt, inner ysep=3.5pt
+    },
+    blockarrow/.style={
+        single arrow, fill=arrowgray, draw=none,
+        minimum height=0.82cm, single arrow head extend=0.14cm,
+        minimum width=0.38cm, shape border rotate=270
+    },
+    mathnode/.style={
+        rectangle, draw=black, line width=0.65pt, fill=white,
+        minimum width=0.85cm, minimum height=0.55cm, font=\scriptsize, align=center
+    },
+    gatebox/.style={
+        rectangle, draw=black, line width=0.65pt, fill=gategray,
+        minimum width=0.64cm, minimum height=0.54cm, font=\scriptsize\bfseries, align=center
+    },
+    nnode/.style={
+        circle, draw=black!85, line width=0.55pt, fill=white,
+        minimum size=0.25cm, inner sep=0pt
+    },
+    mininode/.style={
+        circle, draw=sageborder, line width=0.45pt, fill=sageborder!85,
+        minimum size=0.09cm, inner sep=0pt
+    }
+]
+
+% ==============================================================================
+% PANEL (a): END-TO-END MULTIMODAL PK-STOP FRAMEWORK (LEFT)
+% ==============================================================================
+\node[panelhead, minimum width=11.0cm] (headA) at (0, 5.25) {(a) PK-STOP: Multimodal Breast Oncology Architecture};
+\draw[densely dashed, slateborder, line width=0.7pt]
+    (-5.5, -5.05) rectangle (5.5, 4.96);
+
+% Top Grey Banner
+\node[headerbar, minimum width=10.5cm] (dataBar) at (0, 4.42) {Multimodal Longitudinal Breast Cancer Data};
+
+% Three Input Cards — crisp separated text + pure-TikZ vector icons (ZERO overlap!)
+% Card 1: 4D DCE-MRI
+\draw[draw=black!80, line width=0.6pt, fill=white] (-5.25, 2.98) rectangle (-1.90, 3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (-5.08, 3.42) {
+    \textbf{4D DCE-MRI}\\[-1pt]
+    {\tiny Pre, Early, Delayed ($T_0\!\to\!T_1$)}
+};
+\begin{scope}[shift={(-2.30, 3.42)}]
+    \draw[line width=0.55pt, fill=white] (-0.26,-0.15) rectangle (0.12,0.16);
+    \draw[line width=0.55pt, fill=white] (-0.16,-0.21) rectangle (0.22,0.10);
+    \draw[line width=0.65pt, deepblue] (-0.11,-0.11) .. controls (-0.02,0.06) and (0.05,0.04) .. (0.17,-0.04);
+    \fill[black] (0.01,-0.02) circle (0.04);
+\end{scope}
+
+% Card 2: Clinical & Biomarkers
+\draw[draw=black!80, line width=0.6pt, fill=white] (-1.68, 2.98) rectangle (1.68, 3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (-1.52, 3.42) {
+    \textbf{Clinical \& Biomarkers}\\[-1pt]
+    {\tiny HR, HER2, Age, FTV, Mask}
+};
+\begin{scope}[shift={(1.30, 3.42)}]
+    \draw[line width=0.55pt, fill=white] (-0.18,-0.21) rectangle (0.18,0.21);
+    \draw[line width=0.45pt] (-0.12,0.11) -- (0.12,0.11);
+    \draw[line width=0.45pt] (-0.12,0.02) -- (0.12,0.02);
+    \draw[line width=0.45pt] (-0.12,-0.07) -- (0.12,-0.07);
+    \draw[line width=0.45pt] (-0.12,-0.15) -- (0.05,-0.15);
+    \draw[line width=0.45pt] (-0.02,0.17) -- (-0.02,-0.17);
+\end{scope}
+
+% Card 3: Regimen & Timing
+\draw[draw=black!80, line width=0.6pt, fill=white] (1.90, 2.98) rectangle (5.25, 3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (2.06, 3.42) {
+    \textbf{Regimen \& Timing}\\[-1pt]
+    {\tiny Drug class $u_{\mathrm{mech}}(t)$, $\Delta t$}
+};
+\begin{scope}[shift={(4.82, 3.42)}]
+    \fill[black] (-0.06,0.14) rectangle (0.06,0.22);
+    \fill[black] (-0.22,-0.17) rectangle (-0.10,-0.09);
+    \fill[black] (0.10,-0.17) rectangle (0.22,-0.09);
+    \draw[line width=0.6pt] (0.0,0.14) -- (0.0,0.01) -- (-0.16,0.01) -- (-0.16,-0.09);
+    \draw[line width=0.6pt] (0.0,0.01) -- (0.16,0.01) -- (0.16,-0.09);
+\end{scope}
+
+% Downward block arrow + Pillar 1 Pill
+\node[blockarrow, minimum height=1.10cm] (arr1) at (0, 2.28) {};
+\node[pill] (pill1) at (0, 2.38) {Pillar 1: BPE-Anchored PK-Habitat 3D ($\mathrm{PE},\mathrm{SER}$;\, Core / 5mm Rim / BPE)};
+
+% Central Core Box (neural lattice edges drawn ON TOP of white box, UNDER nodes!)
+\draw[rounded corners=4pt, draw=black, line width=0.95pt, fill=white]
+    (-3.85, -1.05) rectangle (3.85, 1.58);
+\node[rectangle, draw=black, line width=0.6pt, fill=white, font=\bfseries\scriptsize,
+      minimum width=4.8cm, minimum height=0.40cm] at (0, 1.32) {
+    Pillar 2: Mechanistic Latent Neural SDE Core
+};
+
+% Left grey input bar + Right deepblue output bar inside Core Box
+\draw[rounded corners=1.5pt, fill=subheadgray, draw=black, line width=0.65pt]
+    (-3.35, -0.45) rectangle (-2.95, 0.98);
+\draw[rounded corners=1.5pt, fill=deepblue, draw=black, line width=0.65pt]
+    (2.95, -0.45) rectangle (3.35, 0.98);
+
+% First draw crisp connecting lattice edges directly on top of white box
+\foreach \ya in {0.72, 0.26, -0.20}{
+    \foreach \yb in {0.82, 0.45, 0.08, -0.29}{
+        \draw[black!72, line width=0.38pt] (-3.15, \ya) -- (-2.15, \yb);
+    }
+}
+\foreach \xa/\xb in {-2.15/-1.30, -1.30/-0.45, -0.45/0.45, 0.45/1.30, 1.30/2.15}{
+    \foreach \ya in {0.82, 0.45, 0.08, -0.29}{
+        \foreach \yb in {0.82, 0.45, 0.08, -0.29}{
+            \draw[black!65, line width=0.34pt] (\xa, \ya) -- (\xb, \yb);
+        }
+    }
+}
+\foreach \ya in {0.82, 0.45, 0.08, -0.29}{
+    \foreach \yb in {0.52, 0.02}{
+        \draw[black!72, line width=0.38pt] (2.15, \ya) -- (3.15, \yb);
+    }
+}
+
+% Then draw crisp white-filled circular nodes cleanly on top of edges
+\foreach \y in {0.72, 0.26, -0.20}{
+    \node[nnode] at (-3.15, \y) {};
+}
+\foreach \x in {-2.15, -1.30, -0.45, 0.45, 1.30, 2.15}{
+    \foreach \y in {0.82, 0.45, 0.08, -0.29}{
+        \node[nnode] at (\x, \y) {};
+    }
+}
+\foreach \y in {0.52, 0.02}{
+    \node[nnode] at (3.15, \y) {};
+}
+
+% Bottom caption pill inside Core Box
+\node[rectangle, draw=black, line width=0.6pt, fill=white, font=\scriptsize,
+      minimum width=6.2cm, minimum height=0.38cm] at (0, -0.78) {
+    Residual Biophysical Prior $\;+\;$ Drift--Kill SDE $\;+\;$ Epistemic Diffusion
+};
+
+% Pillar 3 Pill + 3 branching downward block arrows
+\node[pill] (pill3) at (0, -1.62) {Pillar 3: Alpha-Spending Bi-Level Conformal Stopping ($\alpha_{T_0}+\alpha_{T_1}\le\alpha$)};
+
+\foreach \x in {-3.55, 0, 3.55}{
+    \node[blockarrow, minimum height=0.78cm, minimum width=0.32cm] at (\x, -2.42) {};
+}
+
+% Mini sage-green calibrated conformal network icons above each output card
+\foreach \cx in {-3.55, 0, 3.55}{
+    \begin{scope}[shift={(\cx, -3.28)}]
+        \foreach \ya in {-0.22, 0, 0.22}{
+            \foreach \yb in {-0.26, -0.09, 0.09, 0.26}{
+                \draw[black!45, line width=0.22pt] (-0.65,\ya) -- (-0.32,\yb);
+            }
+        }
+        \foreach \xa/\xb in {-0.32/0.0, 0.0/0.32}{
+            \foreach \ya in {-0.26, -0.09, 0.09, 0.26}{
+                \foreach \yb in {-0.26, -0.09, 0.09, 0.26}{
+                    \draw[black!45, line width=0.22pt] (\xa,\ya) -- (\xb,\yb);
+                }
+            }
+        }
+        \foreach \ya in {-0.26, -0.09, 0.09, 0.26}{
+            \foreach \yb in {-0.13, 0.13}{
+                \draw[black!45, line width=0.22pt] (0.32,\ya) -- (0.65,\yb);
+            }
+        }
+        \foreach \y in {-0.22, 0, 0.22}{\node[mininode] at (-0.65, \y) {};}
+        \foreach \xx in {-0.32, 0.0, 0.32}{
+            \foreach \y in {-0.26, -0.09, 0.09, 0.26}{\node[mininode] at (\xx, \y) {};}
+        }
+        \foreach \y in {-0.13, 0.13}{\node[mininode] at (0.65, \y) {};}
+    \end{scope}
+}
+
+% Three Identical-Height Sage-Green Output Decision Cards
+% Out 1
+\draw[draw=sageborder, line width=0.8pt, fill=sagefill] (-5.25, -4.80) rectangle (-1.90, -3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (-5.08, -4.33) {
+    \textbf{Stop \& Certify Early}\\[-1pt]
+    {\tiny Abbreviated MRI ($|\mathcal{C}_\alpha|=1$)}
+};
+\begin{scope}[shift={(-2.26, -4.33)}]
+    \draw[deepblue, line width=0.8pt] (0,0) circle (0.19);
+    \draw[deepblue, line width=0.9pt] (-0.09,0.0) -- (-0.02,-0.07) -- (0.10,0.08);
+\end{scope}
+
+% Out 2
+\draw[draw=sageborder, line width=0.8pt, fill=sagefill] (-1.68, -4.80) rectangle (1.68, -3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (-1.52, -4.33) {
+    \textbf{Upgrade / Defer $T_1$}\\[-1pt]
+    {\tiny Full SER or $T_1$ ($|\mathcal{C}_\alpha|=2$)}
+};
+\begin{scope}[shift={(1.32, -4.33)}]
+    \draw[slateborder, line width=0.75pt, ->] (-0.18,-0.09) -- (0.18,-0.09);
+    \draw[slateborder, line width=0.75pt, ->] (-0.18,0.09) -- (0.18,0.09);
+\end{scope}
+
+% Out 3
+\draw[draw=sageborder, line width=0.8pt, fill=sagefill] (1.90, -4.80) rectangle (5.25, -3.86);
+\node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (2.06, -4.33) {
+    \textbf{Abstain \& Refer}\\[-1pt]
+    {\tiny Flag Ambiguous / Missing}
+};
+\begin{scope}[shift={(4.88, -4.33)}]
+    \draw[black!80, line width=0.75pt] (0,0.18) -- (0.18,-0.14) -- (-0.18,-0.14) -- cycle;
+    \node[font=\bfseries\tiny] at (0,-0.04) {!};
+\end{scope}
+
+% ==============================================================================
+% PANEL (b): MATHEMATICAL ZOOM-IN OF MECHANISTIC SDE & CONFORMAL CELL (RIGHT)
+% ==============================================================================
+\node[panelhead, minimum width=9.6cm] (headB) at (10.75, 5.25) {(b) Mechanistic Drift--Kill SDE \& Conformal Operator};
+\draw[densely dashed, slateborder, line width=0.7pt]
+    (5.95, -5.05) rectangle (15.55, 4.96);
+
+\node[mathnode] (zprev) at (6.75, 3.60) {$z(t_k^-)$};
+\node[mathnode] (cmol)  at (6.75, 2.40) {$c_{\mathrm{mol}}$};
+\node[mathnode] (umech) at (6.75, 1.20) {$u_{\mathrm{mech}}$};
+\node[mathnode] (obspk) at (6.75, -0.15) {$o_k^{\mathrm{PK}}$};
+
+% Hexagonal cell boundary (matching reference Image 2!)
+\draw[line width=0.95pt, black, fill=softbg]
+    (8.15, 2.00) -- (8.85, 3.65) -- (13.25, 3.65) -- (13.95, 2.00) -- (13.25, 0.35) -- (8.85, 0.35) -- cycle;
+
+\node[circle, draw=black, line width=0.75pt, fill=circlegray, minimum size=2.35cm, align=center, font=\scriptsize] (driftCirc) at (10.25, 2.00) {
+    $f_\theta^{\mathrm{prolif}}(z,c)$\\[2pt]
+    $-\;\phi_\psi(u,c)\!\odot\!g_\theta^{\mathrm{kill}}(z)$
+};
+
+\node[gatebox] (diffBox) at (12.15, 2.00) {$\sigma_\omega$};
+\node[gatebox] (kalmBox) at (13.20, 2.00) {$K_k$};
+
+\draw[->, line width=0.7pt] (zprev.east) -- node[above, sloped, font=\tiny, pos=0.45] {state} (driftCirc.140);
+\draw[->, line width=0.7pt] (cmol.east)  -- node[above, font=\tiny, pos=0.45] {subtype} (driftCirc.170);
+\draw[->, line width=0.7pt] (umech.east) -- node[below, sloped, font=\tiny, pos=0.45] {drug class} (driftCirc.205);
+\draw[->, line width=0.7pt] (driftCirc.east) -- (diffBox.west);
+\draw[->, line width=0.7pt, densely dashed] (diffBox.east) -- (kalmBox.west);
+\draw[->, line width=0.7pt] (obspk.east) -| node[below, font=\tiny, pos=0.35] {mask $m_k \in \{0,1\}$} (kalmBox.south);
+
+\draw[->, line width=0.85pt] (kalmBox.east) -- (15.15, 2.00);
+\node[font=\bfseries\scriptsize, align=center] at (14.65, 2.38) {Posterior};
+\node[font=\scriptsize, align=center] at (14.65, 1.55) {$z(t_k^+),\,\sigma_k$};
+
+\node[font=\scriptsize, text=black!80] (lblDrift) at (10.35, 4.42) {Biophysical Drift--Kill};
+\draw[black!55, line width=0.45pt] (lblDrift.south) -- (10.25, 3.22);
+
+\node[font=\scriptsize, text=black!80] (lblDiff) at (12.60, 4.42) {SDE Diffusion};
+\draw[black!55, line width=0.45pt] (lblDiff.south) -- (12.15, 2.30);
+
+\node[font=\scriptsize, text=black!80] (lblKalm) at (14.45, 3.85) {Kalman Gate};
+\draw[black!55, line width=0.45pt] (lblKalm.south west) -- (13.30, 2.30);
+
+\draw[densely dotted, black!45, line width=0.6pt] (6.30, -0.78) -- (15.20, -0.78);
+
+% Bottom math box 1 — tight clean equation with zero overflow!
+\node[rectangle, draw=black!75, fill=white, line width=0.65pt, rounded corners=2pt,
+      text width=8.65cm, align=left, inner sep=5pt, font=\scriptsize] (eqBox1) at (10.75, -1.78) {
+    \textbf{1. Scanner-Gain Invariance (Pillar 1):}\; For any gain $\gamma > 0$,
+    anchoring $\epsilon = 10^{-3}\bar{S}_{\mathrm{BPE}}(0)$ guarantees exact invariance:
+    \[\scriptstyle \mathrm{PE}(v,\tau) = \frac{S(v,\tau)-S(v,0)}{S(v,0)+\epsilon} - \tilde{\mathrm{PE}}_{\mathrm{BPE}}(\tau), \;\;
+      \mathrm{SER}(v) = \frac{S(v,\tau_e)-S(v,0)}{S(v,\tau_l)-S(v,0)+\epsilon_{\mathrm{ser}}}.\]
+};
+
+% Bottom math box 2
+\node[rectangle, draw=sageborder, fill=sagefill, line width=0.75pt, rounded corners=2pt,
+      text width=8.65cm, align=left, inner sep=5pt, font=\scriptsize] (eqBox2) at (10.75, -3.82) {
+    \textbf{2. Alpha-Spending Conformal Stopping (Pillar 3):}\; With calibration quantiles
+    $\hat{q}_y(\alpha_k)$ ($\sum_k \alpha_k \le \alpha$) and score $s(x,y) = (1 - \hat{p}_y) + \beta\,\sigma_k$:
+    \[\scriptstyle \mathcal{C}_{\alpha_k}(x_{\le k}) = \big\{y \in \{0,1\} : s(x_{\le k}, y) \le \hat{q}_y(\alpha_k)\big\}, \;\;
+      \text{Stop iff } |\mathcal{C}_{\alpha_k}| = 1.\]
+};
+
+\end{tikzpicture}
+\end{document}
