@@ -84,11 +84,11 @@ def make_figure2_external_validation(root: Path, out_dir: Path) -> None:
     ml = g5_long["models_external_ispy1_longitudinal"]
     ax.plot([0, 1], [0, 1], color="#BBBBBB", linestyle="--", linewidth=0.8)
     m_long = [
-        ("PK-STOP 3-Pillar ($T_0\\to T_1$)", npz_long["p_pk_stop_t1"], COL_PK_FULL, "-", 2.1, ml["PK_STOP_Unified_T0_to_T1"]),
-        ("B03 Raw GRU ($T_0\\to T_1$)", npz_long["p_raw_gru"], COL_RAW, ":", 1.6, ml["B03_Raw_Longitudinal_GRU"]),
+        ("PK-STOP 3-Pillar ($T_1\\to T_2$)", npz_long["p_pk_stop_t1"], COL_PK_FULL, "-", 2.1, ml["PK_STOP_Unified_T0_to_T1"]),
+        ("B03 Raw GRU ($T_1\\to T_2$)", npz_long["p_raw_gru"], COL_RAW, ":", 1.6, ml["B03_Raw_Longitudinal_GRU"]),
         ("B02 FTV-Delta + Clin", npz_long["p_ftv_delta"], COL_FTV, "--", 1.6, ml["B02_FTV_Delta_Clinical"]),
-        ("PK-STOP Stage 1 ($T_0$)", npz_long["p_pk_stop_t0"], COL_PK_AB, (0, (3, 1, 1, 1)), 1.4, ml["PK_STOP_Stage1_T0_Only"]),
-        ("B01 Clinical-Only ($T_0$)", npz_long["p_clinical"], COL_CLIN, "-.", 1.5, ml["B01_Clinical_T0"]),
+        ("PK-STOP Stage 1 ($T_1$)", npz_long["p_pk_stop_t0"], COL_PK_AB, (0, (3, 1, 1, 1)), 1.4, ml["PK_STOP_Stage1_T0_Only"]),
+        ("B01 Clinical-Only ($T_1$)", npz_long["p_clinical"], COL_CLIN, "-.", 1.5, ml["B01_Clinical_T0"]),
     ]
     for lbl, pr, col, ls, lw, met in m_long:
         fpr, tpr, _ = roc_curve(yl, pr)
@@ -377,6 +377,85 @@ def make_figure_s1_prototype_and_edge(root: Path, out_dir: Path) -> None:
     plt.close(fig)
 
 
+def make_graphical_abstract(root: Path, out_dir: Path) -> None:
+    """Create a publication-grade 300-DPI IEEE J-BHI Graphical Abstract PNG."""
+    fig1_img = mpimg.imread(out_dir / "figure1_preview.png")
+    fig = plt.figure(figsize=(12.6, 5.5), dpi=300, facecolor="white")
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.15, 0.85], width_ratios=[1.34, 1.0], wspace=0.17, hspace=0.22)
+
+    # Top banner
+    ax_top = fig.add_subplot(gs[0, :])
+    ax_top.set_facecolor("#145A72")
+    ax_top.set_xticks([])
+    ax_top.set_yticks([])
+    for sp in ax_top.spines.values():
+        sp.set_visible(False)
+    ax_top.text(
+        0.5,
+        0.65,
+        "PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction",
+        color="white",
+        fontsize=11.4,
+        fontweight="bold",
+        ha="center",
+        va="center",
+    )
+    ax_top.text(
+        0.5,
+        0.23,
+        "Validated Across 3 Independent Cohorts (N = 1,340: I-SPY2, External I-SPY1, External Duke Hospital)  |  0.35 MB FP16  |  67.3 ms on 4 GB Laptop GPU",
+        color="#D6EAF8",
+        fontsize=8.3,
+        ha="center",
+        va="center",
+    )
+
+    # Left: Crisp TikZ Architecture Diagram
+    ax_left = fig.add_subplot(gs[1, 0])
+    ax_left.imshow(fig1_img)
+    ax_left.axis("off")
+    ax_left.set_title("Three-Pillar Multimodal Framework", fontsize=10.0, fontweight="bold", color="#1B2631", pad=6)
+
+    # Right: Key Verified Outcomes (2 stacked clean cards/plots)
+    gs_r = gs[1, 1].subgridspec(2, 1, height_ratios=[1.02, 0.98], hspace=0.36)
+
+    # Top-right: External Longitudinal AUROC comparison bar
+    ax_r1 = fig.add_subplot(gs_r[0])
+    models = ["Clinical\n(T1)", "PK-STOP\nStage 1", "FTV-Delta\n+ Clin", "Raw GRU\n(T1->T2)", "PK-STOP\n3-Pillar"]
+    vals = [0.742, 0.756, 0.757, 0.777, 0.786]
+    cols = [COL_CLIN, COL_PK_AB, COL_FTV, COL_RAW, COL_PK_FULL]
+    bars = ax_r1.bar(models, vals, color=cols, width=0.56, edgecolor="black", linewidth=0.6)
+    for b, v in zip(bars, vals):
+        ax_r1.text(b.get_x() + b.get_width() / 2, v + 0.003, f"{v:.3f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax_r1.set_ylim(0.70, 0.818)
+    ax_r1.set_ylabel("External AUROC", fontsize=8.0, labelpad=4)
+    ax_r1.set_title("External Trial I-SPY1 Longitudinal (N=133) | 4/4 Best Brier", fontsize=8.5, fontweight="bold", color="#1B2631", pad=6)
+    ax_r1.tick_params(axis="x", labelsize=7.3)
+    ax_r1.grid(axis="y", alpha=0.25, linewidth=0.5)
+
+    # Bottom-right: 3/3 External Conformal Safety Summary Card
+    ax_r2 = fig.add_subplot(gs_r[1])
+    ax_r2.set_facecolor("#F4F8F9")
+    ax_r2.set_xticks([])
+    ax_r2.set_yticks([])
+    for sp in ax_r2.spines.values():
+        sp.set_visible(True)
+        sp.set_edgecolor("#145A72")
+        sp.set_linewidth(1.1)
+    summary_lines = [
+        ("3/3 External Conformal Safety (Only Zero-Shot Passing Policy)", 0.86, 7.8, "bold", "#145A72"),
+        ("• I-SPY1 T0 (N=158): FN 9.1% (<=12%), FP 13.2% (<=15%), 41.8% Early", 0.66, 7.0, "normal", "#1B2631"),
+        ("• I-SPY1 T1->T2 (N=133): FN 5.7%, FP 9.2%, 80.7% Acc, -50% Cost", 0.48, 7.0, "normal", "#1B2631"),
+        ("• Duke Hospital (N=240): FN 8.2%, FP 12.0%, 67.1% Acc (COINS fails)", 0.30, 7.0, "normal", "#1B2631"),
+        ("• Exact Gain Invariance (0.000000 drift @ 7.5x) + Offline Workbench", 0.12, 7.0, "bold", "#2A8C82"),
+    ]
+    for txt, y, fs, fw, col in summary_lines:
+        ax_r2.text(0.03, y, txt, fontsize=fs, fontweight=fw, color=col, ha="left", va="center", transform=ax_r2.transAxes)
+
+    fig.savefig(out_dir / "graphical_abstract.png", dpi=300, bbox_inches="tight", facecolor="white", pad_inches=0.12)
+    plt.close(fig)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     out_dir = root / "manuscript" / "figures"
@@ -385,7 +464,8 @@ def main() -> None:
     make_figure3_longitudinal_ood(root, out_dir)
     make_figure4_conformal_stopping(root, out_dir)
     make_figure_s1_prototype_and_edge(root, out_dir)
-    print("Generated upgraded publication figures (Fig 2, 3, 4, S1) in:", out_dir)
+    make_graphical_abstract(root, out_dir)
+    print("Generated upgraded publication figures (Fig 2, 3, 4, S1 + Graphical Abstract) in:", out_dir)
 
 
 if __name__ == "__main__":

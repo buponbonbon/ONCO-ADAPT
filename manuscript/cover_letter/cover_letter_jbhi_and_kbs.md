@@ -28,6 +28,12 @@
 
 ---
 
+## 2b. IEEE J-BHI Graphical Abstract Caption (`manuscript/figures/graphical_abstract.png`, 43 words)
+
+> **PK-STOP** unifies scanner-gain-invariant 3D pharmacokinetic habitats, continuous-time mechanistic Drift–Kill Neural SDEs, and alpha-spending conformal optimal stopping in a 0.35 MB model validated across three independent breast cancer cohorts ($N=1{,}340$), achieving 4/4 best longitudinal Brier accuracy, 3/3 external conformal safety, and 67.3 ms consumer-GPU inference.
+
+---
+
 ## 3. Cover Letter — Primary Target #1: IEEE Journal of Biomedical and Health Informatics (IEEE J-BHI)
 
 Dear Editor-in-Chief and Associate Editors of *IEEE Journal of Biomedical and Health Informatics*,

@@ -1,4 +1,4 @@
-\documentclass[journal]{IEEEtran}
+\documentclass[journal,twoside]{IEEEtran}
 
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{newtxtext,newtxmath}
@@ -20,8 +20,8 @@
 \thanks{Tran An Khang is with FPT University, Ho Chi Minh City, Vietnam (ORCID: 0009-0004-7530-1104; e-mail: \href{mailto:khangtase201860@fpt.edu.vn}{khangtase201860@fpt.edu.vn}).}%
 \thanks{Code, unit-tested anti-leakage guardrails, SHA-256 manifests, and the local-first retrospective research workbench are publicly available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.}}
 
-\markboth{IEEE Journal of Biomedical and Health Informatics (Preprint)}%
-{Khang: PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping}
+\markboth{Submitted to IEEE Journal of Biomedical and Health Informatics}%
+{T.A. Khang: PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping}
 
 \maketitle
 
@@ -156,7 +156,7 @@ B04 PK-Habitat 3D (no SDE ablation, Full) & \textbf{0.648} & \textbf{0.050} & 0.
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.98\textwidth]{../figures/figure2_external_ispy1.pdf}
-    \caption{One-shot locked cross-trial external validation on independent trial \textbf{I-SPY1}. \textbf{(a)} Baseline $T_0$ ROC ($N=158$): BPE-anchored PK-STOP eliminates the external collapse of raw 3D CNNs and Nishizawa-2025. \textbf{(b)} Cross-trial longitudinal external ROC ($T_1\!\to\!T_2$, $N=133$): PK-STOP 3-Pillar leads external AUROC (\textbf{0.786}) over Raw GRU (0.777), FTV-Delta (0.757), $T_0$-only (0.756), and Clinical-Only (0.742). \textbf{(c)} Cross-trial longitudinal external PR ($N=133$): PK-STOP leads AUPRC (\textbf{0.568}, $+0.088$ vs.\ Clinical).}
+    \caption{One-shot locked cross-trial external validation on independent trial \textbf{I-SPY1}. \textbf{(a)} Baseline $T_0$ ROC ($N=158$): BPE-anchored PK-STOP eliminates the external collapse of raw 3D CNNs and Nishizawa-2025. \textbf{(b)} Cross-trial longitudinal external ROC ($T_1\!\to\!T_2$, $N=133$): PK-STOP 3-Pillar leads external AUROC (\textbf{0.786}) over Raw GRU (0.777), FTV-Delta (0.757), $T_1$-only (0.756), and Clinical-Only (0.742). \textbf{(c)} Cross-trial longitudinal external PR ($N=133$): PK-STOP leads AUPRC (\textbf{0.568}, $+0.088$ vs.\ Clinical).}
     \label{fig:ext}
 \end{figure*}
 
@@ -199,7 +199,7 @@ Assimilating early-treatment ($T_1$) kinetics via Pillar~2's Mechanistic SDE unl
  & \textbf{PK-STOP Unified 3-Pillar ($T_0\!\to\!T_1$)} & 0.773 & \textbf{0.634} & \textbf{0.189} & \textbf{0.069} & 0.179 \\
 \midrule
 \multirow{5}{*}{\textbf{Cross-Trial External: I-SPY1 $T_1\!\to\!T_2$ ($N=133$)}}
- & B01 Clinical + Molecular + Volume ($T_0$) & 0.742 & 0.480 & 0.167 & \textbf{0.049} & 0.134 \\
+ & B01 Clinical + Molecular + Volume ($T_1$ Baseline) & 0.742 & 0.480 & 0.167 & \textbf{0.049} & 0.134 \\
  & FTV-Delta + Clinical LogReg ($T_1\!\to\!T_2$) & 0.757 & 0.537 & 0.158 & 0.078 & 0.124 \\
  & Raw Longitudinal GRU ($T_1\!\to\!T_2$) & 0.777 & 0.543 & 0.173 & 0.086 & \textbf{0.106} \\
  & PK-STOP Stage~1 ($T_1$ Baseline Only) & 0.756 & 0.514 & 0.168 & 0.121 & 0.139 \\
@@ -219,8 +219,8 @@ Assimilating early-treatment ($T_1$) kinetics via Pillar~2's Mechanistic SDE unl
 \label{sec:conformal_res}
 Table~\ref{tab:conformal} and Fig.~\ref{fig:conf} compare all five sequential policies under nominal budgets $\alpha_{\mathrm{FN}}=12\%$ and $\alpha_{\mathrm{FP}}=15\%$ across all three external benchmarks (standard Mondrian miscoverage $\mathbb{P}(y\notin\mathcal{C}(x)\mid y)$, where abstention $\mathcal{C}=\{0,1\}$ preserves safety):
 \begin{enumerate}
-    \item \textbf{P3 PK-STOP is the ONLY zero-shot policy passing both safety bounds on 3/3 external cohorts:} P0 Fixed Entropy violates missed-pCR bounds everywhere (29.6\%, 60.0\%, 28.6\%). P1 Naive Conformal fails via multiple-looking inflation (15.8\% FP on I-SPY1 $T_0$; 20.0\% FN on longitudinal I-SPY1; 18.4\% FN / 27.8\% FP on Duke). P2 COINS violates FP on Duke (15.7\%) with low accuracy (44.6\%). Only \textbf{P3 PK-STOP} strictly satisfies both bounds across I-SPY1 $T_0$ (9.1\%/13.2\%, 41.8\% early stop on abbreviated MRI), longitudinal I-SPY1 (5.7\%/9.2\%, 26.3\% early $T_0$ + 16.5\% $T_1$, 80.7\% accuracy, $+5.3\%$ coverage over COINS), and Duke NAT (8.2\%/12.0\%, 67.1\% accuracy vs.\ 44.6\% COINS, safely abstaining on 65.8\%).
-    \item \textbf{Unlabeled Shift Weighting (P4) tightens safety with ESS sensitivity:} Unlabeled density ratios halve I-SPY1 $T_0$ FN miscoverage (9.1\%$\to$4.6\%, 78.2\% accuracy, ESS 58.1/92) and cut Duke FN error to 2.0\% (ESS 86.0/92), but saturate quantiles when ESS drops below 50 (longitudinal I-SPY1, ESS 47.0/80, 97.7\% abstention), motivating ESS-guarded deployment.
+    \item \textbf{P3 PK-STOP is the ONLY zero-shot policy passing both safety bounds on 3/3 external cohorts:} P0 Fixed Entropy violates missed-pCR bounds everywhere (29.5\%, 60.0\%, 28.6\%). P1 Naive Conformal fails via multiple-looking inflation (15.8\% FP on I-SPY1 $T_0$; 20.0\% FN on longitudinal I-SPY1; 18.4\% FN / 27.8\% FP on Duke). P2 COINS violates FP on Duke (15.7\%) with low accuracy (44.6\%). Only \textbf{P3 PK-STOP} strictly satisfies both bounds across I-SPY1 $T_0$ (9.1\%/13.2\%, 41.8\% early stop on abbreviated MRI), longitudinal I-SPY1 (5.7\%/9.2\%, 26.3\% early $T_0$ + 16.5\% $T_1$, 80.7\% accuracy, $+5.3\%$ coverage over COINS), and Duke NAT (8.2\%/12.0\%, 67.1\% accuracy vs.\ 44.6\% COINS, safely abstaining on 65.8\%).
+    \item \textbf{Unlabeled Shift Weighting (P4) tightens safety with ESS sensitivity:} Unlabeled density ratios halve I-SPY1 $T_0$ FN miscoverage (9.1\%$\to$4.5\%, 78.2\% accuracy, ESS 58.1/92) and cut Duke FN error to 2.0\% (ESS 86.0/92), but saturate quantiles when ESS drops below 50 (longitudinal I-SPY1, ESS 47.0/80, 97.7\% abstention), motivating ESS-guarded deployment.
     \item \textbf{Monotonic $\lambda$-Cost Pareto Frontier:} Sweeping $\lambda \in [0,1]$ on external longitudinal I-SPY1 (Fig.~\ref{fig:conf}(b)) cuts proxy scan cost by 50\% (2.29$\to$1.70$\to$1.15) at stable 80.0\%--80.7\% accuracy and $\le 5.7\%$ FN miscoverage.
 \end{enumerate}
 
@@ -234,11 +234,11 @@ Table~\ref{tab:conformal} and Fig.~\ref{fig:conf} compare all five sequential po
 \textbf{Locked External Benchmark} & \textbf{Stopping Policy (Calibrated Strictly on I-SPY2)} & \textbf{Early \%} & \textbf{Stage 2 \%} & \textbf{Cov.\ \%} & \textbf{Cert.\ Acc.} & \textbf{FN Miscov.\ ($\le 12\%$)} & \textbf{FP Miscov.\ ($\le 15\%$)} \\
 \midrule
 \multirow{5}{*}{I-SPY1 $T_0$ ($N=158$, Abbrev$\to$Full)}
- & P0 Fixed Entropy Threshold & 45.6 & 13.9 & 59.5 & 86.2\% & \underline{29.6\%} & 0.0\% \\
+ & P0 Fixed Entropy Threshold & 45.6 & 13.9 & 59.5 & 86.2\% & \underline{29.5\%} & 0.0\% \\
  & P1 Naive Conformal (No Alpha-Spending) & 58.2 & 3.8 & 62.0 & 77.6\% & 9.1\% & \underline{15.8\%} \\
  & P2 COINS Equal-Split Conformal \cite{li2026coins} & 44.3 & 1.3 & 45.6 & 77.8\% & 6.8\% & 11.4\% \\
  & \textbf{P3 PK-STOP Alpha-Spending (Zero-Shot)} & \textbf{41.8} & 6.3 & \textbf{48.1} & 75.0\% & \textbf{9.1\%} & \textbf{13.2\%} \\
- & \textbf{P4 PK-STOP Shift-Weighted (Unlabeled, ESS=58.1)} & 0.0 & 34.8 & 34.8 & \textbf{78.2\%} & \textbf{4.6\%} & \textbf{8.8\%} \\
+ & \textbf{P4 PK-STOP Shift-Weighted (Unlabeled, ESS=58.1)} & 0.0 & 34.8 & 34.8 & \textbf{78.2\%} & \textbf{4.5\%} & \textbf{8.8\%} \\
 \midrule
 \multirow{5}{*}{I-SPY1 $T_1\!\to\!T_2$ ($N=133$, Inter-Visit)}
  & P0 Fixed Entropy Threshold & 35.3 & 50.4 & 85.7 & 80.7\% & \underline{60.0\%} & 1.0\% \\
@@ -260,7 +260,7 @@ Table~\ref{tab:conformal} and Fig.~\ref{fig:conf} compare all five sequential po
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.98\textwidth]{../figures/figure4_conformal_stopping.pdf}
-    \caption{Sequential conformal stopping rigor on locked external trial \textbf{I-SPY1}. \textbf{(a)} Inter-visit ($T_1\!\to\!T_2$, $N=133$) safety: P0 Entropy (60.0\%) and P1 Naive Conformal (20.0\%) violate $\alpha_{\mathrm{FN}}=12\%$, whereas P3 PK-STOP guarantees 5.7\% error with higher certified coverage (43\%) than COINS (38\%). \textbf{(b)} Cost--coverage Pareto ($\lambda$-sweep) cutting proxy scan cost by 50\% at $\sim$80\% accuracy. \textbf{(c)} Baseline $T_0$ ($N=158$) shift weighting (P4) halves FN miscoverage (9.1\%$\to$4.5\%).}
+    \caption{Sequential conformal stopping rigor on locked external trial \textbf{I-SPY1}. \textbf{(a)} Inter-visit ($T_1\!\to\!T_2$, $N=133$) safety: P0 Entropy (60.0\%) and P1 Naive Conformal (20.0\%) violate $\alpha_{\mathrm{FN}}=12\%$, whereas P3 PK-STOP guarantees 5.7\% error with higher certified coverage (42.9\%) than COINS (37.6\%). \textbf{(b)} Cost--coverage Pareto ($\lambda$-sweep) cutting proxy scan cost by 50\% at $\sim$80\% accuracy. \textbf{(c)} Baseline $T_0$ ($N=158$) shift weighting (P4) halves FN miscoverage (9.1\%$\to$4.5\%).}
     \label{fig:conf}
 \end{figure*}
 
@@ -277,11 +277,12 @@ In conclusion, PK-STOP unifies exact scanner-gain-invariant 3D pharmacokinetic h
 \section*{Compliance and Reproducibility Declarations}
 \footnotesize
 \noindent\textbf{Data \& Code Availability:} All analyses used publicly available de-identified datasets from TCIA, BreastDCEDL, and NCI IDC \cite{li2022ispy2tcia,newitt2016ispy1tcia,fridman2026breastdcedl,saha2018duke,fedorov2021idc}. Code, split/checkpoint SHA-256 manifests, unit tests, and the research workbench are available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.\\
-\textbf{Funding, Ethics, COI, \& AI Disclosure:} This research received no specific funding. This retrospective secondary study used only de-identified public imaging records without human recruitment or identifiable links; no separate ethics approval was required. The sole author (T.~A.~Khang) performed conceptualization, methodology, software, validation, and writing, and declares no competing interests. Generative AI tools assisted with code debugging and editorial refinement; all experiments, source-data verification, and conclusions were audited by the author (details in Supplement~S8).
+\textbf{Funding, Ethics, COI, \& AI Disclosure:} This research received no specific funding. This retrospective secondary study used only de-identified public imaging records without human recruitment or identifiable links; no separate ethics approval was required. The sole author (T.A.~Khang) performed conceptualization, methodology, software, validation, and writing, and declares no competing interests. Generative AI tools assisted with code debugging and editorial refinement; all experiments, source-data verification, and conclusions were audited by the author (details in Supplement~S8).
 \normalsize
 
 \bibliographystyle{IEEEtran}
 \renewcommand{\IEEEbibitemsep}{0pt plus 0.2pt}
+\IEEEtriggeratref{33}
 \bibliography{references}
 
 \end{document}

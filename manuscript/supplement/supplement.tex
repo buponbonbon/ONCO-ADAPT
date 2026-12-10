@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs,multirow,array}
+\usepackage{placeins}
 \usepackage{newtxtext,newtxmath}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -42,8 +43,9 @@ Automated unit tests (\texttt{test\_leakage\_and\_invariants.py}, \texttt{test\_
 \end{proof}
 
 \section*{S2. Multi-Cohort Provenance, Overlap Audit, and SHA-256 Manifest}
+Table~S1 summarizes cohort provenance, licensing, zero cross-cohort patient overlap across all 1,340 unique patients, and the Triad pretraining-contamination exclusion. Table~S2 archives full 64-character SHA-256 digests locking all splits and frozen ensembles prior to external evaluation.
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \scriptsize
 \caption{Multi-Cohort Provenance, Licensing, Cross-Cohort Overlap Audit, and Role Assignment (Total $N=1{,}340$ Unique Real Patients; Zero Patient Overlap Verified Across All Three Cohort Pairs).}
@@ -61,7 +63,7 @@ Triad 3D MRI FM & \textbf{Excluded} & --- & --- & Pretrained on I-SPY2 (banned) 
 \end{tabular}}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \scriptsize
 \caption{Full 64-Character SHA-256 Cryptographic Provenance Manifest (Archived in Repository).}
@@ -163,8 +165,9 @@ B08 Nishizawa-25 & 900,563 & 1.72 MB & CPU & 15.21 & 21.77 & --- \\
 \end{table}
 
 \section*{S7. TRIPOD+AI (2024) \& CLAIM (2024) Compliance Audit}
+Table~S6 summarizes manuscript and repository adherence to TRIPOD+AI (2024) and CLAIM (2024) reporting standards across provenance, anti-leakage guardrails, conformal safety, and retrospective non-causal disclosures.
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \scriptsize
 \caption{Abbreviated TRIPOD+AI (Collins \emph{et al.}, \emph{BMJ} 2024) and CLAIM (Tejani \emph{et al.}, 2024) Audit.}
