@@ -1,0 +1,81 @@
+study_id: pk_stop_v2
+method_name: PK-STOP
+repo_name: ONCO-ADAPT
+task: multimodal_breast_cancer_pcr
+endpoint: surgical_pcr_binary
+primary_landmark: early_treatment
+
+modalities:
+  imaging_4d_dce_mri:
+    phases: [pre_contrast, early_post_contrast, delayed_post_contrast]
+    visits: [baseline_T0, early_T1, inter_regimen_T2, pre_surgery_T3]
+    habitats: [intratumoral_core, peritumoral_rim_5mm, background_bpe]
+    roi_shape_dhw: [32, 64, 64]
+    bpe_anchored_normalization: true
+  clinical_molecular:
+    baseline_whitelist: [age, hr_status, her2_status, molecular_subtype, baseline_longest_diameter, baseline_ftv]
+    early_whitelist: [early_ftv, early_ftv_pct_change, actual_regimen_received_by_T1]
+    forbidden_future_columns: [pcr, rcb, rcb_class, surgery_pathology, rfs_days, rfs_event, post_surgery_treatment, t4_volume]
+  mechanistic_pharmacology:
+    drug_mechanism_classes: [taxane, anthracycline, platinum, anti_her2, immunotherapy, targeted_kinase]
+    use_trial_arm_id: false
+
+cohorts:
+  development:
+    name: TCIA_ISPY2_Cohort1
+    license: CC-BY-4.0
+    resolve_acrin6698_overlap: true
+  external_locked_primary:
+    name: TCIA_ISPY1_ACRIN6657
+    license: CC-BY-3.0
+    strict_lock: true
+  external_locked_baseline:
+    name: TCIA_Duke_Breast_MRI_NAT
+    license: CC-BY-NC-4.0
+    strict_lock: true
+    supported_landmarks: [baseline_T0]
+
+split:
+  group_column: patient_key
+  stratify_column: label_pcr
+  ratios:
+    train: 0.60
+    val: 0.15
+    calibration: 0.10
+    internal_test: 0.15
+  seed: 2026
+
+model:
+  backbone_policy:
+    exclude_contaminated_weights: [Triad]
+    primary_clean_encoder: pk_habitat_3d_resnet_lite
+  latent_dim: 64
+  clinical_dim: 32
+  sde:
+    integration_steps_per_visit: 4
+    mc_samples_train: 2
+    mc_samples_eval: 16
+    min_diffusion: 0.01
+    max_diffusion: 0.50
+  conformal_stopping:
+    alpha_fn: 0.10
+    alpha_fp: 0.15
+    phase_upgrade_cost_proxy: 0.15
+    visit_defer_cost_proxy: 0.40
+    all_missing_action: ABSTAIN
+
+training_local_rtx2050_4gb:
+  device: cuda
+  amp_fp16: true
+  batch_size: 2
+  grad_accum_steps: 8
+  max_epochs: 50
+  patience: 8
+  lr: 0.0003
+  weight_decay: 0.01
+  seeds: [17, 29, 43]
+
+evaluation:
+  bootstrap_replicates: 2000
+  noninferiority_margin_auroc: 0.02
+  external_once_after_lock: true

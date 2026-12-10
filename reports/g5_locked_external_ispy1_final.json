@@ -1,0 +1,142 @@
+{
+  "gate": "G5_ONE_SHOT_LOCKED_EXTERNAL_EVALUATION",
+  "verified_g4_checkpoint_hash_sha256": "5e0b679b2c090940b37d6dea762a00cd2c958ca804e2c4b7d7ca8d722f3124eb",
+  "external_cohort": "TCIA_ISPY1_ACRIN6657",
+  "n_patients": 158,
+  "pcr_positive": 44,
+  "pcr_prevalence": 0.2785,
+  "models": {
+    "B01_clinical_logreg": {
+      "auroc": 0.7618,
+      "auprc": 0.5052,
+      "brier": 0.1689,
+      "ece": 0.0524,
+      "aurc": 0.1283
+    },
+    "B02_pk_biophysical_clinical_logreg": {
+      "auroc": 0.7249,
+      "auprc": 0.5027,
+      "brier": 0.1829,
+      "ece": 0.116,
+      "aurc": 0.1642
+    },
+    "B03_raw_3dcnn_multimodal_abbreviated": {
+      "auroc": 0.7356,
+      "auprc": 0.4951,
+      "brier": 0.1755,
+      "ece": 0.0912,
+      "aurc": 0.1494
+    },
+    "B03_raw_3dcnn_multimodal_full": {
+      "auroc": 0.7362,
+      "auprc": 0.4752,
+      "brier": 0.1753,
+      "ece": 0.0616,
+      "aurc": 0.1429
+    },
+    "B04_pk_habitat_no_sde_abbreviated": {
+      "auroc": 0.76,
+      "auprc": 0.5324,
+      "brier": 0.1684,
+      "ece": 0.0378,
+      "aurc": 0.1324
+    },
+    "B04_pk_habitat_no_sde_full": {
+      "auroc": 0.7566,
+      "auprc": 0.5213,
+      "brier": 0.1702,
+      "ece": 0.0473,
+      "aurc": 0.1355
+    },
+    "PK_STOP_full_abbreviated": {
+      "auroc": 0.7616,
+      "auprc": 0.5312,
+      "brier": 0.1681,
+      "ece": 0.0338,
+      "aurc": 0.1515
+    },
+    "PK_STOP_full_full": {
+      "auroc": 0.7566,
+      "auprc": 0.5045,
+      "brier": 0.1694,
+      "ece": 0.0515,
+      "aurc": 0.1523
+    }
+  },
+  "paired_bootstrap_ci95_2000rep": {
+    "pk_stop_auroc_ci95": [
+      0.7566,
+      0.6744,
+      0.8323
+    ],
+    "b04_pk_habitat_auroc_ci95": [
+      0.7566,
+      0.6734,
+      0.8303
+    ],
+    "clinical_auroc_ci95": [
+      0.7618,
+      0.6798,
+      0.8365
+    ],
+    "raw3dcnn_auroc_ci95": [
+      0.7362,
+      0.6483,
+      0.815
+    ],
+    "pk_stop_vs_clinical_delta_auroc": [
+      -0.0052,
+      -0.0293,
+      0.0173
+    ],
+    "pk_stop_vs_raw3dcnn_delta_auroc": [
+      0.0203,
+      -0.0052,
+      0.0459
+    ],
+    "b04_vs_clinical_delta_auroc": [
+      -0.0052,
+      -0.0287,
+      0.0175
+    ],
+    "b04_vs_raw3dcnn_delta_auroc": [
+      0.0203,
+      -0.0072,
+      0.0472
+    ]
+  },
+  "alpha_spending_conformal_abbreviated_to_full": {
+    "certified_abbreviated_only_n": 67,
+    "certified_abbreviated_only_pct": 42.4,
+    "certified_after_full_phase_n": 10,
+    "abstained_for_review_n": 81,
+    "coverage_pct": 48.7,
+    "certified_accuracy": 0.7532,
+    "certified_fn_rate": 0.2222,
+    "certified_fp_rate": 0.2542,
+    "avg_proxy_cost_vs_full_1_15": 1.0864
+  },
+  "subtype_external_auroc": {
+    "HRposHER2neg": {
+      "n": 66,
+      "pcr_pos": 7,
+      "clinical_auroc": 0.6755,
+      "raw3dcnn_auroc": 0.6053,
+      "pk_stop_auroc": 0.6126
+    },
+    "HER2pos": {
+      "n": 50,
+      "pcr_pos": 22,
+      "clinical_auroc": 0.6331,
+      "raw3dcnn_auroc": 0.6218,
+      "pk_stop_auroc": 0.6282
+    },
+    "TripleNeg": {
+      "n": 39,
+      "pcr_pos": 14,
+      "clinical_auroc": 0.6543,
+      "raw3dcnn_auroc": 0.62,
+      "pk_stop_auroc": 0.6657
+    }
+  }
+}

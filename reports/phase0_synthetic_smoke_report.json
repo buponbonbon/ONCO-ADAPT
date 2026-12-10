@@ -1,0 +1,37 @@
+{
+  "disclaimer": "SYNTHETIC FIXTURE BENCHMARK ONLY \u2014 ENGINEERING & INVARIANCE VERIFICATION, NOT CLINICAL EVIDENCE",
+  "device": "cuda (NVIDIA GeForce RTX 2050)",
+  "pk_stop_parameters": 302882,
+  "rtx2050_amp_fp16_benchmark": {
+    "roi_shape_dhw": [
+      24,
+      48,
+      48
+    ],
+    "batch_size": 4,
+    "peak_vram_allocated_mb": 83.08,
+    "peak_vram_reserved_mb": 102.0,
+    "median_train_step_ms": 280.77,
+    "train_loss_start": 1.1062,
+    "train_loss_end": 0.0196
+  },
+  "synthetic_5x_scanner_shift_check": {
+    "pk_stop_auroc": 1.0,
+    "pk_stop_brier": 0.0001,
+    "raw_cnn_gru_auroc": 0.668,
+    "raw_cnn_gru_brier": 0.2858,
+    "paired_delta_auroc_ci95": [
+      0.332,
+      0.162,
+      0.5264
+    ],
+    "label_shuffle_sanity_auroc": 0.5977
+  },
+  "synthetic_bilevel_conformal_stopping": {
+    "n_patients": 32,
+    "certified_at_T0_count": 31,
+    "abstained_count": 1,
+    "certified_accuracy": 1.0,
+    "avg_proxy_cost_vs_full_2_55": 1.053
+  }
+}

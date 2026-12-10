@@ -1,0 +1,179 @@
+{
+  "track": "Track 2 v2 \u2014 Unified 3-Pillar PK-STOP (3D PK-Habitat + T0->T1 Neural SDE + Alpha-Spending Conformal)",
+  "n_patients": 801,
+  "locked_ispy2_internal_test": {
+    "n_test": 114,
+    "models": {
+      "B01_clinical_logreg_T0": {
+        "auroc": 0.5917,
+        "auprc": 0.4618,
+        "brier": 0.2123,
+        "ece": 0.1025,
+        "aurc": 0.2359
+      },
+      "B03_ftv_delta_clinical_logreg_T0_T1": {
+        "auroc": 0.6944,
+        "auprc": 0.5469,
+        "brier": 0.1919,
+        "ece": 0.0774,
+        "aurc": 0.1861
+      },
+      "PK_STOP_Unified_3Pillar_T0": {
+        "auroc": 0.6434,
+        "auprc": 0.4496,
+        "brier": 0.2058,
+        "ece": 0.1022,
+        "aurc": 0.2293
+      },
+      "PK_STOP_Unified_3Pillar_T0_T1": {
+        "auroc": 0.7407,
+        "auprc": 0.5723,
+        "brier": 0.1832,
+        "ece": 0.09,
+        "aurc": 0.1752
+      }
+    },
+    "paired_bootstrap_ci95": {
+      "pk_stop_unified_auroc_ci95": [
+        0.7407,
+        0.6391,
+        0.83
+      ],
+      "delta_vs_clinical_T0": [
+        0.149,
+        0.0575,
+        0.242
+      ],
+      "delta_vs_ftv_delta_logreg": [
+        0.0463,
+        -0.0192,
+        0.1085
+      ]
+    },
+    "alpha_spending_conformal_stopping_T0_to_T1": {
+      "stopped_early_at_T0_n": 18,
+      "stopped_early_at_T0_pct": 15.8,
+      "stopped_at_T1_n": 35,
+      "abstained_n": 61,
+      "coverage_pct": 46.5,
+      "certified_accuracy": 0.6604
+    }
+  },
+  "cross_vendor_GE_Philips_to_SIEMENS": {
+    "n_test": 192,
+    "models": {
+      "B01_clinical_logreg_T0": {
+        "auroc": 0.7086,
+        "auprc": 0.623,
+        "brier": 0.2107,
+        "ece": 0.0644,
+        "aurc": 0.2554
+      },
+      "B03_ftv_delta_clinical_logreg_T0_T1": {
+        "auroc": 0.7429,
+        "auprc": 0.6778,
+        "brier": 0.1969,
+        "ece": 0.0911,
+        "aurc": 0.2068
+      },
+      "PK_STOP_Unified_3Pillar_T0": {
+        "auroc": 0.7189,
+        "auprc": 0.6298,
+        "brier": 0.2087,
+        "ece": 0.0615,
+        "aurc": 0.2828
+      },
+      "PK_STOP_Unified_3Pillar_T0_T1": {
+        "auroc": 0.7608,
+        "auprc": 0.6893,
+        "brier": 0.1894,
+        "ece": 0.048,
+        "aurc": 0.2006
+      }
+    },
+    "paired_bootstrap_ci95": {
+      "pk_stop_unified_auroc_ci95": [
+        0.7608,
+        0.6836,
+        0.8266
+      ],
+      "delta_vs_clinical_T0": [
+        0.0522,
+        -0.0128,
+        0.1124
+      ],
+      "delta_vs_ftv_delta_logreg": [
+        0.0179,
+        -0.0056,
+        0.0429
+      ]
+    },
+    "alpha_spending_conformal_stopping_T0_to_T1": {
+      "stopped_early_at_T0_n": 20,
+      "stopped_early_at_T0_pct": 10.4,
+      "stopped_at_T1_n": 36,
+      "abstained_n": 136,
+      "coverage_pct": 29.2,
+      "certified_accuracy": 0.8393
+    }
+  },
+  "cross_field_1_5T_to_3_0T": {
+    "n_test": 218,
+    "models": {
+      "B01_clinical_logreg_T0": {
+        "auroc": 0.727,
+        "auprc": 0.5879,
+        "brier": 0.2104,
+        "ece": 0.1038,
+        "aurc": 0.2229
+      },
+      "B03_ftv_delta_clinical_logreg_T0_T1": {
+        "auroc": 0.7811,
+        "auprc": 0.625,
+        "brier": 0.1978,
+        "ece": 0.1235,
+        "aurc": 0.1701
+      },
+      "PK_STOP_Unified_3Pillar_T0": {
+        "auroc": 0.6805,
+        "auprc": 0.5347,
+        "brier": 0.2136,
+        "ece": 0.0435,
+        "aurc": 0.2731
+      },
+      "PK_STOP_Unified_3Pillar_T0_T1": {
+        "auroc": 0.773,
+        "auprc": 0.6342,
+        "brier": 0.1886,
+        "ece": 0.0685,
+        "aurc": 0.1787
+      }
+    },
+    "paired_bootstrap_ci95": {
+      "pk_stop_unified_auroc_ci95": [
+        0.773,
+        0.708,
+        0.8364
+      ],
+      "delta_vs_clinical_T0": [
+        0.046,
+        -0.0156,
+        0.1092
+      ],
+      "delta_vs_ftv_delta_logreg": [
+        -0.0081,
+        -0.0555,
+        0.0386
+      ]
+    },
+    "alpha_spending_conformal_stopping_T0_to_T1": {
+      "stopped_early_at_T0_n": 33,
+      "stopped_early_at_T0_pct": 15.1,
+      "stopped_at_T1_n": 43,
+      "abstained_n": 142,
+      "coverage_pct": 34.9,
+      "certified_accuracy": 0.7237
+    }
+  },
+  "elapsed_s": 164.8
+}

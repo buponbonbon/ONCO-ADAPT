@@ -1,0 +1,18 @@
+[
+  {
+    "collection": "ISPY2",
+    "status": "error: HTTPSConnectionPool(host='services.cancerimagingarchive.net', port=443): Max retries exceeded with url: /nbia-api/services/v1/getModalityValues?Collection=ISPY2&format=json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002C1F2AA4DC0>, 'Connection to services.cancerimagingarchive.net timed out. (connect timeout=20)'))"
+  },
+  {
+    "collection": "ISPY1",
+    "status": "error: HTTPSConnectionPool(host='services.cancerimagingarchive.net', port=443): Max retries exceeded with url: /nbia-api/services/v1/getModalityValues?Collection=ISPY1&format=json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002C1F2AA5660>, 'Connection to services.cancerimagingarchive.net timed out. (connect timeout=20)'))"
+  },
+  {
+    "collection": "ACRIN-6698",
+    "status": "error: HTTPSConnectionPool(host='services.cancerimagingarchive.net', port=443): Max retries exceeded with url: /nbia-api/services/v1/getModalityValues?Collection=ACRIN-6698&format=json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002C1F2AA5FC0>, 'Connection to services.cancerimagingarchive.net timed out. (connect timeout=20)'))"
+  },
+  {
+    "collection": "Duke-Breast-Cancer-MRI",
+    "status": "error: HTTPSConnectionPool(host='services.cancerimagingarchive.net', port=443): Max retries exceeded with url: /nbia-api/services/v1/getModalityValues?Collection=Duke-Breast-Cancer-MRI&format=json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002C1F2AA6890>, 'Connection to services.cancerimagingarchive.net timed out. (connect timeout=20)'))"
+  }
+]

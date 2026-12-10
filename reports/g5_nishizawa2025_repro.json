@@ -1,0 +1,41 @@
+{
+  "model": "B08_Nishizawa2025_Reproduction (TaishiNishizawa/bc_pcr_prediction)",
+  "seed_val_aurocs": [
+    0.759,
+    0.7634,
+    0.7556
+  ],
+  "cal_temp": 0.957,
+  "ispy2_internal_test": {
+    "auroc": 0.5804,
+    "auprc": 0.447,
+    "brier": 0.2173,
+    "ece": 0.114,
+    "aurc": 0.2631
+  },
+  "ispy1_external_N158": {
+    "auroc": 0.7335,
+    "auprc": 0.516,
+    "brier": 0.1745,
+    "ece": 0.0465,
+    "aurc": 0.1468
+  },
+  "paired_bootstrap_ispy1_vs_nishizawa": {
+    "pk_stop_abbreviated_delta_auroc_ci95": [
+      0.0263,
+      -0.0076,
+      0.0598
+    ],
+    "pk_stop_full_delta_auroc_ci95": [
+      0.0237,
+      -0.0132,
+      0.0594
+    ],
+    "nishizawa_auroc_ci95": [
+      0.7335,
+      0.6431,
+      0.8144
+    ]
+  },
+  "elapsed_s": 229.3
+}

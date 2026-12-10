@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PK-STOP | Pharmacokinetic-Invariant Conformal Stopping Research Workbench</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111b2e;
+      --card: #162238;
+      --border: #263650;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .disclaimer {
+      background: linear-gradient(90deg, #7c2d12, #991b1b);
+      color: #fef2f2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 7px 14px;
+      border-bottom: 1px solid #dc2626;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    header .sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      padding: 16px 24px 28px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    select, input[type="range"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .viewer-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      display: block;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .kpi .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .badge-cert-pos { background: #14532d; color: #86efac; border: 1px solid #22c55e; }
+    .badge-cert-neg { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+    .badge-abstain { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+    .decision-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    td, th { padding: 6px 4px; border-bottom: 1px solid #1e293b; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .mono { font-family: ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="disclaimer">
+    RETROSPECTIVE RESEARCH PROTOTYPE &mdash; FOR ACADEMIC EVALUATION ONLY. NOT FDA/CE CLEARED FOR CLINICAL DECISION-MAKING.
+  </div>
+  <header>
+    <div>
+      <h1>PK-STOP Workbench: Pharmacokinetic-Invariant Mechanistic SDE &amp; Conformal Stopping</h1>
+      <div class="sub">Live Frozen I-SPY2 Ensemble &rarr; Zero-Shot External I-SPY1 &amp; Internal Test Inference</div>
+    </div>
+    <div id="hwBadge" class="pill">Initializing engine...</div>
+  </header>
+
+  <div class="grid">
+    <!-- Left Control Rail -->
+    <div>
+      <div class="card">
+        <h2>1. Retrospective Case Selector</h2>
+        <label for="cohortSel">Locked Cohort</label>
+        <select id="cohortSel">
+          <option value="ispy1_external">External I-SPY1 Trial (Locked, Zero-Shot)</option>
+          <option value="ispy2_internal_test">Internal I-SPY2 Test Split</option>
+        </select>
+        <label for="caseSel">De-Identified Patient</label>
+        <select id="caseSel"></select>
+        <label class="row">
+          <span>3D Axial Slice (z)</span>
+          <span id="sliceVal" class="mono">Auto</span>
+        </label>
+        <input id="sliceSlider" type="range" min="0" max="23" value="12" />
+      </div>
+
+      <div class="card">
+        <h2>2. Conformal Risk Budget</h2>
+        <label class="row">
+          <span>Missed-pCR Budget (&alpha;<sub>FN</sub>)</span>
+          <span id="afnVal" class="mono">0.12</span>
+        </label>
+        <input id="afnSlider" type="range" min="0.05" max="0.25" step="0.01" value="0.12" />
+        <label class="row">
+          <span>False-Positive Budget (&alpha;<sub>FP</sub>)</span>
+          <span id="afpVal" class="mono">0.15</span>
+        </label>
+        <input id="afpSlider" type="range" min="0.05" max="0.30" step="0.01" value="0.15" />
+      </div>
+
+      <div class="card">
+        <h2>3. Live Scanner-Gain Stress Test</h2>
+        <label class="row">
+          <span>Multiplicative Coil Gain (&gamma;)</span>
+          <span id="gainVal" class="mono">1.00&times;</span>
+        </label>
+        <input id="gainSlider" type="range" min="0.5" max="10.0" step="0.25" value="1.0" />
+        <div style="font-size: 11px; color: var(--muted); margin-top: 6px;">
+          Scales live 3D DCE-MRI voxels by &gamma; to test Theorem-verified BPE-anchored invariance vs Raw 3D CNN drift.
+        </div>
+        <label style="margin-top: 10px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input id="gtToggle" type="checkbox" />
+          <span>Reveal Retrospective Ground Truth (Audit)</span>
+        </label>
+        <button class="btn" id="runBtn">Run Live PK-STOP Inference</button>
+      </div>
+    </div>
+
+    <!-- Main Clinical Research View -->
+    <div>
+      <div id="decisionBanner" class="decision-box badge-abstain">
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; opacity: 0.85;">Bi-Level Alpha-Spending Conformal Policy</div>
+          <div id="decisionTitle" style="font-size: 19px; font-weight: 800; margin-top: 2px;">Loading case...</div>
+          <div id="decisionSub" style="font-size: 12px; opacity: 0.9; margin-top: 2px;"></div>
+        </div>
+        <div style="text-align: right;">
+          <div id="predSetBadge" class="pill mono" style="font-size: 13px;">C(x) = {0, 1}</div>
+          <div id="latencyTxt" class="mono" style="font-size: 11px; margin-top: 5px; opacity: 0.9;">-- ms</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Multi-Phase 3D DCE-MRI &amp; BPE-Anchored PK-Habitat Compartments</h2>
+        <img id="sliceImg" class="viewer-img" alt="3D DCE-MRI PK-Habitat Panel" />
+      </div>
+
+      <div class="metrics-grid">
+        <div class="kpi">
+          <div class="lbl">Stage 1: Abbreviated MRI</div>
+          <div id="kpiAb" class="val">--</div>
+          <div id="kpiAbSub" class="hint">Pre + Early phase only</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Stage 2: Full Multi-Phase SER</div>
+          <div id="kpiFu" class="val">--</div>
+          <div id="kpiFuSub" class="hint">Includes delayed washout</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Invariance Drift at &gamma;</div>
+          <div id="kpiDrift" class="val">--</div>
+          <div id="kpiDriftSub" class="hint">PK-STOP vs Raw 3D CNN</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Continuous-Time SDE Trajectory &amp; Uncertainty Fan</h2>
+          <svg id="sdeSvg" viewBox="0 0 520 185" style="width: 100%; height: 185px; background: #0f172a; border-radius: 6px; border: 1px solid var(--border);"></svg>
+        </div>
+
+        <div class="card">
+          <h2>Patient Biomarkers &amp; Native PK-Habitat Profile</h2>
+          <table>
+            <tbody id="bioTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cohortSel = document.getElementById("cohortSel");
+    const caseSel = document.getElementById("caseSel");
+    const sliceSlider = document.getElementById("sliceSlider");
+    const afnSlider = document.getElementById("afnSlider");
+    const afpSlider = document.getElementById("afpSlider");
+    const gainSlider = document.getElementById("gainSlider");
+    const gtToggle = document.getElementById("gtToggle");
+    let autoSlice = true;
+
+    async function init() {
+      const h = await (await fetch("/api/health")).json();
+      document.getElementById("hwBadge").textContent = `${h.gpu_name} | ${h.n_ensemble_members}-Seed Frozen G4`;
+      await loadCases();
+    }
+
+    async function loadCases() {
+      const data = await (await fetch(`/api/cases?cohort=${cohortSel.value}&limit=40`)).json();
+      caseSel.innerHTML = "";
+      data.cases.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.patient_key;
+        opt.textContent = `${c.patient_key} | ${c.subtype} | Age ${c.age ?? "?"} | Vol ${c.tum_vol_cc ?? "?"} cc`;
+        caseSel.appendChild(opt);
+      });
+      autoSlice = true;
+      await runPredict();
+    }
+
+    function drawSDE(pPrior, pAb, uAb, pFu, uFu) {
+      const svg = document.getElementById("sdeSvg");
+      const x = [55, 255, 465];
+      const yOf = p => 155 - Math.max(0, Math.min(1, p)) * 125;
+      const ys = [yOf(pPrior), yOf(pAb), yOf(pFu)];
+      const yUp = [yOf(pPrior), yOf(Math.min(1, pAb + 1.96 * uAb)), yOf(Math.min(1, pFu + 1.96 * uFu))];
+      const yLo = [yOf(pPrior), yOf(Math.max(0, pAb - 1.96 * uAb)), yOf(Math.max(0, pFu - 1.96 * uFu))];
+      const poly = `${x[0]},${yUp[0]} ${x[1]},${yUp[1]} ${x[2]},${yUp[2]} ${x[2]},${yLo[2]} ${x[1]},${yLo[1]} ${x[0]},${yLo[0]}`;
+      svg.innerHTML = `
+        <line x1="45" y1="${yOf(0.5)}" x2="485" y2="${yOf(0.5)}" stroke="#334155" stroke-dasharray="4 4"/>
+        <text x="10" y="${yOf(1.0)+4}" fill="#94a3b8" font-size="10">1.0</text>
+        <text x="10" y="${yOf(0.5)+4}" fill="#94a3b8" font-size="10">0.5</text>
+        <text x="10" y="${yOf(0.0)+4}" fill="#94a3b8" font-size="10">0.0</text>
+        <polygon points="${poly}" fill="rgba(56,189,248,0.22)" />
+        <polyline points="${x[0]},${ys[0]} ${x[1]},${ys[1]} ${x[2]},${ys[2]}" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+        <circle cx="${x[0]}" cy="${ys[0]}" r="5" fill="#94a3b8"/>
+        <circle cx="${x[1]}" cy="${ys[1]}" r="5.5" fill="#38bdf8"/>
+        <circle cx="${x[2]}" cy="${ys[2]}" r="5.5" fill="#22c55e"/>
+        <text x="${x[0]}" y="175" text-anchor="middle" fill="#cbd5e1" font-size="11">Clinical Prior</text>
+        <text x="${x[1]}" y="175" text-anchor="middle" fill="#38bdf8" font-size="11">Abbrev MRI (t=2.5m)</text>
+        <text x="${x[2]}" y="175" text-anchor="middle" fill="#22c55e" font-size="11">Full SER (t=7.5m)</text>
+      `;
+    }
+
+    async function runPredict() {
+      const payload = {
+        patient_key: caseSel.value,
+        cohort: cohortSel.value,
+        gain_multiplier: parseFloat(gainSlider.value),
+        alpha_fn: parseFloat(afnSlider.value),
+        alpha_fp: parseFloat(afpSlider.value),
+        slice_idx: autoSlice ? null : parseInt(sliceSlider.value, 10),
+        reveal_ground_truth: gtToggle.checked
+      };
+      const res = await (await fetch("/api/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      })).json();
+
+      sliceSlider.max = res.max_slice_idx;
+      sliceSlider.value = res.slice_idx;
+      document.getElementById("sliceVal").textContent = `z = ${res.slice_idx} / ${res.max_slice_idx}`;
+      document.getElementById("sliceImg").src = `data:image/png;base64,${res.slice_panel_png_b64}`;
+
+      const d = res.conformal_decision;
+      const banner = document.getElementById("decisionBanner");
+      banner.className = "decision-box " + (d.abstained ? "badge-abstain" : (d.predicted_pcr === 1 ? "badge-cert-pos" : "badge-cert-neg"));
+      const stageTxt = d.stopped_stage === "T0_abbreviated" ? "STOP EARLY ON ABBREVIATED MRI" : "FULL MULTI-PHASE SER";
+      document.getElementById("decisionTitle").textContent = d.abstained
+        ? "ABSTAIN — DEFER TO EARLY-TREATMENT (T1) / MDT REVIEW"
+        : `CERTIFIED ${d.predicted_pcr === 1 ? "pCR POSITIVE" : "NON-pCR"} (${stageTxt})`;
+      let subTxt = `Risk Budgets: alpha_FN=${d.alpha_fn_budget}, alpha_FP=${d.alpha_fp_budget} | Proxy Cost=${d.total_proxy_cost}`;
+      if (res.retrospective_ground_truth_pcr !== undefined) {
+        subTxt += ` | Retrospective Ground Truth: ${res.retrospective_ground_truth_pcr === 1 ? "pCR" : "Non-pCR"}`;
+      }
+      document.getElementById("decisionSub").textContent = subTxt;
+      document.getElementById("predSetBadge").textContent = `C(x) = {${d.prediction_set.join(", ")}}`;
+      document.getElementById("latencyTxt").textContent = `Ensemble: ${res.system_telemetry.ensemble_inference_ms} ms (${res.system_telemetry.device})`;
+
+      const p = res.predictions;
+      document.getElementById("kpiAb").textContent = `${(p.pk_stop_abbreviated_prob * 100).toFixed(1)}%`;
+      document.getElementById("kpiAbSub").textContent = `SDE sigma = ${p.pk_stop_abbreviated_unc.toFixed(3)} | VoI = ${p.expected_voi_upgrade.toFixed(3)}`;
+      document.getElementById("kpiFu").textContent = `${(p.pk_stop_full_prob * 100).toFixed(1)}%`;
+      document.getElementById("kpiFuSub").textContent = `SDE sigma = ${p.pk_stop_full_unc.toFixed(3)} | Prior = ${(p.clinical_prior_prob * 100).toFixed(1)}%`;
+
+      const inv = res.invariance_stress_test;
+      document.getElementById("kpiDrift").textContent = `${inv.pk_stop_abs_drift.toFixed(5)}`;
+      document.getElementById("kpiDriftSub").textContent = `Raw 3D CNN drift at ${inv.gain_multiplier.toFixed(2)}x: ${inv.raw_3dcnn_abs_drift.toFixed(4)}`;
+
+      drawSDE(p.clinical_prior_prob, p.pk_stop_abbreviated_prob, p.pk_stop_abbreviated_unc, p.pk_stop_full_prob, p.pk_stop_full_unc);
+
+      const b = res.clinical_profile;
+      document.getElementById("bioTable").innerHTML = `
+        <tr><th>Subtype / Receptors</th><td>${b.subtype} (HR=${b.HR}, HER2=${b.HER2})</td></tr>
+        <tr><th>Age / Tumor Volume</th><td>${b.age ?? "N/A"} yrs / ${b.tum_vol_cc ?? "N/A"} cm&sup3;</td></tr>
+        <tr><th>Core Early PE (BPE-Anchored)</th><td class="mono">${b.core_pe_early}</td></tr>
+        <tr><th>5mm Rim / Core PE Ratio</th><td class="mono">${b.rim_to_core_pe}</td></tr>
+        <tr><th>Core Delayed SER</th><td class="mono">${b.core_ser}</td></tr>
+        <tr><th>Raw 3D CNN Prob (${inv.gain_multiplier.toFixed(2)}&times;)</th><td class="mono">${(inv.raw_3dcnn_prob_at_gain * 100).toFixed(1)}%</td></tr>
+      `;
+    }
+
+    cohortSel.addEventListener("change", loadCases);
+    caseSel.addEventListener("change", () => { autoSlice = true; runPredict(); });
+    sliceSlider.addEventListener("input", () => { autoSlice = false; document.getElementById("sliceVal").textContent = `z = ${sliceSlider.value}`; });
+    sliceSlider.addEventListener("change", runPredict);
+    afnSlider.addEventListener("input", () => document.getElementById("afnVal").textContent = parseFloat(afnSlider.value).toFixed(2));
+    afpSlider.addEventListener("input", () => document.getElementById("afpVal").textContent = parseFloat(afpSlider.value).toFixed(2));
+    gainSlider.addEventListener("input", () => document.getElementById("gainVal").textContent = `${parseFloat(gainSlider.value).toFixed(2)}x`);
+    document.getElementById("runBtn").addEventListener("click", runPredict);
+    gtToggle.addEventListener("change", runPredict);
+
+    init();
+  </script>
+</body>
+</html>

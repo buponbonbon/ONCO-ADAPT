@@ -1,0 +1,219 @@
+{
+  "total_rows": 2070,
+  "columns": [
+    "pid",
+    "pCR",
+    "n_xy",
+    "n_z",
+    "n_times",
+    "pre",
+    "post_early",
+    "post_late",
+    "slice_thick",
+    "xy_spacing",
+    "mask_start",
+    "mask_end",
+    "sraw",
+    "eraw",
+    "scol",
+    "ecol",
+    "tum_vol",
+    "age",
+    "menopause",
+    "race_white",
+    "race_black",
+    "HR",
+    "HER2",
+    "HR_HER2_STATUS",
+    "TripleNeg",
+    "HER2pos",
+    "HRposHER2neg",
+    "dataset",
+    "test"
+  ],
+  "dtypes": {
+    "pid": "object",
+    "pCR": "float64",
+    "n_xy": "float64",
+    "n_z": "float64",
+    "n_times": "float64",
+    "pre": "float64",
+    "post_early": "float64",
+    "post_late": "float64",
+    "slice_thick": "float64",
+    "xy_spacing": "float64",
+    "mask_start": "float64",
+    "mask_end": "float64",
+    "sraw": "float64",
+    "eraw": "float64",
+    "scol": "float64",
+    "ecol": "float64",
+    "tum_vol": "float64",
+    "age": "float64",
+    "menopause": "float64",
+    "race_white": "float64",
+    "race_black": "float64",
+    "HR": "float64",
+    "HER2": "float64",
+    "HR_HER2_STATUS": "object",
+    "TripleNeg": "float64",
+    "HER2pos": "float64",
+    "HRposHER2neg": "float64",
+    "dataset": "object",
+    "test": "float64"
+  },
+  "missing_counts": {
+    "pid": 0,
+    "pCR": 618,
+    "n_xy": 0,
+    "n_z": 0,
+    "n_times": 0,
+    "pre": 0,
+    "post_early": 0,
+    "post_late": 0,
+    "slice_thick": 0,
+    "xy_spacing": 0,
+    "mask_start": 0,
+    "mask_end": 0,
+    "sraw": 0,
+    "eraw": 0,
+    "scol": 0,
+    "ecol": 0,
+    "tum_vol": 3,
+    "age": 3,
+    "menopause": 210,
+    "race_white": 3,
+    "race_black": 3,
+    "HR": 2,
+    "HER2": 5,
+    "HR_HER2_STATUS": 5,
+    "TripleNeg": 5,
+    "HER2pos": 5,
+    "HRposHER2neg": 5,
+    "dataset": 0,
+    "test": 0
+  },
+  "cohort_col": "dataset",
+  "cohort_counts": {
+    "spy2": 982,
+    "duke": 916,
+    "spy1": 172
+  },
+  "low_cardinality_features": {
+    "n_xy": {
+      "256.0": 1838,
+      "384.0": 140,
+      "320.0": 53,
+      "312.0": 19,
+      "512.0": 15,
+      "448.0": 3,
+      "128.0": 2
+    },
+    "n_times": {
+      "4.0": 502,
+      "7.0": 471,
+      "5.0": 442,
+      "8.0": 280,
+      "6.0": 196,
+      "3.0": 138,
+      "9.0": 39,
+      "11.0": 1,
+      "10.0": 1
+    },
+    "pre": {
+      "0.0": 2070
+    },
+    "post_early": {
+      "1.0": 1057,
+      "2.0": 1012,
+      "3.0": 1
+    },
+    "post_late": {
+      "5.0": 508,
+      "3.0": 498,
+      "6.0": 476,
+      "4.0": 443,
+      "2.0": 144,
+      "7.0": 1
+    },
+    "menopause": {
+      "0.0": 976,
+      "1.0": 884,
+      "nan": 210
+    },
+    "race_white": {
+      "1.0": 1561,
+      "0.0": 506,
+      "nan": 3
+    },
+    "race_black": {
+      "0.0": 1717,
+      "1.0": 350,
+      "nan": 3
+    },
+    "HR": {
+      "1.0": 1327,
+      "0.0": 741,
+      "nan": 2
+    },
+    "HER2": {
+      "0.0": 1606,
+      "1.0": 459,
+      "nan": 5
+    },
+    "HR_HER2_STATUS": {
+      "HRposHER2neg": 1042,
+      "TripleNeg": 564,
+      "HER2pos": 459,
+      "nan": 5
+    },
+    "TripleNeg": {
+      "0.0": 1501,
+      "1.0": 564,
+      "nan": 5
+    },
+    "HER2pos": {
+      "0.0": 1606,
+      "1.0": 459,
+      "nan": 5
+    },
+    "HRposHER2neg": {
+      "1.0": 1042,
+      "0.0": 1023,
+      "nan": 5
+    },
+    "dataset": {
+      "spy2": 982,
+      "duke": 916,
+      "spy1": 172
+    },
+    "test": {
+      "0.0": 1532,
+      "1.0": 270,
+      "2.0": 268
+    }
+  },
+  "detected_outcome_columns": [
+    "pCR"
+  ],
+  "per_cohort_outcome_availability": {
+    "duke": {
+      "n_rows": 916,
+      "non_null_outcomes": {
+        "pCR": 298
+      }
+    },
+    "spy1": {
+      "n_rows": 172,
+      "non_null_outcomes": {
+        "pCR": 172
+      }
+    },
+    "spy2": {
+      "n_rows": 982,
+      "non_null_outcomes": {
+        "pCR": 982
+      }
+    }
+  }
+}

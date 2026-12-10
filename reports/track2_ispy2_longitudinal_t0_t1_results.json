@@ -1,0 +1,251 @@
+{
+  "track": "Track 2 \u2014 Real I-SPY2 Longitudinal Early-Treatment (T0 -> T1) PK-STOP",
+  "usable_paired_T0_T1_patients": 801,
+  "scanner_vendor_counts": {
+    "GE": 507,
+    "SIEMENS": 192,
+    "PHILIPS": 102
+  },
+  "field_strength_counts": {
+    "1.5T": 580,
+    "3.0T": 218,
+    "UNKNOWN": 3
+  },
+  "locked_ispy2_internal_test": {
+    "n_test": 114,
+    "pcr_pos": 35,
+    "models": {
+      "B01_clinical_logreg_T0": {
+        "auroc": 0.5917,
+        "auprc": 0.4618,
+        "brier": 0.2123,
+        "ece": 0.1025,
+        "aurc": 0.2359
+      },
+      "B03_ftv_delta_clinical_logreg_T0_T1": {
+        "auroc": 0.6944,
+        "auprc": 0.5469,
+        "brier": 0.1919,
+        "ece": 0.0774,
+        "aurc": 0.1861
+      },
+      "B04_raw_longitudinal_gru_T0_T1": {
+        "auroc": 0.685,
+        "auprc": 0.466,
+        "brier": 0.1992,
+        "ece": 0.0827,
+        "aurc": 0.1915
+      },
+      "B05_pk_longitudinal_gru_no_sde_T0_T1": {
+        "auroc": 0.6807,
+        "auprc": 0.556,
+        "brier": 0.1968,
+        "ece": 0.111,
+        "aurc": 0.1991
+      },
+      "PK_STOP_T0_only": {
+        "auroc": 0.6018,
+        "auprc": 0.4563,
+        "brier": 0.2174,
+        "ece": 0.1239,
+        "aurc": 0.296
+      },
+      "PK_STOP_SDE_T0_T1": {
+        "auroc": 0.689,
+        "auprc": 0.5511,
+        "brier": 0.2091,
+        "ece": 0.1432,
+        "aurc": 0.2164
+      }
+    },
+    "paired_bootstrap_ci95": {
+      "pk_stop_T0_T1_auroc_ci95": [
+        0.689,
+        0.5797,
+        0.7903
+      ],
+      "delta_vs_clinical_T0": [
+        0.0973,
+        0.0152,
+        0.187
+      ],
+      "delta_vs_ftv_delta_logreg": [
+        -0.0054,
+        -0.0684,
+        0.0586
+      ],
+      "delta_vs_raw_longitudinal_gru": [
+        0.004,
+        -0.0622,
+        0.0713
+      ]
+    },
+    "inter_visit_conformal_stopping_T0_to_T1": {
+      "certified_early_at_T0_n": 81,
+      "certified_early_at_T0_pct": 71.1,
+      "certified_at_T1_n": 14,
+      "abstained_for_review_n": 19,
+      "coverage_pct": 83.3,
+      "certified_accuracy": 0.5895
+    }
+  },
+  "cross_scanner_ood_validation": {
+    "cross_vendor_train_GE_Philips_test_SIEMENS": {
+      "n_test": 192,
+      "pcr_pos": 75,
+      "models": {
+        "B01_clinical_logreg_T0": {
+          "auroc": 0.7086,
+          "auprc": 0.623,
+          "brier": 0.2107,
+          "ece": 0.0644,
+          "aurc": 0.2554
+        },
+        "B03_ftv_delta_clinical_logreg_T0_T1": {
+          "auroc": 0.7429,
+          "auprc": 0.6778,
+          "brier": 0.1969,
+          "ece": 0.0911,
+          "aurc": 0.2068
+        },
+        "B04_raw_longitudinal_gru_T0_T1": {
+          "auroc": 0.7377,
+          "auprc": 0.701,
+          "brier": 0.2074,
+          "ece": 0.1185,
+          "aurc": 0.2192
+        },
+        "B05_pk_longitudinal_gru_no_sde_T0_T1": {
+          "auroc": 0.7512,
+          "auprc": 0.6936,
+          "brier": 0.1979,
+          "ece": 0.0655,
+          "aurc": 0.1943
+        },
+        "PK_STOP_T0_only": {
+          "auroc": 0.6978,
+          "auprc": 0.6006,
+          "brier": 0.2138,
+          "ece": 0.0635,
+          "aurc": 0.2672
+        },
+        "PK_STOP_SDE_T0_T1": {
+          "auroc": 0.7422,
+          "auprc": 0.7007,
+          "brier": 0.1984,
+          "ece": 0.0699,
+          "aurc": 0.215
+        }
+      },
+      "paired_bootstrap_ci95": {
+        "pk_stop_T0_T1_auroc_ci95": [
+          0.7422,
+          0.6655,
+          0.8119
+        ],
+        "delta_vs_clinical_T0": [
+          0.0336,
+          -0.0104,
+          0.0753
+        ],
+        "delta_vs_ftv_delta_logreg": [
+          -0.0007,
+          -0.0405,
+          0.0402
+        ],
+        "delta_vs_raw_longitudinal_gru": [
+          0.0046,
+          -0.0395,
+          0.0513
+        ]
+      },
+      "inter_visit_conformal_stopping_T0_to_T1": {
+        "certified_early_at_T0_n": 87,
+        "certified_early_at_T0_pct": 45.3,
+        "certified_at_T1_n": 42,
+        "abstained_for_review_n": 63,
+        "coverage_pct": 67.2,
+        "certified_accuracy": 0.6977
+      }
+    },
+    "cross_field_train_1_5T_test_3_0T": {
+      "n_test": 218,
+      "pcr_pos": 81,
+      "models": {
+        "B01_clinical_logreg_T0": {
+          "auroc": 0.727,
+          "auprc": 0.5879,
+          "brier": 0.2104,
+          "ece": 0.1038,
+          "aurc": 0.2229
+        },
+        "B03_ftv_delta_clinical_logreg_T0_T1": {
+          "auroc": 0.7811,
+          "auprc": 0.625,
+          "brier": 0.1978,
+          "ece": 0.1235,
+          "aurc": 0.1701
+        },
+        "B04_raw_longitudinal_gru_T0_T1": {
+          "auroc": 0.7638,
+          "auprc": 0.5883,
+          "brier": 0.2086,
+          "ece": 0.1371,
+          "aurc": 0.1875
+        },
+        "B05_pk_longitudinal_gru_no_sde_T0_T1": {
+          "auroc": 0.7768,
+          "auprc": 0.6444,
+          "brier": 0.1914,
+          "ece": 0.1144,
+          "aurc": 0.1675
+        },
+        "PK_STOP_T0_only": {
+          "auroc": 0.7069,
+          "auprc": 0.5498,
+          "brier": 0.2124,
+          "ece": 0.0912,
+          "aurc": 0.2623
+        },
+        "PK_STOP_SDE_T0_T1": {
+          "auroc": 0.7762,
+          "auprc": 0.649,
+          "brier": 0.1896,
+          "ece": 0.1107,
+          "aurc": 0.1687
+        }
+      },
+      "paired_bootstrap_ci95": {
+        "pk_stop_T0_T1_auroc_ci95": [
+          0.7762,
+          0.7101,
+          0.841
+        ],
+        "delta_vs_clinical_T0": [
+          0.0493,
+          -0.0103,
+          0.1116
+        ],
+        "delta_vs_ftv_delta_logreg": [
+          -0.0049,
+          -0.0563,
+          0.0465
+        ],
+        "delta_vs_raw_longitudinal_gru": [
+          0.0124,
+          -0.0388,
+          0.0667
+        ]
+      },
+      "inter_visit_conformal_stopping_T0_to_T1": {
+        "certified_early_at_T0_n": 152,
+        "certified_early_at_T0_pct": 69.7,
+        "certified_at_T1_n": 22,
+        "abstained_for_review_n": 44,
+        "coverage_pct": 79.8,
+        "certified_accuracy": 0.7414
+      }
+    }
+  },
+  "elapsed_s": 294.3
+}

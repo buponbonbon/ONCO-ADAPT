@@ -1,0 +1,12 @@
+# Risk Register — ONCO-ADAPT / PK-STOP
+
+| ID | Risk Description | Severity | Evidence Observed (Phase 0) | Mitigation Implemented / Required |
+|---|---|---|---|---|
+| **R01** | **Raw TCIA I-SPY2 size (~2.41 TB) exceeds local disk (~229 GB free)** | High | Verified C: 117.8 GB free, G: 111.9 GB free vs 2.41 TB raw TCIA DICOM | Use Stage 1 curated `BreastDCEDL` (~54–70 GB) and Stage 2 selective DCE-phase streaming + on-the-fly ROI NIfTI conversion (~13–18 GB) |
+| **R02** | **Local GPU VRAM limited to 4 GB (RTX 2050)** | High | `nvidia-smi` confirmed 4,096 MiB VRAM; RAM 16 GB (~2.25 GB free at idle) | Designed lightweight `PKHabitat3DEncoder` + latent SDE (`d=64`) running under CUDA AMP FP16; offload heavy 3D FM baselines (Pillar-0) to cloud T4/P100 |
+| **R03** | **TCIA NBIA v1 API timeout from local network** | Medium | `scripts/audit_tcia_live.py` hit `ConnectTimeoutError (20s)` on `services.cancerimagingarchive.net` | Verify NBIA Data Retriever GUI / Zenodo `BreastDCEDL` (`10.5281/zenodo.18114231`) / Google Cloud IDC (`portal.imaging.datacommons.cancer.gov`) mirror access in G0 |
+| **R04** | **Pretraining contamination in Triad MRI Foundation Model** | Critical | `PMC13195526` confirms Triad-129K/131K pretraining includes I-SPY2 breast MRI | Banned Triad as primary backbone; use clean PK-Habitat 3D encoder + decontaminated/scratch comparators |
+| **R05** | **Journal WoS Discontinuation / Borderline Volume** | Critical | CBM discontinued from WoS after Vol 172; CMPB 2024–2025 volume (~453–546) sits on 500/yr edge | Primary targets shifted to **IEEE J-BHI** ($\le 8$ pages = \$0, >1,000/yr) and **KBS / EAAI** (\$0 Subscription, 650–3,100+/yr) |
+| **R06** | **Novelty overlap with CLARITY (`arXiv:2512.08029`) & Bingham (`medRxiv 26361745`)** | High | Verified via web search on 2026-12-10 | Upgraded from tabular AFA to PK-STOP (BPE-Anchored PK-Habitat + Drift–Kill Mechanistic SDE + Bi-Level Abbreviated/Inter-Visit Conformal Optimal Stopping) |
+| **R07** | **External I-SPY1 statistical power ($N=114$–$222$)** | Medium | Small external trial N limits power to detect small $\Delta\text{AUROC}$ | Pair I-SPY1 with Duke NAT baseline external ($N \approx 299$), report stratified patient-level 2,000-replicate bootstrap CIs and prespecified noninferiority margins |
+| **R08** | **Missing medical imaging Python libs locally** | Low | `pydicom`, `nibabel`, `SimpleITK`, `monai`, `pytest` not yet installed | Install via `pip install -e .[medical,dev]` inside a dedicated `.venv` once owner approves G0 data download |

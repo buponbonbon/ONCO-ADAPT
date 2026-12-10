@@ -1,0 +1,153 @@
+{
+  "external_cohort": "TCIA_ISPY1 (N=158)",
+  "unlabeled_shift_weight_diagnostics": {
+    "n_cal": 92,
+    "effective_sample_size_ess": 58.1,
+    "weight_min_max": [
+      0.657,
+      4.813
+    ]
+  },
+  "stopping_policy_comparison_ispy1": {
+    "P0_Fixed_Entropy_Threshold": {
+      "early_stop_pct": 45.6,
+      "stage2_stop_pct": 13.9,
+      "abstain_pct": 40.5,
+      "coverage_pct": 59.5,
+      "certified_accuracy": 0.8617,
+      "conformal_fn_miscoverage": 0.2955,
+      "conformal_fp_miscoverage": 0.0,
+      "certified_only_fn_rate": 1.0,
+      "certified_only_fp_rate": 0.0,
+      "avg_proxy_cost": 1.0816
+    },
+    "P1_Naive_Conformal_NoAlphaSpending": {
+      "early_stop_pct": 58.2,
+      "stage2_stop_pct": 3.8,
+      "abstain_pct": 38.0,
+      "coverage_pct": 62.0,
+      "certified_accuracy": 0.7755,
+      "conformal_fn_miscoverage": 0.0909,
+      "conformal_fp_miscoverage": 0.1579,
+      "certified_only_fn_rate": 0.16,
+      "certified_only_fp_rate": 0.2466,
+      "avg_proxy_cost": 1.0627
+    },
+    "P2_COINS_EqualSplit_Conformal": {
+      "early_stop_pct": 44.3,
+      "stage2_stop_pct": 1.3,
+      "abstain_pct": 54.4,
+      "coverage_pct": 45.6,
+      "certified_accuracy": 0.7778,
+      "conformal_fn_miscoverage": 0.0682,
+      "conformal_fp_miscoverage": 0.114,
+      "certified_only_fn_rate": 0.1765,
+      "certified_only_fp_rate": 0.2364,
+      "avg_proxy_cost": 1.0835
+    },
+    "P3_PK_STOP_AlphaSpending_ZeroShot": {
+      "early_stop_pct": 41.8,
+      "stage2_stop_pct": 6.3,
+      "abstain_pct": 51.9,
+      "coverage_pct": 48.1,
+      "certified_accuracy": 0.75,
+      "conformal_fn_miscoverage": 0.0909,
+      "conformal_fp_miscoverage": 0.1316,
+      "certified_only_fn_rate": 0.2222,
+      "certified_only_fp_rate": 0.2586,
+      "avg_proxy_cost": 1.0873
+    },
+    "P4_PK_STOP_ShiftWeighted_Unlabeled": {
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    }
+  },
+  "cost_lambda_sensitivity_sweep": [
+    {
+      "lambda_cost": 0.0,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    },
+    {
+      "lambda_cost": 0.05,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    },
+    {
+      "lambda_cost": 0.15,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    },
+    {
+      "lambda_cost": 0.3,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    },
+    {
+      "lambda_cost": 0.5,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 34.8,
+      "abstain_pct": 65.2,
+      "coverage_pct": 34.8,
+      "certified_accuracy": 0.7818,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0877,
+      "certified_only_fn_rate": 0.1667,
+      "certified_only_fp_rate": 0.2326,
+      "avg_proxy_cost": 1.15
+    },
+    {
+      "lambda_cost": 1.0,
+      "early_stop_pct": 0.0,
+      "stage2_stop_pct": 28.5,
+      "abstain_pct": 71.5,
+      "coverage_pct": 28.5,
+      "certified_accuracy": 0.7778,
+      "conformal_fn_miscoverage": 0.0455,
+      "conformal_fp_miscoverage": 0.0702,
+      "certified_only_fn_rate": 0.2222,
+      "certified_only_fp_rate": 0.2222,
+      "avg_proxy_cost": 1.1139
+    }
+  ]
+}

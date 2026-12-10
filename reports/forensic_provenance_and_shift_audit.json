@@ -1,0 +1,146 @@
+{
+  "sha256_manifest": {
+    "ispy2_dev_split_lock_sha256": "b326a97e80968bc5ae32fa4b71101b13e704a3bc395068b5ab8da968f3600341",
+    "ispy2_splits_parquet_sha256": "1509510239c98dba355de7ae01b7cb71167d45cfcf9d9654f62d99f362ec1329",
+    "ispy1_locked_parquet_sha256": "16a5d3d7c65319e5211ae474d60a077903e2bd7c7eeec0a528361bc1c9cf2068",
+    "duke_locked_parquet_sha256": "687462674dd407c58895bc1791824f0c490802e967fb52f6f21b9e65344f874f",
+    "track1_gate_g4_ensemble_sha256": "5e0b679b2c090940b37d6dea762a00cd2c958ca804e2c4b7d7ca8d722f3124eb",
+    "track2_longitudinal_ensemble_sha256": "888531fd79e507d5c03c89fc255c8fef5826a468b75eda265aae2a7eb69a641c"
+  },
+  "patient_overlap_audit": {
+    "ispy2_vs_ispy1": 0,
+    "ispy2_vs_duke": 0,
+    "ispy1_vs_duke": 0
+  },
+  "cross_cohort_mask_habitat_shift_audit": [
+    {
+      "cohort": "I-SPY2 Dev (UCSF FTV Mask)",
+      "n": 942,
+      "pcr_n": 307,
+      "pcr_pct": 32.59,
+      "ftv_cc": {
+        "median": 14.57,
+        "q25": 6.68,
+        "q75": 29.811
+      },
+      "longest_diam_mm": {
+        "median": 96.171,
+        "q25": 73.08,
+        "q75": 129.592
+      },
+      "core_pe_early": {
+        "median": 0.951,
+        "q25": 0.786,
+        "q75": 1.125
+      },
+      "rim_to_core_pe": {
+        "median": 0.243,
+        "q25": 0.164,
+        "q75": 0.368
+      },
+      "core_ser": {
+        "median": 0.999,
+        "q25": 0.915,
+        "q75": 1.094
+      },
+      "bpe_pe_early": {
+        "median": 0.273,
+        "q25": 0.195,
+        "q75": 0.375
+      },
+      "clinical_missing_counts": {
+        "age": 3,
+        "menopause": 35,
+        "HR": 0,
+        "HER2": 0,
+        "tum_vol": 0
+      }
+    },
+    {
+      "cohort": "External I-SPY1 T0 (UCSF FTV Mask)",
+      "n": 158,
+      "pcr_n": 44,
+      "pcr_pct": 27.85,
+      "ftv_cc": {
+        "median": 14.431,
+        "q25": 5.065,
+        "q75": 32.441
+      },
+      "longest_diam_mm": {
+        "median": 111.429,
+        "q25": 85.555,
+        "q75": 164.539
+      },
+      "core_pe_early": {
+        "median": 1.42,
+        "q25": 0.905,
+        "q75": 1.994
+      },
+      "rim_to_core_pe": {
+        "median": 0.282,
+        "q25": 0.206,
+        "q75": 0.373
+      },
+      "core_ser": {
+        "median": 1.014,
+        "q25": 0.919,
+        "q75": 1.107
+      },
+      "bpe_pe_early": {
+        "median": 0.266,
+        "q25": 0.19,
+        "q75": 0.368
+      },
+      "clinical_missing_counts": {
+        "age": 0,
+        "menopause": 158,
+        "HR": 2,
+        "HER2": 3,
+        "tum_vol": 0
+      }
+    },
+    {
+      "cohort": "External Duke NAT T0 (AIMI AI Mask)",
+      "n": 240,
+      "pcr_n": 49,
+      "pcr_pct": 20.42,
+      "ftv_cc": {
+        "median": 11.47,
+        "q25": 5.044,
+        "q75": 33.923
+      },
+      "longest_diam_mm": {
+        "median": 185.578,
+        "q25": 56.502,
+        "q75": 235.341
+      },
+      "core_pe_early": {
+        "median": 0.531,
+        "q25": 0.198,
+        "q75": 0.947
+      },
+      "rim_to_core_pe": {
+        "median": 0.508,
+        "q25": 0.324,
+        "q75": 0.791
+      },
+      "core_ser": {
+        "median": 0.72,
+        "q25": 0.516,
+        "q75": 0.94
+      },
+      "bpe_pe_early": {
+        "median": 0.316,
+        "q25": 0.18,
+        "q75": 0.492
+      },
+      "clinical_missing_counts": {
+        "age": 0,
+        "menopause": 0,
+        "HR": 0,
+        "HER2": 0,
+        "tum_vol": 1
+      }
+    }
+  ]
+}
