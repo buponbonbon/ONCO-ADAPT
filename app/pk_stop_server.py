@@ -73,6 +73,7 @@ class PKStopEngine:
         ispy2_pk = pd.read_parquet(ROOT / "data" / "processed" / "ispy2_t0_pk_features.parquet")
         dev_df = dev_splits.merge(ispy2_pk, on="patient_key", how="inner")
         train_df = dev_df[dev_df["split"] == "train"].copy().reset_index(drop=True)
+        val_df = dev_df[dev_df["split"] == "val"].copy().reset_index(drop=True)
         cal_df = dev_df[dev_df["split"] == "calibration"].copy().reset_index(drop=True)
         self.ispy2_test_df = dev_df[dev_df["split"] == "internal_test"].copy().reset_index(drop=True)
 
@@ -109,7 +110,17 @@ class PKStopEngine:
         )
         self.raw_cnn.eval()
 
-        # Precompute calibration scores on I-SPY2 calibration split (N=92) for live conformal updates
+        # Fit temperature strictly on validation split (disjoint from conformal calibration — SCI-06)
+        y_val = val_df["label_pcr"].to_numpy(dtype=np.int64)
+        val_logits_ab, val_logits_fu = [], []
+        for idx in range(len(val_df)):
+            res = self._infer_row(val_df.iloc[idx], ROOT / "data" / "processed" / "ispy2_t0", gain=1.0, mc_samples=8, run_raw=False)
+            val_logits_ab.append(res["logit_ab"])
+            val_logits_fu.append(res["logit_full"])
+        self.t_ab = fit_temperature(np.asarray(val_logits_ab, dtype=np.float64), y_val)
+        self.t_fu = fit_temperature(np.asarray(val_logits_fu, dtype=np.float64), y_val)
+
+        # Precompute untouched calibration scores on I-SPY2 calibration split (N=92) for live conformal updates
         self.y_cal = cal_df["label_pcr"].to_numpy(dtype=np.int64)
         cal_logits_ab, cal_logits_fu, cal_unc_ab, cal_unc_fu = [], [], [], []
         for idx in range(len(cal_df)):
@@ -123,9 +134,6 @@ class PKStopEngine:
         self.cal_logits_fu = np.asarray(cal_logits_fu, dtype=np.float64)
         self.cal_unc_ab = np.asarray(cal_unc_ab, dtype=np.float64)
         self.cal_unc_fu = np.asarray(cal_unc_fu, dtype=np.float64)
-
-        self.t_ab = fit_temperature(self.cal_logits_ab, self.y_cal)
-        self.t_fu = fit_temperature(self.cal_logits_fu, self.y_cal)
         self.cal_p_ab = 1.0 / (1.0 + np.exp(-self.cal_logits_ab / self.t_ab))
         self.cal_p_fu = 1.0 / (1.0 + np.exp(-self.cal_logits_fu / self.t_fu))
 
@@ -308,12 +316,15 @@ def predict_case(req: PredictRequest) -> Dict:
     p_ab_base = float(1.0 / (1.0 + np.exp(-res_1["logit_ab"] / ENGINE.t_ab)))
     p_fu_base = float(1.0 / (1.0 + np.exp(-res_1["logit_full"] / ENGINE.t_fu)))
 
-    # Fit Lan-DeMets Alpha-Spending Conformal Controller strictly on I-SPY2 calibration split
-    a1_fn, a1_fp = round(req.alpha_fn * 0.42, 4), round(req.alpha_fp * 0.40, 4)
-    a2_fn, a2_fp = round(req.alpha_fn * 0.67, 4), round(req.alpha_fp * 0.67, 4)
-    ctrl = AsymmetricConformalRiskController(alpha_fn=req.alpha_fn, alpha_fp=req.alpha_fp, uncertainty_weight=0.25)
+    # Fit Prespecified Unequal-Alpha Sequential Conformal Controller strictly on untouched I-SPY2 calibration split (SCI-03: a1 + a2 == alpha)
+    a1_fn = round(req.alpha_fn / 3.0, 4)
+    a2_fn = round(req.alpha_fn - a1_fn, 4)
+    a1_fp = round(req.alpha_fp / 3.0, 4)
+    a2_fp = round(req.alpha_fp - a1_fp, 4)
+    ctrl = AsymmetricConformalRiskController(alpha_fn=req.alpha_fn, alpha_fp=req.alpha_fp, uncertainty_weight=0.25, enforce_budget=True)
     ctrl.fit_stage("T0_abbreviated", ENGINE.y_cal, ENGINE.cal_p_ab, ENGINE.cal_unc_ab, alpha_fn_override=a1_fn, alpha_fp_override=a1_fp)
     ctrl.fit_stage("T0_full", ENGINE.y_cal, ENGINE.cal_p_fu, ENGINE.cal_unc_fu, alpha_fn_override=a2_fn, alpha_fp_override=a2_fp)
+    ctrl.validate_global_alpha_budget(["T0_abbreviated", "T0_full"])
 
     pol = BiLevelStoppingPolicy(ctrl, phase_cost=0.15, visit_cost=0.40, cost_weight=0.10)
     dec = pol.decide_patient(

@@ -1,0 +1,58 @@
+{
+  "protocol_version": "3.0",
+  "generated_utc": "2026-12-10T07:07:14.389479+00:00",
+  "gates": {
+    "G0_archive_and_protocol_freeze": {
+      "status": "PASS",
+      "artifacts": [
+        "configs/protocol_v3.yaml",
+        "reports/scientific_audit_v3/external_access_history.md",
+        "reports/scientific_audit_v3/protocol_amendments.md"
+      ]
+    },
+    "G1_real_clinical_timing_qa_and_lineage": {
+      "status": "PASS",
+      "artifacts": [
+        "reports/scientific_audit_v3/regimen_time_availability.json",
+        "reports/scientific_audit_v3/cohort_flow.json",
+        "reports/scientific_audit_v3/data_lineage_and_landmarks.csv",
+        "reports/scientific_audit_v3/g1_sci07_and_nact_audit.json",
+        "reports/scientific_audit_v3/g1_nact_pilot_blinded_extraction.json"
+      ]
+    },
+    "G2_code_remediation_and_27_tests": {
+      "status": "PASS",
+      "tests_passed": "27/27"
+    },
+    "G3_fair_matched_dev_ablations_and_4stage": {
+      "status": "PASS",
+      "artifacts": [
+        "reports/scientific_audit_v3/ablation_results.json"
+      ]
+    },
+    "G4_dev_only_freeze_manifest": {
+      "status": "PASS",
+      "frozen_utc": "2026-12-10T06:49:39.676805+00:00",
+      "n_sha256_digests": 47,
+      "external_cohorts_accessed": false,
+      "nact_pilot_outcomes_accessed": false
+    },
+    "G5_separated_inference_and_evaluation": {
+      "status": "PASS",
+      "artifacts": [
+        "reports/scientific_audit_v3/g5_v3_external_evaluation_results.json",
+        "reports/scientific_audit_v3/g5_edge_latency_v3_matched.json"
+      ]
+    },
+    "G6_manuscript_figures_and_sync": {
+      "status": "PASS",
+      "main_pdf": "manuscript/main/pk_stop_jbhi.pdf",
+      "main_pages": 8,
+      "abstract_words": 223,
+      "supplement_pdf": "manuscript/supplement/supplement.pdf",
+      "supplement_pages": 3,
+      "graphical_abstract": "manuscript/figures/graphical_abstract.png"
+    }
+  },
+  "submission_verdict_final": "GO_FOR_IEEE_JBHI_SUBMISSION_WITH_HONEST_LIMITATIONS_FRAMED"
+}

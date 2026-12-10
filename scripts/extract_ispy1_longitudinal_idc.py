@@ -45,6 +45,15 @@ def load_dicom_volume(series_dir: Path) -> Tuple[Optional[np.ndarray], Tuple[flo
     if len(slices) < 4:
         return None, (2.0, 0.8, 0.8)
 
+    # Filter to dominant 2D slice shape (guards against occasional mixed scout/RGB slices)
+    from collections import Counter
+    dom_shape = Counter(s[1].shape for s in slices if s[1].ndim == 2).most_common(1)
+    if not dom_shape:
+        return None, (2.0, 0.8, 0.8)
+    slices = [s for s in slices if s[1].shape == dom_shape[0][0]]
+    if len(slices) < 4:
+        return None, (2.0, 0.8, 0.8)
+
     slices.sort(key=lambda x: x[0])
     vol = np.stack([s[1] for s in slices], axis=0)  # [Z, Y, X]
     ds0 = slices[0][2]

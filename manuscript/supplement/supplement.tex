@@ -1,5 +1,5 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.70in]{geometry}
+\usepackage[margin=0.68in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs,multirow,array}
@@ -12,7 +12,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{\textbf{Supplementary Material: PK-STOP --- Pharmacokinetic Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction}}
+\title{\textbf{Supplementary Material: PK-STOP --- Semi-Quantitative DCE-MRI Habitat Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction}}
 \author{Tran An Khang\\
 \small FPT University, Ho Chi Minh City, Vietnam \;|\; ORCID: 0009-0004-7530-1104 \;|\; \href{mailto:khangtase201860@fpt.edu.vn}{khangtase201860@fpt.edu.vn}}
 \date{}
@@ -20,45 +20,39 @@
 \begin{document}
 \maketitle
 
-\section*{S1. Proof of Exact Multiplicative Scanner-Gain Invariance}
+\section*{S1. Restricted Common-Gain Invariance Proof \& Scope}
 
-\begin{proposition}[Scale-Invariant BPE-Anchored Kinetics]
-Let $S(v,\tau) \ge 0$ denote the 4D DCE-MRI signal at voxel $v$ and contrast phase $\tau \in \{0, \tau_{\mathrm{early}}, \tau_{\mathrm{late}}\}$, and let $S'(v,\tau) = \gamma S(v,\tau)$ for any positive scanner gain $\gamma > 0$. Define the patient-specific background parenchymal enhancement (BPE) anchor $\bar{S}_{\mathrm{BPE}}(0) = \frac{1}{|\Omega_{\mathrm{BPE}}|}\sum_{v \in \Omega_{\mathrm{BPE}}} S(v,0)$, with $\epsilon = 10^{-3}\bar{S}_{\mathrm{BPE}}(0)$ and $\epsilon_{\mathrm{ser}} = 0.05\,\bar{S}_{\mathrm{BPE}}(0)$. Then:
-\begin{equation}
-\mathrm{PE}'(v,\tau) \equiv \mathrm{PE}(v,\tau), \qquad \mathrm{SER}'(v) \equiv \mathrm{SER}(v) \quad \forall v.
-\end{equation}
+\begin{proposition}[Restricted Common Positive Gain Invariance]
+Let $S(v,\tau) \ge 0$ denote the multi-phase DCE-MRI intensity at voxel $v$ and phase $\tau \in \{0, \tau_e, \tau_l\}$ with non-degenerate local peritumoral background $\bar{S}_{\mathrm{bg}}(0) = |\Omega_{\mathrm{bg}}|^{-1}\sum_{v \in \Omega_{\mathrm{bg}}} S(v,0) > 0$. Define scale-proportional stabilizers $\epsilon = 10^{-3}\bar{S}_{\mathrm{bg}}(0)$ and $\epsilon_{\mathrm{ser}} = 0.05\,\bar{S}_{\mathrm{bg}}(0)$. Under strictly positive common multiplicative gain $S'(v,\tau) = \gamma S(v,\tau)$ ($\gamma > 0$), $\mathrm{PE}'(v,\tau) \equiv \mathrm{PE}(v,\tau)$ and $\mathrm{SER}'(v) \equiv \mathrm{SER}(v)$ for every voxel $v$.
 \end{proposition}
 
 \begin{proof}
-Under scaling $S' = \gamma S$, we have $\bar{S}'_{\mathrm{BPE}}(0) = \gamma \bar{S}_{\mathrm{BPE}}(0)$, hence $\epsilon' = \gamma \epsilon$ and $\epsilon'_{\mathrm{ser}} = \gamma \epsilon_{\mathrm{ser}}$. Substituting into raw percentage enhancement gives
-\begin{align*}
-\mathrm{PE}'_{\mathrm{raw}}(v,\tau) &= \frac{\gamma S(v,\tau) - \gamma S(v,0)}{\gamma S(v,0) + \gamma \epsilon} \\
-&= \frac{S(v,\tau) - S(v,0)}{S(v,0) + \epsilon} = \mathrm{PE}_{\mathrm{raw}}(v,\tau).
-\end{align*}
-Thus the patient-specific BPE median offset $\tilde{\mathrm{PE}}_{\mathrm{BPE}}(\tau)$ is unchanged, so $\mathrm{PE}'(v,\tau) = \mathrm{PE}(v,\tau)$. Likewise,
+Under $S' = \gamma S$, $\bar{S}'_{\mathrm{bg}}(0) = \gamma \bar{S}_{\mathrm{bg}}(0)$, giving $\epsilon' = \gamma\epsilon$ and $\epsilon'_{\mathrm{ser}} = \gamma\epsilon_{\mathrm{ser}}$. Substituting into raw percentage enhancement cancels $\gamma$:
 \[
-\mathrm{SER}'(v) = \frac{\gamma(S(v,\tau_e) - S(v,0))}{\gamma(S(v,\tau_l) - S(v,0)) + \mathrm{sgn}(\cdot)\,\gamma\epsilon_{\mathrm{ser}}} = \mathrm{SER}(v).
+\mathrm{PE}'_{\mathrm{raw}}(v,\tau) = \frac{\gamma S(v,\tau) - \gamma S(v,0)}{\gamma S(v,0) + \gamma\epsilon} = \mathrm{PE}_{\mathrm{raw}}(v,\tau),
 \]
-Automated unit tests (\texttt{test\_leakage\_and\_invariants.py}, \texttt{test\_native\_pk\_invariance.py}) confirm $<10^{-4}$ numerical deviation under $\gamma \in \{7.35, 9.42\}$, and live end-to-end workbench inference confirms exact \texttt{0.000000} probability drift at $\gamma = 7.5\times$ under fixed SDE Monte Carlo seeds.
+leaving median local-background offset $\tilde{\mathrm{PE}}_{\mathrm{bg}}(\tau)$ and $\mathrm{PE}(v,\tau)$ unchanged; identically, $\gamma$ cancels from numerator and denominator of $\mathrm{SER}'(v)$.
+\emph{Explicit physical scope:} Invariance applies strictly to common positive multiplicative gain $\gamma > 0$ across contrast phases; it does \emph{not} hold under additive baseline offsets, spatially non-uniform $B_1$/flip-angle bias, or additive Rician noise perturbations. Automated tests (\texttt{test\_scientific\_audit\_v3.py::test\_15}) confirm $<10^{-4}$ deviation for $\gamma \in \{0.01, 100\}$ on non-degenerate volumes while verifying expected non-invariance under additive offset.
 \end{proof}
 
-\section*{S2. Multi-Cohort Provenance, Overlap Audit, and SHA-256 Manifest}
-Table~S1 summarizes cohort provenance, licensing, zero cross-cohort patient overlap across all 1,340 unique patients, and the Triad pretraining-contamination exclusion. Table~S2 archives full 64-character SHA-256 digests locking all splits and frozen ensembles prior to external evaluation.
+\section*{S2. Four-Cohort Provenance ($N=1{,}400$), Governance, \& SHA-256 Manifest}
+Table~S1 documents all four non-overlapping breast MRI cohorts (zero patient overlap verified across all pairs; I-SPY1 $T_0$ $N=158$ and I-SPY1 longitudinal $N=133$ share 133 patients from one trial and are explicitly distinguished from independent cohorts), alongside governance labels distinguishing previously viewed \emph{post-audit exploratory re-evaluation} cohorts from our genuinely fresh untouched one-shot holdout (\textbf{Breast-MRI-NACT-Pilot}). Table~S2 archives key 64-character SHA-256 digests from Gate~G4 (\texttt{splits/freeze\_manifest\_v3.json}, 47 total frozen artifacts signed at \texttt{2026-12-10T06:49:39Z} prior to Gate~G5a inference and first-ever NACT-Pilot outcome access).
 
 \begin{table}[!ht]
 \centering
 \scriptsize
-\caption{Multi-Cohort Provenance, Licensing, Cross-Cohort Overlap Audit, and Role Assignment (Total $N=1{,}340$ Unique Real Patients; Zero Patient Overlap Verified Across All Three Cohort Pairs).}
+\caption{Four-Cohort Provenance, Governance Status, Real Regimens, and Real IDC StudyDate $\Delta t$ ($N=1{,}400$ Unique Patients; Zero Cross-Cohort Overlap).}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
-\textbf{Cohort} & \textbf{Role} & \textbf{Source / License} & \textbf{Usable $N$} & \textbf{Overlap / Guardrail} \\
+\textbf{Cohort (Source / License)} & \textbf{Governance Role} & \textbf{Usable $N$ (pCR+)} & \textbf{Real Regimen (At $T_0$)} & \textbf{Real $\Delta t$ Median [IQR]} \\
 \midrule
-I-SPY2 + ACRIN-6698 & Dev (60/15/10/15) & TCIA / CC BY 4.0 & 942 ($T_0$); 801 ($T_0,T_1$) & Exact 942/942 IDs; 0 dup \\
-I-SPY1 ($T_0$ Baseline) & Locked External \#1 & TCIA / CC BY 3.0 & 158 (44 pCR+) & Gate G4 lock; 0 overlap \\
-I-SPY1 ($T_1\!\to\!T_2$ Long.) & Locked External \#2 & NCI IDC / CC BY 3.0 & 133 (35 pCR+) & Track 2 lock; $\Delta t=19$d \\
-Duke NAT ($T_0$ Hospital) & Locked External \#3 & NCI IDC / CC BY 4.0 & 240 (49 pCR+) & Gate G4 lock; AIMI SEG \\
-Triad 3D MRI FM & \textbf{Excluded} & --- & --- & Pretrained on I-SPY2 (banned) \\
+I-SPY2 + ACRIN-6698 (TCIA / CC BY 4.0) & Dev (60/15/10/15) & 942 $T_0$; 801 Long. & 13 real IDC arms (100\%) & 37.0\,d [33--43] \\
+I-SPY1 $T_0$ (TCIA / CC BY 3.0) & Post-Audit Re-Eval & 158 (44, 27.8\%) & Initial AC protocol & Baseline only \\
+I-SPY1 $T_1\!\to\!T_2$ (IDC / CC BY 3.0) & Post-Audit (133 overlap) & 133 (35, 26.3\%) & Initial AC only (no post-$T_2$) & 19.0\,d [15--24] \\
+Duke NAT $T_0$ (IDC / CC BY 4.0) & Post-Audit Re-Eval & 240 (49, 20.4\%) & Cytotoxic unrecorded (mask=0) & Baseline only \\
+\textbf{NACT-Pilot (IDC / CC BY 3.0)} & \textbf{Fresh One-Shot Holdout} & \textbf{60 img / 59 path (6, 10.2\%)} & Initial AC/FEC (1995--2002) & 35.0\,d [21.8--64.8] \\
+Triad 3D MRI FM & \textbf{Excluded (Banned)} & --- & Pretrained on I-SPY2 & Leakage prevented \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -66,62 +60,116 @@ Triad 3D MRI FM & \textbf{Excluded} & --- & --- & Pretrained on I-SPY2 (banned) 
 \begin{table}[!ht]
 \centering
 \scriptsize
-\caption{Full 64-Character SHA-256 Cryptographic Provenance Manifest (Archived in Repository).}
+\caption{Selected 64-Character SHA-256 Digests from Gate G4 Freeze Manifest (\texttt{splits/freeze\_manifest\_v3.json}, 47 Frozen Artifacts Total).}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}ll@{}}
 \toprule
-\textbf{Frozen Artifact} & \textbf{Full SHA-256 Digest} \\
+\textbf{Frozen Artifact} & \textbf{Full 64-Character SHA-256 Digest} \\
 \midrule
-I-SPY2 Split Lock & \texttt{b326a97e80968bc5ae32fa4b71101b13e704a3bc395068b5ab8da968f3600341} \\
-I-SPY2 Splits Parquet & \texttt{1509510239c98dba355de7ae01b7cb71167d45cfcf9d9654f62d99f362ec1329} \\
-I-SPY1 Locked Parquet & \texttt{16a5d3d7c65319e5211ae474d60a077903e2bd7c7eeec0a528361bc1c9cf2068} \\
-Duke Locked Parquet & \texttt{687462674dd407c58895bc1791824f0c490802e967fb52f6f21b9e65344f874f} \\
-Track 1 Gate G4 Ensemble & \texttt{5e0b679b2c090940b37d6dea762a00cd2c958ca804e2c4b7d7ca8d722f3124eb} \\
-Track 2 Long.\ Ensemble & \texttt{888531fd79e507d5c03c89fc255c8fef5826a468b75eda265aae2a7eb69a641c} \\
+\texttt{configs/protocol\_v3.yaml} & \texttt{cbf84365e9f86b3dabd21312b70c811a392b853127f199390b5ccbaa6a727f9c} \\
+\texttt{track1\_3d/track1\_val\_cal\_bundle.pkl} & \texttt{f0b3af22e3b131a9af3e05e5ab4f6dbfbe1ee15440ea3329719013cb7d6f4642} \\
+\texttt{track2\_with\_3dhab/preproc\_cal.pkl} & \texttt{fb4ea86752b7c5602ff7354952eafb56e730d52d6d66fe4fbcecd0310dcf8593} \\
+\texttt{track2\_universal/preproc\_cal.pkl} & \texttt{94dc6591979f5c0a46092598205897b196291def11509f24b3cad53e842e12d3} \\
+\texttt{checkpoints\_g4/PK\_STOP\_full\_s17.pt} & \texttt{6e43d46227b16f67003f54f41f7cd63ec5525d2ccdcada5e62cd1b01969bf111} \\
+\texttt{track2\_with\_3dhab/M6\_SDE\_s17.pt} & \texttt{93372c61e8ac2d3f9a4dbb5c72e5ca97f2d7ec1ada74e9f392db8ff124c512a8} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\section*{S3. Forensic Cross-Cohort Mask, Habitat, and Missingness Audit}
-Table~S3 quantifies cross-cohort covariate and mask-protocol shifts strictly from extracted features and clinical metadata. Whereas I-SPY1 shares UCSF FTV mask conventions and core SER/BPE distributions with I-SPY2 (while structurally lacking menopausal status in all 158 cases, handled natively via explicit missingness masks), Duke NAT uses AI-generated AIMI segmentations with nearly $2\times$ broader spatial span (median 185.6\,mm vs.\ 96.2\,mm) and lower core enhancement/SER (0.531/0.720 vs.\ 0.951/0.999). This quantitatively explains the baseline $T_0$ discrimination ceiling on Duke and validates why PK-STOP's conformal controller conservatively abstained on 65.8\% of Duke cases while maintaining $\le 12\%$ FN and $\le 15\%$ FP miscoverage.
+\section*{S3. Mask QA, Habitat Shift, \& Delayed-Phase Perturbation Audit}
+Table~S3 summarizes cross-cohort habitat shift and missingness. Critically, auditing the official NCI IDC v25 \texttt{bamf\_aimi\_annotations\_breast\_mr\_qa\_results} table revealed that among 20 radiologist-reviewed cases within our 240-patient Duke NAT cohort, \textbf{12/20 (60.0\%)} structural tumor masks were rated \emph{Disagree--Major edits} (8/20) or \emph{Strongly disagree--Unusable} (4/20), with only 6/20 (30\%) acceptable (4 \emph{Strongly Agree}, 2 \emph{Agree--Minor edits}, 2 \emph{Neutral--Minor edits}). Together with $2\times$ broader lesion span (median 185.6\,mm vs.\ 96.2\,mm), this directly explains the Duke $T_0$ discrimination ceiling. Separately, raw NIfTI delayed-phase perturbation on 5 real I-SPY1 volumes (\texttt{g1\_sci07\_and\_nact\_audit.json}) verified exact \texttt{0.000000} drift for early-only $\mathrm{PE}\ge 0.70$ mask/feature extraction within a pre-localized 3D box, while honestly measuring only \textbf{0.2579} median Dice against clinical UCSF SER-filtered FTV masks (samples: 0.294, 0.281, 0.167, 0.222, 0.258)---justifying our strict framing of Track~1 as \emph{abbreviated-input replay within a pre-localized ROI}.
 
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Forensic Cross-Cohort Mask-Protocol, Native PK-Habitat Distribution (Median [IQR]), and Clinical Missingness Audit.}
+\caption{Forensic Cross-Cohort Mask Provenance, Semi-Quantitative Habitat Distributions (Median [IQR]), Radiologist QA, and Clinical Missingness.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-\textbf{Cohort (Mask Provenance)} & \textbf{$N$ (pCR \%)} & \textbf{FTV (cm$^3$)} & \textbf{Longest Diam.\ (mm)} & \textbf{Core $\mathrm{PE}_{\mathrm{early}}$} & \textbf{Rim/Core $\mathrm{PE}$} & \textbf{Core SER} & \textbf{BPE $\mathrm{PE}_{\mathrm{early}}$} & \textbf{Missing (Age/Meno/HR/HER2/Vol)} \\
+\textbf{Cohort (Mask Provenance)} & \textbf{$N$ (pCR \%)} & \textbf{FTV (cm$^3$)} & \textbf{Longest Diam.\ (mm)} & \textbf{Core $\mathrm{PE}_{\mathrm{early}}$} & \textbf{Rim/Core $\mathrm{PE}$} & \textbf{Core SER} & \textbf{Bg $\mathrm{PE}_{\mathrm{early}}$} & \textbf{Missing (Age/Meno/HR/HER2/Vol)} \\
 \midrule
 I-SPY2 Dev (UCSF FTV) & 942 (32.6\%) & 14.6 [6.7--29.8] & 96.2 [73.1--129.6] & 0.95 [0.79--1.13] & 0.24 [0.16--0.37] & 1.00 [0.92--1.09] & 0.27 [0.20--0.38] & 3 / 35 / 0 / 0 / 0 \\
 I-SPY1 $T_0$ (UCSF FTV) & 158 (27.8\%) & 14.4 [5.1--32.4] & 111.4 [85.6--164.5] & 1.42 [0.91--1.99] & 0.28 [0.21--0.37] & 1.01 [0.92--1.11] & 0.27 [0.19--0.37] & 0 / 158 / 2 / 3 / 0 \\
-Duke NAT $T_0$ (AIMI AI) & 240 (20.4\%) & 11.5 [5.0--33.9] & 185.6 [56.5--235.3] & 0.53 [0.20--0.95] & 0.51 [0.32--0.79] & 0.72 [0.52--0.94] & 0.32 [0.18--0.49] & 0 / 0 / 0 / 0 / 1 \\
+Duke NAT $T_0$ (AIMI AI; 60\% QA fail) & 240 (20.4\%) & 11.5 [5.0--33.9] & 185.6 [56.5--235.3] & 0.53 [0.20--0.95] & 0.51 [0.32--0.79] & 0.72 [0.52--0.94] & 0.32 [0.18--0.49] & 0 / 0 / 0 / 0 / 1 \\
+NACT-Pilot (IDC SER/PE1, 1995--2002) & 59 (10.2\%) & --- & --- & --- & --- & --- & --- & 0 / 59 / 17 / 17 / 0 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-\section*{S4. Native 45-D PK-Habitat Dictionary \& Training Setup}
-Across disjoint 3D Intratumoral Core, 5\,mm Peritumoral Vascular Rim, and 12\,mm BPE shells, 20 features are computed strictly from \emph{Abbreviated DCE-MRI} (\texttt{pre} + \texttt{early}: log FTV, longest diameter, surface-to-volume ratio, BPE median $\mathrm{PE}_{\mathrm{early}}$, per-habitat mean/std/$P_{90}$/$P_{10}$/high-enhancement fraction, and rim-to-core early perfusion ratio), while 25 delayed features unlock only in \emph{Full DCE-MRI} (\texttt{+ delayed}: per-habitat $\mathrm{PE}_{\mathrm{late}}$, mean/std/$P_{90}$ SER, angiogenic washout fraction $\mathrm{SER}>1.1$, persistent fraction $\mathrm{SER}<0.9$, rim-to-core SER ratio, and core/rim washout slopes). Track~1 models trained with AdamW ($\text{lr}=10^{-3}$, $\text{wd}=0.03$, Cosine LR, AMP FP16, 3 seeds); Track~2 models trained across 5 seeds with AdamW ($\text{lr}=1.5\times 10^{-3}$, $\text{wd}=0.05$).
+\section*{S4. Mechanism Ablations, Paired Bootstrap CIs, \& 45-D Habitat Schema}
+Across anisotropic Euclidean 3D shells (Core, 5\,mm Rim, 5--12\,mm Local Background Proxy), 20 features derive strictly from pre + early phases and 25 additional features unlock in delayed SER mode. Table~S4 reports complete internal mechanism ablations (A1--A6) and 2,000-replicate paired patient bootstrap 95\% CIs for M6 Neural SDE across all five longitudinal regimes.
 
-\section*{S5. Edge Deployment Benchmark \& Local-First Research Prototype}
-
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \scriptsize
-\caption{Edge \& Clinical Workstation Inference Benchmark (Batch=1, 3D ROI $[3, 24, 48, 48]$, 50 Runs After 10 Warmups; AMD Ryzen 5 7535HS vs.\ NVIDIA RTX 2050 4\,GB).}
+\caption{Internal Mechanism Ablations (I-SPY2 $N=114$, 5-Seed Mean $\pm$ SD) \& Key Paired Bootstrap 95\% CIs (2,000 Replicates).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ablation / Comparison} & \textbf{AUROC / $\Delta$AUROC} & \textbf{AUPRC / 95\% CI} & \textbf{Brier} & \textbf{Finding} \\
+\midrule
+M6 Full V3 Neural SDE (G3 4-Stage) & 0.7288 ($0.727\pm0.004$) & 0.5899 & 0.1844 & Baseline reference \\
+A1 SDE w/o Residual Prior & \textbf{0.6987} ($0.692\pm0.021$) & \textbf{0.5192} & 0.1943 & Prior drives $+0.030$ AUROC \\
+A2 SDE Fixed $\Delta t \equiv 1$ & 0.7324 ($0.729\pm0.008$) & 0.5747 & 0.1834 & Narrow 33--43\,d I-SPY2 window \\
+A3 SDE No Drug / A4 Subtype / A5 Shuf & 0.7302 / 0.7295 / 0.7302 & 0.588--0.590 & 0.1834 & $\pm 0.002$ marginal arm effect \\
+A6 Missing-$T_1$ Causality \& Var Test & $T_0$ drift = \textbf{0.000000} & Var $+52.8\%$ & --- & $0.2695 \to 0.4117$ (no 0-imp) \\
+\midrule
+Internal (G5b): M6 vs.\ B01 Clinical & $+0.1324$ & $[+0.047, +0.222]$ & $-0.030$ & Significant ($p<0.01$) \\
+Internal Univ.: M6 SDE vs.\ M5 ODE & $+0.0477$ & $[+0.005, +0.091]$ & $-0.018$ & Significant SDE $>$ ODE \\
+3.0\,T OOD: M6 vs.\ B01 / M2 GBDT & $+0.0651$ / $+0.0440$ & $[+0.016, +0.117]$ & $-0.030$ & Leads all 7 comparators \\
+I-SPY1 Post-Audit: M6 vs.\ M5 ODE & $-0.0405$ & $[-0.067, -0.016]$ & $+0.007$ & ODE beats SDE on AC/19\,d \\
+Fresh NACT-Pilot: M6 vs.\ B01 ($T_0$) & $-0.1541$ & $[-0.535, +0.167]$ & $+0.003$ & 6 events; $T_0$ beats $T_0\!\to\!T_1$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{S5. Complete Dual-Estimand Conformal Stopping with Wilson 95\% CIs}
+Table~S5 complements main Table~III with unified 4-stage results on I-SPY2 Internal ($N=114$) and SIEMENS OOD ($N=192$), plus Wilson 95\% CIs for both population wrong-singleton and decided-only error rates under the centralized proxy cost oracle.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Additional 4-Stage Bi-Level Conformal Regimes \& Wilson 95\% Confidence Intervals ($\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Regime (4-Stage)} & \textbf{Policy} & \textbf{Cov.\ (Acc.)} & \textbf{FN Pop.\ [Wilson 95\%]} & \textbf{FP Pop.\ [Wilson 95\%]} & \textbf{Cost} \\
+\midrule
+\multirow{3}{*}{I-SPY2 Int.\ ($N=114$)}
+ & P0 / P1 & 70.2 / 83.3\% & 45.7\% [30.5,61.8] / 25.7\% & 2.5\% / 35.4\% [25.8,46.4] & 1.99 / 1.62 \\
+ & P3 Unequal & 21.1\% (75.0\%) & 2.9\% (1/35) [0.5, 14.5] & 6.3\% (5/79) [2.7, 14.0] & 2.60 \\
+ & \textbf{P4 Point-Wt} & \textbf{21.1\% (83.3\%)} & \textbf{5.7\% (2/35) [1.6, 18.6]} & \textbf{2.5\% (2/79) [0.7, 8.8]} & 2.53 \\
+\midrule
+\multirow{3}{*}{SIEMENS OOD ($N=192$)}
+ & P0 / P1 & 60.4 / 69.8\% & 30.7\% [21.4,41.8] / 10.7\% & 3.4\% / 36.8\% [28.6,45.8] & 2.19 / 1.81 \\
+ & P3 Unequal & 18.2\% (77.1\%) & 0.0\% (0/75) [0.0, 4.9] & 6.8\% (8/117) [3.5, 12.9] & 2.57 \\
+ & \textbf{P4 Point-Wt} & \textbf{7.8\% (86.7\%)} & \textbf{1.3\% (1/75) [0.2, 7.2]} & \textbf{0.9\% (1/117) [0.2, 4.7]} & 2.65 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{S6. Matched Edge Benchmark \& Offline Research Workbench}
+Table~S6 and Fig.~S1 report matched single-model and evaluated multi-seed ensemble benchmarks (inference-only, excluding DICOM I/O and lesion segmentation; reporting both PyTorch allocated and reserved VRAM).
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Matched Single vs.\ Evaluated Ensemble Inference Benchmark (Batch=1, 50 Runs After 10 Warmups; Excludes DICOM I/O \& Segmentation).}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Model} & \textbf{Params} & \textbf{FP16} & \textbf{Dev.} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{VRAM} \\
+\textbf{Model Configuration} & \textbf{Dev.} & \textbf{Params} & \textbf{FP16 MB} & \textbf{p50 / p95 (ms)} & \textbf{Alloc / Res VRAM} \\
 \midrule
-PK-STOP (MC=8) & \textbf{184,517} & \textbf{0.35 MB} & GPU & 67.31 & 74.19 & \textbf{14.4 MB} \\
-B03 Raw 3D CNN & 153,605 & 0.29 MB & GPU & 37.75 & 42.97 & 15.0 MB \\
-B08 Nishizawa-25 & 900,563 & 1.72 MB & GPU & 22.35 & 26.49 & 16.3 MB \\
+Track 1 Single (MC=8) & RTX 2050 & 184,517 & 0.352 & 58.2 / 79.7 & 20.4 / 32.0 MB \\
+\textbf{Track 1 Evaluated 3-Seed (MC=16)} & RTX 2050 & 553,551 & 1.056 & \textbf{164.0 / 229.5} & 20.4 / 32.0 MB \\
+B03 Raw 3D CNN Single & RTX 2050 & 153,605 & 0.293 & 39.0 / 47.5 & 20.4 / 32.0 MB \\
+B08 Nishizawa-2025 Single & RTX 2050 & 900,563 & 1.718 & 16.9 / 30.4 & 17.7 / 28.0 MB \\
 \midrule
-PK-STOP (MC=8) & \textbf{184,517} & \textbf{0.35 MB} & CPU & 3135.4 & 3717.4 & --- \\
-B03 Raw 3D CNN & 153,605 & 0.29 MB & CPU & 3001.7 & 4630.8 & --- \\
-B08 Nishizawa-25 & 900,563 & 1.72 MB & CPU & 15.21 & 21.77 & --- \\
+Track 2 Single SDE (MC=20) & CPU & 26,942 & 0.051 & 12.3 / 16.5 & --- \\
+\textbf{Track 2 Evaluated 5-Seed SDE (MC=20)} & CPU & 134,710 & 0.257 & \textbf{66.9 / 240.8} & --- \\
+Track 2 Evaluated 5-Seed ODE & CPU & 134,710 & 0.257 & 23.4 / 36.2 & --- \\
+Track 2 Evaluated 5-Seed Time-GRU & CPU & 77,260 & 0.147 & 13.4 / 58.2 & --- \\
+Track 2 Evaluated 5-Seed SDE (MC=20) & RTX 2050 & 134,710 & 0.257 & 150.8 / 299.6 & 18.7 / 30.0 MB \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -129,76 +177,21 @@ B08 Nishizawa-25 & 900,563 & 1.72 MB & CPU & 15.21 & 21.77 & --- \\
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.95\textwidth]{../figures/figure_s1_prototype_and_edge.pdf}
-    \caption{Applied engineering and edge deployment validation. \textbf{(a)} Live output from our local-first FastAPI/HTML5 \emph{PK-STOP Retrospective Research Workbench} on locked external case \texttt{ISPY1\_1001} showing synced Pre-Contrast, Early Post-Contrast, Core/5\,mm Rim PK-Habitat overlay, and BPE-Anchored $\mathrm{PE}$ map with exact \texttt{0.000000} probability drift under $7.5\times$ live scanner-gain scaling (3-seed MC=16 ensemble latency: 189.6\,ms on RTX 2050). \textbf{(b--c)} Model footprint (4.9$\times$ smaller than Nishizawa-2025) and RTX 2050 latency/VRAM profile.}
+    \caption{Applied engineering and matched edge benchmark. \textbf{(a)} Live offline FastAPI/HTML5 \emph{PK-STOP Retrospective Research Workbench} output on case \texttt{ISPY1\_1001} verifying exact \texttt{0.000000} probability drift under common positive gain $\gamma=7.5\times$. \textbf{(b--c)} Matched single-model vs.\ evaluated 3-seed/5-seed ensemble parameter footprint, FP16 size, and p50/p95 inference-only latency on RTX~2050 and CPU.}
     \label{fig:s1}
 \end{figure*}
 
-\paragraph{Retrospective Clinical Research Workbench.} Implemented as a local-first FastAPI/HTML5 service (\texttt{app/pk\_stop\_server.py}), the offline workstation loads frozen Gate~G4 checkpoints without cloud/CDN calls, displays a prominent \emph{``Retrospective Research Prototype --- Not FDA/CE Cleared''} banner, renders live 3D PK-Habitat overlays and SDE uncertainty fans, supports interactive $(\alpha_{\mathrm{FN}}, \alpha_{\mathrm{FP}})$ conformal thresholds, and includes a live $\gamma \in [0.5\times, 10\times]$ multiplicative gain stress test.
-
-\section*{S6. Molecular Subtype Breakdowns Across All 3 External Cohorts}
-
-\begin{table}[h]
-\centering
-\scriptsize
-\caption{Exploratory Molecular Subtype AUROCs Across All Three Locked External Validations (Small Subgroup $N$ Caveated).}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}llccccc@{}}
-\toprule
-\textbf{External Cohort} & \textbf{Subtype} & \textbf{$N$ (pCR+)} & \textbf{B01 Clin} & \textbf{FTV/Raw3D} & \textbf{GRU} & \textbf{PK-STOP} \\
-\midrule
-\multirow{3}{*}{I-SPY1 $T_0$ ($N=158$)}
- & HR+/HER2$-$ & 66 (7) & \textbf{0.676} & 0.605 & --- & 0.613 \\
- & HER2+ & 50 (22) & \textbf{0.633} & 0.622 & --- & 0.628 \\
- & TNBC & 39 (14) & 0.654 & 0.620 & --- & \textbf{0.666} \\
-\midrule
-\multirow{3}{*}{I-SPY1 $T_1\!\to\!T_2$ ($N=133$)}
- & HR+/HER2$-$ & 56 (6) & 0.633 & 0.780 & \textbf{0.833} & 0.823 \\
- & HER2+ & 41 (16) & 0.628 & 0.673 & 0.693 & \textbf{0.743} \\
- & TNBC & 34 (12) & 0.701 & \textbf{0.807} & 0.689 & 0.682 \\
-\midrule
-\multirow{3}{*}{Duke NAT $T_0$ ($N=240$)}
- & HR+/HER2$-$ & 111 (11) & 0.526 & 0.576 & --- & \textbf{0.586} \\
- & HER2+ & 63 (18) & 0.472 & \textbf{0.475} & --- & 0.465 \\
- & TNBC & 66 (20) & \textbf{0.592} & 0.580 & --- & 0.564 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\section*{S7. TRIPOD+AI (2024) \& CLAIM (2024) Compliance Audit}
-Table~S6 summarizes manuscript and repository adherence to TRIPOD+AI (2024) and CLAIM (2024) reporting standards across provenance, anti-leakage guardrails, conformal safety, and retrospective non-causal disclosures.
-
-\begin{table}[!ht]
-\centering
-\scriptsize
-\caption{Abbreviated TRIPOD+AI (Collins \emph{et al.}, \emph{BMJ} 2024) and CLAIM (Tejani \emph{et al.}, 2024) Audit.}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Domain / Item} & \textbf{Status} & \textbf{Location in Manuscript / Code} \\
-\midrule
-Title \& Unstructured Abstract & Complete & Main text (234 words; retrospective scope explicit) \\
-Data Sources \& Eligibility & Complete & Sec.\ IV-A, Tables~S1, S3 (I-SPY2, I-SPY1, Duke) \\
-Outcome Definition (pCR) & Complete & Harmonized binary surgical pathology pCR \\
-Leakage \& Pretraining Audit & Complete & Sec.\ IV-B, Table~S1 (Triad banned; 11 unit tests) \\
-Patient-Level Split Locks & Complete & Full 64-char SHA-256 manifest (Table~S2) \\
-Train-Only Preprocessing & Complete & \texttt{TrainOnlyTabularPreprocessor} (explicit masks) \\
-Calibration \& Conformal Safety & Complete & Temp.\ scaling on cal; Table~III (3/3 external safe) \\
-Paired Bootstrap CIs & Complete & 2,000-replicate stratified patient bootstrap 95\% CIs \\
-Subgroup, Shift, \& Edge Audit & Complete & Tables~II, S3, S4, S5 (SIEMENS, 3.0\,T, masks, latency) \\
-No Clinical/Causal Overclaim & Complete & Sec.\ VI \& workbench safety disclaimer banner \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\section*{S7. TRIPOD+AI (2024), CLAIM (2024), \& V3 Scientific Audit Closure}
+{\sloppy All 17 findings from our pre-submission scientific audit (\texttt{SCI-01}--\texttt{SCI-17}, archived in \texttt{reports/scientific\_audit\_v3/issue\_register.json}) were formally closed via executable code fixes, real IDC v25 clinical/timing integration, 27/27 automated verification tests, strict Gate G4/G5a/G5b separation, or explicit claim withdrawal, alongside \texttt{claim\_evidence\_matrix.csv}, \texttt{external\_access\_history.md}, and \texttt{protocol\_amendments.md}.\par}
 
 \section*{S8. Full Publication Compliance Declarations}
 \small
-\noindent\textbf{Data availability:} This study reanalyzes publicly available, de-identified breast DCE-MRI and clinical pathology cohorts from The Cancer Imaging Archive (I-SPY2/ACRIN-6698, I-SPY1/ACRIN-6657), BreastDCEDL, and the NCI Imaging Data Commons (Duke-Breast-Cancer-MRI and longitudinal I-SPY1 DICOMs). Cohort manifests, SHA-256 checksums, extracted feature schemas, and figure-backing outputs are documented in the project repository.\\
-\textbf{Code availability:} Complete model implementations, 11 automated anti-leakage/invariance unit tests, reproducible experiment scripts, and the local-first FastAPI/HTML5 research workbench are publicly available at \url{https://github.com/buponbonbon/ONCO-ADAPT}.\\
+\noindent\textbf{Data availability:} Publicly available de-identified breast DCE-MRI and pathology cohorts from TCIA (I-SPY2/ACRIN-6698, I-SPY1/ACRIN-6657, Breast-MRI-NACT-Pilot), BreastDCEDL, and NCI IDC v25 (Duke-Breast-Cancer-MRI, BAMF AIMI QA, I-SPY1/I-SPY2/NACT-Pilot DICOMs and clinical tables).\\
+\textbf{Code availability:} Full implementation, 27 automated unit/audit tests, SHA-256 manifests, V3 audit registers, and offline workbench at \url{https://github.com/buponbonbon/ONCO-ADAPT}.\\
 \textbf{Funding:} This research received no specific funding.\\
-\textbf{Ethics statement:} This retrospective computational study analyzed publicly available, de-identified breast MRI and clinical metadata. The author had no access to patient identities, recruited no human participants, and collected no new biological specimens; no separate ethics approval was required for this secondary analysis of public data.\\
+\textbf{Ethics statement:} Secondary retrospective computational analysis of publicly available, de-identified datasets without human recruitment or identifiable links; no separate ethics approval was required.\\
 \textbf{CRediT authorship contribution statement:} Tran An Khang: Conceptualization, Methodology, Data curation, Formal analysis, Software, Validation, Visualization, Writing -- original draft, Writing -- review and editing.\\
 \textbf{Declaration of competing interest:} The author declares no competing financial or non-financial interests.\\
-\textbf{Declaration of generative AI and AI-assisted technologies:} Generative AI tools were used to assist with software engineering, debugging of data-processing and figure-generation code, literature cross-checking, and editorial language refinement. All computational experiments were executed directly on source public imaging data using archived scripts, all reference DOIs were verified live against CrossRef and DataCite registries, and the author takes full responsibility for the accuracy, reproducibility, and interpretation of the manuscript.\\
-\textbf{Acknowledgements:} The author thanks the I-SPY1/ACRIN-6657, I-SPY2/ACRIN-6698, Duke-Breast-Cancer-MRI, BreastDCEDL, The Cancer Imaging Archive, and NCI Imaging Data Commons teams for making these open biomedical datasets publicly available.
+\textbf{Generative AI disclosure:} Generative AI coding and editorial assistants supported refactoring and drafting; all raw-data provenance, statistical analyses, 27 automated audit tests, and scientific conclusions were independently verified by Tran An Khang.
 
 \end{document}

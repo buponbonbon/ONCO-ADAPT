@@ -99,3 +99,59 @@ def summarize_predictions(
         "ece": compute_ece(y, p, n_bins=10),
         "aurc": compute_aurc(y, p, uncertainty),
     }
+
+
+def compute_all_metrics(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    uncertainty: np.ndarray | None = None,
+) -> Dict[str, float]:
+    """Rounded full metric summary using binary entropy fallback if uncertainty is None."""
+    p = np.clip(np.asarray(y_prob, dtype=np.float64), 1e-6, 1.0 - 1e-6)
+    if uncertainty is None:
+        unc = -(p * np.log(p) + (1.0 - p) * np.log(1.0 - p))
+    else:
+        unc = np.asarray(uncertainty, dtype=np.float64)
+    raw = summarize_predictions(y_true, p, unc)
+    return {k: round(float(v), 4) for k, v in raw.items()}
+
+
+def paired_bootstrap_delta(
+    y_true: np.ndarray,
+    prob_model: np.ndarray,
+    prob_baseline: np.ndarray,
+    n_boot: int = 2000,
+    seed: int = 2026,
+) -> Dict[str, object]:
+    """Stratified patient-level paired bootstrap 95% CIs for AUROC, AUPRC, and Brier deltas."""
+    y = np.asarray(y_true, dtype=np.int64)
+    pm = np.clip(np.asarray(prob_model, dtype=np.float64), 1e-6, 1.0 - 1e-6)
+    pb = np.clip(np.asarray(prob_baseline, dtype=np.float64), 1e-6, 1.0 - 1e-6)
+    pos_idx = np.where(y == 1)[0]
+    neg_idx = np.where(y == 0)[0]
+
+    d_auc = float(roc_auc_score(y, pm) - roc_auc_score(y, pb))
+    d_ap = float(average_precision_score(y, pm) - average_precision_score(y, pb))
+    d_br = float(brier_score_loss(y, pm) - brier_score_loss(y, pb))
+
+    rng = np.random.default_rng(seed)
+    b_auc, b_ap, b_br = [], [], []
+    for _ in range(n_boot):
+        idx = np.concatenate(
+            [
+                rng.choice(pos_idx, size=len(pos_idx), replace=True),
+                rng.choice(neg_idx, size=len(neg_idx), replace=True),
+            ]
+        )
+        b_auc.append(roc_auc_score(y[idx], pm[idx]) - roc_auc_score(y[idx], pb[idx]))
+        b_ap.append(average_precision_score(y[idx], pm[idx]) - average_precision_score(y[idx], pb[idx]))
+        b_br.append(brier_score_loss(y[idx], pm[idx]) - brier_score_loss(y[idx], pb[idx]))
+
+    return {
+        "delta_auroc": round(d_auc, 4),
+        "delta_auroc_ci95": [round(float(np.percentile(b_auc, 2.5)), 4), round(float(np.percentile(b_auc, 97.5)), 4)],
+        "delta_auprc": round(d_ap, 4),
+        "delta_auprc_ci95": [round(float(np.percentile(b_ap, 2.5)), 4), round(float(np.percentile(b_ap, 97.5)), 4)],
+        "delta_brier": round(d_br, 4),
+        "delta_brier_ci95": [round(float(np.percentile(b_br, 2.5)), 4), round(float(np.percentile(b_br, 97.5)), 4)],
+    }

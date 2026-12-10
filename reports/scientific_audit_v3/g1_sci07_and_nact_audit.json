@@ -1,0 +1,29 @@
+{
+  "nact_pilot_idc_availability_blinded": {
+    "nact_total_patients": 64,
+    "ser_pe1_series_count": 382,
+    "ser_pe1_size_mb": 3251.21,
+    "ser_patients_with_ge2_visits": 64,
+    "dyn3dfgre_series_count": 122,
+    "dyn3dfgre_size_mb": 3225.01,
+    "dyn_patients_with_ge2_visits": 34,
+    "seg_series_count": 756,
+    "seg_size_mb": 2100.37
+  },
+  "sci07_raw_nifti_delayed_phase_perturbation": {
+    "n_raw_ispy1_volumes_tested": 5,
+    "max_mask_diff_under_late_perturbation": 0.0,
+    "max_feature_diff_under_late_perturbation": 0.0,
+    "max_3d_roi_diff_under_late_perturbation": 0.0,
+    "exact_zero_late_dependency_verified": true,
+    "early_pe70_vs_ucsf_full_mask_dice_samples": [
+      0.2939,
+      0.2812,
+      0.1671,
+      0.222,
+      0.2579
+    ],
+    "median_dice_early_vs_ucsf": 0.2579,
+    "scientific_caveat": "Within a pre-localized 3D bounding box, PE>=0.70 early-only mask and 20-D features have exact 0.000000 dependency on s_late; however, BreastDCEDL's outer ROI bounding box originally came from full-exam masks, so Track 1 abbreviated evaluation is strictly framed as abbreviated-input replay within a pre-localized lesion ROI."
+  }
+}

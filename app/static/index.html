@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PK-STOP | Pharmacokinetic-Invariant Conformal Stopping Research Workbench</title>
+  <title>PK-STOP | Semi-Quantitative DCE Habitat &amp; Conformal Stopping Research Workbench</title>
   <style>
     :root {
       --bg: #0b1220;
@@ -141,8 +141,8 @@
   </div>
   <header>
     <div>
-      <h1>PK-STOP Workbench: Pharmacokinetic-Invariant Mechanistic SDE &amp; Conformal Stopping</h1>
-      <div class="sub">Live Frozen I-SPY2 Ensemble &rarr; Zero-Shot External I-SPY1 &amp; Internal Test Inference</div>
+      <h1>PK-STOP Workbench: Semi-Quantitative DCE Habitat, Mechanistic SDE &amp; Conformal Stopping</h1>
+      <div class="sub">Frozen I-SPY2 Ensemble &rarr; Retrospective External I-SPY1 &amp; Internal Test Inference</div>
     </div>
     <div id="hwBadge" class="pill">Initializing engine...</div>
   </header>
@@ -154,7 +154,7 @@
         <h2>1. Retrospective Case Selector</h2>
         <label for="cohortSel">Locked Cohort</label>
         <select id="cohortSel">
-          <option value="ispy1_external">External I-SPY1 Trial (Locked, Zero-Shot)</option>
+          <option value="ispy1_external">External I-SPY1 Trial (Retrospective Zero-Shot)</option>
           <option value="ispy2_internal_test">Internal I-SPY2 Test Split</option>
         </select>
         <label for="caseSel">De-Identified Patient</label>
@@ -188,7 +188,7 @@
         </label>
         <input id="gainSlider" type="range" min="0.5" max="10.0" step="0.25" value="1.0" />
         <div style="font-size: 11px; color: var(--muted); margin-top: 6px;">
-          Scales live 3D DCE-MRI voxels by &gamma; to test Theorem-verified BPE-anchored invariance vs Raw 3D CNN drift.
+          Scales live 3D DCE-MRI voxels by common positive gain &gamma; &gt; 0 to verify restricted gain invariance vs Raw 3D CNN drift.
         </div>
         <label style="margin-top: 10px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
           <input id="gtToggle" type="checkbox" />
@@ -213,15 +213,15 @@
       </div>
 
       <div class="card">
-        <h2>Multi-Phase 3D DCE-MRI &amp; BPE-Anchored PK-Habitat Compartments</h2>
+        <h2>Multi-Phase 3D DCE-MRI &amp; Local-Background Habitat Compartments</h2>
         <img id="sliceImg" class="viewer-img" alt="3D DCE-MRI PK-Habitat Panel" />
       </div>
 
       <div class="metrics-grid">
         <div class="kpi">
-          <div class="lbl">Stage 1: Abbreviated MRI</div>
+          <div class="lbl">Stage 1: Abbreviated Replay</div>
           <div id="kpiAb" class="val">--</div>
-          <div id="kpiAbSub" class="hint">Pre + Early phase only</div>
+          <div id="kpiAbSub" class="hint">Pre + Early within pre-localized ROI</div>
         </div>
         <div class="kpi">
           <div class="lbl">Stage 2: Full Multi-Phase SER</div>
@@ -328,10 +328,10 @@
       const d = res.conformal_decision;
       const banner = document.getElementById("decisionBanner");
       banner.className = "decision-box " + (d.abstained ? "badge-abstain" : (d.predicted_pcr === 1 ? "badge-cert-pos" : "badge-cert-neg"));
-      const stageTxt = d.stopped_stage === "T0_abbreviated" ? "STOP EARLY ON ABBREVIATED MRI" : "FULL MULTI-PHASE SER";
+      const stageTxt = d.stopped_stage === "T0_abbreviated" ? "STOP AT ABBREVIATED REPLAY" : "FULL MULTI-PHASE SER";
       document.getElementById("decisionTitle").textContent = d.abstained
         ? "ABSTAIN — DEFER TO EARLY-TREATMENT (T1) / MDT REVIEW"
-        : `CERTIFIED ${d.predicted_pcr === 1 ? "pCR POSITIVE" : "NON-pCR"} (${stageTxt})`;
+        : `CONFORMAL SINGLETON: ${d.predicted_pcr === 1 ? "pCR POSITIVE" : "NON-pCR"} (${stageTxt})`;
       let subTxt = `Risk Budgets: alpha_FN=${d.alpha_fn_budget}, alpha_FP=${d.alpha_fp_budget} | Proxy Cost=${d.total_proxy_cost}`;
       if (res.retrospective_ground_truth_pcr !== undefined) {
         subTxt += ` | Retrospective Ground Truth: ${res.retrospective_ground_truth_pcr === 1 ? "pCR" : "Non-pCR"}`;
@@ -356,7 +356,7 @@
       document.getElementById("bioTable").innerHTML = `
         <tr><th>Subtype / Receptors</th><td>${b.subtype} (HR=${b.HR}, HER2=${b.HER2})</td></tr>
         <tr><th>Age / Tumor Volume</th><td>${b.age ?? "N/A"} yrs / ${b.tum_vol_cc ?? "N/A"} cm&sup3;</td></tr>
-        <tr><th>Core Early PE (BPE-Anchored)</th><td class="mono">${b.core_pe_early}</td></tr>
+        <tr><th>Core Early PE (Local-Bg Anchored)</th><td class="mono">${b.core_pe_early}</td></tr>
         <tr><th>5mm Rim / Core PE Ratio</th><td class="mono">${b.rim_to_core_pe}</td></tr>
         <tr><th>Core Delayed SER</th><td class="mono">${b.core_ser}</td></tr>
         <tr><th>Raw 3D CNN Prob (${inv.gain_multiplier.toFixed(2)}&times;)</th><td class="mono">${(inv.raw_3dcnn_prob_at_gain * 100).toFixed(1)}%</td></tr>

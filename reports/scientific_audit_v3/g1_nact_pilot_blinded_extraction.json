@@ -1,0 +1,16 @@
+{
+  "cohort": "TCIA_Breast_MRI_NACT_Pilot",
+  "outcomes_accessed": false,
+  "n_clinical_total": 64,
+  "n_extracted_paired_longitudinal": 60,
+  "n_skipped": 4,
+  "skip_reasons": {
+    "dicom_extract_failed": 4
+  },
+  "delta_t_days_median": 35.0,
+  "delta_t_days_iqr": [
+    21.75,
+    64.75
+  ],
+  "elapsed_sec": 495.8
+}

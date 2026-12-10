@@ -1,83 +1,63 @@
-# PK-STOP (`ONCO-ADAPT`)
+# PK-STOP: Semi-Quantitative DCE-MRI Habitat Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction
 
-**PK-STOP: Pharmacokinetic Neural SDEs with Conformal Stopping for Breast Cancer Response Prediction**
+**Author:** Tran An Khang (FPT University, Ho Chi Minh City, Vietnam | ORCID: `0009-0004-7530-1104` | `khangtase201860@fpt.edu.vn`)
+**Protocol:** V3 Remediated (`configs/protocol_v3.yaml`) | **Automated Audit Suite:** `27/27 PASS` | **Gate G4 Freeze:** `47` SHA-256 verified artifacts (`splits/freeze_manifest_v3.json`)
 
-**Author:** Tran An Khang (FPT University, Ho Chi Minh City, Vietnam; ORCID: `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`)  
-**Disclaimer:** *Retrospective research codebase and local prototype only — NOT FDA/CE cleared for clinical decision-making.*
+> **Disclaimer:** Retrospective Research Prototype Only — Not FDA/CE cleared for clinical decision-making.
 
 ---
 
 ## Overview
 
-**PK-STOP** is a lightweight (`184,517` parameters, `0.35 MB` FP16) scanner-invariant multimodal deep learning and decision-theoretic framework predicting pathological complete response (**pCR**) after neoadjuvant therapy (NAT) in breast cancer from three clinically authentic modalities:
+**PK-STOP** is a lightweight multimodal breast oncology framework evaluated across **1,400 unique real patients** from four non-overlapping public cohorts (`I-SPY2/ACRIN-6698`, `I-SPY1/ACRIN-6657`, `Duke-Breast-Cancer-MRI NAT`, and fresh untouched `TCIA Breast-MRI-NACT-Pilot`):
 
-1. **4D Volumetric DCE-MRI (`Modality 1`):** Multi-phase (`pre-contrast`, `early post-contrast`, `delayed post-contrast`) 3D breast MRI across visits ($T_0 \to T_1$), decomposed via **Pillar 1** (`BPE-Anchored 3D PK-Habitat`) into representations mathematically invariant to positive multiplicative scanner gain ($\gamma > 0$) across intratumoral core, 5 mm peritumoral vascular rim, and background parenchymal enhancement (BPE) habitats.
-2. **Clinical & Molecular Biomarkers (`Modality 2`):** Age, menopausal status, `HR`, `HER2`, molecular subtype, and baseline tumor volume with explicit missingness masks (excluding demographic race shortcuts).
-3. **Mechanistic Regimen & Continuous-Time Context (`Modality 3`):** Standardized pharmacological mechanism vectors paired with irregular inter-visit timing $\Delta t$ modeled via **Pillar 2** (`Mechanistic Drift–Kill Latent Neural SDE` with precision-weighted Kalman updates and residual biophysical prior gating).
-
-**Pillar 3 (`Lan–DeMets Alpha-Spending Bi-Level Conformal Optimal Stopping`)** governs both intra-exam (`Abbreviated` vs. `Full SER` DCE-MRI) and inter-visit ($T_0 \to T_1$) stopping under asymmetric missed-pCR ($\alpha_{\mathrm{FN}}$) and false-positive ($\alpha_{\mathrm{FP}}$) safety budgets with mandatory abstention under ambiguity or total missingness.
+1. **Pillar 1 — Local-Background-Anchored Semi-Quantitative 3D Habitats (`src/onco_adapt/data/extract_pk_features.py`, `src/onco_adapt/models/pk_habitat.py`):** Exact 3D anisotropic Euclidean distance shells (Intratumoral Core, 5 mm Peritumoral Rim, 5–12 mm Local Peritumoral Background Proxy) with scale-proportional stabilizers strictly invariant to common positive multiplicative scanner gain ($\gamma > 0$).
+2. **Pillar 2 — Continuous-Time Mechanistic Neural SDE with Residual Clinical Prior (`src/onco_adapt/models/mechanistic_sde.py`, `src/onco_adapt/models/pk_stop_v3.py`):** Driven by **100% real NCI IDC v25 randomized treatment arms** (13 I-SPY2 arms mapped to 6 drug classes + explicit mask) and **100% real per-patient DICOM `StudyDate` intervals** ($\Delta t$ median 37.0 d I-SPY2, 19.0 d I-SPY1, 35.0 d NACT-Pilot), enforcing strict $T_0$ causality (`0.000000` drift) and `+52.8%` latent variance widening when $T_1$ is missing without zero-imputation.
+3. **Pillar 3 — Unified Alpha-Spending Bi-Level Conformal Stopping (`src/onco_adapt/models/conformal_stopping.py`):** Hard runtime global union-bound enforcement ($\sum_j \alpha_j \le \alpha$), disjoint `val`-only temperature scaling, exact Tibshirani (2019) Theorem 1 pointwise test-weight quantiles, centralized proxy cost oracle across all policies (`P0`–`P4`), dual-estimand reporting (population & decided-only error with Wilson 95% CIs), and explicit abstention sets $\mathcal{C}_{\mathrm{dec}} = \{0,1\}$.
 
 ---
 
-## Verified Real-Data Results ($N = 1{,}340$ Unique Patients, Zero Leakage)
+## Verified V3 Benchmark Summary (Single Source of Truth: `reports/scientific_audit_v3/`)
 
-Evaluated across three independent public cohorts (**I-SPY2 / ACRIN-6698** $N=942$ / $801$ longitudinal, **Locked External I-SPY1 / ACRIN-6657** $N=158$ baseline & $N=133$ paired longitudinal $T_1 \to T_2$, and **Locked External Duke-Breast-Cancer-MRI NAT** $N=240$ routine clinical hospital) with SHA-256 split/checkpoint locks and strict pretraining decontamination (Triad excluded due to I-SPY2 pretraining overlap):
+### Track 2: Longitudinal Fair Same-Input Matched Ablations ($T_0 \to T_1$, Real Regimens & Real $\Delta t$)
+| Regime (Governance Status) | B01 Clinical $T_0$ | B02 FTV-Delta | M1 LogReg | M2 GBDT | M4 Time-GRU | M5 Neural ODE ($\sigma=0$) | **M6 PK-STOP V3 SDE** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **I-SPY2 Internal** ($N=114$, Locked) | 0.600 / 0.213 | 0.689 / 0.194 | **0.740** / 0.185 | 0.719 / 0.188 | 0.729 / 0.184 | 0.709 / 0.190 | **0.732 / 0.183** (#1 AUPRC 0.593) |
+| **Vendor OOD SIEMENS** ($N=192$) | 0.717 / 0.209 | 0.751 / 0.193 | 0.751 / 0.200 | 0.735 / 0.202 | **0.756 / 0.191** | 0.754 / 0.192 | **0.754 / 0.191** (AUPRC 0.710) |
+| **Field OOD 3.0 T** ($N=218$) | 0.728 / 0.211 | 0.782 / 0.197 | 0.768 / 0.191 | 0.750 / 0.200 | 0.790 / 0.184 | 0.790 / 0.186 | **0.794 / 0.181** (#1 all 4 metrics) |
+| **I-SPY1 $T_1\!\to\!T_2$** ($N=133$, Post-Audit, AC/19d) | 0.720 / 0.170 | 0.761 / 0.156 | 0.777 / 0.166 | 0.794 / **0.153** | 0.769 / 0.159 | **0.807** / 0.154 | 0.767 / 0.161 |
+| **Fresh NACT-Pilot** ($N=59$, 6 pCR+, One-Shot) | **0.761** / 0.101 | 0.610 / 0.118 | 0.698 / 0.117 | 0.676 / 0.107 | 0.632 / 0.113 | 0.579 / 0.109 | 0.607 / 0.104 ($T_0$-only: **0.758 / 0.095**) |
 
-| Benchmark Regime | Key Metric | PK-STOP | Matched Comparators |
-| :--- | :--- | :---: | :--- |
-| **External I-SPY1 $T_0$ ($N=158$)** | AUROC / AUPRC / ECE | **0.762 / 0.531 / 0.034** *(Abbrev MRI)* | Raw 3D CNN `0.736 / 0.475 / 0.062`; Nishizawa-2025 `0.734 / 0.516 / 0.047` |
-| **External Longitudinal I-SPY1 $T_1 \to T_2$ ($N=133$)** | AUROC / AUPRC / Brier | **0.786 / 0.568 / 0.158** | Clinical `0.742`; FTV-Delta `0.757`; Raw GRU `0.777 / 0.173` |
-| **Cross-Vendor OOD (GE/Philips $\to$ SIEMENS, $N=192$)** | AUROC / Brier / ECE | **0.761 / 0.189 / 0.048** | Clinical `0.709`; Raw GRU `0.738 / 0.119`; FTV-Delta `0.743 / 0.091` |
-| **Cross-Field OOD (1.5 T $\to$ 3.0 T, $N=218$)** | AUROC / Brier / ECE | **0.773 / 0.189 / 0.069** | Clinical `0.727`; Raw GRU `0.764 / 0.137`; FTV-Delta `0.781 / 0.124` |
-| **3-Cohort Conformal Safety ($\alpha_{\mathrm{FN}}\!\le\!12\%, \alpha_{\mathrm{FP}}\!\le\!15\%$)** | Zero-Shot Pass Rate | **3 / 3 External Cohorts PASS** | P0 Entropy (`0/3`), P1 Naive CP (`0/3`), P2 COINS (`2/3`) |
-| **Edge Inference (RTX 2050 4 GB GPU, Batch=1)** | Params / FP16 / p50 / VRAM | **185K / 0.35 MB / 67.3 ms / 14.4 MB** | Nishizawa-2025 `901K / 1.72 MB` (`4.9x` larger) |
+*(Format: AUROC / Brier score. Full AUPRC, ECE, AURC, and 2,000-replicate paired bootstrap 95% CIs are archived in `reports/scientific_audit_v3/ablation_results.json` and `g5_v3_external_evaluation_results.json`.)*
 
----
-
-## Repository Structure
-
-```text
-ONCO-ADAPT/
-  app/                      # Local-first FastAPI + HTML5 Retrospective Clinical Research Workbench
-  configs/                  # Locked study protocol YAML
-  docs/                     # Handover, data dictionary, decision log, literature & journal audits
-  manuscript/
-    main/                   # 8-page IEEE J-BHI LaTeX source, 42 live-DOI-verified refs, compiled PDF
-    supplement/             # 3-page Forensic Supplement (Proposition 1 proof, SHA-256, shift audit)
-    figures/                # Pure-TikZ Figure 1 + publication vector PDFs (Figures 2, 3, 4, S1)
-    cover_letter/           # IEEE J-BHI / EAAI / KBS cover letter & Highlights
-  reports/                  # Verified JSON experiment outputs, forensic SHA-256 & live DOI audit logs
-  scripts/                  # Reproducible streaming extractors, training, one-shot G5 & benchmark scripts
-  splits/                   # SHA-256 split hashes & external lock manifest (patient parquets gitignored)
-  src/onco_adapt/           # Core PK-Habitat, Mechanistic Neural SDE, Conformal Stopping & leakage guards
-  tests/                    # 11 automated anti-leakage, gain-invariance & conformal coverage unit tests
-```
+### Key Conformal Stopping & Audit Findings ($\alpha_{\mathrm{FN}}=12\%$, $\alpha_{\mathrm{FP}}=15\%$)
+- **Unified 4-Stage Bi-Level (`T0_ab -> T0_fu -> T1_ab -> T1_fu`):** Exact pointwise-weighted **P4** satisfies both bounds across all 3 I-SPY2/OOD regimes (`Internal` 5.7%/2.5% Acc 83.3%; `SIEMENS` 1.3%/0.9% Acc 86.7%; `3.0 T` 2.5%/5.1% Acc 83.9%).
+- **Track 1 Post-Audit Abbreviated Replay (`0.04+0.08` / `0.05+0.10`):** **P3** satisfies both bounds on `I-SPY1 T0` (AUROC 0.765, FN 9.1%, FP 12.3%, 39.2% early stop) and `Duke NAT T0` (AUROC 0.670, FN 8.2%, FP 11.5%, 65.0% safe abstention — where official IDC v25 BAMF AIMI radiologist QA found **12/20 = 60.0%** tumor masks required major edits or were unusable).
+- **Honest Non-Exchangeable Shift Limits:** Under unseen AC-era longitudinal shift (`I-SPY1 T1->T2` 19d AC and fresh `NACT-Pilot` 1995–2002 AC), unweighted P3 exceeds 12% FN (25.7% & 1/6=16.7%), whereas exact pointwise-weighted P4 flags severe shift via 95.5%–100% abstention.
+- **Matched Edge Latency (RTX 2050 4 GB & CPU, inference-only excl. DICOM/seg):** Track 1 single MC=8 `58.2 ms` (`0.35 MB`) / evaluated 3-seed MC=16 `164.0 ms` (`1.06 MB`, `20.4/32.0 MB` VRAM); Track 2 evaluated 5-seed MC=20 `66.9 ms` CPU / `150.8 ms` GPU (`0.26 MB`).
 
 ---
 
-## Quickstart & Reproducibility
+## Reproducing the Audited V3 Pipeline
 
-### 1. Run the 11 Automated Anti-Leakage & Mathematical Invariance Unit Tests
 ```powershell
-python -m unittest discover -s tests -v
+# 1. Run full 27-test scientific audit & anti-leakage verification suite (27/27 PASS)
+$env:PYTHONPATH=".;src"; .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# 2. Run Gate G3 fair same-input dev ablations & 4-stage bi-level conformal (I-SPY2 dev only)
+$env:PYTHONPATH="src"; .\.venv\Scripts\python.exe scripts\run_v3_dev_ablations.py
+
+# 3. Run Gate G4 strictly dev-only training, val-only temperature calibration, and SHA-256 freeze
+$env:PYTHONPATH=".;src"; .\.venv\Scripts\python.exe scripts\train_freeze_v3.py
+
+# 4. Run Gate G5a strictly inference-only (SHA-256 verified, zero outcome access) & Gate G5b outcome join
+$env:PYTHONPATH=".;src"; .\.venv\Scripts\python.exe scripts\infer_frozen_v3.py
+$env:PYTHONPATH=".;src"; .\.venv\Scripts\python.exe scripts\evaluate_predictions_v3.py
+
+# 5. Launch local-first Retrospective Clinical Research Workbench (FastAPI + HTML5)
+.\.venv\Scripts\uvicorn.exe app.pk_stop_server:app --host 127.0.0.1 --port 8088
 ```
 
-### 2. Verify All 42 Reference DOIs Live Against `doi.org` + CrossRef / DataCite
-```powershell
-python scripts/verify_all_references_live.py
-```
-
-### 3. Launch the Local-First Retrospective Clinical Research Workbench
-*(Requires locally extracted I-SPY2/I-SPY1 `.npz` ROIs and frozen Gate G4 checkpoints)*
-```powershell
-uvicorn app.pk_stop_server:app --host 127.0.0.1 --port 8050
-```
-Open `http://127.0.0.1:8050` in any browser to inspect 4-panel 3D PK-Habitat slices, interactive $(\alpha_{\mathrm{FN}}, \alpha_{\mathrm{FP}})$ conformal decisions, and live multiplicative scanner-gain perturbation ($\gamma \in [0.5\times, 10\times]$, exact `0.000000` drift).
-
----
-
-## Strict Scientific & Privacy Guardrails
-
-- **No Raw Patient Data or Weights Committed:** `/data/`, `/splits/*.parquet`, `/artifacts/`, `*.dcm`, `*.nii.gz`, and `*.pt` remain gitignored.
-- **No Pretraining Leakage:** Foundation models pretrained on I-SPY2 (e.g., Triad) are banned as primary backbones.
-- **Cryptographic Provenance:** Full 64-character SHA-256 split and checkpoint manifests are recorded in `reports/forensic_provenance_and_shift_audit.json`.
+## Audit Trail & Manuscript Files
+- Manuscript & Supplement: [`manuscript/main/pk_stop_jbhi.pdf`](manuscript/main/pk_stop_jbhi.pdf), [`manuscript/supplement/supplement.pdf`](manuscript/supplement/supplement.pdf), [`manuscript/figures/graphical_abstract.png`](manuscript/figures/graphical_abstract.png)
+- V3 Scientific Audit Closure Artifacts: [`reports/scientific_audit_v3/issue_register.json`](reports/scientific_audit_v3/issue_register.json), [`claim_evidence_matrix.csv`](reports/scientific_audit_v3/claim_evidence_matrix.csv), [`external_access_history.md`](reports/scientific_audit_v3/external_access_history.md), [`protocol_amendments.md`](reports/scientific_audit_v3/protocol_amendments.md), [`reproducibility_log.md`](reports/scientific_audit_v3/reproducibility_log.md)

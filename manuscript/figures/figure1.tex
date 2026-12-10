@@ -110,7 +110,7 @@
 
 % Downward block arrow + Pillar 1 Pill
 \node[blockarrow, minimum height=1.10cm] (arr1) at (0, 2.28) {};
-\node[pill] (pill1) at (0, 2.38) {Pillar 1: BPE-Anchored PK-Habitat 3D ($\mathrm{PE},\mathrm{SER}$;\, Core / 5mm Rim / BPE)};
+\node[pill] (pill1) at (0, 2.38) {Pillar 1: Semi-Quantitative DCE Habitat 3D ($\mathrm{PE},\mathrm{SER}$;\, Core / 5mm Rim / Local Bg)};
 
 % Central Core Box (neural lattice edges drawn ON TOP of white box, UNDER nodes!)
 \draw[rounded corners=4pt, draw=black, line width=0.95pt, fill=white]
@@ -165,7 +165,7 @@
 };
 
 % Pillar 3 Pill + 3 branching downward block arrows
-\node[pill] (pill3) at (0, -1.62) {Pillar 3: Alpha-Spending Bi-Level Conformal Stopping ($\alpha_{T_0}+\alpha_{T_1}\le\alpha$)};
+\node[pill] (pill3) at (0, -1.62) {Pillar 3: Alpha-Spending Bi-Level Conformal Stopping ($\sum_j \alpha_j \le \alpha$)};
 
 \foreach \x in {-3.55, 0, 3.55}{
     \node[blockarrow, minimum height=0.78cm, minimum width=0.32cm] at (\x, -2.42) {};
@@ -203,8 +203,8 @@
 % Out 1
 \draw[draw=sageborder, line width=0.8pt, fill=sagefill] (-5.25, -4.80) rectangle (-1.90, -3.86);
 \node[anchor=west, align=left, font=\scriptsize, inner sep=0pt] at (-5.08, -4.33) {
-    \textbf{Stop \& Certify Early}\\[-1pt]
-    {\tiny Abbreviated MRI ($|\mathcal{C}_\alpha|=1$)}
+    \textbf{Stop \& Decide Early}\\[-1pt]
+    {\tiny Abbreviated Replay ($|\mathcal{C}_\alpha|=1$)}
 };
 \begin{scope}[shift={(-2.26, -4.33)}]
     \draw[deepblue, line width=0.8pt] (0,0) circle (0.19);
@@ -282,9 +282,9 @@
 % Bottom math box 1 — tight clean equation with zero overflow!
 \node[rectangle, draw=black!75, fill=white, line width=0.65pt, rounded corners=2pt,
       text width=8.65cm, align=left, inner sep=5pt, font=\scriptsize] (eqBox1) at (10.75, -1.78) {
-    \textbf{1. Scanner-Gain Invariance (Pillar 1):}\; For any gain $\gamma > 0$,
-    anchoring $\epsilon = 10^{-3}\bar{S}_{\mathrm{BPE}}(0)$ guarantees exact invariance:
-    \[\scriptstyle \mathrm{PE}(v,\tau) = \frac{S(v,\tau)-S(v,0)}{S(v,0)+\epsilon} - \tilde{\mathrm{PE}}_{\mathrm{BPE}}(\tau), \;\;
+    \textbf{1. Restricted Gain Invariance (Pillar 1):}\; Under common positive gain $\gamma > 0$,
+    anchoring $\epsilon = 10^{-3}\bar{S}_{\mathrm{bg}}(0)$ cancels $\gamma$ exactly:
+    \[\scriptstyle \mathrm{PE}(v,\tau) = \frac{S(v,\tau)-S(v,0)}{S(v,0)+\epsilon} - \tilde{\mathrm{PE}}_{\mathrm{bg}}(\tau), \;\;
       \mathrm{SER}(v) = \frac{S(v,\tau_e)-S(v,0)}{S(v,\tau_l)-S(v,0)+\epsilon_{\mathrm{ser}}}.\]
 };
 
