@@ -171,7 +171,7 @@ def main() -> None:
         ctx = ctx_by_pid[pid]
         X_kf = np.stack([np.concatenate([ctx, _dict_to_vec(er, EARLY_HABITAT_FEATURE_NAMES)]) for er in hb["sample_early_rows"]], axis=0)
         dec = decompose_total_uncertainty(m_s5.predict_member_probs(X_kf))
-        cons_v = _dict_to_vec(hb["consensus_early_row"], EARLY_HABITAT_FEATURE_NAMES)
+        cons_v = _dict_to_vec(hb["consensus_early"], EARLY_HABITAT_FEATURE_NAMES)
         mu5 = np.array([[hb["mask_uncertainty"]["mask_dice_disagreement"], hb["mask_uncertainty"]["mask_prob_entropy"], hb["mask_uncertainty"]["vol_cv"], float(np.log1p(max(cons_v[0], 0.0))), hb["mask_uncertainty"]["empty_mask_prob"]]])
         x_voi = build_voi_stage1_features(np.array([dec["p_mean"]]), np.array([dec["u_pred"]]), ctx[None, :], True, np.array([dec["u_mask"]]), np.array([dec["u_total"]]), mu5)
         _ = p9b.predict_upgrade_benefit_stage1(x_voi)
@@ -264,7 +264,7 @@ def main() -> None:
         dt_c, _ = _run_stage1(ex_c, pid, s4_c, cpu, mc_per=3)
         dt_s2 = _run_stage2(ex_c, pid, s6_c, cpu)
         t_nd = time.perf_counter()
-        ex_nat = decode_native_ispy1_to_early_exam(zf, pid, ex_c.early_delay_s)
+        ex_nat = decode_native_ispy1_to_early_exam(root, zf, pid, ex_c.early_delay_s)
         dt_dec = (time.perf_counter() - t_nd) * 1000.0
         dt_inf_nat, _ = _run_stage1(ex_nat, pid, s4_c, cpu, mc_per=3)
         if idx > 0:

@@ -1,0 +1,109 @@
+{
+  "generated_utc": "2026-12-11T09:27:49.908233+00:00",
+  "early_store_total_reads": 300,
+  "early_store_all_paths_in_early_only": true,
+  "label_bearing_parquets_opened": 0,
+  "reference_masks_opened": 0,
+  "per_policy_late_access_match": {
+    "ispy2_internal_test": {
+      "P1_naive_invalid": {
+        "n_upgrades": 65,
+        "n_late_provider_reads": 65,
+        "exact_match": true
+      },
+      "P2_equal_split": {
+        "n_upgrades": 108,
+        "n_late_provider_reads": 108,
+        "exact_match": true
+      },
+      "P3_unequal_split": {
+        "n_upgrades": 115,
+        "n_late_provider_reads": 115,
+        "exact_match": true
+      },
+      "P5_pred_unc_only": {
+        "n_upgrades": 117,
+        "n_late_provider_reads": 117,
+        "exact_match": true
+      },
+      "P6_propagated_mask_pred": {
+        "n_upgrades": 119,
+        "n_late_provider_reads": 119,
+        "exact_match": true
+      },
+      "P8_DevUtility_AlphaSplit_Entropy": {
+        "n_upgrades": 55,
+        "n_late_provider_reads": 55,
+        "exact_match": true
+      },
+      "P9a_PredOnly_VoI": {
+        "n_upgrades": 3,
+        "n_late_provider_reads": 3,
+        "exact_match": true
+      },
+      "P9b_SRC_VoI": {
+        "n_upgrades": 10,
+        "n_late_provider_reads": 10,
+        "exact_match": true
+      },
+      "P9_ShuffledMaskUnc_NegCtrl": {
+        "n_upgrades": 4,
+        "n_late_provider_reads": 4,
+        "exact_match": true
+      },
+      "S6_AUTHORIZED_COMPARATOR_ARM": {
+        "n_late_provider_reads": 140
+      }
+    },
+    "ispy1": {
+      "P1_naive_invalid": {
+        "n_upgrades": 97,
+        "n_late_provider_reads": 97,
+        "exact_match": true
+      },
+      "P2_equal_split": {
+        "n_upgrades": 134,
+        "n_late_provider_reads": 134,
+        "exact_match": true
+      },
+      "P3_unequal_split": {
+        "n_upgrades": 140,
+        "n_late_provider_reads": 140,
+        "exact_match": true
+      },
+      "P5_pred_unc_only": {
+        "n_upgrades": 148,
+        "n_late_provider_reads": 148,
+        "exact_match": true
+      },
+      "P6_propagated_mask_pred": {
+        "n_upgrades": 150,
+        "n_late_provider_reads": 150,
+        "exact_match": true
+      },
+      "P8_DevUtility_AlphaSplit_Entropy": {
+        "n_upgrades": 71,
+        "n_late_provider_reads": 71,
+        "exact_match": true
+      },
+      "P9a_PredOnly_VoI": {
+        "n_upgrades": 111,
+        "n_late_provider_reads": 111,
+        "exact_match": true
+      },
+      "P9b_SRC_VoI": {
+        "n_upgrades": 133,
+        "n_late_provider_reads": 133,
+        "exact_match": true
+      },
+      "P9_ShuffledMaskUnc_NegCtrl": {
+        "n_upgrades": 117,
+        "n_late_provider_reads": 117,
+        "exact_match": true
+      },
+      "S6_AUTHORIZED_COMPARATOR_ARM": {
+        "n_late_provider_reads": 160
+      }
+    }
+  }
+}

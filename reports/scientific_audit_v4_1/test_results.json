@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-12-11T09:42:12.147524+00:00",
+  "tests_run": 73,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "was_successful": true,
+  "elapsed_sec": 19.83,
+  "historical_v3_v4_count": 43,
+  "v4_1_consolidation_count": 30,
+  "summary_note": "All 73 tests executed live against frozen V4.1 artifacts, local real manifests, and synthetic invariants."
+}

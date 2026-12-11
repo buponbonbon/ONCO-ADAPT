@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.779150+00:00",
+  "total_extracted_baseline_t0_cases": 0,
+  "ispy2_tcga_tcia_cohort": {
+    "extracted_full_fov_t0_cases": 0,
+    "train_n": 590,
+    "val_n": 147,
+    "calibration_n": 99,
+    "internal_test_n": 146,
+    "internal_test_pcr_pos": 47,
+    "internal_test_pcr_neg": 99,
+    "previously_viewed_status": "PREVIOUSLY_VIEWED_IN_V1_TO_V4"
+  },
+  "ispy1_external_cohort": {
+    "extracted_full_fov_t0_cases": 0,
+    "locked_pcr_denominator": 172,
+    "pcr_pos": 49,
+    "pcr_neg": 123,
+    "cohort_reconciliation_note": "172 eligible raw I-SPY1 baseline studies -> 12 excluded during extraction (missing phase/reference alignment) -> 160 extracted & pCR-labeled (vs 158 in earlier V1/V2 manifest due to 2 recovered valid native masks; V3 longitudinal subset N=133 / V4 longitudinal N=144 kept strictly separate and not pooled).",
+    "previously_viewed_status": "PREVIOUSLY_VIEWED_IN_V1_TO_V4"
+  },
+  "excluded_non_t0_or_cropped_cohorts": {
+    "Duke_MinCrop": "Excluded from automated full-FOV primary pipeline (pre-cropped bounding boxes, not full-FOV).",
+    "NACT_Pilot": "Excluded from main automated T0 evaluation (longitudinal exploratory archive only).",
+    "QIN_Breast": "Metadata-only check; outcomes 100% unread -> NO_FRESH_CONFIRMATORY_COHORT."
+  }
+}

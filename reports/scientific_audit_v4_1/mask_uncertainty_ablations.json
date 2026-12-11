@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-11T09:27:58.520019+00:00",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "mean_u_mask": 0.0008888895359238201,
+      "mean_u_pred": 0.021399518571806917,
+      "mean_u_total": 0.022288408107730737,
+      "mean_mask_variance_share": 0.03658147495634065,
+      "max_ltv_arithmetic_residual": 2.7755575615628914e-17,
+      "spearman_u_mask_vs_sq_err": 0.27014060484135494,
+      "spearman_u_total_vs_sq_err": 0.28899870984671233,
+      "spearman_seg_disagreement_vs_sq_err": -0.09719446327436533,
+      "note_r14": "Exact LTV decomposes finite-ensemble variability (K=9 coherent hard masks x E=5 predictors), not total calibrated clinical uncertainty."
+    },
+    "ispy1": {
+      "mean_u_mask": 0.0029179131422347898,
+      "mean_u_pred": 0.03296475494648931,
+      "mean_u_total": 0.035882668088724104,
+      "mean_mask_variance_share": 0.06909257637733232,
+      "max_ltv_arithmetic_residual": 2.7755575615628914e-17,
+      "spearman_u_mask_vs_sq_err": 0.4906949490214461,
+      "spearman_u_total_vs_sq_err": 0.5521065275987342,
+      "spearman_seg_disagreement_vs_sq_err": 0.3146197117074886,
+      "note_r14": "Exact LTV decomposes finite-ensemble variability (K=9 coherent hard masks x E=5 predictors), not total calibrated clinical uncertainty."
+    }
+  }
+}

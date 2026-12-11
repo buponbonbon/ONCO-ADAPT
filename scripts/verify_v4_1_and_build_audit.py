@@ -443,10 +443,10 @@ $env:PYTHONPATH=".;src"; $env:PYTHONUNBUFFERED="1"
     (aud / "run_commands.md").write_text(run_cmds, encoding="utf-8")
 
     # ---- Single 2-Page-Equivalent FINAL_OWNER_REVIEW.md (Section 10.1 Table Included!) ----
-    v4_s5_i2 = v4_pcr["cohorts"]["ispy2_internal_test"]["models"]["S5_AutoEarly_PKSegStop"]["auroc"]
-    v4_s5_i1 = v4_pcr["cohorts"]["ispy1"]["models"]["S5_AutoEarly_PKSegStop"]["auroc"]
-    v4_s6_i2 = v4_pcr["cohorts"]["ispy2_internal_test"]["models"]["S6_AutoFull_Authorized"]["auroc"]
-    v4_s6_i1 = v4_pcr["cohorts"]["ispy1"]["models"]["S6_AutoFull_Authorized"]["auroc"]
+    v4_s5_i2 = v4_pcr["cohorts"]["ispy2_internal_test"]["models"]["S5_PKSegStop_Early_Automated"]["auroc"]
+    v4_s5_i1 = v4_pcr["cohorts"]["ispy1"]["models"]["S5_PKSegStop_Early_Automated"]["auroc"]
+    v4_s6_i2 = v4_pcr["cohorts"]["ispy2_internal_test"]["models"]["S6_Authorized_FullPhase_Automated"]["auroc"]
+    v4_s6_i1 = v4_pcr["cohorts"]["ispy1"]["models"]["S6_Authorized_FullPhase_Automated"]["auroc"]
     v41_s5_i2 = i2_pcr["models"]["S5_StrictOOF_Early_Coherent"]["auroc"]
     v41_s5_i1 = i1_pcr["models"]["S5_StrictOOF_Early_Coherent"]["auroc"]
     v41_s2_i2 = i2_pcr["models"]["S2_Independent_OOF_Early"]["auroc"]

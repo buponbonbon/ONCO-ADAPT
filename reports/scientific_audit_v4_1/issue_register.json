@@ -1,0 +1,124 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.845182+00:00",
+  "issues": [
+    {
+      "id": "R01",
+      "priority": "P0",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/oof_provenance_audit.json",
+      "summary": "Trained 9 strict fixed-epoch (9 epochs) OOF models with target outer fold 100% excluded from training/validation loaders; ZERO target-fold checkpoint selection."
+    },
+    {
+      "id": "R02",
+      "priority": "P0",
+      "status": "VALID_NEGATIVE_RESULT",
+      "artifact": "reports/scientific_audit_v4_1/risk_coverage_cost.json",
+      "summary": "Bounded SRC-VoI (P9b vs P9a) selected strictly on dev with locked constraints; P9b-P9a utility loss delta I-SPY2=-0.0971 [-0.2375,+0.0221], I-SPY1=+0.0050 [-0.0359,+0.0406]; analytical break-even c_ref vs Always-Abstain explicitly reported."
+    },
+    {
+      "id": "R03",
+      "priority": "P0",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/pcr_results.json",
+      "summary": "Trained independent S2_Independent_OOF_Early (3 strict zscore_early OOF folds + independent pCR fit/temp); crossed S2->S5 retained separately as secondary sensitivity."
+    },
+    {
+      "id": "R04",
+      "priority": "P0",
+      "status": "VALID_NEGATIVE_RESULT",
+      "artifact": "reports/scientific_audit_v4_1/pcr_results.json",
+      "summary": "Strict CI-only noninferiority rule enforced (CI lower >= -0.02): I-SPY2 delta=-0.0213 CI [-0.0751,+0.0343] (met=False); I-SPY1 delta=+0.0090 CI [-0.0386,+0.0568] (met=False)."
+    },
+    {
+      "id": "R05",
+      "priority": "P0",
+      "status": "FIXED_VERIFIED",
+      "artifact": "splits/freeze_manifest_v4_1.json",
+      "summary": "Real V4.1 clean source commit SHA 75e78820fedb + source_tree_sha256 frozen BEFORE inference (source_tree_dirty_at_freeze=False)."
+    },
+    {
+      "id": "R06",
+      "priority": "P0",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/reference_and_phase_audit.json",
+      "summary": "Audited all 942 I-SPY2 + 160 I-SPY1 volumes: 942/942 causal delays in [88.1, 188.4]s, 0 >240s, 0 identical pre==early, 0 zero-pre; 12 full-train checkpoints verified reusable."
+    },
+    {
+      "id": "R07",
+      "priority": "P0",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/phase_access_audit.json",
+      "summary": "Physically isolated column-projected label-free inference parquets (data/v4_1_inference_inputs/*_input_only.parquet); 0 label-bearing parquets and 0 reference masks opened in frozen inference."
+    },
+    {
+      "id": "R08",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/segmentation_results.json",
+      "summary": "True native-grid evaluation on 140/140 I-SPY2 + 160/160 I-SPY1 untouched native NIfTI references (affine_max_diff=0.0); native S4 mean Dice I-SPY2=0.6161, I-SPY1=0.5750."
+    },
+    {
+      "id": "R09",
+      "priority": "P1",
+      "status": "BLOCKED_DATA",
+      "artifact": "reports/scientific_audit_v4_1/external_access_history.md",
+      "summary": "MAMA-MIA (Synapse syn60868042) & expert I-SPY1 STV require authenticated gated portals (no auth bypass); manuscript strictly scoped to Tier B clinical FTV-like enhancement target."
+    },
+    {
+      "id": "R10",
+      "priority": "P1",
+      "status": "VALID_NEGATIVE_RESULT",
+      "artifact": "reports/scientific_audit_v4_1/segmentation_robustness.json",
+      "summary": "14-condition raw-array physical perturbation battery (N=30 dev val scans) comparing S4 vs S2; exact common-gain invariance verified analytically & empirically; broad scanner-invariance claim withdrawn."
+    },
+    {
+      "id": "R11",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/policy_dev_selection.json",
+      "summary": "Explicitly quantified single-OOF MC9 vs 3x3 ensemble mismatch on val (ratio=4.994x); identical 3x3 deploy configuration fixed across val/cal/test."
+    },
+    {
+      "id": "R12",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/pcr_results.json",
+      "summary": "Full metric suite computed with 2,000-rep patient-level paired bootstrap CIs: AUROC, AUPRC (+ prevalence), Brier, Log Loss, ECE 10/15-bin, calibration intercept & slope, plus SimpleRegularizedLogistic baselines."
+    },
+    {
+      "id": "R13",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/risk_coverage_cost.json",
+      "summary": "Historical V4 P8 accurately renamed to P8_DevUtility_AlphaSplit_Entropy; COINS attribution removed."
+    },
+    {
+      "id": "R14",
+      "priority": "P1",
+      "status": "VALID_NEGATIVE_RESULT",
+      "artifact": "reports/scientific_audit_v4_1/mask_uncertainty_ablations.json",
+      "summary": "LTV explicitly scoped as finite-ensemble arithmetic decomposition; consensus-hard & shuffled-mask-uncertainty negative controls evaluated; error detection AUROC/AUPRC strong while incremental utility remains unsupported if CI spans zero."
+    },
+    {
+      "id": "R15",
+      "priority": "P1",
+      "status": "CLAIM_WITHDRAWN",
+      "artifact": "reports/scientific_audit_v4_1/external_evaluation.json",
+      "summary": "I-SPY2 internal (N=140) and I-SPY1 (N=160) explicitly labeled previously_viewed_exploratory; QIN-Breast outcomes unread -> NO_FRESH_CONFIRMATORY_COHORT."
+    },
+    {
+      "id": "R16",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/compute_latency.json",
+      "summary": "Separately profiled canonical NPZ->S1, native NIfTI decode+resample->S1, and Stage-2 full upgrade with real stage-safe clinical context; raw DICOM/scanner PACS explicitly marked NOT_MEASURED."
+    },
+    {
+      "id": "R17",
+      "priority": "P1",
+      "status": "FIXED_VERIFIED",
+      "artifact": "reports/scientific_audit_v4_1/final_acceptance.json",
+      "summary": "Strictly separated execution_status, validity_status, hypothesis outcomes, fresh_confirmation, submission_verdict, and external_submission_status (NOT_SUBMITTED)."
+    }
+  ]
+}

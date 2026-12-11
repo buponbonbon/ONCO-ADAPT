@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.847861+00:00",
+  "C0_preflight_budget": "COMPLETE",
+  "C1_strict_oof_and_isolation": "COMPLETE_VALID",
+  "C2_native_seg_and_perturbation": "COMPLETE_VALID",
+  "C3_matched_pcr_refit": "COMPLETE_VALID_MIXED_NEGATIVE_HYPOTHESIS",
+  "C4_src_voi_dev_selection_and_cal": "COMPLETE_FEASIBLE_SELECTED_ON_DEV",
+  "C5_frozen_eval_and_recompute": "COMPLETE_EXACT_MATCH",
+  "C6_scope_decision": "SCOPE_B_SCOPE_RESTRICTED_RETROSPECTIVE",
+  "submission_verdict": "SCOPE_RESTRICTED_OWNER_REVIEW"
+}
