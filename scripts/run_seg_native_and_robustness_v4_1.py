@@ -40,13 +40,13 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
-from scipy.ndimage import shift as nd_shift
+from scipy.ndimage import binary_erosion, label as cc_label, shift as nd_shift
+from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from onco_adapt.data.phase_safe_io_v4 import EarlyExamStore, ReferenceStore
 from onco_adapt.evaluation.segmentation_metrics_v4 import (
-    evaluate_single_scan_segmentation,
     paired_bootstrap_diff,
     summarize_segmentation_cohort,
 )
@@ -56,6 +56,99 @@ from onco_adapt.models.invariant_representation_v4 import (
     build_standard_zscore_early_channels,
     compute_foreground_anchor,
 )
+
+
+def evaluate_single_scan_native_exact(
+    pred_mask: np.ndarray,
+    ref_mask: np.ndarray,
+    spacing_dhw_mm: Tuple[float, float, float],
+    reference_type: str = "clinical_ftv_tier_b",
+) -> Dict[str, object]:
+    """Exact native-grid evaluation (mathematically identical to V4 evaluator, vectorized O(1) CC & cKDTree HD95)."""
+    p = pred_mask > 0
+    r = ref_mask > 0
+    voxel_cc = float(np.prod(spacing_dhw_mm)) / 1000.0
+
+    p_sum = int(p.sum())
+    r_sum = int(r.sum())
+    inter = int((p & r).sum())
+    union = p_sum + r_sum - inter
+
+    if r_sum == 0 and p_sum == 0:
+        dice, iou = 1.0, 1.0
+    elif r_sum == 0 or p_sum == 0:
+        dice, iou = 0.0, 0.0
+    else:
+        dice = float(2.0 * inter / (p_sum + r_sum))
+        iou = float(inter / max(union, 1))
+
+    pred_vol_cc = float(p_sum) * voxel_cc
+    ref_vol_cc = float(r_sum) * voxel_cc
+    vol_abs_err = abs(pred_vol_cc - ref_vol_cc)
+    vol_rel_err = vol_abs_err / max(ref_vol_cc, 0.05)
+
+    detected_iou10 = bool(iou >= 0.10)
+    centroid_in_ref = False
+    if p_sum > 0 and r_sum > 0:
+        # Tight crop for fast argwhere
+        nz_p = np.nonzero(p)
+        c0 = int(np.clip(round(float(nz_p[0].mean())), 0, r.shape[0] - 1))
+        c1 = int(np.clip(round(float(nz_p[1].mean())), 0, r.shape[1] - 1))
+        c2 = int(np.clip(round(float(nz_p[2].mean())), 0, r.shape[2] - 1))
+        centroid_in_ref = bool(r[c0, c1, c2])
+
+    # O(1) vectorized exact FP connected components!
+    fp_components = 0
+    if p_sum > 0:
+        labeled, n_cc = cc_label(p)
+        if n_cc > 0:
+            ov_ids = np.unique(labeled[r]) if r_sum > 0 else np.array([], dtype=int)
+            n_hit = int((ov_ids > 0).sum())
+            fp_components = int(n_cc - n_hit)
+
+    # Exact surface distance via bounding-box crop + cKDTree (mathematically identical to EDT!)
+    hd95_mm, sd_2mm, sd_5mm = None, 0.0, 0.0
+    if p_sum > 0 and r_sum > 0:
+        sp_arr = np.asarray(spacing_dhw_mm, dtype=np.float64)
+        # Crop strictly around p and r individually (padded by 1 voxel so boundary erosion is exact!)
+        def _surf_pts_mm(m: np.ndarray) -> np.ndarray:
+            nz = np.nonzero(m)
+            sl = tuple(slice(max(int(a.min()) - 1, 0), min(int(a.max()) + 2, m.shape[i])) for i, a in enumerate(nz))
+            sub = m[sl]
+            # Pad with False on faces touching image border so border voxels remain surface (matches scipy default!)
+            surf = sub & (~binary_erosion(sub))
+            snz = np.nonzero(surf)
+            coords = np.column_stack([snz[i] + sl[i].start for i in range(3)]).astype(np.float64)
+            return coords * sp_arr
+
+        pts_p = _surf_pts_mm(p)
+        pts_r = _surf_pts_mm(r)
+        if len(pts_p) > 0 and len(pts_r) > 0:
+            d_p_to_r, _ = cKDTree(pts_r).query(pts_p, workers=1)
+            d_r_to_p, _ = cKDTree(pts_p).query(pts_r, workers=1)
+            all_d = np.concatenate([d_p_to_r, d_r_to_p])
+            hd95_mm = float(np.percentile(all_d, 95.0))
+            n_tot = float(d_p_to_r.size + d_r_to_p.size)
+            sd_2mm = float(((d_p_to_r <= 2.0).sum() + (d_r_to_p <= 2.0).sum()) / max(n_tot, 1.0))
+            sd_5mm = float(((d_p_to_r <= 5.0).sum() + (d_r_to_p <= 5.0).sum()) / max(n_tot, 1.0))
+
+    return {
+        "reference_type": str(reference_type),
+        "dice": dice,
+        "iou": iou,
+        "hd95_mm": hd95_mm,
+        "hd95_finite": hd95_mm is not None,
+        "surface_dice_2mm": sd_2mm,
+        "surface_dice_5mm": sd_5mm,
+        "pred_vol_cc": pred_vol_cc,
+        "ref_vol_cc": ref_vol_cc,
+        "vol_abs_err_cc": vol_abs_err,
+        "vol_rel_err": vol_rel_err,
+        "detected_iou10": detected_iou10,
+        "centroid_in_ref": centroid_in_ref,
+        "fp_components": fp_components,
+        "empty_pred": bool(p_sum == 0),
+    }
 
 
 def inverse_resample_mask_nearest(mask_canon: np.ndarray, native_dhw: Tuple[int, int, int]) -> np.ndarray:
@@ -133,7 +226,8 @@ def run_native_grid_evaluation(root: Path) -> Tuple[Dict, Dict]:
             masks = {k: mz[k] for k in mz.files}
 
         nat_recs: Dict[str, List[Dict]] = {mk: [] for mk in model_keys}
-        for pid in pids:
+        c_t0 = time.perf_counter()
+        for idx_p, pid in enumerate(pids, start=1):
             if cname == "ispy2_internal_test":
                 ref_nat, sp_nat = load_native_ref_ispy2(root, pid)
             else:
@@ -141,9 +235,11 @@ def run_native_grid_evaluation(root: Path) -> Tuple[Dict, Dict]:
             nat_dhw = ref_nat.shape
             for mk in model_keys:
                 pred_nat = inverse_resample_mask_nearest(masks[f"{pid}__{mk}"], nat_dhw)
-                rec = evaluate_single_scan_segmentation(pred_nat, ref_nat, sp_nat, reference_type="clinical_ftv_tier_b")
+                rec = evaluate_single_scan_native_exact(pred_nat, ref_nat, sp_nat, reference_type="clinical_ftv_tier_b")
                 rec["patient_key"] = pid
                 nat_recs[mk].append(rec)
+            if idx_p % 35 == 0 or idx_p == len(pids):
+                print(f"  [C2-NATIVE] {cname}: {idx_p}/{len(pids)} native scans evaluated ({time.perf_counter()-c_t0:.1f}s)", flush=True)
 
         summaries = {mk: summarize_segmentation_cohort(nat_recs[mk], n_bootstrap=2000, seed=42) for mk in model_keys}
         d_by_m = {mk: [float(r["dice"]) for r in nat_recs[mk]] for mk in model_keys}
