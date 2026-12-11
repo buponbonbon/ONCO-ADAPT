@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-12-10T18:07:12.322286+00:00",
+  "ispy2_internal_test": {
+    "n_extracted": 140,
+    "n_native_ref_found_on_disk": 140,
+    "n_native_shape_dhw_exact_match": 140,
+    "g1_hf_image_vs_mask_affine_max_diff_verified": 0.0,
+    "native_eval_feasible": true
+  },
+  "ispy1_external": {
+    "n_extracted": 160,
+    "n_native_ref_found_in_zip": 160,
+    "n_affine_checked_sample": 25,
+    "max_affine_abs_diff_acq0_acq1_mask": 0.0,
+    "native_eval_feasible": true
+  }
+}

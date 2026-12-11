@@ -1,0 +1,75 @@
+protocol_version: "4.1"
+protocol_status: "PROSPECTIVELY_LOCKED_FOR_V4_1_CONSOLIDATION (NOT historically preregistered; V1-V4 outcomes previously viewed)"
+created_utc: "2026-12-10T17:43:00Z"
+base_v4_commit: "f2487ab4fd637995acc802aa8f53bf5e45ffeb81"
+base_v3_commit: "d21b4c409dae474419e9f806a68e87156fafa679"
+branch: "fix/pk-stop-v4.1-final-consolidation"
+scope: "Retrospective Research Prototype Only - Not FDA/CE cleared - Known-Cancer NAC Cohort"
+
+compute_budget_and_reuse:
+  reused_full_train_segmenters:
+    - "artifacts/v4_seg_early_only/S1_25d_gaininv_seed{17,29,43}.pt"
+    - "artifacts/v4_seg_early_only/S2_3d_zscore_seed{17,29,43}.pt"
+    - "artifacts/v4_seg_early_only/S3_3d_gaininv_seed{17,29,43}.pt"
+    - "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed{17,29,43}.pt"
+  invalidated_v4_oof_r01:
+    - "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold{0,1,2}.pt"
+    - "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold{0,1,2}.pt"
+  new_strict_oof_jobs_max: 9
+  strict_oof_fixed_epochs: 9
+  strict_oof_variants: ["gaininv_early", "zscore_early", "authorized_full"]
+  strict_oof_rule: "Fixed 9 epochs (locked from external V4 val runs) with target outer fold 100% excluded from training/validation loaders; ZERO target-fold checkpoint selection."
+  longitudinal_retraining_jobs: 0
+
+primary_hypotheses_and_strict_criteria:
+  H_Seg_primary_learned:
+    contrast: "S4 (Gain-Invariant 3D Ensemble, 3 seeds x MC=3) vs S2 (Matched Z-Score 3D Ensemble, 3 seeds x MC=3) on identical FOV, identical Tier B clinical FTV target, and exact native + canonical grids"
+    secondary_automation_contrast: "S4 vs S0b (Val-Selected Whole-FOV PE Threshold)"
+    historical_single_seed_contrast: "S3 (single seed) vs S0b and S2 (single seed)"
+  H_Pred_primary:
+    contrast: "S5 (Strict OOF Gain-Invariant Automated Early) vs S6 (Strict OOF Authorized Full-Phase Automated)"
+    noninferiority_margin_exploratory: -0.02
+    strict_pass_rule: "Lower bound of 2,000-replicate patient-level paired bootstrap 95% CI for Delta-AUROC must be >= -0.02 (point estimate alone NEVER suffices!)"
+    matched_baselines: ["ClinicalContextOnly", "ClinicalPlusPredEarlyVol", "S2_Independent_OOF_Early", "S2_Crossed_Into_S5_Sensitivity", "S7_OracleRef_Early", "S7_OracleRef_Full"]
+  H_Prop_original:
+    contrast: "P6 (Propagated Mask + Predictor Uncertainty) vs P5 (Predictor-Only Uncertainty) at matched alpha_FN=0.12, alpha_FP=0.15"
+  H_Prop_V41_extension:
+    name: "SRC-VoI (Segmentation-Reliability-Conditioned Value of Information)"
+    contrast: "P9b (SRC-VoI: Predictor + Mask Reliability Ridge VoI) vs P9a (Matched Predictor/Clinical-Only Ridge VoI)"
+    voi_regressor: "Ridge (alpha grid: [0.1, 1.0, 10.0]) trained on dev-only 3-fold OOF terminal action loss targets"
+    stage1_alpha_frac_grid: [0.25, 0.50, 0.75]
+    voi_benefit_threshold_grid: [0.00, 0.025, 0.05]
+    dev_engineering_constraints:
+      min_overall_coverage: 0.30
+      min_each_class_coverage: 0.20
+      max_upgrade_rate: 0.80
+    tie_break_order: ["lower_mean_utility_loss", "higher_min_class_coverage", "lower_upgrade_rate", "deterministic_id"]
+    fallback_on_empty_feasible_set: "Emit NO_FEASIBLE_POLICY and preserve best constrained descriptive tradeoff without relaxing thresholds!"
+  H_Dyn_secondary_frozen:
+    status: "ARCHIVED_FROM_V4_NO_RETRAINING"
+
+cost_oracle_and_landmarks:
+  primary_post_early_sunk_convention:
+    c_early: 1.00
+    c_upgrade: 0.15
+    c_referral_primary: 0.35
+    c_referral_sensitivity: [0.00, 0.20, 0.35, 0.60, 1.00, 1.50]
+    c_wrong_fn: 4.00
+    c_wrong_fp: 2.00
+  incremental_from_early_note: "Also report incremental loss L - 1.00 for post-early policies, pre-imaging clinical-only (imaging cost 0.00), post-early clinical-only (sunk cost 1.00), calibrated clinical selective baseline, early-only no-upgrade conformal, and exact analytical break-even c_ref vs Always-Abstain!"
+  renamed_p8_identifier: "P8_DevUtility_AlphaSplit_Entropy (historical V4 P8; NOT verbatim COINS)"
+
+robustness_stress_battery_r10:
+  dev_representative_n: 30
+  perturbations:
+    common_positive_gain: [0.25, 0.5, 2.0, 4.0, 10.0]
+    early_only_relative_gain: [0.8, 1.2]
+    smooth_bias_field_amplitude: [0.15, 0.35]
+    matched_additive_noise_rel_anchor: [0.03, 0.08]
+    early_misregistration_shift_voxels: [1, 2]
+
+data_governance:
+  label_free_inference_dir: "data/v4_1_inference_inputs"
+  fresh_confirmatory_cohort: "NO_FRESH_CONFIRMATORY_COHORT"
+  previously_viewed_cohorts: ["ispy2_internal_test (N=140)", "ispy1_external (N=160)"]
+  external_submission_status: "NOT_SUBMITTED"
