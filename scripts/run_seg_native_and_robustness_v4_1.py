@@ -166,15 +166,18 @@ def load_native_ref_ispy2(root: Path, pid: str) -> Tuple[np.ndarray, Tuple[float
     return arr_dhw, (zz, zy, zx)
 
 
-def load_native_ref_ispy1(zf: zipfile.ZipFile, pid: str) -> Tuple[np.ndarray, Tuple[float, float, float]]:
+def load_native_ref_ispy1(root: Path, zf: zipfile.ZipFile, pid: str) -> Tuple[np.ndarray, Tuple[float, float, float]]:
     nm = f"BreastDCEDL_spy1/spy1_mask/{pid}_spy1_vis1_mask.nii.gz"
     raw_b = gzip.decompress(zf.read(nm))
     fh = nib.FileHolder(fileobj=io.BytesIO(raw_b))
     img = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
-    arr_xyz = (np.asarray(img.dataobj) > 0.5).astype(np.uint8)
-    arr_dhw = np.transpose(arr_xyz, (2, 1, 0))
-    zx, zy, zz = [float(z) for z in img.header.get_zooms()[:3]]
-    return arr_dhw, (zz, zy, zx)
+    # BreastDCEDL I-SPY1 NIfTIs are ALREADY stored in (D, H, W) matching extract_early_full_fov_v4.py!
+    arr_dhw = (np.asarray(img.dataobj) > 0.5).astype(np.uint8)
+    with np.load(root / "data" / "v4_early_only" / "ispy1" / f"{pid}.npz") as ze:
+        exp_shape = tuple(int(v) for v in ze["native_shape_dhw"].tolist())
+        nat_sp = tuple(float(v) for v in ze["native_spacing_dhw_mm"].tolist())
+    assert arr_dhw.shape == exp_shape, f"I-SPY1 native shape mismatch for {pid}: {arr_dhw.shape} vs {exp_shape}"
+    return arr_dhw, (nat_sp[0], nat_sp[1], nat_sp[2])
 
 
 def err_detect_with_ci(y_err: np.ndarray, score: np.ndarray, n_boot: int = 1000, seed: int = 42) -> Dict[str, object]:
@@ -203,22 +206,31 @@ def err_detect_with_ci(y_err: np.ndarray, score: np.ndarray, n_boot: int = 1000,
     }
 
 
-def run_native_grid_evaluation(root: Path) -> Tuple[Dict, Dict]:
+def run_native_grid_evaluation(root: Path, only_cohorts: Sequence[str] = ("ispy2_internal_test", "ispy1")) -> Tuple[Dict, Dict]:
     """Evaluate reused frozen canonical V4 masks inverse-mapped onto EXACT native NIfTI reference grids."""
     t0 = time.perf_counter()
-    pm = json.loads((root / "artifacts" / "v4_frozen_predictions" / "prediction_manifest_v4.json").read_text(encoding="utf-8"))
+    pm = json.loads((root / "artifacts" / "v4_frozen_predictions" / "prediction_manifest_v4_1.json" if False else root / "artifacts" / "v4_frozen_predictions" / "prediction_manifest_v4.json").read_text(encoding="utf-8"))
     v4_seg = json.loads((root / "reports" / "scientific_audit_v4" / "segmentation_results.json").read_text(encoding="utf-8"))
     z_ispy1 = zipfile.ZipFile(root / "data" / "raw" / "BreastDCEDL_spy1.zip", "r")
 
     model_keys = ("S0b_val", "S1", "S2", "S3_seed17", "S4", "S6")
-    seg_out = {
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "geometry_note": "True native-grid evaluation: frozen canonical [48,128,128] masks inverse-mapped via nearest-neighbor onto untouched native NIfTI reference masks with native physical spacing (mm), paired alongside canonical-grid comparison (resolves R08).",
-        "cohorts": {},
-    }
-    fail_out = {"generated_utc": datetime.now(timezone.utc).isoformat(), "cohorts": {}}
+    out_dir = root / "reports" / "scientific_audit_v4_1"
+    seg_p = out_dir / "segmentation_results.json"
+    fail_p = out_dir / "segmentation_failure_summary.json"
+    if len(only_cohorts) < 2 and seg_p.exists() and fail_p.exists():
+        seg_out = json.loads(seg_p.read_text(encoding="utf-8"))
+        fail_out = json.loads(fail_p.read_text(encoding="utf-8"))
+        seg_out["generated_utc"] = datetime.now(timezone.utc).isoformat()
+        fail_out["generated_utc"] = datetime.now(timezone.utc).isoformat()
+    else:
+        seg_out = {
+            "generated_utc": datetime.now(timezone.utc).isoformat(),
+            "geometry_note": "True native-grid evaluation: frozen canonical [48,128,128] masks inverse-mapped via nearest-neighbor onto untouched native NIfTI reference masks with native physical spacing (mm), paired alongside canonical-grid comparison (resolves R08).",
+            "cohorts": {},
+        }
+        fail_out = {"generated_utc": datetime.now(timezone.utc).isoformat(), "cohorts": {}}
 
-    for cname in ("ispy2_internal_test", "ispy1"):
+    for cname in only_cohorts:
         cinfo = pm["cohorts"][cname]
         dfp = pd.read_parquet(root / cinfo["predictions_parquet"])
         pids = dfp["patient_key"].astype(str).tolist()
@@ -230,8 +242,11 @@ def run_native_grid_evaluation(root: Path) -> Tuple[Dict, Dict]:
         for idx_p, pid in enumerate(pids, start=1):
             if cname == "ispy2_internal_test":
                 ref_nat, sp_nat = load_native_ref_ispy2(root, pid)
+                with np.load(root / "data" / "v4_early_only" / "ispy2" / f"{pid}.npz") as ze:
+                    exp_s = tuple(int(v) for v in ze["native_shape_dhw"].tolist())
+                assert ref_nat.shape == exp_s, f"I-SPY2 native shape mismatch for {pid}: {ref_nat.shape} vs {exp_s}"
             else:
-                ref_nat, sp_nat = load_native_ref_ispy1(z_ispy1, pid)
+                ref_nat, sp_nat = load_native_ref_ispy1(root, z_ispy1, pid)
             nat_dhw = ref_nat.shape
             for mk in model_keys:
                 pred_nat = inverse_resample_mask_nearest(masks[f"{pid}__{mk}"], nat_dhw)
@@ -423,18 +438,25 @@ def _add_matched_noise(pre: np.ndarray, ear: np.ndarray, rel_sigma: float, rng: 
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-ispy1-only", action="store_true")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parents[1]
     out_dir = root / "reports" / "scientific_audit_v4_1"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("[C2-V4.1] Running true native-grid segmentation evaluation (R08)...", flush=True)
-    seg_out, fail_out = run_native_grid_evaluation(root)
+    cohorts = ("ispy1",) if args.refresh_ispy1_only else ("ispy2_internal_test", "ispy1")
+    seg_out, fail_out = run_native_grid_evaluation(root, only_cohorts=cohorts)
     (out_dir / "segmentation_results.json").write_text(json.dumps(seg_out, indent=2), encoding="utf-8")
     (out_dir / "segmentation_failure_summary.json").write_text(json.dumps(fail_out, indent=2), encoding="utf-8")
 
-    print("[C2-V4.1] Running bounded physical perturbation robustness battery (R10)...", flush=True)
-    rob_out = run_physical_perturbation_battery(root, n_dev=30)
-    (out_dir / "segmentation_robustness.json").write_text(json.dumps(rob_out, indent=2), encoding="utf-8")
+    if not args.refresh_ispy1_only or not (out_dir / "segmentation_robustness.json").exists():
+        print("[C2-V4.1] Running bounded physical perturbation robustness battery (R10)...", flush=True)
+        rob_out = run_physical_perturbation_battery(root, n_dev=30)
+        (out_dir / "segmentation_robustness.json").write_text(json.dumps(rob_out, indent=2), encoding="utf-8")
     print("[C2-V4.1] COMPLETE!", flush=True)
 
 

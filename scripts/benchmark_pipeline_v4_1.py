@@ -92,22 +92,23 @@ def load_models_for_device(root: Path, device: torch.device) -> Tuple[List[Light
     return s4_m, s6_m, n_params_one, total_bytes
 
 
-def decode_native_ispy1_to_early_exam(zf: zipfile.ZipFile, pid: str, delay_s: float) -> EarlyExam:
-    """Real native NIfTI decode + transpose + trilinear resample to canonical [48, 128, 128]."""
+def decode_native_ispy1_to_early_exam(root: Path, zf: zipfile.ZipFile, pid: str, delay_s: float) -> EarlyExam:
+    """Real native NIfTI decode + trilinear resample to canonical [48, 128, 128] (already DHW in BreastDCEDL zip)."""
     vols = []
+    with np.load(root / "data" / "v4_early_only" / "ispy1" / f"{pid}.npz") as ze:
+        nat_sp = tuple(float(v) for v in ze["native_spacing_dhw_mm"].tolist())
     spacing_dhw = (2.0, 1.0, 1.0)
     native_shape = CANON_DHW
     for acq in (0, 1):
-        nm = f"BreastDCEDL_spy1/spy1_dce/{pid}_spy1_vis1_acq{acq}.nii.gz"
+        nm = f"BreastDCEDL_spy1/spt1_dce/{pid}_spy1_vis1_acq{acq}.nii.gz"
         raw_b = gzip.decompress(zf.read(nm))
         fh = nib.FileHolder(fileobj=io.BytesIO(raw_b))
         img = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
-        arr = np.transpose(np.asarray(img.dataobj, dtype=np.float32), (2, 1, 0))
+        arr = np.asarray(img.dataobj, dtype=np.float32)  # already (D, H, W)
         if acq == 0:
-            zx, zy, zz = [float(z) for z in img.header.get_zooms()[:3]]
             d0, h0, w0 = arr.shape
             native_shape = (int(d0), int(h0), int(w0))
-            spacing_dhw = (zz * d0 / CANON_DHW[0], zy * h0 / CANON_DHW[1], zx * w0 / CANON_DHW[2])
+            spacing_dhw = (nat_sp[0] * d0 / CANON_DHW[0], nat_sp[1] * h0 / CANON_DHW[1], nat_sp[2] * w0 / CANON_DHW[2])
         t = torch.from_numpy(arr)[None, None]
         res = F.interpolate(t, size=CANON_DHW, mode="trilinear", align_corners=False)[0, 0].numpy()
         vols.append(res)
@@ -223,7 +224,7 @@ def main() -> None:
             dt_s2 = _run_stage2(ex_c, pid, s6_g, gpu)
 
             t_nd = time.perf_counter()
-            ex_nat = decode_native_ispy1_to_early_exam(zf, pid, ex_c.early_delay_s)
+            ex_nat = decode_native_ispy1_to_early_exam(root, zf, pid, ex_c.early_delay_s)
             dt_dec = (time.perf_counter() - t_nd) * 1000.0
             dt_inf_nat, _ = _run_stage1(ex_nat, pid, s4_g, gpu, mc_per=3)
 
