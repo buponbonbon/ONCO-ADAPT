@@ -1,0 +1,341 @@
+\documentclass[preprint,11pt,sort&compress]{elsarticle}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\journal{Biomedical Signal Processing and Control}
+
+\input{v4_1_metrics_macros}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{PK-SegStop: Automated Early-Phase Breast DCE-MRI Enhancement-Target Estimation, Unsupervised Segmentation Reliability, and Failure-Mode Audit for Retrospective Response Decisions}
+
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104. Code, locked V4.1 protocol, SHA-256 manifests, and aggregate audit artifacts: \url{https://github.com/buponbonbon/ONCO-ADAPT} (frozen clean source commit \texttt{\VFortyOneCommitShort}).}
+
+\affiliation[fpt]{organization={FPT University},
+            city={Ho Chi Minh City},
+            postcode={700000},
+            country={Vietnam}}
+
+\begin{abstract}
+Abbreviated breast dynamic contrast-enhanced MRI (DCE-MRI) restricts acquisition to pre-contrast ($S_0$) and early post-contrast ($S_1 \le 240$\,s) volumes, yet automated neoadjuvant chemotherapy (NAC) response pipelines frequently rely on manual full-exam contours, delayed washout phases, or canonical-grid proxies. We present a strictly leakage-audited retrospective imaging signal-processing and failure-mode study (\textbf{PK-SegStop V4.1}) across 1,102 known-cancer NAC cases (I-SPY2 train/val/cal/test $570/140/92/140$; I-SPY1 external $160$; both previously viewed exploratory cohorts, no fresh confirmatory cohort). Using label-free projected inference inputs, strict fixed-epoch out-of-fold (OOF) training, and inverse-mapped native-grid NIfTI evaluation against Tier~B clinical functional tumor volume (FTV) references, a lightweight gain-invariant 3D U-Net ensemble (S4) substantially outperforms whole-FOV percent-enhancement thresholding (native Dice \NatSFourMeanITwo{} vs.\ 0.078 internal; \NatSFourMeanIOne{} vs.\ 0.097 external; canonical-to-native bias $<0.004$), matches a 3-seed Z-score ensemble (S2) on clean scans while exhibiting superior 8\% additive Gaussian noise resilience ($-0.001$ vs.\ $-0.020$ Dice), and enables reference-free failure detection for native $\mathrm{Dice}{<}0.50$ at AUROC \ErrDisAUCITwo{} (I-SPY2) and \ErrEntAUCIOne{} (I-SPY1). Crucially, our audit exposes three quantitative barriers preventing clinical scan omission: (i) 2-voxel inter-phase spatial misregistration degrades Dice by $-0.162$; (ii) early-only pCR noninferiority versus full-phase prediction ($-0.02$ margin) is not established (I-SPY2 $\Delta{=}\PcrDeltaFiveSixITwo$ \PcrDeltaFiveSixCIITwo; I-SPY1 $\Delta{=}\PcrDeltaFiveSixIOne$ \PcrDeltaFiveSixCIIOne) while clinical context remains competitive; and (iii) bounded segmentation-reliability value-of-information stopping (P9b) fails cross-trial coverage transfer ($7.5\%$ on I-SPY1) and cannot beat always-abstain at $c_{\mathrm{ref}}{=}0.35$ (break-even $c_{\mathrm{ref}}^*{\ge}\PolPNinebBEITwo$). Local GPU runtime is \LatGPUNativePfifty{}\,ms (native NIfTI to Stage-1; DICOM/PACS not measured).
+\end{abstract}
+
+\begin{graphicalabstract}
+\includegraphics[width=\textwidth]{graphical_abstract_bspc.pdf}
+\end{graphicalabstract}
+
+\begin{highlights}
+\item Automated early-phase (<=240s) full-FOV 3D MRI FTV estimation on native grids.
+\item Gain-invariant 3D ensemble resists 8\% noise better than matched Z-score (-0.001).
+\item Unsupervised mask ensemble QC flags Dice<0.50 failures (AUROC 0.909 / 0.871).
+\item Strict fixed-epoch OOF audit finds early pCR noninferiority is not established.
+\item Bounded SRC-VoI fails cross-trial shift; 2-vox motion and break-even c\_ref>=1.15.
+\end{highlights}
+
+\begin{keyword}
+Abbreviated breast DCE-MRI \sep Automated 3D segmentation \sep Physical perturbation robustness \sep Unsupervised quality control \sep Out-of-fold validation \sep Conformal prediction \sep Pathological complete response
+\end{keyword}
+
+\end{frontmatter}
+
+%\linenumbers
+
+\section{Introduction}
+Pathological complete response (pCR) after neoadjuvant chemotherapy (NAC) strongly stratifies long-term event-free and overall survival in locally advanced breast cancer \cite{cortazar2014pathological}. Multi-center trials including I-SPY~1/ACRIN~6657 and I-SPY~2 established quantitative baseline and longitudinal dynamic contrast-enhanced MRI (DCE-MRI) biomarkers---particularly functional tumor volume (FTV) and intratumoral/peritumoral enhancement habitats---for assessing treatment response \cite{hylton2012locally,braman2017peritumoral,li2020ispy2multifeature,onishi2021bpe,shi2023habitat,xu2025habitat}. In parallel, abbreviated breast MRI protocols restricted to pre-contrast ($S_0$) and early post-contrast ($S_1$) acquisitions achieve substantial acquisition-time reductions in screening \cite{kuhl2014abbreviated,comstock2020abbreviated} and have stimulated growing interest in abbreviated NAC response assessment \cite{chen2026abbreviated}.
+
+From a biomedical signal-processing and machine-learning standpoint, however, converting abbreviated early-phase DCE-MRI into automated response-prediction and phase-stopping pipelines confronts four recurrent validity and engineering bottlenecks:
+\begin{enumerate}
+    \item \emph{Oracle localization and causal phase leakage:} Many response-prediction studies rely on manual full-exam regions of interest (ROIs), delayed signal enhancement ratio (SER) maps, or retrospectively peak-selected phases unavailable at an early acquisition landmark \cite{saha2018duke,fridman2026breastdcedl}.
+    \item \emph{Resampling geometry and target-tier conflation:} Reporting canonical-grid Dice scores as native-grid performance hides interpolation bias and axis-orientation bugs, while semi-quantitative clinical FTV enhancement masks (Quality Tier~B) are frequently conflated with expert structural tumor volume (STV) delineations \cite{chitalia2022ispy1,garrucho2025mamamia}.
+    \item \emph{Indirect out-of-fold (OOF) selection leakage:} Using held-out training folds to select segmenter checkpoints before extracting downstream pCR features subtly leaks target-fold reference information into downstream predictors, while evaluating alternative segmenters through a mismatched downstream predictor creates unfair baseline comparisons.
+    \item \emph{Uncalibrated operational stopping claims:} Sequential acquisition frameworks frequently claim scan savings without evaluating trivial always-abstain dominance under explicit referral costs, cross-trial calibration shift, or finite-sample classwise coverage uncertainty \cite{bates2021rcps,cortesgomez2025utility,li2026coins,wu2026safetostop}.
+\end{enumerate}
+
+Rather than conducting another unbounded architecture search over previously viewed public cohorts, this study executes a single, prospectively locked retrospective consolidation and failure-mode audit (\textbf{PK-SegStop V4.1}) across 1,102 extracted full-acquired-FOV baseline ($T_0$) known-cancer NAC examinations from I-SPY2 and I-SPY1. We rigorously separate \emph{technical validity}, \emph{empirical capability}, and \emph{clinical readiness}, delivering four verified contributions:
+\begin{itemize}
+    \item \textbf{Physically Isolated Early-Phase Signal Processing \& True Native-Grid Evaluation:} We enforce label-free column-projected inference tables, causal early phase selection ($\le 240$\,s), and inverse-mapped native-grid NIfTI evaluation against untouched Tier~B clinical FTV references ($140$ I-SPY2 internal; $160$ I-SPY1 external), verifying minimal canonical-to-native Dice bias (\NatBiasITwo{} and \NatBiasIOne{}) alongside a 14-condition raw-array physical perturbation stress battery (common gain, early relative gain, smooth $B_1$ bias field, anchor-relative Gaussian noise, and inter-phase spatial shift) comparing matched 3-seed gain-invariant (S4) and Z-score (S2) 3D ensembles.
+    \item \textbf{Reference-Free Segmentation Reliability \& Failure Flagging:} Coherent 3-seed $\times$ MC=3 ($K{=}9$) ensembles detect severe native localization failures ($\mathrm{Dice}{<}0.50$) without ground-truth contours at AUROC \ErrDisAUCITwo{} (I-SPY2) and \ErrEntAUCIOne{} (I-SPY1), while we explicitly quantify the single-model MC=9 vs.\ $3{\times}3$ OOF-to-deployment spatial spread gap (\RElevenRatio{}$\times$).
+    \item \textbf{Strict Fixed-Epoch OOF pCR Audit \& Negative Noninferiority Characterization:} Training 9 strict fixed-epoch OOF 3D segmenters (100\% target-fold exclusion, including an independent Z-score S2 OOF pipeline) yields competitive external early-phase AUROC (\PcrSFiveAUCIOne{} vs.\ \PcrSSixAUCIOne{} full-phase), yet strict noninferiority ($\Delta\mathrm{AUROC}$ 95\% CI lower $\ge -0.02$) is \textbf{not established} on either cohort and simple clinical/regimen logistic models remain highly competitive externally (\PcrClinLRAUCIOne{}).
+    \item \textbf{Bounded SRC-VoI Stopping \& Analytical Break-Even Discovery:} Evaluating a single bounded ridge-regression segmentation-reliability-conditioned value-of-information policy (P9b) against matched predictor-only VoI (P9a), early-only no-upgrade conformal, clinical selective conformal, and always-abstain reveals why two-stage stopping breaks down under cross-trial shift ($7.5\%$ I-SPY1 coverage; $83.1\%$ upgrades) and derives the exact analytical break-even referral penalty ($c_{\mathrm{ref}}^*{=}\PolPNinebBEITwo$ internal; \PolPNinebBEIOne{} external) explaining always-abstain dominance at $c_{\mathrm{ref}}{=}0.35$.
+\end{itemize}
+
+\section{Related Work and Targeted Novelty Scope}
+Multicenter breast DCE-MRI curation has accelerated through BreastDCEDL \cite{fridman2026breastdcedl}, expert I-SPY1 radiomics annotations \cite{chitalia2022ispy1}, and the MAMA-MIA expert STV benchmark and challenge \cite{garrucho2025mamamia,garrucho2026mamamiachallenge}, motivating 3D vision foundation models \cite{triad2026mia}, longitudinal NAC transformers \cite{cruz2026longitudinal,sun2026manas}, attention-based multimodal pCR predictors \cite{nishizawa2025attention}, and selective phase-aware nnU-Net training \cite{zayim2025selective}. Most closely related to our early-phase segmentation pillar, Kairat et al.\ \cite{kairat2026phases} recently published a pre-registered 5-seed 3D U-Net comparison of 15 DCE-MRI phase combinations across 980 I-SPY2 exams from 22 centers using expert-corrected MAMA-MIA masks, transparently reporting inconclusive primary phase-pair differences and showing that no single fixed phase pair is universally optimal across heterogeneous patients and inter-site timing schedules. In parallel, conformal risk control \cite{bates2021rcps,angelopoulos2024conformal}, utility-directed conformal prediction \cite{cortesgomez2025utility}, active feature acquisition surveys \cite{rahbar2026afasurvey,bingham2026clinicalafa}, and sequential conformal stopping \cite{li2026coins,wu2026safetostop} formalize risk-constrained adaptive decision rules.
+
+Table~\ref{tab:lit_overlap} delineates PK-SegStop V4.1 against closest prior work. Whereas Kairat et al.\ \cite{kairat2026phases} focus solely on I-SPY2 segmentation phase necessity without downstream clinical endpoints or stopping decisions, PK-SegStop V4.1 directly addresses the complementary operational problem motivated by patient-level phase heterogeneity: coupling early-only full-FOV \emph{unsupervised segmentation reliability}, \emph{raw-array perturbation robustness}, \emph{coherent LTV uncertainty propagation}, \emph{strict-OOF surgical pCR prediction}, \emph{bounded risk--utility conformal stopping}, and cross-trial I-SPY1 validation. We do not claim invention of 3D U-Net \cite{isensee2021nnunet}, conformal prediction, or VoI theory, nor verbatim COINS reproduction \cite{li2026coins} (historical V4 policy P8 is accurately renamed \texttt{P8\_DevUtility\_AlphaSplit\_Entropy}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Targeted Literature Overlap Matrix Bounded to PK-SegStop V4.1 Scope.}
+\label{tab:lit_overlap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Study} & \textbf{Early-Only Input} & \textbf{Full-FOV Geometry} & \textbf{Reference Target} & \textbf{Mask Unc. / QC} & \textbf{Physical Stress} & \textbf{pCR + Stopping} \\
+\midrule
+Kairat et al.\ \cite{kairat2026phases} & 15 phase combinations & Yes (I-SPY2 only) & Expert STV (MAMA-MIA) & No & No & Seg only \\
+MAMA-MIA \cite{garrucho2025mamamia,garrucho2026mamamiachallenge} & Partial / Multi-phase & Yes & Expert STV & No & No & pCR only \\
+Zayim et al.\ \cite{zayim2025selective} & Phase-aware nnU-Net & Yes & Expert STV & No & No & Seg only \\
+Chitalia et al.\ \cite{chitalia2022ispy1} & Full DCE-MRI & ROI / Mask & Expert STV & No & No & Radiomics \\
+Chen et al.\ \cite{chen2026abbreviated} & Abbreviated MRI & Manual ROI & Clinical & No & No & pCR only \\
+COINS / SafeStop \cite{li2026coins,wu2026safetostop} & General sequential & N/A & Tabular & No & No & Sequential stop \\
+\textbf{PK-SegStop V4.1 (Ours)} & \textbf{Strict $\le$240\,s} & \textbf{True Native (I-SPY2+1)} & \textbf{Tier B Clinical FTV} & \textbf{Yes (QC + LTV)} & \textbf{14-Cond R10} & \textbf{Strict-OOF + SRC-VoI} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Materials and Methods}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_v4_1_architecture.pdf}
+\caption{PK-SegStop V4.1 physically isolated stage-safe architecture. Stage-1 reads strictly from label-free projected inputs and \texttt{EarlyExamStore} ($S_0, S_1 \le 240$\,s), generating $K{=}9$ coherent 3D masks, physical-mm habitats, exact finite-ensemble LTV variance decomposition, and sequential conformal / bounded SRC-VoI actions. Delayed-phase volumes (\texttt{LateExamProvider}) are unlocked exclusively upon logged \texttt{UPGRADE\_PHASE} authorization.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Cohorts, Data Reconciliation, and Reporting Governance}
+We analyze retrospective baseline ($T_0$) breast DCE-MRI studies from two de-identified public TCIA collections \cite{fedorov2021idc}: I-SPY2 ($982$ canonical splits $\to 942$ extracted full-FOV baseline cases after excluding $40$ studies missing raw NIfTI volumes; \cite{li2022ispy2tcia}) and I-SPY1/ACRIN~6657 ($172$ locked pCR records $\to 160$ extracted full-FOV baseline cases from BreastDCEDL after excluding $12$ studies absent from the archive; \cite{newitt2016ispy1tcia,fridman2026breastdcedl}). Patient-disjoint I-SPY2 partitions comprise \texttt{train} ($N{=}570$), \texttt{val} ($N{=}140$), \texttt{calibration} ($N{=}92$), and \texttt{internal\_test} ($N{=}140$, $45$ pCR, $32.1\%$), verified to have zero canonical patient or alias overlap against I-SPY1 ($N{=}160$, $44$ pCR, $27.5\%$). Pre-cropped Duke MinCrop \cite{saha2018duke} and NACT-Pilot \cite{newitt2016nactpilot} studies are excluded from primary automated full-FOV $T_0$ evaluation.
+
+Three governance disclosures are stated transparently per TRIPOD+AI \cite{collins2024tripodai}, CLAIM 2024 \cite{tejani2024claim}, and PROBAST+AI \cite{moons2025probastai}:
+\begin{enumerate}
+    \item \textbf{Previously Viewed Evaluation Cohorts:} Both I-SPY2 internal test ($N{=}140$) and I-SPY1 ($N{=}160$) pCR outcomes were viewed in prior development cycles (V1--V4) and are permanently designated \emph{previously viewed exploratory}; QIN-Breast outcomes remain 100\% unread (\texttt{NO\_FRESH\_CONFIRMATORY\_COHORT}).
+    \item \textbf{Tier~B Clinical FTV Reference Scope:} Local supervised targets are clinical VOLSER/UCSF FTV enhancement masks (Quality Tier~B), not expert structural tumor volume (STV) contours; gated expert STV repositories (MAMA-MIA Synapse \texttt{syn60868042} and TCIA Aspera I-SPY1-SEG) are documented as \texttt{BLOCKED\_DATA} without authentication bypass.
+    \item \textbf{Retrospective Research Scope:} All patients have biopsy-confirmed locally advanced breast cancer planned for NAC. No diagnostic screening specificity, prospective scanner integration, or clinical treatment recommendation is claimed.
+\end{enumerate}
+
+\subsection{Causal Early Phase Audit and Physical Label-Free Isolation}
+A preflight audit over all $942$ I-SPY2 and $160$ I-SPY1 extracted volumes verified causal early-phase provenance: in I-SPY2, $p_0{=}0$ and $p_1$ is selected strictly from pre-recorded DICOM effective acquisition delay metadata closest to $150$\,s within $\le 240$\,s (known in $942/942$ cases; median $134.9$\,s, range $88.1$--$188.4$\,s; $0$ cases $>240$\,s; $0$ cases with $p_{\mathrm{pre}}{=}p_{\mathrm{early}}$, pixel-identical $S_0{=}S_1$, or all-zero $S_0$). In I-SPY1, fixed protocol indices \texttt{acq0}/\texttt{acq1}/\texttt{acq2} are used ($0$ pixel-identical $S_0{=}S_1$; nominal per-scan delay timestamps undisclosed in archive headers).
+
+To physically eliminate label/reference exposure during inference, offline preparation projects strictly whitelisted stage-safe columns (canonical ID, scanner vendor/field strength, age, HR, HER2, TNBC, planned regimen indicators) into isolated tables (\nolinkurl{data/v4_1_inference_inputs/*_input_only.parquet}) verified to contain zero \texttt{label\_pcr}, \texttt{pCR}, \texttt{tum\_vol}, or \texttt{mask\_ref} columns. Frozen inference reads exclusively from these tables and \texttt{EarlyExamStore} (\texttt{data/v4\_early\_only/}); delayed volumes in \texttt{LateExamProvider} require explicit logged \texttt{UPGRADE\_PHASE} tokens, while full-phase comparator arms (\texttt{S6}) maintain separate replay traces.
+
+\subsection{Gain-Invariant Early Signal Representation and Perturbation Stress Protocol}
+Given strictly pre+early intensities $(S_0, S_1)$ resampled to canonical input shape $(48, 128, 128)$, we compute the homogeneous positive foreground anchor $A(S_0) = \mathrm{percentile}_{75}(S_0 \mid S_0 > 0)$ and construct four semi-quantitative early channels:
+\begin{equation}
+Z_0 = \frac{S_0}{A+\epsilon},\quad Z_1 = \frac{S_1}{A+\epsilon},\quad D = \frac{S_1 - S_0}{A+\epsilon},\quad \mathrm{PE} = \frac{S_1 - S_0}{\max(S_0, \eta A)},
+\label{eq:gaininv}
+\end{equation}
+with $\eta{=}0.05$, clipped to $[-2, 8]$, stacked with the binary breast foreground mask (5 channels total). Under any positive common scanner gain $\gamma > 0$, $(S_0, S_1) \mapsto (\gamma S_0, \gamma S_1)$ satisfies $A(\gamma S_0) = \gamma A(S_0)$ and leaves $(Z_0, Z_1, D, \mathrm{PE})$ algebraically invariant up to floating-point precision on positive finite voxels. Because matched whole-volume Z-score normalization (S2) shares common-scale invariance under non-degenerate variance, we withdraw any claim of universal real-world scanner invariance and evaluate both S4 and S2 under a 14-condition raw-array physical perturbation battery applied directly to $(S_0, S_1)$ \emph{before} normalization on a prespecified representative I-SPY2 validation subset ($N{=}30$): common positive gain $\gamma{\in}\{0.25,0.5,2,4,10\}$, early-only relative gain $\{0.8, 1.2\}$, smooth 3D multiplicative $B_1$ bias fields (amplitudes $0.15, 0.35$), anchor-relative additive Gaussian noise ($3\%, 8\%$), and inter-phase spatial misregistration shifts ($1, 2$ voxels along in-plane axes).
+
+\subsection{Reused Full-Train Segmenters, Strict Fixed-Epoch OOF, and True Native Geometry}
+Because the preflight phase and native-geometry audits verified the validity of all 12 full-train segmenters trained in V4 ($3$ seeds $\{17,29,43\}$ each for S1 2.5D gain-invariant, S2 3D Z-score, S3/S4 3D gain-invariant, and S6 3D authorized 6-channel full-phase; $1.42\mathrm{M}$ parameters per 3D U-Net, base channels $8$, spatial dropout $p{=}0.10$), all 12 checkpoints were reused byte-identically without retraining. To eliminate V4's target-fold OOF checkpoint-selection leakage (R01) and provide an independent S2 downstream comparator (R03), we trained exactly \textbf{9 new strict fixed-epoch OOF 3D U-Nets} ($3$ stratified patient folds inside \texttt{train} $N{=}570 \times 3$ variants: \texttt{gaininv\_early}, \texttt{zscore\_early}, and \texttt{authorized\_full}) for a prospectively locked budget of $9$ epochs (AdamW, OneCycleLR max LR $4.5{\times}10^{-3}$, Dice+BCE loss, AMP FP16), completely excluding target-fold IDs and references from all training and validation loaders.
+
+For true native-grid evaluation (R08), frozen canonical $[48, 128, 128]$ masks are inverse-mapped via nearest-neighbor interpolation onto exact untouched native NIfTI dimensions (preserving native I-SPY2 $(Z,Y,X)$ and BreastDCEDL I-SPY1 $(D,H,W)$ axis orders; verified $0.0$\,mm affine difference against source images) and scored using native physical voxel spacing (mm). All empty predictions and localization misses are retained in primary denominators as $\mathrm{Dice}{=}0$, $\mathrm{IoU}{=}0$, with undefined HD95 failure counts reported separately alongside conditional finite HD95.
+
+\subsection{Physical-mm Habitats, Coherent LTV Decomposition, and Matched pCR Refit}
+At deployment (\texttt{val}, \texttt{cal}, \texttt{test}), each 3-seed ensemble executes $\mathrm{MC}{=}3$ coherent dropout passes per seed ($K{=}9$ 3D masks; training OOF uses single-model $\mathrm{MC}{=}9$ for compute efficiency, with the R11 ensemble-composition mismatch quantified explicitly on \texttt{val}). Per sampled mask $M_k$, anisotropic 3D Euclidean distance transforms in physical millimeters define strictly disjoint Core ($0$\,mm), Peritumoral Rim ($0$--$5$\,mm), and Local Background Proxy ($5$--$12$\,mm) shells extracting $22$ stage-safe early habitat descriptors (including predicted early lesion volume $\mathrm{cc}$, never full-exam FTV) and, only upon authorized upgrade, $6$ late-phase washout/SER descriptors.
+
+Downstream pCR models combine an $E{=}5$ regularized logistic/MLP residual-prior ensemble (fit with patient-level bootstrap resampling and $1/K$ per-sample weighting so each patient carries unit weight) alongside matched simple regularized logistic baselines ($C{\in}\{0.1,0.5,1.0\}$ selected by \texttt{val} log loss), clinical/planned-regimen context only (guarded by a training-support mask $g_{\mathrm{support}}$ for unseen drug classes), clinical plus predicted early volume, independent S2 OOF early, crossed S2$\to$S5 sensitivity, hard-consensus S5 ablation, strict OOF S6 full-phase, and non-deployable S7 oracle controls. Exact-operator temperature scaling is fit strictly on \texttt{val} and applied identically across \texttt{val}, \texttt{cal}, and \texttt{test}. Evaluating $E{=}5$ heads across $K{=}9$ masks yields the exact finite-ensemble Law-of-Total-Variance decomposition:
+\begin{equation}
+U_{\mathrm{tot}} = \underbrace{\mathrm{Var}_M\!\left(\mathbb{E}_E[p \mid M]\right)}_{U_{\mathrm{mask}}} + \underbrace{\mathbb{E}_M\!\left[\mathrm{Var}_E(p \mid M)\right]}_{U_{\mathrm{pred}}},
+\label{eq:ltv}
+\end{equation}
+explicitly interpreted as finite-ensemble variability rather than calibrated clinical total uncertainty.
+
+\subsection{Sequential Conformal Ledger, Bounded SRC-VoI, and Break-Even Cost Oracle}
+Class-conditional split conformal calibration on untouched \texttt{calibration} ($N{=}92$) computes exact finite-sample rank quantiles $\lceil (n_y{+}1)(1{-}\alpha_{j,y})\rceil$ ($+\infty$ when rank $> n_y$ or $n_y{=}0$) under global budgets $\sum_{j=1}^2 \alpha_{j,y} \le \alpha_y$ ($\alpha_{\mathrm{FN}}{=}0.12$, $\alpha_{\mathrm{FP}}{=}0.15$). Under within-class exchangeability, any wrong singleton prediction is a subset of the true-class exclusion event; we report both \emph{population} wrong-singleton rates and \emph{selective decided-only} conditional error rates with Wilson 95\% CIs.
+
+To evaluate whether mask reliability improves phase-upgrade decisions without unconstrained tuning, we test a single bounded \textbf{Segmentation-Reliability-Conditioned VoI} policy (\texttt{P9b\_SRC\_VoI}) against an identically budgeted predictor/clinical-only VoI control (\texttt{P9a\_PredOnly\_VoI}) and a shuffled-mask-uncertainty negative control. Using strictly Stage-1 whitelisted features, a Ridge regressor ($\alpha{\in}\{0.1,1,10\}$) is trained on 3-fold patient-disjoint OOF Stage-2 terminal loss targets inside \texttt{val} ($N{=}140$) to estimate expected upgrade benefit $V(x) = c_{\mathrm{ref}} - (c_{\mathrm{upg}} + \hat{L}_2(x))$. An 81-candidate dev grid (stage-1 $\alpha$ fractions $\{0.25,0.50,0.75\}^2$, benefit threshold $\delta{\in}\{0,0.025,0.05\}$, Ridge $\alpha$) is screened under locked dev constraints (overall coverage $\ge 30\%$, min-class coverage $\ge 20\%$, upgrade rate $\le 80\%$) before one final calibration on \texttt{calibration}.
+
+All post-early policies share the post-early sunk-cost oracle ($c_{\mathrm{early}}{=}1.00$, $c_{\mathrm{upg}}{=}0.15$, $c_{\mathrm{ref}}{=}0.35$, $c_{\mathrm{FN}}{=}4.0$, $c_{\mathrm{FP}}{=}2.0$; sensitivity $c_{\mathrm{ref}}{\in}[0, 1.50]$), alongside separate pre-imaging ($c_{\mathrm{img}}{=}0$) and post-early ($c_{\mathrm{img}}{=}1.0$) clinical-only comparators. For any post-early policy $a$ with non-referral acquisition+error base $B_a$ and abstention rate $r_a < 1$, the exact analytical break-even referral penalty against Always-Abstain ($L_{\mathrm{abs}}{=}1.00 + c_{\mathrm{ref}}$) is:
+\begin{equation}
+c_{\mathrm{ref}}^* = \frac{B_a - 1.00}{1 - r_a}.
+\label{eq:breakeven}
+\end{equation}
+
+\section{Results}
+
+\subsection{True Native-Grid Segmentation and Physical Perturbation Stress Battery}
+Table~\ref{tab:native_seg} and Fig.~\ref{fig:seg} summarize true native-grid Tier~B FTV segmentation across all $140$ I-SPY2 and $160$ I-SPY1 studies. S4 achieves native mean (median) Dice \NatSFourMeanITwo{} (\NatSFourMedITwo{}, Surface Dice@5\,mm \NatSFourSDfiveITwo{}, volume ICC \NatSFourICCITwo{}, $139/140$ detected at $\mathrm{IoU}{\ge}0.10$, $1/140$ empty) on I-SPY2 and \NatSFourMeanIOne{} (\NatSFourMedIOne{}, Surface Dice@5\,mm \NatSFourSDfiveIOne{}, volume ICC \NatSFourICCIOne{}, $151/160$ detected, $3/160$ empty) on I-SPY1. Canonical-minus-native bias is negligible (\NatBiasITwo{} internal; \NatBiasIOne{} external), confirming that canonical training grids preserve native overlap fidelity once exact native axis geometry is maintained.
+
+Against whole-FOV PE thresholding (S0b), S4 yields large paired automation gains ($\Delta{=}\NatDeltaSZeroITwo$ internal; $\Delta{=}\NatDeltaSZeroIOne$ external). Against the matched 3-seed Z-score ensemble (S2), S4 is statistically indistinguishable internally ($\Delta{=}\NatDeltaSTwoITwo$ \NatDeltaSTwoCIITwo) and shows a modest non-significant positive difference externally ($\Delta{=}\NatDeltaSTwoIOne$ \NatDeltaSTwoCIIOne, $p_{\mathrm{boot}}{=}0.085$). Small lesions ($<2$\,cc) represent the dominant failure stratum (I-SPY2 $N{=}25$: S4 mean Dice $0.556$ vs.\ $0.662$ for $\ge 10$\,cc; I-SPY1 $N{=}12$: $0.451$ vs.\ $0.602$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_v4_1_native_seg_and_robustness.pdf}
+\caption{True native-grid segmentation, R10 physical perturbation stress profile, and unsupervised mask QC reliability. (a)~Native mean Dice with 95\% bootstrap CIs (all missed/empty scans retained as $0$). (b)~Raw-array perturbation Dice shifts on $N{=}30$ dev validation scans comparing S4 vs.\ S2. (c)~Reference-free error-detection AUROC and AUPRC for flagging native $\mathrm{Dice}{<}0.50$ failures ($23/140$ I-SPY2; $43/160$ I-SPY1).}
+\label{fig:seg}
+\end{figure}
+
+Table~\ref{tab:r10_main} details all 14 raw-array physical perturbation conditions on the prespecified $N{=}30$ I-SPY2 validation scans. Both S4 and S2 confirm exact empirical invariance to positive common gain ($0.25\times$--$10\times$, $\Delta{=}0.0000$ vs.\ $+0.0002$) and minimal $B_1$ bias sensitivity ($-0.0035$ vs.\ $+0.0004$ at amplitude $0.35$). Under matched additive Gaussian noise, S4 demonstrates notably higher stability ($-0.0011$ vs.\ $-0.0198$ for S2 at $8\%$ anchor noise), whereas S2 degrades less under isolated early-only relative gain ($-0.035$ vs.\ $-0.062$ at $0.8\times$) because S4 explicitly encodes inter-phase percent enhancement. Critically, both models suffer sharp degradation under $2$-voxel inter-phase spatial misregistration ($-0.162$ and $-0.164$ Dice), pinpointing motion registration as a primary physical barrier.
+
+\begin{table}[!htbp]
+\centering
+\caption{True Native-Grid Full-FOV Early Segmentation Evaluation Against Untouched Tier~B Clinical FTV References (R08). All Missed/Empty Scans Included as $\mathrm{Dice}{=}0$; HD95 Conditionally Finite Only.}
+\label{tab:native_seg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{I-SPY2 Internal ($N{=}140$, Previously Viewed)}} & \multicolumn{4}{c}{\textbf{I-SPY1 External ($N{=}160$, Previously Viewed)}} \\
+\textbf{Model / Input Phases} & Mean (Med) Dice & SD@5mm & HD95 (mm) & Empty & Mean (Med) Dice & SD@5mm & HD95 (mm) & Empty \\
+\midrule
+S0b: Val-Selected PE Threshold & 0.078 (0.000) & 0.111 & 110.1 & 0/140 & 0.097 (0.000) & 0.139 & 104.8 & 0/160 \\
+S1: 2.5D Gain-Inv U-Net (3-seed) & 0.612 (0.639) & 0.792 & 15.6 & 1/140 & 0.432 (0.475) & 0.608 & 38.7 & 4/160 \\
+S2: 3D Z-Score U-Net (3-seed) & 0.618 (0.642) & 0.805 & 12.5 & 0/140 & 0.564 (0.629) & 0.772 & 12.1 & 2/160 \\
+S3: 3D Gain-Inv Single-Seed & 0.605 (0.632) & 0.784 & 13.2 & 1/140 & 0.556 (0.606) & 0.760 & 13.9 & 2/160 \\
+\textbf{S4: 3D Gain-Inv Ensemble (3-seed)} & \textbf{0.616 (0.647)} & \textbf{0.791} & \textbf{13.6} & \textbf{1/140} & \textbf{0.575 (0.627)} & \textbf{0.780} & \textbf{12.9} & \textbf{3/160} \\
+S6: Authorized Full-Phase 6ch (3-seed) & 0.601 (0.625) & 0.793 & 12.6 & 1/140 & 0.570 (0.616) & 0.789 & 11.1 & 2/160 \\
+\midrule
+\multicolumn{9}{l}{\footnotesize Paired $\Delta$ (mean Dice, 2,000-rep bootstrap): S4$-$S0b $= +0.538\;[+0.502,+0.574]$ (I-SPY2), $+0.478\;[+0.434,+0.521]$ (I-SPY1); S4$-$S2 $= -0.002\;[-0.010,+0.006]$ (I-SPY2), $+0.011\;[-0.001,+0.025]$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{R10 Raw-Array Physical Perturbation Stress Battery ($N{=}30$ Representative I-SPY2 Validation Scans). Perturbations Applied Directly to Raw $(S_0, S_1)$ Volumes Prior to Normalization.}
+\label{tab:r10_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Perturbation Condition} & \textbf{S4 Gain-Inv Dice ($\Delta$)} & \textbf{S2 Z-Score Dice ($\Delta$)} & \textbf{Paired S4$-$S2 [95\% CI]} \\
+\midrule
+Clean Baseline & 0.6613 (+0.0000) & 0.6643 (+0.0000) & $-0.0030\;[-0.0247,+0.0170]$ \\
+Common Positive Gain 0.25$\times$ / 10.0$\times$ & 0.6613 (+0.0000) & 0.6645 (+0.0002) & $-0.0032\;[-0.0251,+0.0170]$ \\
+Smooth $B_1$ Bias Field (amp.\ 0.15) & 0.6608 ($-$0.0005) & 0.6655 (+0.0012) & $-0.0047\;[-0.0249,+0.0149]$ \\
+Smooth $B_1$ Bias Field (amp.\ 0.35) & 0.6577 ($-$0.0035) & 0.6647 (+0.0004) & $-0.0070\;[-0.0277,+0.0142]$ \\
+Matched Gaussian Noise (3\% anchor) & 0.6622 (+0.0010) & 0.6488 ($-$0.0155) & $+0.0134\;[-0.0091,+0.0352]$ \\
+Matched Gaussian Noise (8\% anchor) & 0.6601 ($-$0.0011) & 0.6445 ($-$0.0198) & $+0.0156\;[-0.0073,+0.0384]$ \\
+Early-Only Relative Gain 0.80$\times$ & 0.5991 ($-$0.0622) & 0.6295 ($-$0.0348) & $-0.0304\;[-0.0593,-0.0034]$ \\
+Early-Only Relative Gain 1.20$\times$ & 0.6168 ($-$0.0444) & 0.6256 ($-$0.0387) & $-0.0088\;[-0.0338,+0.0152]$ \\
+Inter-Phase Spatial Shift (1 voxel) & 0.6135 ($-$0.0478) & 0.6158 ($-$0.0486) & $-0.0023\;[-0.0254,+0.0209]$ \\
+Inter-Phase Spatial Shift (2 voxels) & 0.4989 ($-$0.1624) & 0.4999 ($-$0.1644) & $-0.0010\;[-0.0263,+0.0252]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Unsupervised Segmentation Reliability and Ensemble Mismatch}
+Without access to reference masks, ensemble spatial disagreement detects native $\mathrm{Dice}{<}0.50$ failures at AUROC \ErrDisAUCITwo{} ($[0.852,0.955]$, AUPRC \ErrDisAPITwo) on I-SPY2 ($23/140$ events), while voxel probability entropy achieves AUROC \ErrEntAUCIOne{} ($[0.805,0.928]$, AUPRC \ErrEntAPIOne) on I-SPY1 ($43/160$ events; Fig.~\ref{fig:seg}c). Exact LTV decomposition across $K{=}9 \times E{=}5$ draws matches arithmetic identity to $<3{\times}10^{-17}$, with mask variability accounting for \MaskShareITwo{} (I-SPY2) and \MaskShareIOne{} (I-SPY1) of finite-ensemble pCR variance ($U_{\mathrm{mask}}$ correlates with squared pCR error at Spearman $\rho{=}0.270$ internal and $0.491$ external). Quantifying R11 on \texttt{val} ($N{=}140$), single-model $\mathrm{MC}{=}9$ mean Dice disagreement ($0.0242$) is \RElevenRatio{}$\times$ smaller than $3$-seed $\times \mathrm{MC}{=}3$ deployment ($0.1208$), confirming inter-seed spread dominates spatial uncertainty and motivating identical $3{\times}3$ deployment across \texttt{val}, \texttt{cal}, and \texttt{test}.
+
+\subsection{Strict Fixed-Epoch OOF pCR Audit (Negative Noninferiority)}
+Table~\ref{tab:pcr_suite} and Fig.~\ref{fig:pcr} report the complete R12 binary discrimination and calibration suite from strict fixed-epoch OOF downstream refitting. Eliminating target-fold OOF leakage and enforcing patient-level bootstrap increased external I-SPY1 S5 AUROC from $0.695$ (V4) to \PcrSFiveAUCIOne{} ($[0.653,0.823]$, AUPRC $0.511$, Brier $0.175$, ECE$_{10}$ $0.086$), modestly exceeding S6 full-phase (\PcrSSixAUCIOne{}, Brier $0.190$) and independent S2 OOF (\PcrSTwoIndAUCIOne{}, Brier $0.187$) in point estimate. Internally on I-SPY2, S5 achieves AUROC \PcrSFiveAUCITwo{} (Brier $0.203$, ECE$_{10}$ $0.058$) vs.\ S6 \PcrSSixAUCITwo{} (Brier $0.197$) and independent S2 \PcrSTwoIndAUCITwo{}.
+
+Under the strict prespecified noninferiority rule ($\Delta\mathrm{AUROC}$ 95\% CI lower $\ge -0.02$), \textbf{early-vs-full noninferiority is NOT met} on either cohort: I-SPY2 $\Delta{=}\PcrDeltaFiveSixITwo$ \PcrDeltaFiveSixCIITwo{} and I-SPY1 $\Delta{=}\PcrDeltaFiveSixIOne$ \PcrDeltaFiveSixCIIOne. Moreover, simple regularized clinical/regimen logistic regression attains AUROC \PcrClinLRAUCIOne{} externally (Brier $0.193$), and clinical plus predicted early volume reaches $0.744$ (Brier $0.173$), indicating limited incremental discrimination from complex early habitats over baseline clinical covariates and tumor size. Coherent mask marginalization (S5) matches hard-consensus masks within noise ($\Delta\mathrm{AUROC}{=}{+}0.008$ internal, ${+}0.002$ external).
+
+\begin{table}[!htbp]
+\centering
+\caption{Strict Fixed-Epoch OOF Downstream Surgical pCR Discrimination and Calibration Suite (R01, R03, R04, R12). Prevalence: I-SPY2 $45/140$ ($32.1\%$), I-SPY1 $44/160$ ($27.5\%$). Strict Noninferiority ($\Delta\mathrm{AUROC}$ CI Lower $\ge -0.02$) Is \textbf{Not Met} on Either Cohort.}
+\label{tab:pcr_suite}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{I-SPY2 Internal ($N{=}140$)}} & \multicolumn{4}{c}{\textbf{I-SPY1 External ($N{=}160$)}} \\
+\textbf{Downstream Predictor Family} & AUROC [95\% CI] & AUPRC & Brier & ECE$_{10}$ & AUROC [95\% CI] & AUPRC & Brier & ECE$_{10}$ \\
+\midrule
+Clinical/Regimen Context Ensemble & 0.656 [0.55,0.75] & 0.517 & 0.208 & 0.106 & 0.725 [0.64,0.81] & 0.477 & 0.188 & 0.132 \\
+Clinical/Regimen Simple Logistic & 0.664 [0.55,0.76] & 0.522 & 0.204 & 0.102 & 0.751 [0.67,0.83] & 0.475 & 0.193 & 0.139 \\
+Clinical + Pred.\ Early Volume & 0.639 [0.54,0.74] & 0.473 & 0.211 & 0.102 & 0.744 [0.66,0.82] & 0.503 & 0.172 & 0.080 \\
+S2: Independent Z-Score Early OOF & 0.664 [0.55,0.76] & 0.554 & 0.201 & 0.082 & 0.722 [0.64,0.80] & 0.500 & 0.187 & 0.111 \\
+S2 $\to$ S5 Crossed Sensitivity & 0.658 [0.55,0.76] & 0.559 & 0.201 & 0.066 & 0.756 [0.67,0.83] & 0.531 & 0.174 & 0.078 \\
+\textbf{S5: Strict OOF Gain-Inv Early} & \textbf{0.655 [0.55,0.75]} & \textbf{0.513} & \textbf{0.203} & \textbf{0.058} & \textbf{0.743 [0.65,0.82]} & \textbf{0.511} & \textbf{0.175} & \textbf{0.086} \\
+S5: Simple Logistic Early & 0.626 [0.52,0.73] & 0.507 & 0.210 & 0.118 & 0.736 [0.65,0.81] & 0.477 & 0.189 & 0.124 \\
+S5: Hard-Consensus Mask Ablation & 0.647 [0.54,0.75] & 0.530 & 0.206 & 0.072 & 0.742 [0.65,0.82] & 0.536 & 0.175 & 0.069 \\
+S6: Strict OOF Authorized Full-Phase & 0.676 [0.57,0.78] & 0.580 & 0.197 & 0.074 & 0.734 [0.65,0.81] & 0.480 & 0.190 & 0.123 \\
+S7: Oracle Ref.\ Early (Non-Deploy.) & 0.665 [0.57,0.76] & 0.507 & 0.202 & 0.055 & 0.734 [0.64,0.82] & 0.528 & 0.181 & 0.119 \\
+\midrule
+\multicolumn{9}{l}{\footnotesize Paired $\Delta\mathrm{AUROC}$ (S5$-$S6): I-SPY2 $-0.021\;[-0.075,+0.034]$ (NI: \textbf{No}); I-SPY1 $+0.009\;[-0.039,+0.057]$ (NI: \textbf{No}). S5$-$S2$_{\mathrm{indep}}$: $-0.009$ (I-SPY2), $+0.021$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_v4_1_pcr_and_reliability.pdf}
+\caption{Strict OOF downstream pCR evaluation. (a)~Paired $\Delta\mathrm{AUROC}$ forest plot against the $-0.02$ exploratory noninferiority margin (red dashed line); CIs cross $-0.02$ on both cohorts. (b)~Discrimination vs.\ Brier calibration across matched predictor families.}
+\label{fig:pcr}
+\end{figure}
+
+\subsection{Retrospective Stopping Tradeoffs and Analytical Break-Even Discovery}
+On development cross-validation (\texttt{val} $N{=}140$), both \texttt{P9a} and \texttt{P9b\_SRC\_VoI} met all locked feasibility constraints (\texttt{P9b}: $\alpha_{\mathrm{FN}}{=}(0.06,0.06)$, $\alpha_{\mathrm{FP}}{=}(0.075,0.075)$, Ridge $\alpha{=}10$, $\delta{=}0.025$, CV loss $1.410$, coverage $30.0\%$, min-class coverage $26.1\%$, upgrades $5.0\%$). Table~\ref{tab:policy_eval} and Fig.~\ref{fig:policy} report frozen test results across all major comparators.
+
+On I-SPY2 internal test ($N{=}140$), P9b cuts delayed-phase upgrades to \PolPNinebUpgITwo{} (vs.\ $85.0\%$ for P6 and $77.1\%$ for P2) and lowers utility loss (\PolPNinebLossITwo{}) relative to Always-Full ($2.064$, $\Delta{=}{-}0.578$ $[-0.838,-0.331]$), Early-Only No-Upgrade ($1.641$, $\Delta{=}{-}0.155$ $[-0.305,-0.023]$), and P2 Equal-Split ($1.603$, $\Delta{=}{-}0.116$ $[-0.242,-0.004]$), with population wrong-singleton rates inside budgets ($6.7\%$ FN, $7.4\%$ FP; selective FP $50.0\%$, $7/14$). Yet the primary matched contrast \texttt{P9b$-$P9a} spans zero ($\Delta{=}\PolPNinebDeltaITwo$ \PolPNinebDeltaCIITwo) at lower coverage (\PolPNinebCovITwo{} vs.\ $32.1\%$).
+
+On I-SPY1 external test ($N{=}160$), cross-trial calibration shift causes P9b coverage to collapse to \PolPNinebCovIOne{} while upgrades surge to \PolPNinebUpgIOne{} (loss \PolPNinebLossIOne{} vs.\ P9a \PolPNineaLossIOne{}, $\Delta{=}\PolPNinebDeltaIOne$ \PolPNinebDeltaCIIOne), losing strictly to Early-Only No-Upgrade Conformal (\PolEarlyNoUpgLossIOne{}, $17.5\%$ coverage, $0\%$ upgrades, $\Delta{=}{+}0.122$ $[+0.071,+0.170]$). Original $H_{\mathrm{Prop}}$ (\texttt{P6$-$P5}) likewise fails to establish benefit ($+0.007$ $[-0.025,+0.040]$ internal; $-0.033$ $[-0.078,+0.003]$ external), and P9-Shuffled matches P9a ($1.585$ / $1.495$). At primary $c_{\mathrm{ref}}{=}0.35$, Always-Abstain ($L{=}1.350$) beats every nontrivial post-early policy; analytical break-even referral penalties require $c_{\mathrm{ref}}^*{\ge}\PolPNinebBEITwo$ (I-SPY2) and ${\ge}\PolPNinebBEIOne$ (I-SPY1) for P9b to outperform Always-Abstain (Fig.~\ref{fig:policy}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Retrospective Stopping Policy Risk--Coverage--Cost Evaluation at Primary Hypothetical Cost Oracle ($c_{\mathrm{early}}{=}1.00, c_{\mathrm{upg}}{=}0.15, c_{\mathrm{ref}}{=}0.35, c_{\mathrm{FN}}{=}4, c_{\mathrm{FP}}{=}2$; Budgets $\alpha_{\mathrm{FN}}{=}12\%, \alpha_{\mathrm{FP}}{=}15\%$). Analytical Break-Even $c_{\mathrm{ref}}^*$ vs Always-Abstain Shown in Parentheses.}
+\label{tab:policy_eval}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc|ccccc}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{I-SPY2 Internal ($N{=}140$)}} & \multicolumn{5}{c}{\textbf{I-SPY1 External ($N{=}160$)}} \\
+\textbf{Policy} & Cov. & Upg. & Pop FN/FP & Sel. FP & Loss ($c_{\mathrm{ref}}^*$) & Cov. & Upg. & Pop FN/FP & Sel. FP & Loss ($c_{\mathrm{ref}}^*$) \\
+\midrule
+Always-Abstain (Post-Early Ref.) & 0.0\% & 0.0\% & 0.0/0.0 & -- & 1.350 (--) & 0.0\% & 0.0\% & 0.0/0.0 & -- & 1.350 (--) \\
+P0a: Pre-Imaging Clinical ($c_{\mathrm{img}}{=}0$) & 100.0\% & 0.0\% & 66.7/8.4 & 8.4\% & 0.971 (--) & 100.0\% & 0.0\% & 34.1/31.9 & 31.9\% & 0.838 (--) \\
+Clinical Selective Conformal (Post-Early) & 40.7\% & 0.0\% & 2.2/20.0 & 52.8\% & 1.507 (0.74) & 41.9\% & 0.0\% & 0.0/31.9 & 100.0\% & 1.666 (1.10) \\
+Early-Only No-Upgrade Conformal & 39.3\% & 0.0\% & 22.2/10.5 & 27.8\% & 1.641 (1.09) & 17.5\% & 0.0\% & 0.0/6.0 & 38.9\% & 1.376 (0.50) \\
+P0b: Always Full-Phase ($\tau{=}0.5$) & 100.0\% & 100.0\% & 60.0/10.5 & 10.5\% & 2.064 (1.06) & 100.0\% & 100.0\% & 47.7/22.4 & 22.4\% & 2.000 (1.00) \\
+P2: Equal-Split Conformal & 34.3\% & 77.1\% & 13.3/6.3 & 21.4\% & 1.603 (1.09) & 33.8\% & 83.8\% & 0.0/16.4 & 52.8\% & 1.595 (1.08) \\
+P5: Predictor-Only Uncertainty & 30.7\% & 83.6\% & 8.9/13.7 & 50.0\% & 1.668 (1.38) & 28.7\% & 92.5\% & 0.0/19.0 & 84.6\% & 1.663 (1.44) \\
+P6: Propagated Mask + Predictor & 29.3\% & 85.0\% & 8.9/13.7 & 50.0\% & 1.675 (1.46) & 24.4\% & 93.8\% & 0.0/15.5 & 81.8\% & 1.630 (1.50) \\
+P8: DevUtility-AlphaSplit-Entropy & 39.3\% & 39.3\% & 22.2/9.5 & 25.7\% & 1.686 (1.20) & 16.9\% & 44.4\% & 0.0/6.0 & 38.9\% & 1.445 (0.91) \\
+P9a: Predictor/Clin-Only Ridge VoI & 32.1\% & 2.1\% & 20.0/6.3 & 21.4\% & 1.584 (1.08) & 13.8\% & 69.4\% & 0.0/6.0 & 43.8\% & 1.493 (1.39) \\
+\textbf{P9b: SRC-VoI (Mask Reliability)} & \textbf{17.1\%} & \textbf{7.1\%} & \textbf{6.7/7.4} & \textbf{50.0\%} & \textbf{1.486 (1.15)} & \textbf{7.5\%} & \textbf{83.1\%} & \textbf{0.0/3.4} & \textbf{66.7\%} & \textbf{1.498 (2.33)} \\
+P9-Shuf: Shuffled-Mask Neg.\ Ctrl & 32.1\% & 2.9\% & 20.0/6.3 & 21.4\% & 1.585 (1.08) & 15.0\% & 73.1\% & 0.0/6.0 & 43.8\% & 1.495 (1.31) \\
+\midrule
+\multicolumn{11}{l}{\footnotesize Paired utility loss $\Delta$ at $c_{\mathrm{ref}}{=}0.35$: P9b$-$P9a $= -0.097\;[-0.238,+0.022]$ (I-SPY2), $+0.005\;[-0.036,+0.041]$ (I-SPY1); P6$-$P5 $= +0.007\;[-0.025,+0.040]$ (I-SPY2), $-0.033\;[-0.078,+0.003]$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig4_v4_1_risk_utility_breakeven.pdf}
+\caption{Post-early utility loss sensitivity across hypothetical referral penalty $c_{\mathrm{ref}} \in [0, 1.50]$ on (a)~I-SPY2 internal and (b)~I-SPY1 external cohorts. At primary $c_{\mathrm{ref}}{=}0.35$, Always-Abstain ($L{=}1.350$) dominates; nontrivial conformal/VoI policies cross Always-Abstain only at $c_{\mathrm{ref}}^*{\ge}1.08$--$2.33$.}
+\label{fig:policy}
+\end{figure}
+
+\subsection{Separated Local Compute Latency and Automated Verification}
+Profiling on a consumer laptop GPU (NVIDIA RTX~2050, $4$\,GB VRAM; $15$ warm GPU scans, $5$ warm CPU scans) using \emph{real stage-safe clinical context} yields: (i)~canonical NPZ $\to$ Stage-1 ($K{=}9$) p50 \LatGPUCanonPfifty{}\,ms (p95 $1{,}138$\,ms); (ii)~native NIfTI decode + trilinear resample $\to$ Stage-1 ($K{=}9$) end-to-end p50 \LatGPUNativePfifty{}\,ms (p95 $1{,}600$\,ms); (iii)~Stage-2 authorized full-phase upgrade compute only p50 \LatGPUStageTwoPfifty{}\,ms (excluding physical MRI wait time); peak allocated VRAM \LatGPUVRAM{}\,MB ($134$\,MB reserved); CPU canonical Stage-1 p50 \LatCPUCanonPfifty{}\,s ($10.94$\,MB across $6$ Stage-1+Stage-2 checkpoints). Single-seed K1 timing ($163$\,ms) is engineering-only and does not inherit K9 conformal calibration. Raw DICOM/PACS scanner ingestion is \textbf{not measured}.
+
+All \VFortyOneTestsTotal{} regression checks ($43$ preserved historical V3/V4 + $30$ new V4.1 checks \texttt{V41-T01}--\texttt{T30}) passed ($0$ failures, $0$ skips), historical V3/V4 audit reports remain $44/44$ byte-identical, frozen inference opened $0$ label-bearing tables and $0$ reference masks, and automated independent script recomputation matched all reported AUROC, AUPRC, Brier, error-rate, and utility-loss values to \VFortyOneRecompDiff{}.
+
+\section{Discussion and Limitations}
+This retrospective signal-processing and failure-mode audit separates what automated early-phase breast DCE-MRI can reliably deliver today from what remains statistically unsupported. First, \textbf{automated full-FOV early-phase estimation of Tier~B clinical FTV targets and unsupervised mask QC are technically robust}: S4 surpasses whole-FOV thresholding by $+0.48$--$0.54$ native Dice, preserves $<0.004$ canonical-to-native bias, resists common gain and $8\%$ additive Gaussian noise better than matched Z-score normalization, and reliably flags severe segmentation failures ($\mathrm{Dice}{<}0.50$) at AUROC $0.87$--$0.91$ without ground-truth contours.
+
+Second, \textbf{strict leakage-free validation uncovers three structural barriers that prevent clinical scan omission}:
+\begin{enumerate}
+    \item \emph{Inter-phase motion sensitivity:} A $2$-voxel spatial shift between pre- and early-contrast acquisitions degrades native segmentation Dice by $-0.16$, underscoring that prospective deformable motion registration must precede clinical deployment.
+    \item \emph{Modest early imaging discrimination gain:} Strict fixed-epoch OOF early pCR prediction fails the $-0.02$ noninferiority margin on both cohorts due to wide CIs ($N{=}140/160$), while simple clinical/regimen models remain highly competitive externally ($0.751$).
+    \item \emph{Cross-trial conformal shift and referral-cost dominance:} Under protocol shift from I-SPY2 to I-SPY1, classwise exchangeability breaks down \cite{tibshirani2019conformal,silva2025shift}, collapsing P9b coverage to $7.5\%$ while surging upgrades to $83.1\%$, and analytical break-even analysis proves that nontrivial policies require $c_{\mathrm{ref}}^*{\ge}1.15$--$2.33$ to outperform Always-Abstain.
+\end{enumerate}
+
+Additional limitations must guide interpretation per CLAIM 2024 \cite{tejani2024claim}, TRIPOD+AI \cite{collins2024tripodai}, and PROBAST+AI \cite{moons2025probastai}: (1)~supervision and native evaluation rely on Tier~B clinical FTV enhancement masks rather than expert STV contours (unlike Kairat et al.\ \cite{kairat2026phases}, who evaluated MAMA-MIA expert masks on I-SPY2 segmentation alone); (2)~both evaluation cohorts were previously viewed across V1--V4 with no fresh untouched confirmatory cohort, and calibration partition size ($N{=}92$, $28$ positive events) induces wide selective-FP intervals \cite{riley2021samplesize}; (3)~the hypothetical cost oracle does not reflect real clinical economics or downstream patient harm; and (4)~archived V4 longitudinal adaptive ODE--SDE models showed no advantage over recurrent baselines and remain frozen in Supplementary Section~S4.
+
+\section{Conclusion}
+PK-SegStop V4.1 delivers a leakage-audited, native-grid-verified retrospective signal-processing framework for automated full-FOV early-phase breast DCE-MRI FTV-like target estimation and reference-free segmentation failure detection. Equally important, our strict negative findings on pCR noninferiority, motion-induced degradation, and cross-trial conformal stopping utility demonstrate that automated early-phase scan omission is \textbf{not} yet supported for clinical deployment. Prospective validation on genuinely untouched multicenter cohorts with expert STV references, motion-compensated registration, and larger calibration sets is required before operational translation.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Tran An Khang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization, Project administration.
+
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics Statement and Data Availability}
+This retrospective computational study exclusively analyzed de-identified, publicly available MRI collections from The Cancer Imaging Archive (I-SPY2 \cite{li2022ispy2tcia}; I-SPY1 \cite{newitt2016ispy1tcia}) in accordance with TCIA data-use policies; no protected health information is redistributed. All source code, locked V4.1 protocols, 73 executable verification tests, SHA-256 manifests, and aggregate audit reports are publicly archived at \url{https://github.com/buponbonbon/ONCO-ADAPT} (frozen clean source commit \texttt{\VFortyOneCommitShort}).
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the author used large-language-model coding and editing assistance for software engineering verification, automated audit scripting, and LaTeX formatting. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article (subject to final personal confirmation by the author prior to portal submission).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references_v4_1}
+
+\end{document}

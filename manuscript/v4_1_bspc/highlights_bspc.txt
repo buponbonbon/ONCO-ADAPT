@@ -1,0 +1,7 @@
+Highlights (Biomedical Signal Processing and Control — Max 85 chars/bullet)
+
+- Automated early-phase (<=240s) full-FOV 3D MRI FTV estimation on native grids.
+- Gain-invariant 3D ensemble resists 8% noise better than matched Z-score (-0.001).
+- Unsupervised mask ensemble QC flags Dice<0.50 failures (AUROC 0.909 / 0.871).
+- Strict fixed-epoch OOF audit finds early pCR noninferiority is not established.
+- Bounded SRC-VoI fails cross-trial shift; 2-vox motion and break-even c_ref>=1.15.
