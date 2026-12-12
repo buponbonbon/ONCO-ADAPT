@@ -39,7 +39,10 @@ from onco_adapt.imaging.phase_correction_v5 import (
 )
 from onco_adapt.models.invariant_representation_v4 import build_gain_invariant_early_channels
 from onco_adapt.models.racer_v5 import (
+    F3_ACTION_RESPONSE_COLS,
+    F3_DOMAIN_INVARIANT_COLS,
     FEATURE_SETS,
+    MondrianSplitConformalHarmGuard,
     RecoverGuardSelector,
     SplitConformalHarmGuard,
     assert_no_forbidden_features,
@@ -511,6 +514,109 @@ class TestRecoverGuardV5(unittest.TestCase):
         self.assertTrue(r_res["valid"])
         self.assertEqual(r_res["early_corr"].shape, ex.pre.shape)
         self.assertEqual(len(es.access_trace), 1)
+
+    # --- T45..T48: V5.1 Domain-Invariance, Z-Clip Bound, Mondrian Conformal & 6-Cohort Zero-Overlap ---
+
+    def test_T45_domain_invariant_selector_immune_to_missing_timing_and_spacing(self):
+        rng = np.random.default_rng(7)
+        rows = []
+        for i in range(25):
+            for cid in ("clean", "stress"):
+                for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq"):
+                    r = {c: float(rng.normal(0.0, 1.0)) for c in F3_ACTION_RESPONSE_COLS}
+                    r["cand_valid_flag"] = 1.0
+                    r["timing_known"] = 1.0
+                    r["early_delay_norm"] = 0.75 + 0.03 * float(rng.normal())
+                    r["spacing_d_mm"] = 3.4 + 0.1 * float(rng.normal())
+                    r["patient_key"] = f"P{i:03d}"
+                    r["cond_id"] = cid
+                    r["action"] = act
+                    r["delta_dice"] = float(np.clip(0.05 * r["prob_l1_shift_union"], -0.5, 0.5))
+                    rows.append(r)
+        df = pd.DataFrame(rows)
+        sel = RecoverGuardSelector(feature_variant="F3_domain_invariant", z_clip=3.5)
+        sel.fit_grouped_cv(df, n_splits=5)
+
+        base_feat = {act: {c: float(rng.normal(0.0, 1.0)) for c in F3_ACTION_RESPONSE_COLS} for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq")}
+        for act in base_feat:
+            base_feat[act]["cand_valid_flag"] = 1.0
+            base_feat[act]["timing_known"] = 1.0
+            base_feat[act]["early_delay_norm"] = 0.75
+            base_feat[act]["spacing_d_mm"] = 3.4
+
+        shifted_feat = {act: dict(v) for act, v in base_feat.items()}
+        for act in shifted_feat:
+            shifted_feat[act]["timing_known"] = 0.0
+            shifted_feat[act]["early_delay_norm"] = 0.0
+            shifted_feat[act]["spacing_d_mm"] = 34.0
+            shifted_feat[act]["spacing_h_mm"] = 15.0
+            shifted_feat[act]["raw_pre_fg_frac"] = 0.01
+            shifted_feat[act]["raw_log_ratio_med"] = -5.0
+
+        p_base = sel.predict_action_gains(base_feat)
+        p_shift = sel.predict_action_gains(shifted_feat)
+        for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq"):
+            self.assertEqual(p_base[act], p_shift[act], f"Shortcut leakage detected for {act}!")
+
+    def test_T46_z_clip_prevents_extreme_ood_feature_explosion(self):
+        rng = np.random.default_rng(11)
+        rows = []
+        for i in range(20):
+            for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq"):
+                r = {c: float(rng.normal(0.0, 1.0)) for c in F3_DOMAIN_INVARIANT_COLS}
+                r["cand_valid_flag"] = 1.0
+                r["patient_key"] = f"P{i:03d}"
+                r["cond_id"] = "stress"
+                r["action"] = act
+                r["delta_dice"] = float(0.1 * r["prob_l1_shift_union"])
+                rows.append(r)
+        sel = RecoverGuardSelector(feature_variant="F3_domain_invariant", z_clip=3.5)
+        sel.fit_grouped_cv(pd.DataFrame(rows), n_splits=4)
+
+        f1 = {act: {c: 0.0 for c in F3_DOMAIN_INVARIANT_COLS} for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq")}
+        f2 = {act: {c: 0.0 for c in F3_DOMAIN_INVARIANT_COLS} for act in ("G_robust_gain", "R_weighted_ngf", "RG_seq")}
+        for act in f1:
+            f1[act]["cand_valid_flag"] = 1.0
+            f2[act]["cand_valid_flag"] = 1.0
+            f1[act]["prob_l1_shift_union"] = 20.0
+            f2[act]["prob_l1_shift_union"] = 20000.0
+        self.assertEqual(sel.predict_action_gains(f1), sel.predict_action_gains(f2))
+
+    def test_T47_mondrian_conformal_guard_exact_inclusion_and_edge_cases(self):
+        g0 = MondrianSplitConformalHarmGuard.fit_stratified([], [], [], [], [], alpha=0.10)
+        self.assertTrue(math.isinf(g0.q_geometric) and math.isinf(g0.q_intensity))
+        self.assertFalse(g0.decide("R_weighted_ngf", 0.99, True)[1])
+
+        pks, cids, acts, hts, hps = [], [], [], [], []
+        rng = np.random.default_rng(19)
+        for i in range(92):
+            pk = f"P{i:03d}"
+            pks.extend([pk, pk])
+            cids.extend(["c_geo", "c_int"])
+            acts.extend(["R_weighted_ngf", "RG_seq"])
+            hts.extend([float(rng.normal(0.0, 0.02)), float(rng.normal(0.0, 0.12))])
+            hps.extend([0.0, 0.0])
+        mg = MondrianSplitConformalHarmGuard.fit_stratified(pks, cids, acts, hts, hps, alpha=0.10, mode="patient_max")
+        self.assertLess(mg.q_geometric, mg.q_intensity)
+        mg2 = MondrianSplitConformalHarmGuard.from_dict(mg.to_dict())
+        self.assertEqual(mg.q_geometric, mg2.q_geometric)
+        self.assertEqual(mg.q_intensity, mg2.q_intensity)
+
+    def test_T48_six_cohort_zero_patient_overlap_including_mamamia(self):
+        mm_xlsx = ROOT / "data" / "raw" / "mama_mia" / "clinical_and_imaging_info.xlsx"
+        if mm_xlsx.exists():
+            df_mm = pd.read_excel(mm_xlsx)
+            duke_ids = set(df_mm[df_mm["dataset"] == "DUKE"]["patient_id"].astype(str))
+            nact_ids = set(df_mm[df_mm["dataset"] == "NACT"]["patient_id"].astype(str))
+            self.assertEqual(len(duke_ids & nact_ids), 0)
+            i2_all = set()
+            for fn in ("ispy2_val_label_free.parquet", "ispy2_calibration_label_free.parquet", "ispy2_internal_test_label_free.parquet"):
+                i2_all |= set(pd.read_parquet(V5_IN / fn)["patient_key"].astype(str))
+            i1_all = set(pd.read_parquet(V5_IN / "ispy1_external_label_free.parquet")["patient_key"].astype(str))
+            self.assertEqual(len(duke_ids & i2_all), 0)
+            self.assertEqual(len(duke_ids & i1_all), 0)
+            self.assertEqual(len(nact_ids & i2_all), 0)
+            self.assertEqual(len(nact_ids & i1_all), 0)
 
 
 if __name__ == "__main__":

@@ -130,6 +130,7 @@ class V5CandidatePipeline:
         timing_known: bool = False,
         include_baselines: bool = True,
         include_tta36: bool = True,
+        include_b1_b2: bool = True,
     ) -> Dict[str, object]:
         """Execute strictly label-free candidate generation & frozen backbone inference on one (pre, early) pair.
 
@@ -162,7 +163,8 @@ class V5CandidatePipeline:
         if include_baselines:
             r_obj = ar_meta.get("_r_res")
             shared_init = r_obj.coarse_init_4 if (r_obj is not None) else None
-            b2_reg = register_early_to_pre_rigid(pre, early, spacing_dhw_mm, method="B2_nmi", device=self.device, precomputed_coarse_init=shared_init)
+            if include_b1_b2:
+                b2_reg = register_early_to_pre_rigid(pre, early, spacing_dhw_mm, method="B2_nmi", device=self.device, precomputed_coarse_init=shared_init)
             b3_reg = register_early_to_pre_rigid(pre, early, spacing_dhw_mm, method="B3_ngf_unweighted", device=self.device, precomputed_coarse_init=shared_init)
 
         # 3. Build 4-channel gain-invariant tensors (deduplicating bit-identical identity fallbacks!) & ONE batched K=9 S4 sweep!
@@ -170,8 +172,11 @@ class V5CandidatePipeline:
         batch_keys: List[str] = ["0_identity", "R_weighted_ngf", "G_robust_gain", "RG_seq"]
         batch_early: List[np.ndarray] = [cand_metas[k]["early_corr"] for k in batch_keys]
         if include_baselines:
-            batch_keys.extend(["B2_nmi", "B3_ngf_unweighted"])
-            batch_early.extend([b2_reg.early_corrected, b3_reg.early_corrected])
+            if include_b1_b2 and b2_reg is not None:
+                batch_keys.append("B2_nmi")
+                batch_early.append(b2_reg.early_corrected)
+            batch_keys.append("B3_ngf_unweighted")
+            batch_early.append(b3_reg.early_corrected)
 
         uniq_x4: List[np.ndarray] = []
         uniq_sigs: List[bytes] = []
@@ -202,10 +207,11 @@ class V5CandidatePipeline:
         b6_9_out = None
         b6_36_out = None
         if include_baselines:
-            x2_s2, _ = build_standard_zscore_early_channels(pre, early)
-            b1_out = predict_batched_frozen_ensemble(
-                self.s2_models, [x2_s2], spacing_dhw_mm, self.device, mc_per_model=3, threshold=self.th_s2, base_seed=2026
-            )[0]
+            if include_b1_b2:
+                x2_s2, _ = build_standard_zscore_early_channels(pre, early)
+                b1_out = predict_batched_frozen_ensemble(
+                    self.s2_models, [x2_s2], spacing_dhw_mm, self.device, mc_per_model=3, threshold=self.th_s2, base_seed=2026
+                )[0]
             if include_tta36:
                 b6_36_out = predict_matched_tta_s4(
                     self.s4_models, x4_0, spacing_dhw_mm, self.device, threshold=self.th_s4, n_aug_per_model=12
@@ -242,7 +248,8 @@ class V5CandidatePipeline:
 
         masks_canon: Dict[str, np.ndarray] = {k: out_by_key[k]["consensus_mask"] for k in batch_keys}
         if include_baselines:
-            masks_canon["B1_s2_zscore"] = b1_out["consensus_mask"]
+            if b1_out is not None:
+                masks_canon["B1_s2_zscore"] = b1_out["consensus_mask"]
             masks_canon["B6_tta9"] = b6_9_out["consensus_mask"]
             if b6_36_out is not None:
                 masks_canon["B6_tta36"] = b6_36_out["consensus_mask"]

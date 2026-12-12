@@ -118,10 +118,38 @@ F3_ACTION_RESPONSE_COLS: Tuple[str, ...] = F2_GENERIC_UNC_COLS + (
     "cand_enh_contrast_ratio",
 )
 
+# V5.1 Domain-Invariant Feature Subsets (strictly drops protocol/metadata/absolute-scale shortcuts:
+# timing_known, early_delay_norm, spacing_*, raw_pre_fg_frac, raw_log_ratio_med, *_log_vol_cc, abs_vol_change_cc)
+PROTOCOL_SHORTCUT_COLS: Tuple[str, ...] = (
+    "timing_known",
+    "early_delay_norm",
+    "spacing_d_mm",
+    "spacing_h_mm",
+    "spacing_w_mm",
+    "raw_pre_fg_frac",
+    "raw_log_ratio_med",
+    "b0_log_vol_cc",
+    "cand_log_vol_cc",
+    "abs_vol_change_cc",
+)
+F1_DOMAIN_INVARIANT_COLS: Tuple[str, ...] = tuple(c for c in F1_RAW_QC_COLS if c not in PROTOCOL_SHORTCUT_COLS)
+F2_DOMAIN_INVARIANT_COLS: Tuple[str, ...] = tuple(c for c in F2_GENERIC_UNC_COLS if c not in PROTOCOL_SHORTCUT_COLS)
+F3_DOMAIN_INVARIANT_COLS: Tuple[str, ...] = tuple(c for c in F3_ACTION_RESPONSE_COLS if c not in PROTOCOL_SHORTCUT_COLS)
+
+ACTION_STRATUM: Dict[str, str] = {
+    "0_identity": "identity",
+    "R_weighted_ngf": "geometric",
+    "G_robust_gain": "intensity",
+    "RG_seq": "intensity",
+}
+
 FEATURE_SETS: Dict[str, Tuple[str, ...]] = {
     "F1_raw_qc": F1_RAW_QC_COLS,
     "F2_generic_unc": F2_GENERIC_UNC_COLS,
     "F3_action_response": F3_ACTION_RESPONSE_COLS,
+    "F1_domain_invariant": F1_DOMAIN_INVARIANT_COLS,
+    "F2_domain_invariant": F2_DOMAIN_INVARIANT_COLS,
+    "F3_domain_invariant": F3_DOMAIN_INVARIANT_COLS,
 }
 
 
@@ -353,6 +381,7 @@ class RecoverGuardSelector:
         alpha_grid: Sequence[float] = (0.1, 1.0, 10.0),
         lambda_cost: float = 0.0,
         action_costs: Optional[Dict[str, float]] = None,
+        z_clip: Optional[float] = None,
     ):
         if feature_variant not in FEATURE_SETS:
             raise ValueError(f"Unknown feature_variant: {feature_variant}")
@@ -361,6 +390,7 @@ class RecoverGuardSelector:
         assert_no_forbidden_features(self.feature_cols)
         self.alpha_grid = [float(a) for a in alpha_grid]
         self.lambda_cost = float(lambda_cost)
+        self.z_clip = None if z_clip is None else float(z_clip)
         self.action_costs = action_costs or {"0_identity": 0.0, "G_robust_gain": 0.005, "R_weighted_ngf": 0.05, "RG_seq": 0.055}
 
         self.best_alpha_by_action: Dict[str, float] = {}
@@ -433,6 +463,9 @@ class RecoverGuardSelector:
                     sc = StandardScaler()
                     X_tr = sc.fit_transform(X[tr_idx])
                     X_va = sc.transform(X[va_idx])
+                    if self.z_clip is not None:
+                        X_tr = np.clip(X_tr, -self.z_clip, self.z_clip)
+                        X_va = np.clip(X_va, -self.z_clip, self.z_clip)
                     reg = Ridge(alpha=float(alpha))
                     reg.fit(X_tr, y[tr_idx], sample_weight=weights[tr_idx])
                     oof_pred[va_idx] = np.clip(reg.predict(X_va), -1.0, 1.0)
@@ -450,6 +483,8 @@ class RecoverGuardSelector:
             # Fit final frozen scaler + Ridge on all dev rows for this action
             sc_final = StandardScaler()
             X_all_s = sc_final.fit_transform(X)
+            if self.z_clip is not None:
+                X_all_s = np.clip(X_all_s, -self.z_clip, self.z_clip)
             reg_final = Ridge(alpha=best_alpha)
             reg_final.fit(X_all_s, y, sample_weight=weights)
 
@@ -496,6 +531,8 @@ class RecoverGuardSelector:
             x = np.array([[float(fdict.get(c, 0.0)) for c in self.feature_cols]], dtype=np.float64)
             x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
             xs = self.scalers[act].transform(x)
+            if self.z_clip is not None:
+                xs = np.clip(xs, -self.z_clip, self.z_clip)
             g_hat = float(np.clip(self.models[act].predict(xs)[0], -1.0, 1.0))
             preds[act] = g_hat
         return preds
@@ -526,6 +563,7 @@ class RecoverGuardSelector:
             "feature_variant": self.feature_variant,
             "feature_cols": self.feature_cols,
             "lambda_cost": self.lambda_cost,
+            "z_clip": self.z_clip,
             "action_costs": self.action_costs,
             "best_alpha_by_action": self.best_alpha_by_action,
             "cv_summary": self.cv_summary,
@@ -546,6 +584,7 @@ class RecoverGuardSelector:
             feature_variant=str(d["feature_variant"]),
             lambda_cost=float(d["lambda_cost"]),
             action_costs=dict(d["action_costs"]),
+            z_clip=None if d.get("z_clip") is None else float(d["z_clip"]),
         )
         obj.best_alpha_by_action = {k: float(v) for k, v in dict(d["best_alpha_by_action"]).items()}
         obj.cv_summary = dict(d.get("cv_summary", {}))
@@ -717,10 +756,17 @@ class StandardRegGenericHarmPredictorB13:
     multi-action recoverability + action-response descriptors + enhancement-preserving R/G/RG.
     """
 
-    def __init__(self, alpha_grid: Sequence[float] = (0.1, 1.0, 10.0)):
-        self.feature_cols = list(F2_GENERIC_UNC_COLS)
+    def __init__(
+        self,
+        alpha_grid: Sequence[float] = (0.1, 1.0, 10.0),
+        feature_variant: str = "F2_generic_unc",
+        z_clip: Optional[float] = None,
+    ):
+        self.feature_variant = str(feature_variant)
+        self.feature_cols = list(FEATURE_SETS[self.feature_variant])
         assert_no_forbidden_features(self.feature_cols)
         self.alpha_grid = [float(a) for a in alpha_grid]
+        self.z_clip = None if z_clip is None else float(z_clip)
         self.scaler = StandardScaler()
         self.model = Ridge(alpha=1.0)
         self.best_alpha: float = 1.0
@@ -739,17 +785,25 @@ class StandardRegGenericHarmPredictorB13:
             oof = np.zeros_like(y)
             for tr, va in gkf.split(X, y, groups=groups):
                 sc = StandardScaler()
+                X_tr = sc.fit_transform(X[tr])
+                X_va = sc.transform(X[va])
+                if self.z_clip is not None:
+                    X_tr = np.clip(X_tr, -self.z_clip, self.z_clip)
+                    X_va = np.clip(X_va, -self.z_clip, self.z_clip)
                 reg = Ridge(alpha=alpha)
-                reg.fit(sc.fit_transform(X[tr]), y[tr], sample_weight=w[tr])
-                oof[va] = np.clip(reg.predict(sc.transform(X[va])), -1.0, 1.0)
+                reg.fit(X_tr, y[tr], sample_weight=w[tr])
+                oof[va] = np.clip(reg.predict(X_va), -1.0, 1.0)
             mse = float(np.average((y - oof) ** 2, weights=w))
             if mse < best_mse:
                 best_mse = mse
                 self.best_alpha = float(alpha)
 
         self.scaler = StandardScaler()
+        X_s = self.scaler.fit_transform(X)
+        if self.z_clip is not None:
+            X_s = np.clip(X_s, -self.z_clip, self.z_clip)
         self.model = Ridge(alpha=self.best_alpha)
-        self.model.fit(self.scaler.fit_transform(X), y, sample_weight=w)
+        self.model.fit(X_s, y, sample_weight=w)
         self.is_fitted = True
         return {"best_alpha": self.best_alpha, "oof_weighted_mse": round(best_mse, 6)}
 
@@ -758,11 +812,16 @@ class StandardRegGenericHarmPredictorB13:
             return float("-inf")
         x = np.array([[float(fdict_b3.get(c, 0.0)) for c in self.feature_cols]], dtype=np.float64)
         x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
-        return float(np.clip(self.model.predict(self.scaler.transform(x))[0], -1.0, 1.0))
+        xs = self.scaler.transform(x)
+        if self.z_clip is not None:
+            xs = np.clip(xs, -self.z_clip, self.z_clip)
+        return float(np.clip(self.model.predict(xs)[0], -1.0, 1.0))
 
     def to_serializable_dict(self) -> Dict[str, object]:
         return {
+            "feature_variant": self.feature_variant,
             "feature_cols": self.feature_cols,
+            "z_clip": self.z_clip,
             "best_alpha": self.best_alpha,
             "scaler_mean": self.scaler.mean_.tolist(),
             "scaler_scale": self.scaler.scale_.tolist(),
@@ -772,7 +831,10 @@ class StandardRegGenericHarmPredictorB13:
 
     @classmethod
     def from_serializable_dict(cls, d: Dict[str, object]) -> "StandardRegGenericHarmPredictorB13":
-        obj = cls()
+        obj = cls(
+            feature_variant=str(d.get("feature_variant", "F2_generic_unc")),
+            z_clip=None if d.get("z_clip") is None else float(d["z_clip"]),
+        )
         obj.best_alpha = float(d["best_alpha"])
         obj.scaler = StandardScaler()
         obj.scaler.mean_ = np.array(d["scaler_mean"], dtype=np.float64)
@@ -952,4 +1014,192 @@ class SplitConformalHarmGuard:
             s_min=d.get("s_min"),
             s_median=d.get("s_median"),
             s_max=d.get("s_max"),
+        )
+
+
+# ---------------------------------------------------------------------------
+# 5. V5.1 Mondrian Action-Stratified Split-Conformal Harm Guard (Geo vs Intensity)
+# ---------------------------------------------------------------------------
+
+@dataclass
+class MondrianSplitConformalHarmGuard:
+    """Action-stratified finite-sample Split-Conformal harm guard separating geometric (R) vs intensity ({G, RG}).
+
+    Exact finite-sample union-bound proof over ALL n unique calibration patients (T47):
+      For physical action stratum m in {"geometric", "intensity"} with budget alpha_m = alpha / 2:
+        - Single-draw exchangeable rule: draw one deterministic schedule condition J_i per patient i=1..n,
+          and set s_i^(m) = (H_{i,J_i} - hhat_{i,J_i}) if stratum(a*(x_{i,J_i})) == m else 0.0.
+        - Patient-max simultaneous rule: s_i^(m) = max_{j: stratum(a*(x_{ij})) == m} (H_{ij} - hhat_{ij})
+          (0.0 if patient i never selects stratum m).
+      Set rank k_m = ceil((n + 1) * (1 - alpha_m)), q_m = s_(k_m)^(m) if 1 <= k_m <= n else +inf.
+      Execute a*(x) iff valid AND hhat(x) + q_{stratum(a*)} <= -eta.
+      Then for a new exchangeable test patient:
+        E_m = {exec AND stratum(a*) == m AND H > -eta} subset {s_new^(m) > q_m} => P(E_m) <= alpha / 2.
+      By union bound: P(E_geo U E_int) <= alpha/2 + alpha/2 = alpha!
+      Scope caveat (T41): Marginal over exchangeable patients ONLY; NOT conditional on executed scans,
+      NOT guaranteed under external site/protocol shift, retrospective replay qualified on I-SPY2 calibration.
+    """
+
+    alpha: float = 0.10
+    eta: float = 0.00
+    rule_name: str = "mondrian_single_draw_stratified_alpha_half"
+    n_cal_patients: int = 0
+    rank_k_per_stratum: int = 0
+    q_geometric: float = float("inf")
+    q_intensity: float = float("inf")
+    n_active_geo: int = 0
+    n_active_int: int = 0
+
+    @classmethod
+    def fit_stratified(
+        cls,
+        patient_keys: Sequence[str],
+        cond_ids: Sequence[str],
+        selected_actions: Sequence[str],
+        harm_true: Sequence[float],
+        harm_pred: Sequence[float],
+        alpha: float = 0.10,
+        eta: float = 0.00,
+        mode: str = "single_draw",
+        seed: int = 42,
+    ) -> "MondrianSplitConformalHarmGuard":
+        if not (0.0 < alpha < 1.0):
+            raise ValueError(f"alpha must lie in (0, 1), got {alpha}")
+        if mode not in ("single_draw", "patient_max"):
+            raise ValueError(f"Unknown mode: {mode}")
+
+        by_pat: Dict[str, List[Tuple[str, str, float, float]]] = {}
+        for pk, cid, act, ht, hp in zip(patient_keys, cond_ids, selected_actions, harm_true, harm_pred):
+            by_pat.setdefault(str(pk), []).append((str(cid), str(act), float(ht), float(hp)))
+
+        n = len(by_pat)
+        alpha_m = float(alpha) / 2.0
+        rank_k = int(math.ceil((n + 1) * (1.0 - alpha_m)))
+        rule_name = (
+            "mondrian_single_draw_stratified_alpha_half"
+            if mode == "single_draw"
+            else "mondrian_patient_max_stratified_alpha_half"
+        )
+        if n == 0 or rank_k > n:
+            return cls(
+                alpha=float(alpha),
+                eta=float(eta),
+                rule_name=rule_name,
+                n_cal_patients=n,
+                rank_k_per_stratum=rank_k,
+                q_geometric=float("inf"),
+                q_intensity=float("inf"),
+            )
+
+        rng = np.random.default_rng(seed)
+        s_geo: List[float] = []
+        s_int: List[float] = []
+        n_act_geo = 0
+        n_act_int = 0
+
+        for pk in sorted(by_pat.keys()):
+            items = sorted(by_pat[pk], key=lambda x: x[0])
+            if mode == "single_draw":
+                pick = items[int(rng.integers(0, len(items)))]
+                _, act, ht, hp = pick
+                st = ACTION_STRATUM.get(act, "identity")
+                res = ht - hp
+                if not math.isfinite(res):
+                    res = float("inf")
+                if st == "geometric":
+                    s_geo.append(res)
+                    s_int.append(0.0)
+                    n_act_geo += 1
+                elif st == "intensity":
+                    s_geo.append(0.0)
+                    s_int.append(res)
+                    n_act_int += 1
+                else:
+                    s_geo.append(0.0)
+                    s_int.append(0.0)
+            else:
+                g_vals = [ht - hp for _, act, ht, hp in items if ACTION_STRATUM.get(act) == "geometric"]
+                i_vals = [ht - hp for _, act, ht, hp in items if ACTION_STRATUM.get(act) == "intensity"]
+                if g_vals:
+                    n_act_geo += 1
+                    s_geo.append(float(max(g_vals)))
+                else:
+                    s_geo.append(0.0)
+                if i_vals:
+                    n_act_int += 1
+                    s_int.append(float(max(i_vals)))
+                else:
+                    s_int.append(0.0)
+
+        q_geo = float(np.sort(np.asarray(s_geo, dtype=np.float64))[rank_k - 1])
+        q_int = float(np.sort(np.asarray(s_int, dtype=np.float64))[rank_k - 1])
+        return cls(
+            alpha=float(alpha),
+            eta=float(eta),
+            rule_name=rule_name,
+            n_cal_patients=n,
+            rank_k_per_stratum=rank_k,
+            q_geometric=q_geo,
+            q_intensity=q_int,
+            n_active_geo=n_act_geo,
+            n_active_int=n_act_int,
+        )
+
+    def quantile_for_action(self, selected_action: str) -> float:
+        st = ACTION_STRATUM.get(str(selected_action), "identity")
+        if st == "geometric":
+            return self.q_geometric
+        if st == "intensity":
+            return self.q_intensity
+        return 0.0
+
+    def upper_harm_bound(self, selected_action: str, pred_gain_selected: float) -> float:
+        q = self.quantile_for_action(selected_action)
+        if (not math.isfinite(q)) or (not math.isfinite(pred_gain_selected)):
+            return float("inf")
+        return float(-float(pred_gain_selected) + q)
+
+    def decide(
+        self,
+        selected_action: str,
+        pred_gain_selected: float,
+        cand_valid: bool = True,
+        eta_override: Optional[float] = None,
+    ) -> Tuple[str, bool, float]:
+        if selected_action == "0_identity" or (not cand_valid):
+            return "0_identity", False, 0.0
+        eta_use = self.eta if eta_override is None else float(eta_override)
+        u_val = self.upper_harm_bound(selected_action, pred_gain_selected)
+        if math.isfinite(u_val) and (u_val <= -eta_use + 1e-12):
+            return str(selected_action), True, float(u_val)
+        return "0_identity", False, float(u_val)
+
+    def to_dict(self) -> Dict[str, object]:
+        return {
+            "alpha": self.alpha,
+            "eta": self.eta,
+            "rule_name": self.rule_name,
+            "n_cal_patients": self.n_cal_patients,
+            "rank_k_per_stratum": self.rank_k_per_stratum,
+            "q_geometric": self.q_geometric if math.isfinite(self.q_geometric) else "inf",
+            "q_intensity": self.q_intensity if math.isfinite(self.q_intensity) else "inf",
+            "n_active_geo": self.n_active_geo,
+            "n_active_int": self.n_active_int,
+        }
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, object]) -> "MondrianSplitConformalHarmGuard":
+        def _fq(v: object) -> float:
+            return float("inf") if (v == "inf" or v is None) else float(v)
+
+        return cls(
+            alpha=float(d["alpha"]),
+            eta=float(d["eta"]),
+            rule_name=str(d["rule_name"]),
+            n_cal_patients=int(d["n_cal_patients"]),
+            rank_k_per_stratum=int(d["rank_k_per_stratum"]),
+            q_geometric=_fq(d["q_geometric"]),
+            q_intensity=_fq(d["q_intensity"]),
+            n_active_geo=int(d.get("n_active_geo", 0)),
+            n_active_int=int(d.get("n_active_int", 0)),
         )

@@ -1,0 +1,224 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-12T15:05:06.387316+00:00",
+  "source_commit": "5f17d6a512159577afc301796157de95e35a6b00",
+  "protocol_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+  "policy_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+  "dev_fit_summary": {
+    "n_dev_patients": 140,
+    "F3_domain_invariant_n_features": 37,
+    "F1_domain_invariant_n_features": 15,
+    "F2_domain_invariant_n_features": 25,
+    "z_clip": 3.5,
+    "F3_cv": {
+      "feature_variant": "F3_domain_invariant",
+      "n_features": 37,
+      "n_dev_patients": 140,
+      "n_splits": 5,
+      "shuffled_dev_control": false,
+      "actions": {
+        "G_robust_gain": {
+          "best_alpha": 10.0,
+          "alpha_grid_scores": {
+            "0.1": {
+              "weighted_mse": 0.00657,
+              "weighted_mae": 0.049845
+            },
+            "1.0": {
+              "weighted_mse": 0.006399,
+              "weighted_mae": 0.049511
+            },
+            "10.0": {
+              "weighted_mse": 0.006268,
+              "weighted_mae": 0.048929
+            }
+          },
+          "oof_weighted_mae": 0.04893,
+          "oof_weighted_mse": 0.006268,
+          "intercept": 0.0158,
+          "top_features_coef": {
+            "centroid_shift_mm": -0.03447,
+            "prob_l1_shift_union": 0.03032,
+            "delta_prob_entropy": -0.03027,
+            "recovered_from_empty_flag": 0.02995,
+            "delta_ens_disagreement": -0.02102,
+            "b0_peak_prob": -0.01925,
+            "b0_ens_disagreement": 0.0184,
+            "cand_gain_log_scale": 0.01584
+          },
+          "coef_fold_std": {
+            "centroid_shift_mm": 0.00489,
+            "prob_l1_shift_union": 0.00916,
+            "delta_prob_entropy": 0.00425,
+            "recovered_from_empty_flag": 0.00287,
+            "delta_ens_disagreement": 0.0071,
+            "b0_peak_prob": 0.00222,
+            "b0_ens_disagreement": 0.0036,
+            "cand_gain_log_scale": 0.00106
+          }
+        },
+        "R_weighted_ngf": {
+          "best_alpha": 1.0,
+          "alpha_grid_scores": {
+            "0.1": {
+              "weighted_mse": 0.002968,
+              "weighted_mae": 0.030147
+            },
+            "1.0": {
+              "weighted_mse": 0.002892,
+              "weighted_mae": 0.030298
+            },
+            "10.0": {
+              "weighted_mse": 0.002897,
+              "weighted_mae": 0.031316
+            }
+          },
+          "oof_weighted_mae": 0.0303,
+          "oof_weighted_mse": 0.002892,
+          "intercept": 0.05233,
+          "top_features_coef": {
+            "mask_0_vs_a_iou": 0.12088,
+            "mask_0_vs_a_overlap": -0.10666,
+            "prob_l1_shift_union": 0.08437,
+            "collapsed_to_empty_flag": -0.05438,
+            "recovered_from_empty_flag": -0.04766,
+            "delta_prob_entropy": -0.04466,
+            "b0_prob_entropy": -0.04161,
+            "cand_prob_entropy": 0.03547
+          },
+          "coef_fold_std": {
+            "mask_0_vs_a_iou": 0.01608,
+            "mask_0_vs_a_overlap": 0.01607,
+            "prob_l1_shift_union": 0.00944,
+            "collapsed_to_empty_flag": 0.01599,
+            "recovered_from_empty_flag": 0.00705,
+            "delta_prob_entropy": 0.00846,
+            "b0_prob_entropy": 0.00902,
+            "cand_prob_entropy": 0.00862
+          }
+        },
+        "RG_seq": {
+          "best_alpha": 10.0,
+          "alpha_grid_scores": {
+            "0.1": {
+              "weighted_mse": 0.009512,
+              "weighted_mae": 0.066994
+            },
+            "1.0": {
+              "weighted_mse": 0.009312,
+              "weighted_mae": 0.066442
+            },
+            "10.0": {
+              "weighted_mse": 0.009155,
+              "weighted_mae": 0.065544
+            }
+          },
+          "oof_weighted_mae": 0.06554,
+          "oof_weighted_mse": 0.009155,
+          "intercept": 0.06917,
+          "top_features_coef": {
+            "prob_l1_shift_union": 0.04076,
+            "delta_prob_entropy": -0.03284,
+            "b0_peak_prob": -0.0289,
+            "delta_ens_disagreement": -0.02377,
+            "cand_peak_prob": -0.02212,
+            "cand_gain_abs_log_scale": -0.02174,
+            "mask_0_vs_a_iou": -0.01982,
+            "centroid_shift_mm": -0.0194
+          },
+          "coef_fold_std": {
+            "prob_l1_shift_union": 0.01015,
+            "delta_prob_entropy": 0.00535,
+            "b0_peak_prob": 0.00876,
+            "delta_ens_disagreement": 0.00413,
+            "cand_peak_prob": 0.01276,
+            "cand_gain_abs_log_scale": 0.00164,
+            "mask_0_vs_a_iou": 0.00783,
+            "centroid_shift_mm": 0.00452
+          }
+        }
+      }
+    },
+    "B7_dev": {
+      "best_alpha": 10.0,
+      "oof_mse": 0.015946,
+      "min_margin_tau": 0.04
+    },
+    "B13_dev": {
+      "best_alpha": 10.0,
+      "oof_weighted_mse": 0.003435
+    },
+    "B12_dev_matched_exec_rate_stress": 0.4762
+  },
+  "calibration_summary_n92": {
+    "primary_mondrian_single_draw": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "mondrian_single_draw_stratified_alpha_half",
+      "n_cal_patients": 92,
+      "rank_k_per_stratum": 89,
+      "q_geometric": 0.027343593605774416,
+      "q_intensity": 0.11667008548006574,
+      "n_active_geo": 27,
+      "n_active_int": 51
+    },
+    "sensitivity_mondrian_patient_max": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "mondrian_patient_max_stratified_alpha_half",
+      "n_cal_patients": 92,
+      "rank_k_per_stratum": 89,
+      "q_geometric": 0.16633314048413486,
+      "q_intensity": 0.23478597609544558,
+      "n_active_geo": 74,
+      "n_active_int": 85
+    },
+    "sensitivity_unstratified_mixture": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "mixture_single_draw_per_patient",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.08871715511052886,
+      "s_min": -0.35815042663972774,
+      "s_median": 0.0,
+      "s_max": 0.2121515341277787
+    },
+    "sensitivity_unstratified_patient_max": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_over_clean_plus_6_locked_stress",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.16672993194637054,
+      "s_min": 0.0,
+      "s_median": 0.07555570289938957,
+      "s_max": 0.29001535818756724
+    },
+    "matched_B13_single_draw": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "mixture_single_draw_per_patient",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.04563382291462295,
+      "s_min": -0.3536437430292672,
+      "s_median": 0.0,
+      "s_max": 0.1354152039827526
+    },
+    "matched_B13_patient_max": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_over_clean_plus_6_locked_stress",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.1424581627047235,
+      "s_min": 0.0,
+      "s_median": 0.061735768603682184,
+      "s_max": 0.22672096894443938
+    }
+  },
+  "scope_qualification": "Marginal finite-sample guarantee over exchangeable patients on the locked calibration schedule ONLY (NOT conditional on executed corrections; NOT external site/protocol shift guaranteed; retrospective replay qualified on I-SPY2 calibration N=92).",
+  "elapsed_sec": 2745.61,
+  "status": "PASS_V5_1_CALIBRATED_READY_FOR_CLEAN_FREEZE"
+}
