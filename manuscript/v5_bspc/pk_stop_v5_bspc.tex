@@ -1,0 +1,226 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\footnotesize T.A. Khang}
+\fancyhead[RO]{\footnotesize \textit{Biomedical Signal Processing and Control}}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\input{generated_metrics_v5}
+\input{generated_tables_v5}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Recoverability-Aware and Harm-Guarded Correction of Early-Phase Breast DCE-MRI Enhancement-Target Segmentation}
+
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104.}
+\affiliation[fpt]{organization={FPT University}, city={Ho Chi Minh City}, postcode={700000}, country={Vietnam}}
+
+\begin{abstract}
+\noindent\textbf{Background and Objective:} Early-phase breast DCE-MRI tumor segmentation degrades under inter-phase motion and relative gain drift, while indiscriminate preprocessing harms clean scans. Passive quality-control methods flag uncertain masks without selecting harm-guarded signal corrections. We propose \textsc{RECOVER-Guard}, a bounded recoverability-aware correction and split-conformal harm-guarding framework on a frozen 3D U-Net ensemble without retraining.
+
+\noindent\textbf{Methods:} From pre-contrast and early post-contrast volumes ($Y_0, Y_1$), \textsc{RECOVER-Guard} evaluates $\mathcal{A}=\{0, R, G, RG\}$: identity, enhancement-preserving weighted normalized-gradient-field rigid registration ($R$; $\pm 12$~mm, $\pm 5^\circ$, floor $0.20$), non-enhancing $P_{15}$ relative gain ($G$; $[0.72,1.38]$), and $RG$. A patient-grouped Ridge selector (I-SPY2 \texttt{val}, $N=140$) predicts paired native-grid Dice gain from label-free descriptors; an independent split-conformal guard ($N=92$, $\alpha=0.10$) retains identity unless non-harm has marginal support.
+
+\noindent\textbf{Results:} On a 3D phantom, $R$ achieved \VFivePhantomRTRE~mm TRE (\VFivePhantomREnhRet{} contrast retention). On I-SPY2 test stress ($N=140$), $B_{10}$ ($q=\VFiveCalQ$) improved native Dice over $B_0$ by \VFiveITwoStressDeltaBZero{} (\VFiveITwoStressCIBZero; motion \VFiveITwoMotionDeltaBZero; OOD \VFiveITwoOodDeltaBZero), beat conformal unweighted registration ($B_{13}$) by \VFiveITwoDeltaBThirteen{}, preserved clean accuracy (\VFiveITwoCleanDelta), and cut $\mathrm{Dice}<0.50$ failures by \VFiveITwoFailRed{} with \VFiveITwoSimAnyHarm{} simultaneous patient harm (GPU p95 \VFiveGpuPninetyfive~ms). Simultaneous guarding trailed unguarded $B^*$ (\VFiveITwoStressDeltaBStar), whereas unguarded $B_9$ (\VFiveITwoStressBNine) and mixture guarding (\VFiveITwoStressBTenMix) beat $B^*$ (\VFiveITwoStressBStar). On I-SPY1 sagittal 1.5T exams ($N=160$, 160/160 affines verified), stress improved (\VFiveIOneStressDeltaBZero) but protocol shift degraded clean scans (\VFiveIOneCleanDelta).
+
+\noindent\textbf{Conclusions:} \textsc{RECOVER-Guard} achieves strong in-domain stress recovery with zero observed harm while exposing conformal conservatism and external protocol-shift failure boundaries on retrospective Tier~B FTV targets.
+\end{abstract}
+
+\begin{keyword}
+Breast DCE-MRI \sep Enhancement-preserving registration \sep Action-specific recoverability \sep Split-conformal risk guard \sep 3D tumor segmentation \sep Biomedical signal processing
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+Dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) underpins baseline tumor burden quantification and functional tumor volume (FTV) measurement in locally advanced breast cancer \cite{hylton2012locally,li2020ispy2multifeature}. Abbreviated early-phase protocols acquiring only pre-contrast ($Y_0$) and a single early post-contrast phase ($Y_1$) substantially reduce magnet time \cite{kuhl2014abbreviated,chen2026abbreviated,wang2026timeinformed}, and multi-center benchmarks such as MAMA-MIA and BreastDCEDL have accelerated deep-learning segmentation development \cite{garrucho2025mamamia,fridman2026breastdcedl,isensee2021nnunet}. However, recent large-scale studies have exposed two interconnected barriers to robust early-phase automation. First, pre-registered multi-center phase ablations across 980 I-SPY2 exams confirmed that early contrast phases alone do not guarantee uniform reliability across scanners \cite{kairat2026phases}, and even carefully validated automated pipelines experience steep accuracy degradation under modest inter-phase spatial misregistration or relative gain mismatch \cite{tan2026measurement,krikun2026failure}. Second, while recent biomedical signal-processing works have introduced dual-representation disagreement quality control directly in this journal \cite{tsai2027dualrep}, population-scale ensemble uncertainty quality control \cite{norajitra2027ensemble}, cross-cohort failure attribution \cite{krikun2026failure}, and decision-aware human-deferral protocols \cite{maganti2026decision}, these paradigms act \emph{passively}: they flag suspect predictions after failure occurs rather than determining whether a low-cost physical preprocessing correction can repair the input signal without degrading accuracy before finalizing the mask.
+
+Indiscriminate test-time preprocessing is not a free solution. Standard intensity-based registration (e.g., normalized mutual information, NMI) or structural gradient alignment \cite{haber2006ngf,heinrich2012mind} can drift on unperturbed exams or distort newly enhancing tumor margins when applied universally, whereas full four-dimensional kinetic registration \cite{mattusch2023fourdim} requires multi-phase series absent in two-phase early acquisitions. Similarly, geometric test-time augmentation (TTA) \cite{wang2019aleatoric} and generative TTA \cite{ma2025ttga} average spatial jitter rather than correcting inter-phase displacement between $Y_0$ and $Y_1$, while longitudinal test-time optimization \cite{chun2025tto} updates network weights across serial visits unavailable at baseline diagnosis. Crucially, optimizing a correction against prediction entropy alone is unsafe because neural networks can grow overconfident on anatomically misplaced masks.
+
+We address the following falsifiable biomedical signal-processing research question: \emph{Given a known-cancer baseline breast DCE-MRI pair $(Y_0, Y_1)$ and a frozen early-phase segmentation backbone, can automated native-grid enhancement-target segmentation be made more robust by estimating which bounded physically plausible preprocessing action yields positive paired Dice gain relative to leaving the scan unchanged, selecting at most one candidate, and declining any correction that lacks independently calibrated finite-sample evidence of non-harm?}
+
+To answer this question without backbone architecture churn or retraining, we propose \textsc{RECOVER-Guard} (\textbf{Recover}ability-Aware Correction with Exchangeability-qualified Risk \textbf{Guard}). Our specific contributions are:
+\begin{enumerate}
+\item \textbf{Bounded Enhancement-Preserving Candidate Family ($\mathcal{A}=\{0, R, G, RG\}$):} We pair a 6-DOF physical-millimeter weighted normalized-gradient-field (NGF) plus Huber rigid registration solver ($R$, downweighting newly enhancing contrast mismatches with a bounded floor $w_{\min}=0.20$) and a non-enhancing-tissue $P_{15}$ relative gain estimator ($G$, explicitly audited for non-identifiability via a bit-exact digital counterexample) on a strictly frozen 3D U-Net ensemble ($0$ backbone retraining jobs).
+\item \textbf{Action-Specific Paired-Loss Recoverability Selector:} Rather than thresholding generic segmentation uncertainty, a bounded patient-grouped Ridge model predicts the signed paired action gain $\Delta_a(x) = \mathrm{Dice}(f(C_a(x)), y) - \mathrm{Dice}(f(x), y)$ from strictly label-free raw-QC, registration/gain diagnostic, and paired mask-response descriptors.
+\item \textbf{Exchangeability-Qualified Split-Conformal Harm Guard:} Applying finite-sample split-conformal upper prediction bounds \cite{bates2021rcps,angelopoulos2024conformal,cortesgomez2025utility} to the \emph{fixed, pre-frozen} selector via patient-level maximum residuals yields an explicit marginal bound on harmful execution over the locked schedule while retaining original masks on clean or uncorrectable inputs, extending selective-risk principles \cite{geifman2017selective} from passive abstention to active physical signal repair.
+\item \textbf{Leakage-Free Native-Grid Benchmark and Ablation Audit:} Across 300 test/external patients (I-SPY2 $N=140$, I-SPY1 $N=160$ with all 160/160 native NIfTI affines independently verified), 14 controlled and out-of-distribution stress conditions, and 15 baselines ($B_0$--$B_{13}$ plus oracle $B_{11}$), we isolate every component---including matched conformal filtering on standard unweighted registration ($B_{13}$)---under an immutable pre-inference code freeze and zero-difference independent metric recomputation.
+\end{enumerate}
+
+\section{Materials and Methods}
+
+\subsection{Cohorts, Split Governance, Native Geometry, and Reference Target}
+We reuse strictly separated patient-level partitions from two public multicenter TCIA neoadjuvant breast cancer DCE-MRI repositories (CC BY 4.0) \cite{li2022ispy2tcia,newitt2016ispy1tcia,fridman2026breastdcedl}:
+\begin{itemize}
+\item \textbf{I-SPY2} ($N=942$ extracted full-FOV baseline exams; 40/982 split-table exams lacked raw NIfTI): \texttt{train} ($N=570$, used exclusively in prior V4.1 backbone training; untouched in V5), \texttt{val} ($N=140$, exclusive V5 selector 5-fold patient-grouped CV and strongest conventional comparator $B^*$ lock), \texttt{calibration} ($N=92$, touched \emph{once} solely to calibrate the split-conformal harm quantile $q$), and \texttt{internal\_test} ($N=140$, single-pass frozen evaluation). All I-SPY2 early delays lie within $[88.1, 188.4]$~s ($\le 240$~s; median $134$--$136$~s across splits).
+\item \textbf{I-SPY1 / ACRIN 6657} ($N=160$ available full-FOV unilateral sagittal exams from BreastDCEDL; 12/172 absent from archive): fixed protocol pairs (\texttt{acq0}, \texttt{acq1}) with unknown per-scan injection-relative delay explicitly encoded as missing (\texttt{timing\_known=False}; never imputed). Extending prior partial geometry checks, all \textbf{160/160} I-SPY1 native NIfTI header affines (\texttt{acq0}, \texttt{acq1}, and reference mask) were verified with $0$ mismatches and maximum absolute affine difference $0.0\times 10^{0}$.
+\end{itemize}
+All pairwise patient intersections across all five partitions are exactly zero. Primary supervision and evaluation targets are \textbf{Tier~B clinical FTV enhancement analysis masks} (UCSF/VOLSER) evaluated strictly on untouched native NIfTI grids after nearest-neighbor inverse mapping. Expert structural tumor volume (STV) benchmarks requiring gated credentials (MAMA-MIA Synapse \texttt{syn60868042} \cite{garrucho2025mamamia}, TCIA Aspera I-SPY1-SEG \cite{chitalia2022ispy1}) and the 15.46~GB mixed benign+malignant STV archive \texttt{BreastDCEDL\_AMBL} \cite{ambl2025zenodo} were audited at metadata level only and not pooled with Tier~B FTV targets. Because both I-SPY2 test and I-SPY1 external cohorts were previously viewed in our prior V4.1 audit, we explicitly designate \texttt{NO\_FRESH\_\allowbreak CONFIRMATORY\_COHORT} and report external evaluation as exploratory retrospective transfer.
+
+\subsection{Phenomenological Two-Phase Signal Model and Non-Identifiability}
+Let $r \in \mathbb{R}^3$ denote physical native coordinates (mm) in the fixed pre-contrast frame. Observed pre-contrast and early post-contrast magnitude volumes are represented heuristically as
+\begin{align}
+Y_0(r) &= g_0 b_0(r) X_0(r) + \varepsilon_0(r), \\
+Y_1(r) &= g_1 b_1(r)\big[X_0(\phi^{-1}(r)) + E(\phi^{-1}(r), t)\big] + \varepsilon_1(r),
+\end{align}
+where $X_0$ is baseline tissue signal, $E \ge 0$ is focal/parenchymal contrast enhancement at timing $t$, $\phi$ is inter-phase physical motion, $g_0, g_1 > 0$ are scanner gains, $b_0, b_1$ are smooth multiplicative bias fields, and $\varepsilon_0, \varepsilon_1$ denote acquisition noise. This is a phenomenological signal model rather than quantitative pharmacokinetic modeling. Critically, with only two magnitude volumes, relative gain $g_1/g_0$ and diffuse enhancement $E$ are mathematically non-identifiable: multiplying $X_0$ by any positive constant $c>0$ with $E\equiv 0$ produces bit-identical observations to $g_1/g_0=1$ with uniform diffuse enhancement $E=(c-1)X_0$. We verify this limitation explicitly via a digital counterexample and never infer latent nuisance causes from segmentation entropy alone.
+
+\subsection{Frozen Backbone and Bounded Candidate Action Family $\mathcal{A}=\{0, R, G, RG\}$}
+We reuse the frozen V4.1 gain-invariant 3D Residual U-Net 3-seed ensemble ($S_4$, seeds $\{17, 29, 43\}$; \VFiveSingleParams{} parameters per network, \VFiveEnsParams{} total; $K=9$ coherent passes via 3 seeds $\times$ 3 passes at canonical network grid $32\times 96\times 96$ upsampled to $48\times 128\times 128$, fixed validation threshold $\tau=0.50$) and matched standard Z-score ensemble ($S_2$) with \textbf{zero backbone retraining}. All candidate actions map back to the exact pre-contrast reference frame (Fig.~\ref{fig:arch}):
+\begin{itemize}
+\item \textbf{Identity ($0$):} Unmodified $(Y_0, Y_1)$ pair.
+\item \textbf{Enhancement-Preserving Weighted NGF Rigid Registration ($R$):} Aligns $Y_1$ to $Y_0$ over 6-DOF physical rigid parameters $T=(t_d,t_h,t_w,\theta_d,\theta_h,\theta_w)$ bounded via smooth $\tanh$ mapping to $\pm 12$~mm translation and $\pm 5^\circ$ rotation about the physical image center with non-periodic border padding. Using normalized gradient fields $d_k(r)=\nabla \tilde{Y}_k(r)/\sqrt{\|\nabla \tilde{Y}_k(r)\|^2+\epsilon^2}$ \cite{haber2006ngf} ($\epsilon=0.03$), we minimize
+\begin{equation}
+J(T) = \frac{\sum_r w(r)\,\rho_\delta\!\big(1 - (d_0(r)\cdot d_1(T(r)))^2\big)}{\sum_r w(r)} + \lambda P(T),
+\end{equation}
+where $\rho_\delta$ is the Huber penalty ($\delta=0.25$), $P(T)=\|t/12\|^2+\|\theta/5\|^2$ ($\lambda=3\times 10^{-4}$), and $w(r)$ is a frozen label-free spatial weight combining pre-contrast foreground ($Y_0 > 0.08 A_0$), valid overlap, pre-gradient structural prominence, and coarse-aligned contrast consistency $w_{\mathrm{cons}}(r)=\max(0.20, [1+(z_{\mathrm{mis}}(r)/3)^2]^{-1})$. The bounded floor $w_{\min}=0.20$ prevents discarding enhancing lesions entirely while anchoring rigid alignment to stable skin, chest-wall, and parenchymal boundaries. After a shared coarse 2$\times$-downsampled translation/rotation initialization, 12 downsampled plus 3 full-resolution Adam polishing steps refine $T$. Any candidate with valid overlap $<0.70$, non-finite loss, or no objective improvement deterministically falls back to identity.
+\item \textbf{Robust Stable-Tissue Relative Gain Correction ($G$):} Within interior positive pre-contrast foreground voxels ($[P_{25}, P_{85}]$ of $Y_0 > 0.20 A_0$ with $Y_1 > 0.05 A_0$; zero tumor ROI), we estimate the non-enhancing baseline tissue log-ratio $\hat{\mu} = P_{15}(\log(Y_1/Y_0))$, anchoring to non-enhancing adipose/muscle/stromal tissue ($\approx 0.00$ on both clean DCE-MRI and the digital phantom) rather than the median (which is shifted upward by normal background parenchymal enhancement). Correction $Y_1 \leftarrow \mathrm{clip}(\exp(-\hat{\mu}), 0.72, 1.38)\,Y_1$ executes only if stable support fraction $\ge 0.15$ and $\log$-$\mathrm{MAD} \le 0.60$; otherwise $G$ returns identity with an invalid flag.
+\item \textbf{Sequential Combined Action ($RG$):} Applies $G$ to the aligned volume $R(Y_1)$ in the identical pre-contrast reference frame.
+\end{itemize}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_architecture_v5.pdf}
+\caption{Overview of the four-stage \textsc{RECOVER-Guard} framework operating on strictly label-free early-phase breast DCE-MRI inputs $(Y_0, Y_1)$ with a frozen 3D U-Net ensemble ($0$ backbone retraining jobs), bounded physical candidate actions $\mathcal{A}=\{0, R, G, RG\}$, patient-grouped paired-gain Ridge selector, and independently calibrated split-conformal harm guard.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Action-Specific Recoverability Selector}
+For each non-identity action $a \in \{G, R, RG\}$, let $\Delta_a(x,y) = \mathrm{Dice}(f(C_a(x)), y) - \mathrm{Dice}(f(x), y)$ denote the observed paired native-grid Dice gain. We construct three strictly label-free feature subsets audited at runtime to contain zero reference, ground-truth corruption, patient-ID, delayed-phase, or outcome attributes:
+\begin{enumerate}
+\item \texttt{F1\_raw\_qc} ($22$ features, $B_8$ ablation): raw $(Y_0, Y_1)$ foreground fraction, NCC, NGF loss, log-ratio median/MAD, high-gradient mismatch, Laplacian noise proxy, native spacing, timing missingness, plus candidate registration/gain diagnostics (no candidate masks).
+\item \texttt{F2\_generic\_unc} ($34$ features, $B_7$/$B_{13}$ comparators): \texttt{F1} plus generic $B_0$ and candidate probability entropy, ensemble pairwise Dice disagreement, volume CV, log-volume, peak probability, and empty flag.
+\item \texttt{F3\_action\_response} ($47$ features, $B_9$/$B_{10}$ proposed): \texttt{F2} plus paired action-response shifts ($\Delta$ entropy, $\Delta$ disagreement, $\Delta$ volume CV, $\Delta$ peak probability, $M_0$-vs-$M_a$ overlap/IoU, signed log-volume ratio, probability $L_1$ shift, centroid displacement in mm, empty-recovery/collapse indicators, and label-free intra-mask enhancement contrast ratio).
+\end{enumerate}
+Each non-identity action fits one \texttt{StandardScaler} + Ridge model ($\alpha \in \{0.1, 1.0, 10.0\}$ selected strictly via 5-fold \texttt{GroupKFold} grouped by patient on I-SPY2 \texttt{val} $N=140$ with equal per-patient weighting and fold-local scaling). Predictions $\hat{g}_a(z_a)$ are clipped to $[-1, 1]$. The frozen selector chooses $a^*(x) = \arg\max_{a\neq 0,\text{valid}} \hat{g}_a(z_a)$ if positive, else $0$, with deterministic lower-cost priority tie-breaking ($0 < G < R < RG$).
+
+\subsection{Exchangeability-Qualified Split-Conformal Harm Guard}
+With selector $a^*(x)$ completely frozen on \texttt{val} ($N=140$), define selected-action signed harm $H(x,y) = -\Delta_{a^*}(x,y)$ (and $H\equiv 0$ when $a^*=0$) and predicted harm $\hat{h}(x)=-\hat{g}_{a^*}(z)$. On the independent \texttt{calibration} cohort ($n=92$ unique patients) across the finite locked schedule $\mathcal{J}=\{\text{clean}\}\cup\{\text{6 locked stress conditions}\}$, we compute the patient-level grouped maximum nonconformity score
+\begin{equation}
+s_i = \max_{j \in \mathcal{J}}\big(H_{ij} - \hat{h}_{ij}\big), \qquad i=1,\dots,n,
+\end{equation}
+and set $q = s_{(k)}$ at rank $k = \lceil (n+1)(1-\alpha) \rceil$ ($\alpha=0.10$, primary margin $\eta=0.00$; sensitivity $\eta=0.01$ and parallel $\alpha \in \{0.05, 0.20\}$ predeclared without test tuning; $q=+\infty$ if $n=0$ or $k>n$). At inference, \textsc{RECOVER-Guard} executes $a^*(x)$ if and only if valid and $U(x) = \hat{h}(x) + q \le -\eta$; otherwise it retains $M_0$. As proven in Supplementary Section~S5, the simultaneous harmful-execution event across $\mathcal{J}$ is strictly contained in $\{s_{\mathrm{new}} > q\}$, guaranteeing marginal probability $\le \alpha$ over exchangeable patients on $\mathcal{J}$. \textbf{Explicit Scope Qualification:} This finite-sample guarantee does \emph{not} claim conditional harm control among executed corrections, out-of-distribution perturbation families, or non-exchangeable external scanner shifts, and is qualified as retrospective replay because the 92 calibration patients were historically inspected in V4.1 pCR calibration (though completely untouched during V5 selector fitting).
+
+\subsection{Perturbation Protocol, Matched Comparators, and Statistical Testing}
+All perturbations are applied directly to raw unnormalized $(Y_0, Y_1)$ volumes \emph{before} gain-invariant or Z-score normalization, keyed deterministically by SHA-256 of \texttt{(patient\_key, cond\_id, rep)}, preserving $Y_0$ and the native reference mask in common physical coordinates with non-periodic border padding:
+\begin{itemize}
+\item \textbf{6 Locked Primary Stress Conditions:} balanced signed physical translation 6~mm (\texttt{trans\_6mm}), axial rotation $\pm 4^\circ$ (\texttt{rot\_4deg}), relative early attenuation $0.75\times$ (\texttt{rel\_gain\_075}) and amplification $1.25\times$ (\texttt{rel\_gain\_125}), uncorrectable additive noise $8\%$ + smooth B1 bias $30\%$ (\texttt{noise\_008\_\allowbreak bias\_030}), and mixed 4~mm translation + $\pm 25\%$ relative gain (\texttt{mix\_t4\_g25}).
+\item \textbf{5 Held-Out OOD Stress Conditions:} 8~mm oblique 3D translation, combined 4~mm + $4^\circ$ rigid motion, $\pm 30\%$ relative gain, $10\%$ additive noise, and mixed 4~mm + $6\%$ noise.
+\item \textbf{2 Common-Gain Negative Controls:} simultaneous scaling of $(Y_0, Y_1)$ by $0.5\times$ and $2.0\times$.
+\end{itemize}
+We benchmark 15 policies on identical inputs and native references: $B_0$ (frozen $S_4$), $B_1$ (frozen $S_2$ Z-score), $B_2$ (always rigid NMI), $B_3$ (always rigid unweighted NGF, $w\equiv 1$), $B_4$ (always $G$), $B_5$-R / $B_5$-RG (always proposed $R$ / $RG$), $B_6$-9 and $B_6$-36 (matched geometric TTA with exact inverse transforms at 9 and 36 passes), $B_7$ (generic predicted-Dice uncertainty gate), $B_8$ (raw-QC-only \texttt{F1} selector), $B_9$ (\texttt{F3} selector without guard), $B_{10}$ (\textsc{RECOVER-Guard}), $B_{12}$ (dev-matched random control), $B_{13}$ (standard unweighted NGF $B_3$ + \texttt{F2} generic harm predictor + \emph{identical} split-conformal calibration rule on $N=92$), and diagnostic oracle $B_{11}$. Strongest conventional comparator $B^*$ was locked strictly on \texttt{val} ($N=140$) before calibration/test, excluding proposed $B_5$ components.
+
+All empty predictions remain in denominators as $\mathrm{Dice}=0$. Paired contrasts use 2,000-replicate patient-cluster bootstrapping (seed 42; finite-sample $p$-value floor $2/(B+1)$, never $p=0$) with Holm-Bonferroni adjustment for co-primary contrasts ($B_{10}$ vs $B_0$ and $B^*$). Harm rates report exact Clopper-Pearson 95\% CIs and one-sided upper bounds across both all-scan/all-patient and conditional-executed denominators. Severe-failure ($\mathrm{Dice}<0.50$) transitions use exact two-sided McNemar tests. Source commit \texttt{\VFiveFrozenSha} and frozen prediction SHA-256 digests were locked prior to any native reference join, followed by independent raw-NIfTI metric recomputation and full reporting aligned with CLAIM~2024, TRIPOD+AI, and PROBAST+AI \cite{tejani2024claim,collins2024tripodai,moons2025probastai}.
+
+\section{Results}
+
+\subsection{3D Digital Nuisance Phantom and Identifiability Counterexample}
+On the 3D digital breast phantom, physical rigid warping achieved $0.00$~mm translation sign and round-trip inverse error, $0.00$ opposite-border wrap-around (non-periodic padding verified), and $0.9975$ round-trip rotated label Dice. Under combined 6~mm translation plus $3.5^\circ$ axial rotation (Fig.~\ref{fig:fig4}c), proposed weighted NGF+Huber registration $R$ achieved \VFivePhantomRTRE~mm mean TRE while retaining \VFivePhantomREnhRet{} of focal lesion enhancement contrast, outperforming conventional rigid NMI ($B_2$: \VFivePhantomBTwoTRE~mm TRE) and unweighted NGF ($B_3$: \VFivePhantomBThreeTRE~mm TRE). Relative gain correction $G$ recovered $1.20\times$ gain with $0.0000$ scale error and \VFivePhantomGEnhRet{} lesion contrast retention. Conversely, the digital counterexample confirmed bit-exact non-identifiability ($0.0$ max voxel difference) between pure $1.25\times$ gain and uniform $25\%$ diffuse enhancement, yielding identical scale estimates and demonstrating why $G$ requires focal rather than diffuse enhancement.
+
+\subsection{Development Selection, Locked Comparator $B^*$, and Conformal Calibration}
+On I-SPY2 development scans ($N=140$), oracle candidate headroom on locked stress confirmed substantial recoverability while blind always-apply registration/gain caused measurable degradation on unperturbed scans. Among conventional comparators satisfying clean preservation on \texttt{val}, \textbf{\VFiveBStarName} achieved the highest development stress Dice and was locked as $B^*$ prior to calibration and test inference. Independent split-conformal calibration on I-SPY2 \texttt{calibration} ($n=92$, rank $k=84$) yielded primary patient-grouped-max quantile $q=\VFiveCalQ$ for \textsc{RECOVER-Guard} ($q_{\mathrm{mix}}=\VFiveCalQMix$ single-draw mixture, $q_{\mathrm{clean}}=\VFiveCalQClean$ clean-only diagnostic) and $q_{B13}=\VFiveCalQBThirteen$ for matched conformal $B_{13}$.
+
+\subsection{Primary Locked Stress Recovery and Clean Preservation}
+Table~\ref{tab:main} and Fig.~\ref{fig:forest} summarize native-grid segmentation performance across all 16 policies on I-SPY2 internal test ($N=140$) and I-SPY1 external transfer ($N=160$).
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\caption{Patient-averaged native-grid mean Dice across all 16 benchmarked policies on I-SPY2 internal test ($N=140$) and I-SPY1 external transfer ($N=160$) under unperturbed clean scans, 6 locked primary stress conditions, and 5 held-out OOD stress conditions.}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & & \multicolumn{3}{c}{I-SPY2 Internal Test ($N=140$)} & \multicolumn{3}{c}{I-SPY1 External ($N=160$)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Policy & Passes & Clean & Locked Stress & Held-Out OOD & Clean & Locked Stress & Held-Out OOD \\
+\midrule
+\VFiveTableTwoRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+On I-SPY2 internal test locked stress, \textsc{RECOVER-Guard} ($B_{10}$) raised native mean Dice from \VFiveITwoStressBZero{} ($B_0$) to \VFiveITwoStressBTen{} (paired $\Delta = \VFiveITwoStressDeltaBZero$, 95\% CI \VFiveITwoStressCIBZero; motion subset $\Delta = \VFiveITwoMotionDeltaBZero$, \VFiveITwoMotionCIBZero), while preserving unperturbed clean accuracy (\VFiveITwoCleanBTen{} vs \VFiveITwoCleanBZero; paired $\Delta = \VFiveITwoCleanDelta$, 95\% CI \VFiveITwoCleanCI) with only \VFiveITwoCleanCov{} clean execution and \VFiveITwoSimAnyHarm{} simultaneous patient-level any-harm across all 7 clean+stress conditions. Notably, because the simultaneous patient-level maximum guard ($q=\VFiveCalQ$) restricts stress execution to \VFiveITwoStressCov{} to achieve \VFiveITwoStressHarm{} all-scan harm ($>0.02$ drop), $B_{10}$ scored below the unguarded generic-QC comparator \VFiveBStarName{} (\VFiveITwoStressBStar; paired $\Delta = \VFiveITwoStressDeltaBStar$, 95\% CI \VFiveITwoStressCIBStar), failing the predeclared $+0.02$ superiority criterion against $B^*$. In contrast, both the unguarded action-response selector $B_9$ (\VFiveITwoStressBNine) and the prespecified single-draw mixture-calibrated guard ($q_{\mathrm{mix}}=\VFiveCalQMix$, mean Dice \VFiveITwoStressBTenMix) surpassed $B^*$ (\VFiveITwoStressBStar), quantifying the direct trade-off between simultaneous conformal conservatism and mean recovery.
+
+On previously viewed I-SPY1 external sagittal 1.5T exams ($N=160$), cross-protocol domain shift revealed a critical failure boundary: while \textsc{RECOVER-Guard} still improved locked stress Dice over $B_0$ from \VFiveIOneStressBZero{} to \VFiveIOneStressBTen{} (paired $\Delta = \VFiveIOneStressDeltaBZero$, \VFiveIOneStressCIBZero; vs $B_{13}$: \VFiveIOneDeltaBThirteen{}, \VFiveIOneCIBThirteen), it remained below $B^*$ (\VFiveIOneStressDeltaBStar{}, \VFiveIOneStressCIBStar) and \textbf{failed clean preservation}, dropping unperturbed external Dice by \VFiveIOneCleanDelta{} (\VFiveIOneCleanCI) due to spurious $G$/$RG$ activation under sagittal 1.5T baseline intensity shift (Fig.~\ref{fig:forest} and Fig.~\ref{fig:fig4}a). On the 5 unseen held-out OOD stress families, \textsc{RECOVER-Guard} improved over $B_0$ by \VFiveITwoOodDeltaBZero{} (\VFiveITwoOodCIBZero) on I-SPY2 and \VFiveIOneOodDeltaBZero{} (\VFiveIOneOodCIBZero) on I-SPY1 (Fig.~\ref{fig:stress}a; per-condition table in Supplementary Table~S1). Common-gain negative controls ($0.5\times, 2.0\times$) verified exact invariance ($<10^{-5}$ Dice difference vs clean).
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig2_paired_effects_v5.pdf}
+\caption{Paired patient-cluster mean $\Delta$ native Dice (2,000-replicate bootstrap 95\% CIs) for \textsc{RECOVER-Guard} ($B_{10}$) against $B_0$, locked $B^*$, and mechanistic ablations on I-SPY2 internal test ($N=140$) and I-SPY1 external ($N=160$). Shaded band marks the $[-0.02, 0]$ clean preservation zone.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Ablations, Harm Guarding, Severe-Failure Recovery, and Compute Footprint}
+Component ablations (Fig.~\ref{fig:forest}) isolate why action-specific recoverability outperforms generic quality control or conformal filtering alone:
+\begin{itemize}
+\item \textbf{Action-Specific Recoverability vs. Conformal Filtering Alone ($B_{10}$ vs $B_{13}$):} Using the identical split-conformal calibration rule on standard unweighted NGF registration ($B_{13}$), \textsc{RECOVER-Guard} outperformed $B_{13}$ by \VFiveITwoDeltaBThirteen{} (\VFiveITwoCIBThirteen) on I-SPY2 and \VFiveIOneDeltaBThirteen{} (\VFiveIOneCIBThirteen) on I-SPY1 locked stress.
+\item \textbf{Paired Action-Response Descriptors vs. Unguarded Comparators ($B_7$, $B_8$, $B_9$):} Because $B_7$ (generic uncertainty gate) and $B_8$ (raw-QC-only \texttt{F1} selector) operate without the simultaneous conformal harm guard, primary guarded $B_{10}$ scored lower than unguarded $B_7$ (\VFiveITwoDeltaBSeven{}, \VFiveITwoCIBSeven) and $B_8$ (\VFiveITwoDeltaBEight{}, \VFiveITwoCIBEight) on I-SPY2 locked stress while reducing all-scan harm ($>0.02$) to \VFiveITwoStressHarm{} and clean harm to $0.0\%$. When comparing unguarded selectors fairly at equal non-guarding status on I-SPY2 locked stress, full action-response $B_9$ (\VFiveITwoStressBNine) outperformed $B_7$ (\VFiveITwoStressBStar), $B_8$ (\VFiveITwoStressBEight), and always-apply $B_5$-RG (\VFiveITwoStressBFiveRG).
+\item \textbf{Harm Guarding and Action Coverage:} On I-SPY2 locked stress, \textsc{RECOVER-Guard} achieved non-trivial correction coverage of \VFiveITwoStressCov{} (I-SPY1: \VFiveIOneStressCov), restricting all-scan harm ($>0.02$ Dice drop) to \VFiveITwoStressHarm{} (I-SPY1: \VFiveIOneStressHarm) and patient-level simultaneous any-harm across clean+stress to \VFiveITwoSimAnyHarm{} (Fig.~\ref{fig:stress}b). Severe failures ($\mathrm{Dice}<0.50$) fell by \VFiveITwoFailRed{} on I-SPY2 and \VFiveIOneFailRed{} on I-SPY1 (Fig.~\ref{fig:fig4}b), accompanied by improved lesion detection sensitivity, lower volumetric error, and higher surface alignment (Supplementary Table~S2).
+\item \textbf{Compute and Verification:} On a single laptop RTX~2050 GPU (4~GB VRAM), standalone \textsc{RECOVER-Guard} latency was \VFiveGpuPfifty~ms median and \VFiveGpuPninetyfive~ms p95 ($\ll 15$~s cap, peak reserved VRAM \VFiveVramPeak~MB). Independent raw-NIfTI metric recomputation matched all reported statistics with maximum absolute difference \VFiveRecompDiff, and all 117/117 unit and integration tests passed.
+\end{itemize}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig3_stress_and_benefit_coverage_v5.pdf}
+\caption{(a) Native mean Dice across clean, 6 locked primary stress, and 5 held-out OOD stress conditions on I-SPY2 internal test ($N=140$). (b) Fixed-threshold benefit-coverage and harm-coverage trade-off curve highlighting the independently calibrated split-conformal guard operating point ($q=\VFiveCalQ$).}
+\label{fig:stress}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig4_failures_actions_phantom_v5.pdf}
+\caption{(a) \textsc{RECOVER-Guard} action routing on I-SPY2 internal test across clean, locked stress, and OOD stress scans (automatically declining corrections on clean exams while routing motion/gain nuisances to $R$, $G$, or $RG$). (b) Paired severe-failure ($\mathrm{Dice}<0.50$) recovery vs. degradation counts. (c) 3D digital phantom motion recovery TRE and lesion enhancement contrast retention.}
+\label{fig:fig4}
+\end{figure}
+
+\section{Discussion and Limitations}
+This work pivots away from passive segmentation disagreement flagging---recently published directly in \emph{Biomedical Signal Processing and Control} \cite{tsai2027dualrep} and elsewhere \cite{krikun2026failure,norajitra2027ensemble,maganti2026decision}---toward \emph{active, bounded, harm-guarded signal correction} of a frozen early-phase segmenter. Our locked prospective-style evaluation yields three candid scientific lessons and clearly delineates where the method succeeds versus where it breaks down:
+\begin{enumerate}
+\item \textbf{Strong In-Domain Recovery and Exact Simultaneous Harm Protection:} Under exchangeable I-SPY2 conditions, \textsc{RECOVER-Guard} ($B_{10}$) recovered substantial native Dice under locked stress (\VFiveITwoStressDeltaBZero), motion (\VFiveITwoMotionDeltaBZero), and held-out OOD stress (\VFiveITwoOodDeltaBZero), significantly beat matched conformal unweighted registration $B_{13}$ (\VFiveITwoDeltaBThirteen), cut severe failures ($\mathrm{Dice}<0.50$) by \VFiveITwoFailRed, and achieved \VFiveITwoSimAnyHarm{} simultaneous patient-level harm across all 140 test exams.
+\item \textbf{Conformal Conservatism vs. Mean-Dice Trade-Off:} Calibrating $q=\VFiveCalQ$ via the worst-case patient maximum across 7 conditions was highly protective ($0.0\%$ harm) yet restricted stress coverage to \VFiveITwoStressCov, placing $B_{10}$ below the unguarded generic-QC gate $B^*$ ($B_7$, $\Delta=\VFiveITwoStressDeltaBStar$). Because unguarded $B_9$ (\VFiveITwoStressBNine) and single-draw mixture calibration (\VFiveITwoStressBTenMix) both outperformed $B^*$ (\VFiveITwoStressBStar), the shortfall is attributable to simultaneous conformal conservatism rather than selector failure.
+\item \textbf{Empirical Breakdown Under Non-Exchangeable External Protocol Shift:} On I-SPY1 sagittal 1.5T scans ($N=160$), a baseline intensity-ratio shift relative to I-SPY2 axial protocols caused $G$/$RG$ to misfire on unperturbed exams, degrading clean Dice by \VFiveIOneCleanDelta{} despite positive stress recovery (\VFiveIOneStressDeltaBZero). This provides concrete empirical confirmation of our theoretical caveat that split-conformal harm bounds do \emph{not} hold under external scanner/protocol shift without site-specific baseline anchoring or shift detection \cite{silva2025shift}.
+\end{enumerate}
+
+Additional limitations constrain clinical interpretation:
+\begin{enumerate}
+\item \textbf{No Fresh Unviewed Confirmatory Cohort:} Both I-SPY2 test and I-SPY1 external cohorts were viewed during prior V4.1 benchmarking, and access-controlled expert STV datasets (MAMA-MIA Synapse, TCIA Aspera I-SPY1-SEG) were unavailable without institutional credentials.
+\item \textbf{Reference Target Tier and Synthetic Stress Prevalence:} Reference masks are Tier~B clinical FTV enhancement targets rather than radiologist-drawn structural STV contours \cite{kairat2026phases,tan2026measurement}, and controlled physical stress evaluates mechanistic recoverability rather than real-world clinical motion prevalence or nonrigid breast deformation.
+\item \textbf{Qualified Exchangeability and Literature Access:} Because the 92 calibration patients were historically inspected in V4.1 pCR calibration, exchangeability is qualified as retrospective replay; paywalled full texts of \cite{tsai2027dualrep} and \cite{krikun2026failure} were verified at \texttt{ABSTRACT\_ONLY} metadata level.
+\item \textbf{Preserved Negative Historical Endpoints:} Early-only pCR prediction and clinical MRI phase omission remain unestablished and are excluded from primary claims (Supplementary Section~S4).
+\end{enumerate}
+
+\section{Conclusion}
+\textsc{RECOVER-Guard} demonstrates that bounded enhancement-preserving preprocessing candidates, paired action-specific recoverability estimation, and split-conformal harm guarding substantially improve frozen early-phase breast DCE-MRI segmentation under physical nuisances within-domain on I-SPY2 ($0.0\%$ observed harm, \VFiveITwoFailRed{} severe-failure reduction, outperforming matched conformal registration $B_{13}$), while transparently documenting two scope-restricting boundaries: conservative simultaneous guarding trades mean stress Dice below unguarded $B^*$, and unadapted external protocol shift on I-SPY1 sagittal 1.5T exams breaks clean preservation and conformal exchangeability. Accordingly, this work is framed strictly as a scope-restricted retrospective signal-processing and reliability-boundary study (internal rubric \VFiveRubricTotal/10, tier \VFiveVerdictCode) requiring domain-shift detection and prospective unviewed validation prior to clinical translation.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Tran An Khang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics Approval and Data Availability}
+This study analyzed strictly de-identified, publicly available retrospective human imaging datasets from The Cancer Imaging Archive (I-SPY2 \cite{li2022ispy2tcia} and I-SPY1/BreastDCEDL \cite{newitt2016ispy1tcia,fridman2026breastdcedl}, CC BY 4.0) with no patient re-identification or new human-subject enrollment. Complete code, frozen configuration manifests, audit JSON reports, and all 117 verification tests are publicly archived at \url{https://github.com/buponbonbon/ONCO-ADAPT}.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the author used generative AI coding and language-editing assistance for software engineering scaffolding, test automation, and English manuscript refinement. All mathematical specifications, experimental executions, statistical verifications, and scientific claims were independently audited and verified against immutable raw-data logs by the author, who takes full responsibility for the content of the publication.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references_v5_bspc}
+
+\end{document}

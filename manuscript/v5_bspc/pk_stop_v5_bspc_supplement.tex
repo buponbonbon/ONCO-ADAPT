@@ -1,0 +1,86 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+
+\input{generated_metrics_v5}
+\input{generated_tables_v5}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary Material: Recoverability-Aware and Harm-Guarded Correction of Early-Phase Breast DCE-MRI Enhancement-Target Segmentation}
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104.}
+\affiliation[fpt]{organization={FPT University}, city={Ho Chi Minh City}, postcode={700000}, country={Vietnam}}
+\end{frontmatter}
+
+\section*{S1. Per-Condition Stress Recovery Breakdown (All 12 Perturbation Conditions)}
+Table~S1 details native-grid segmentation mean Dice across unperturbed scans, the six locked primary stress conditions, and the five held-out out-of-distribution (OOD) perturbation conditions on both I-SPY2 internal test ($N=140$) and I-SPY1 external transfer ($N=160$), comparing baseline $B_0$, matched conformal unweighted registration ($B_{13}$), and \textsc{RECOVER-Guard} ($B_{10}$) alongside observed action execution frequency.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Per-condition native-grid mean Dice and \textsc{RECOVER-Guard} execution frequency across all 12 evaluated conditions (common-gain negative controls verified separately for exact gain invariance).}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{I-SPY2 Internal Test ($N=140$)} & \multicolumn{4}{c}{I-SPY1 External ($N=160$)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Condition & B0 & B13 & \textbf{B10} & Exec & B0 & B13 & \textbf{B10} & Exec \\
+\midrule
+\VFiveTableThreeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{S2. Native-Grid Measurement Fidelity and Volumetric Error}
+Table~S2 reports lesion detection sensitivity ($\mathrm{IoU}\ge 0.10$), empty-prediction counts (retained in all primary Dice denominators as $0$), median absolute volumetric error (cm$^3$), two-way absolute-agreement $\mathrm{ICC}(2,1)$, conditional finite $\mathrm{HD95}$ (mm) with explicit failed/infinite counts in parentheses, and mean Surface Dice at 2~mm across the locked primary stress schedule.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Native-grid measurement fidelity on the locked 6-condition primary stress schedule (all empty predictions retained; HD95 failed counts shown explicitly).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Cohort & Method & Det ($\mathrm{IoU}\ge 0.1$) & Empty & Med Vol AE (cc) & Vol ICC & HD95 mm (Fail) & SD@2mm \\
+\midrule
+\VFiveTableFourRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S3. De-Identified Representative Slice Overlays (Frozen Deterministic Selection)}
+Figure~S1 displays representative I-SPY2 internal test slices chosen strictly by a predeclared deterministic rule (without manual cherry-picking): (A) the top-recovered 6~mm translation case where \textsc{RECOVER-Guard} executed correction, (B) a median-Dice unperturbed clean scan where the conformal harm guard retained the original $B_0$ mask, and (C) a residual hard failure case under 6~mm translation where automated correction still yielded native Dice $<0.50$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_representative_overlays_v5.pdf}
+\caption{Representative de-identified baseline breast DCE-MRI slices selected by frozen deterministic rule (green: Tier~B clinical FTV reference; red dashed: baseline $B_0$; cyan: \textsc{RECOVER-Guard} $B_{10}$).}
+\end{figure}
+
+\section*{S4. Preserved Historical Negative Results (pCR Prediction and Phase Omission)}
+Consistent with transparent scientific reporting, the historical V4.1 evaluation of early-only pathological complete response (pCR) prediction and dynamic MRI phase omission is explicitly preserved as inconclusive/negative rather than rescued by post-hoc retraining. On I-SPY2 internal test ($N=140$) and I-SPY1 external ($N=160$), early-only full-FOV pCR discrimination ($S_5$ AUROC $0.6552$ and $0.7431$) did not establish noninferiority to full-phase features ($S_6$ AUROC $0.6765$ and $0.7341$) or outperform a simple clinical logistic model ($0.6636$ and $0.7513$), and selective stopping failed external coverage and utility goals ($7.5\%$ coverage; $83.1\%$ delayed upgrade). Accordingly, all pCR and clinical scan-omission claims are withdrawn from the present study, which focuses strictly on signal-level nuisance correction and harm-guarded early-phase enhancement-target segmentation.
+
+\section*{S5. Conformal Harm Bound Event-Inclusion Proof and Edge Cases}
+Let $a^*(x) \in \mathcal{A}$ denote the fixed, pre-frozen selector trained strictly on development patients ($N=140$), and let $H(x,y) = L_{a^*}(x,y) - L_0(x,y) = \mathrm{Dice}_0 - \mathrm{Dice}_{a^*}$ be the realized signed harm (with $H \equiv 0$ when $a^*(x)=0$). Given predicted harm $\hat{h}(x) = -\hat{g}_{a^*}(z)$ and a calibration set of $n$ independent patients evaluated on the finite locked schedule $\mathcal{J}$, define the patient-level grouped maximum nonconformity score
+\[
+s_i = \max_{j \in \mathcal{J}} \big(H_{ij} - \hat{h}_{ij}\big), \qquad i = 1, \dots, n.
+\]
+Let $k = \lceil (n+1)(1-\alpha) \rceil$ and set $q = s_{(k)}$ when $1 \le k \le n$, and $q = +\infty$ whenever $n=0$ or $k > n$. At test time, \textsc{RECOVER-Guard} executes $a^*(x_j) \neq 0$ only if valid and $U(x_j) = \hat{h}(x_j) + q \le -\eta$. Suppose for a new exchangeable test patient there exists $j \in \mathcal{J}$ such that correction is executed \emph{and} $H_j > -\eta$. Then
+\[
+H_j > -\eta \ge \hat{h}_j + q \implies H_j - \hat{h}_j > q \implies s_{\text{new}} = \max_{m \in \mathcal{J}}(H_m - \hat{h}_m) > q.
+\]
+Thus the simultaneous harmful-execution event is strictly contained in $\{s_{\text{new}} > q\}$, whose finite-sample marginal probability over exchangeable patients is at most $\alpha$. This guarantee is explicitly \emph{marginal} over exchangeable patients on $\mathcal{J}$; it does not guarantee conditional harm among corrected subsets, unseen out-of-distribution perturbation families, or non-exchangeable external clinical site shifts.
+
+\section*{S6. Verification Suite and Reproducibility Footprint}
+All 117 automated unit and integration tests (73 historical V1--V4.1 regression checks plus 44 V5 checks \texttt{T01}--\texttt{T44}) pass with zero modifications to historical artifacts. Independent raw-NIfTI metric recomputation from frozen bit-packed binary masks matches serialized metrics with maximum absolute difference \VFiveRecompDiff. All 160/160 I-SPY1 native NIfTI affines (\texttt{acq0}, \texttt{acq1}, \texttt{mask}) were individually verified ($0$ mismatches, max affine diff $0.0\times 10^{0}$).
+
+\end{document}

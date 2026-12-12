@@ -1,0 +1,746 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T13:37:02.792036+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "primary_locked_stress_6": [
+    {
+      "id": "trans_6mm",
+      "family": "translation",
+      "trans_mm": 6.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "rot_4deg",
+      "family": "rotation",
+      "trans_mm": 0.0,
+      "rot_deg": 4.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "rel_gain_075",
+      "family": "rel_gain",
+      "trans_mm": 0.0,
+      "rot_deg": 0.0,
+      "rel_gain": 0.75,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "rel_gain_125",
+      "family": "rel_gain",
+      "trans_mm": 0.0,
+      "rot_deg": 0.0,
+      "rel_gain": 1.25,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "noise_008_bias_030",
+      "family": "bias_noise",
+      "trans_mm": 0.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.3,
+      "noise_rel": 0.08
+    },
+    {
+      "id": "mix_t4_g25",
+      "family": "mixed",
+      "trans_mm": 4.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.25,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    }
+  ],
+  "held_out_ood_stress_5": [
+    {
+      "id": "ood_trans_8mm_oblique",
+      "family": "ood_translation",
+      "trans_mm": 8.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0,
+      "oblique": true
+    },
+    {
+      "id": "ood_rigid_t4_r4",
+      "family": "ood_rigid",
+      "trans_mm": 4.0,
+      "rot_deg": 4.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "ood_rel_gain_30pct",
+      "family": "ood_rel_gain",
+      "trans_mm": 0.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.3,
+      "bias_amp": 0.0,
+      "noise_rel": 0.0
+    },
+    {
+      "id": "ood_noise_010",
+      "family": "ood_noise",
+      "trans_mm": 0.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.1
+    },
+    {
+      "id": "ood_mix_t4_n006",
+      "family": "ood_mixed_noise",
+      "trans_mm": 4.0,
+      "rot_deg": 0.0,
+      "rel_gain_mag": 0.0,
+      "bias_amp": 0.0,
+      "noise_rel": 0.06
+    }
+  ],
+  "common_gain_negative_controls": [
+    0.5,
+    2.0
+  ],
+  "sample_patient_perturbation_seeds": [
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "clean",
+      "seed": 0,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "trans_6mm",
+      "seed": 3428005839,
+      "valid_overlap_frac": 0.9583,
+      "true_rigid_params_6": [
+        -6.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "rot_4deg",
+      "seed": 3527733323,
+      "valid_overlap_frac": 0.9595,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        -4.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "rel_gain_075",
+      "seed": 2362641046,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "rel_gain_125",
+      "seed": 2496160560,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "noise_008_bias_030",
+      "seed": 2084510335,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.3,
+      "true_noise_rel": 0.08
+    },
+    {
+      "patient_key": "ACRIN-6698-102212",
+      "cond_id": "mix_t4_g25",
+      "seed": 3245782388,
+      "valid_overlap_frac": 0.9688,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "clean",
+      "seed": 0,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "trans_6mm",
+      "seed": 3594207430,
+      "valid_overlap_frac": 0.9609,
+      "true_rigid_params_6": [
+        0.0,
+        -6.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "rot_4deg",
+      "seed": 2935176811,
+      "valid_overlap_frac": 0.9595,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        -4.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "rel_gain_075",
+      "seed": 3629885207,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "rel_gain_125",
+      "seed": 2408887168,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "noise_008_bias_030",
+      "seed": 1453085475,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.3,
+      "true_noise_rel": 0.08
+    },
+    {
+      "patient_key": "ACRIN-6698-131961",
+      "cond_id": "mix_t4_g25",
+      "seed": 207173389,
+      "valid_overlap_frac": 0.9688,
+      "true_rigid_params_6": [
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "clean",
+      "seed": 0,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "trans_6mm",
+      "seed": 3072574709,
+      "valid_overlap_frac": 0.9609,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        -6.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "rot_4deg",
+      "seed": 2269782023,
+      "valid_overlap_frac": 0.9595,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "rel_gain_075",
+      "seed": 647513331,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "rel_gain_125",
+      "seed": 3680812108,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "noise_008_bias_030",
+      "seed": 3284402430,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.3,
+      "true_noise_rel": 0.08
+    },
+    {
+      "patient_key": "ACRIN-6698-148357",
+      "cond_id": "mix_t4_g25",
+      "seed": 841154053,
+      "valid_overlap_frac": 0.9766,
+      "true_rigid_params_6": [
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "clean",
+      "seed": 0,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "trans_6mm",
+      "seed": 987334712,
+      "valid_overlap_frac": 0.9531,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        6.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "rot_4deg",
+      "seed": 2427078797,
+      "valid_overlap_frac": 0.9595,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "rel_gain_075",
+      "seed": 2728881259,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "rel_gain_125",
+      "seed": 769337686,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "noise_008_bias_030",
+      "seed": 667585755,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.3,
+      "true_noise_rel": 0.08
+    },
+    {
+      "patient_key": "ACRIN-6698-152090",
+      "cond_id": "mix_t4_g25",
+      "seed": 3778204608,
+      "valid_overlap_frac": 0.9583,
+      "true_rigid_params_6": [
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "clean",
+      "seed": 0,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "trans_6mm",
+      "seed": 2762792056,
+      "valid_overlap_frac": 0.9609,
+      "true_rigid_params_6": [
+        0.0,
+        -6.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "rot_4deg",
+      "seed": 3793045565,
+      "valid_overlap_frac": 0.9595,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "rel_gain_075",
+      "seed": 2207752121,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "rel_gain_125",
+      "seed": 3507375115,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.25,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "noise_008_bias_030",
+      "seed": 3323730727,
+      "valid_overlap_frac": 1.0,
+      "true_rigid_params_6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 1.0,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.3,
+      "true_noise_rel": 0.08
+    },
+    {
+      "patient_key": "ACRIN-6698-156163",
+      "cond_id": "mix_t4_g25",
+      "seed": 2683327164,
+      "valid_overlap_frac": 0.9583,
+      "true_rigid_params_6": [
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_rel_gain": 0.75,
+      "true_common_gain": 1.0,
+      "true_bias_amp": 0.0,
+      "true_noise_rel": 0.0
+    }
+  ]
+}

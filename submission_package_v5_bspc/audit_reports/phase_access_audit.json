@@ -1,0 +1,20 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T18:04:15.113540+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "freeze_manifest_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "n_early_only_exam_reads": 303,
+  "n_late_reads": 0,
+  "n_reference_reads": 0,
+  "n_outcome_reads": 0,
+  "unauthorized_access_hits": [],
+  "status": "PASS_STRICT_LABEL_FREE",
+  "sample_accessed_paths": [
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-103939.npz",
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-115987.npz",
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-118307.npz",
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-130580.npz",
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-138027.npz",
+    "C:\\Users\\ASUS\\Desktop\\ONCO-ADAPT\\data\\v4_early_only\\ispy2\\ACRIN-6698-218503.npz"
+  ]
+}

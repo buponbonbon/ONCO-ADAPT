@@ -1,0 +1,21 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T12:33:07.145578+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "v4_1_verified_metrics": {
+    "ispy2_native_S4_mean_dice": 0.6160678770676589,
+    "ispy1_native_S4_mean_dice": 0.5750204020350373,
+    "single_3d_unet_params_corrected": 471809,
+    "ensemble_3seed_params_corrected": 1415427,
+    "v4_1_gpu_canon_p95_ms_corrected": 1173.66,
+    "v4_1_gpu_native_p95_ms_corrected": 1630.97,
+    "v4_1_gpu_reserved_mb_corrected": 122.0,
+    "v4_1_gpu_k1_p50_ms_corrected": 212.34,
+    "v4_1_verdict": "SCOPE_RESTRICTED_OWNER_REVIEW"
+  },
+  "v4_1_manuscript_factual_discrepancies_logged": [
+    "V4.1 manuscript cited 1.42M per single 3D U-Net; exact JSON value is 471,809 single-net params and 1,415,427 for the 3-seed ensemble.",
+    "V4.1 manuscript cited canonical/native p95 = 1138/1600 ms, reserved 134 MB, K1 p50 = 163 ms; exact JSON values are 1173.66/1630.97 ms, 122.0 MB, and 212.34 ms.",
+    "All V5 tables/macros will be 100% auto-generated from JSON with automated check T40."
+  ]
+}

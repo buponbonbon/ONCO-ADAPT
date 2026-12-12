@@ -1,0 +1,75 @@
+protocol_version: "5.0"
+method_working_name: "RECOVER-Guard (Recoverability-Aware Correction with Exchangeability-qualified Risk Guard)"
+name_collision_audit: "Original draft name RACER had 4 collisions (RACER-GRASP, MICCAI RACER dataset, RACER 2026 conformal routing, RACER Trial); renamed RECOVER-Guard (verified zero medical-imaging/conformal collision on 2026-12-11)."
+created_utc: "2026-12-11T11:42:00Z"
+target_journal: "Biomedical Signal Processing and Control (Elsevier)"
+base_v4_1_commit: "b15b40d49bb8e1f3dc8cf5c937d7509f44e490c8"
+base_v4_1_frozen_source: "75e78820fedb32cd8b666f7cb558033628e5f35b"
+branch: "feat/pk-segstop-v5-recoverability-guard"
+scope: "Retrospective Biomedical Imaging Signal-Processing & Safe Correction Study — Not FDA/CE cleared"
+
+compute_budget_hard_caps:
+  backbone_full_train_jobs: 0
+  longitudinal_retraining_jobs: 0
+  reused_backbones:
+    primary_S4: "artifacts/v4_seg_early_only/S3_3d_gaininv_seed{17,29,43}.pt (471,809 params/net; 1,415,427 total)"
+    control_S2: "artifacts/v4_seg_early_only/S2_3d_zscore_seed{17,29,43}.pt"
+  max_candidate_actions: 4
+  candidate_action_set: ["0_identity", "R_weighted_ngf", "G_robust_gain", "RG_seq"]
+  selector_family: "Ridge (alpha in {0.1, 1.0, 10.0}, 5-fold patient-grouped CV on dev val N=140)"
+  feature_variants: ["F1_raw_qc_only (B8)", "F2_generic_unc_raw_qc (B7/B13)", "F3_action_response_full (B9/B10)"]
+  dev_pilot_n: 24
+  dev_full_n: 140
+  calibration_n: 92
+  max_gpu_hours: 24
+  max_disk_gb_extra: 40
+
+correction_bounds:
+  registration_max_trans_mm: 12.0
+  registration_max_rot_deg: 5.0
+  registration_weight_floor: 0.20
+  registration_min_valid_overlap: 0.70
+  gain_clip_range: [0.72, 1.38]
+  gain_min_stable_support_frac: 0.15
+  gain_max_log_mad: 0.60
+
+perturbation_schedule:
+  primary_locked_stress_6:
+    - {id: "trans_6mm", family: "translation", trans_mm: 6.0, rot_deg: 0.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "rot_4deg", family: "rotation", trans_mm: 0.0, rot_deg: 4.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "rel_gain_075", family: "rel_gain", trans_mm: 0.0, rot_deg: 0.0, rel_gain: 0.75, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "rel_gain_125", family: "rel_gain", trans_mm: 0.0, rot_deg: 0.0, rel_gain: 1.25, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "noise_008_bias_030", family: "bias_noise", trans_mm: 0.0, rot_deg: 0.0, rel_gain_mag: 0.0, bias_amp: 0.30, noise_rel: 0.08}
+    - {id: "mix_t4_g25", family: "mixed", trans_mm: 4.0, rot_deg: 0.0, rel_gain_mag: 0.25, bias_amp: 0.0, noise_rel: 0.0}
+  held_out_ood_stress_5:
+    - {id: "ood_trans_8mm_oblique", family: "ood_translation", trans_mm: 8.0, rot_deg: 0.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.0, oblique: true}
+    - {id: "ood_rigid_t4_r4", family: "ood_rigid", trans_mm: 4.0, rot_deg: 4.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "ood_rel_gain_30pct", family: "ood_rel_gain", trans_mm: 0.0, rot_deg: 0.0, rel_gain_mag: 0.30, bias_amp: 0.0, noise_rel: 0.0}
+    - {id: "ood_noise_010", family: "ood_noise", trans_mm: 0.0, rot_deg: 0.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.10}
+    - {id: "ood_mix_t4_n006", family: "ood_mixed_noise", trans_mm: 4.0, rot_deg: 0.0, rel_gain_mag: 0.0, bias_amp: 0.0, noise_rel: 0.06}
+  common_gain_negative_controls: [0.50, 2.00]
+
+conformal_harm_guard:
+  alpha_primary: 0.10
+  eta_primary: 0.00
+  eta_sensitivity: 0.01
+  grouped_calibration_rule: "patient_level_max_over_clean_plus_6_locked_stress"
+  secondary_diagnostic_rules: ["clean_only_cal", "mixture_single_draw_per_patient"]
+  guarantee_scope: "Finite-sample marginal upper bound on P(executed_correction AND H > -eta) <= alpha under patient exchangeability for the locked schedule ONLY; NOT conditional, NOT external shift guaranteed."
+
+locked_acceptance_criteria:
+  main_stress_delta_vs_B0_min: 0.04
+  main_stress_delta_vs_Bstar_min: 0.02
+  clean_noninferiority_margin: -0.02
+  motion_subset_delta_vs_B0_min: 0.05
+  min_stress_action_coverage: 0.20
+  target_max_all_patient_harm_gt002: 0.10
+  target_relative_reduction_dice_lt050: 0.20
+  gpu_p95_cap_sec: 15.0
+  bootstrap_replicates: 2000
+  bootstrap_seed: 42
+
+data_governance:
+  fresh_confirmatory_cohort: "NO_FRESH_CONFIRMATORY_COHORT"
+  candidate_open_cohort_audited_not_downloaded: "BreastDCEDL_AMBL (Zenodo 17253223, 88 patients, CC BY 4.0, 15.46 GB archive, mixed benign+malignant structural STV masks; omitted per budget/target-tier boundary without owner-requested 15 GB download)"
+  external_submission_status: "NOT_SUBMITTED"

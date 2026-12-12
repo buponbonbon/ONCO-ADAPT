@@ -1,0 +1,497 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:14:06.200547+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "status": "PASS",
+  "summary": {
+    "total_executed": 117,
+    "historical_tests": 73,
+    "v5_tests_T01_T44": 44,
+    "passed": 117,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_sec": 29.49
+  },
+  "live_verified_post_package_checks": [
+    "T37_independent_recomputation_zero_diff",
+    "T38_hash_mutation_detection",
+    "T39_no_test_label_read_before_prediction_hash",
+    "T40_output_manifests_and_manuscript_macros_agree",
+    "T41_no_conditional_or_external_guarantee_overclaim",
+    "T42_no_unsupported_clinical_claims_in_final_acceptance",
+    "T43_no_private_identifiers_or_credentials_in_package",
+    "T44_required_artifacts_and_real_dev_integration_check"
+  ],
+  "tests": [
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_abbreviated_vs_full_phase_semantics",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_conformal_all_missing_returns_abstain_and_risk_control",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_external_lock_guard_blocks_before_g4",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_mechanistic_drug_encoder_cross_trial_mapping",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_no_future_features_and_label_not_in_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_no_patient_overlap_and_reproducible_split_hash",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_pk_maps_exact_scanner_gain_invariance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_pk_stop_forward_missing_visit_and_backward",
+      "status": "PASS"
+    },
+    {
+      "test": "test_leakage_and_invariants.TestLeakageAndInvariants.test_train_only_scaler_blocks_leakage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_native_pk_invariance.TestNativePKInvariance.test_native_43d_features_scanner_gain_invariance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_native_pk_invariance.TestNativePKInvariance.test_roi_crop_preserves_interphase_ratio_and_float16_range",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T01_historical_v4_v41_report_hashes_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T02_exact_baseline_checkpoint_hashes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T03_source_commit_and_protocol_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T04_patient_split_and_identity_overlap",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T05_forbidden_columns_absent_from_label_free_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T06_native_affine_origin_spacing_all_160_ispy1",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T07_ispy1_timing_uncertainty_explicitly_tracked",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T08_early_only_store_denies_delayed_reads",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T09_late_and_ref_mutation_leaves_early_output_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T10_no_target_roi_crop_dependence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T11_identity_correction_preserves_arrays_exactly",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T12_common_positive_gain_invariance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T13_native_translation_mm_and_inverse_sign_phantom",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T14_nonperiodic_padding_no_wraparound",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T15_rotation_center_and_inverse_map",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T16_labels_transform_consistently_when_frame_changes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T17_physical_spacing_for_hd95_and_volume_and_fast_exact_equivalence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T18_registration_valid_overlap_and_failure_fallback",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T19_nonrigid_jacobian_bound_not_applicable_rigid_only",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T20_robust_G_refuses_degenerate_or_high_mad_data",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T21_lesion_contrast_preservation_phantom",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T22_gain_enhancement_identifiability_counterexample",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T23_deterministic_tie_break_and_invalid_candidate_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T24_no_target_or_reference_feature_in_selector",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T25_patient_grouped_cv_no_replicate_leakage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T26_action_delta_sign_and_oracle_never_in_inference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T27_scaler_fit_strictly_dev_only",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T28_calibration_independent_of_fixed_selector",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T29_conformal_rank_edge_cases_n0_and_pos_inf",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T30_conformal_harm_event_inclusion_exact",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T31_multiple_action_selection_cannot_bypass_guard",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T32_grouped_max_uses_unique_patient_denominator_not_replicates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T33_no_hidden_corruption_type_or_severity_feature",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T34_matched_model_passes_and_candidate_budget",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T35_empty_missed_cases_retained_in_metrics",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T36_paired_bootstrap_resamples_whole_patients_and_never_p0",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T37_independent_recomputation_zero_diff",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T38_hash_mutation_detection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T39_no_test_label_read_before_prediction_hash",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T40_output_manifests_and_manuscript_macros_agree",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T41_no_conditional_or_external_guarantee_overclaim",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T42_no_unsupported_clinical_claims_in_final_acceptance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T43_no_private_identifiers_or_credentials_in_package",
+      "status": "PASS"
+    },
+    {
+      "test": "test_racer_v5.TestRecoverGuardV5.test_T44_required_artifacts_and_real_dev_integration_check",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_01_actual_regimen_is_not_subtype_proxy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_02_no_future_regimen_at_landmark",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_03_patient_specific_delta_t_passed_end_to_end",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_04_missing_visit_mask_and_t0_causality",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_05_delayed_phase_perturbation_from_raw_input_to_abbrev_decision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_06_mask_and_ftv_stage_lineage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_07_alpha_budget_global_all_paths",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_08_calibration_partitions_disjoint_by_patient",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_09_weighted_quantile_uniform_matches_split_conformal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_10_weighted_quantile_test_point_mass_at_infinity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_11_conformal_abstention_set_semantics",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_12_cost_same_actions_same_cost_all_policies",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_13_g5_no_training_and_pre_frozen_hash_verification",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_14_raw_units_ftv_change_before_scaling",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_15_gain_invariance_non_degenerate_and_edge_cases",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scientific_audit_v3.TestScientificAuditV3.test_16_manifest_report_table_consistency",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T01_historical_v3_v4_immutability_and_source_digest",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T02_canonical_split_disjointness_and_duplicate_rejection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T03_strict_oof_target_exclusion_contract",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T04_target_mutation_cannot_change_deterministic_oof",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T05_s2_independent_oof_lineage_and_separate_crossed_sensitivity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T06_cache_fingerprint_invalidation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T07_early_store_denies_traversal_and_late_deletion_isolated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T08_label_free_projected_inference_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T09_early_phase_chronology_and_invalid_phase_audit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T10_late_corruption_cannot_alter_early_features_or_stage1_action",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T11_full_fov_provenance_no_ref_crop",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T12_native_inverse_roundtrip_and_physical_volume_phantom",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T13_native_affine_alignment_checked_not_shape_alone",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T14_empty_predictions_retained_with_dice_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T15_common_gain_invariance_and_degenerate_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T16_physical_habitat_shells_disjoint_and_units",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T17_ltv_exact_decomposition_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T18_exact_operator_temperature_consistency",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T19_no_test_labels_in_train_freeze_source",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T20_classwise_conformal_exact_rank_ties_and_inf",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T21_sequential_alpha_ledger_budget_enforcement",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T22_wrong_singleton_semantics_and_empty_set_trace",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T23_src_voi_whitelisted_stage1_features_and_fit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T24_mutating_stage2_cannot_alter_stage1_upgrade_choice",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T25_stage2_provider_invoked_only_on_authorized_upgrade",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T26_cost_oracle_hand_computed_and_breakeven",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T27_dual_estimands_zero_denominator_na",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T28_paired_bootstrap_and_full_r12_metrics",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T29_digest_mismatch_aborts_verification",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_1_consolidation_suite.TestV41ConsolidationSuite.test_V41_T30_claim_evidence_matrix_and_verdict_consistency",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4ConformalCostAndFreeze.test_v4_t24_path_alpha_budget_ledger",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4ConformalCostAndFreeze.test_v4_t25_t26_finite_sample_and_weighted_conformal_quantiles",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4ConformalCostAndFreeze.test_v4_t27_t31_t33_t34_t35_splits_bootstrap_and_v3_immutability",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4ConformalCostAndFreeze.test_v4_t28_t29_t30_stage2_causality_cost_oracle_and_dual_estimands",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4OOFHabitatsAndUncertainty.test_v4_t15_oof_membership_disjointness",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4OOFHabitatsAndUncertainty.test_v4_t16_t17_coherent_samples_and_soft_habitats_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4OOFHabitatsAndUncertainty.test_v4_t18_t19_law_of_total_variance_exact_identity_and_empty_fallback",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t01_t03_physical_deletion_of_late_and_references",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t02_late_phase_and_outcome_mutation_invariance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t05_real_extracted_dev_case_smoke_if_present",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t06_exact_common_positive_gain_invariance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t07_t08_degenerate_inputs_and_tiny_lesion_handling",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t09_t10_physical_anisotropic_edt_habitats_mm",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4PhaseIsolationAndGeometry.test_v4_t11_t14_whole_fov_coverage_target_separation_and_failure_accounting",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4RegimenSupportAndDynamics.test_v4_t20_unseen_anthracycline_support_masking_and_missing_vs_absent",
+      "status": "PASS"
+    },
+    {
+      "test": "test_v4_comprehensive_suite.TestV4RegimenSupportAndDynamics.test_v4_t21_t22_t0_future_dt_invariance_and_corrupted_t1_handling",
+      "status": "PASS"
+    }
+  ]
+}

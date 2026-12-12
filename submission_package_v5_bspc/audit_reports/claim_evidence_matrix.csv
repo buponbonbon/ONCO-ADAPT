@@ -1,0 +1,17 @@
+claim,scope_and_qualification,evidence_artifact,measured_result,status
+Main stress recovery vs B0 (I-SPY2 test),"Synthetic 6-condition locked stress, Tier B FTV",reports/scientific_audit_v5/segmentation_results.json,"+0.0559 [+0.0469, +0.0651]",SUPPORTED
+Main stress recovery vs locked B* (B7_generic_unc_gate),Matched candidate/conventional comparator,reports/scientific_audit_v5/segmentation_results.json,"-0.0214 [-0.0268, -0.0161]",NOT_ESTABLISHED
+Clean unperturbed preservation vs B0,I-SPY2 internal_test clean (margin -0.02),reports/scientific_audit_v5/segmentation_results.json,"+0.0004 [+0.0000, +0.0011]",SUPPORTED
+Motion subset recovery vs B0,trans_6mm + rot_4deg + mix_t4_g25,reports/scientific_audit_v5/segmentation_results.json,"+0.0953 [+0.0814, +0.1091]",SUPPORTED
+Non-trivial stress action coverage,Target >= 20% on locked stress,reports/scientific_audit_v5/action_gain_and_harm.json,23.7%,SUPPORTED
+Action-specific ablation vs B13 (conformal B3),Same Split-Conformal calibration rule on N=92,reports/scientific_audit_v5/ablations.json,"+0.0162 [+0.0095, +0.0230]",SUPPORTED
+Action-specific ablation vs B7 (generic QC),"Same candidate set, generic uncertainty gate",reports/scientific_audit_v5/ablations.json,"-0.0214 [-0.0268, -0.0161]",NOT_ESTABLISHED
+Action-specific ablation vs B8 (F1 raw QC),Mask-response features vs raw QC only,reports/scientific_audit_v5/ablations.json,"-0.0282 [-0.0346, -0.0214]",NOT_ESTABLISHED
+Severe-failure (Dice<0.50) reduction vs B0,"I-SPY2 locked stress, McNemar paired",reports/scientific_audit_v5/action_gain_and_harm.json,33.2% (p<1e-10),SUPPORTED
+Harm control (drop >0.02 all-row rate & simultaneous),Exchangeability-qualified marginal guard ONLY,reports/scientific_audit_v5/action_gain_and_harm.json,row>0.02=0.0%; pat_sim_any=0.0%,SUPPORTED
+Held-out OOD stress recovery vs B0 (I-SPY2),5 unseen stress families (no conformal guarantee),reports/scientific_audit_v5/robustness_results.json,"+0.0923 [+0.0797, +0.1050]",SUPPORTED
+External I-SPY1 stress transfer vs B0 (N=160),Previously viewed exploratory external cohort,reports/scientific_audit_v5/external_evaluation.json,"+0.0383 [+0.0277, +0.0492]",NOT_ESTABLISHED
+External I-SPY1 stress transfer vs B* (N=160),vs B7_generic_unc_gate on external I-SPY1,reports/scientific_audit_v5/external_evaluation.json,"-0.0124 [-0.0203, -0.0043]",NOT_ESTABLISHED
+External I-SPY1 clean preservation vs B0,Unperturbed observed external scans,reports/scientific_audit_v5/external_evaluation.json,"-0.0647 [-0.0829, -0.0480]",NOT_ESTABLISHED
+GPU runtime budget (RTX 2050 p95 <= 15s),Preprocessing-to-decision,reports/scientific_audit_v5/latency_and_compute.json,"p50=1257.2ms, p95=1555.6ms",SUPPORTED
+pCR response prediction / MRI phase omission,Historical V4.1 negative/inconclusive,reports/scientific_audit_v5/optional_downstream_pcr.json,NOT_REQUIRED_FOR_PRIMARY_V5 (withdrawn from primary claim),WITHDRAWN_PRESERVED_NEGATIVE

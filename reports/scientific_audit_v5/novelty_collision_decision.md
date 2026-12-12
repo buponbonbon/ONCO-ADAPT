@@ -1,0 +1,10 @@
+# Gate G0 Novelty Collision & Naming Decision (`RECOVER-Guard` V5)
+
+- **Access Date:** `2026-12-11` (UTC)
+- **Collision Decision for V4.1 Scope B at BSPC:** **`MATERIAL_COLLISION_WITH_L01`** — Tsai & Lee (*Biomedical Signal Processing and Control*, Vol. 130, 111588, `doi:10.1016/j.bspc.2026.111588`) already published dual-representation breast DCE-MRI segmentation with disagreement-guided QC at our target journal BSPC, and Krikun & Alkhateeb (*EJRAI*, Vol. 8, 100132, `doi:10.1016/j.ejrai.2026.100132`) published cross-cohort reliability & failure attribution. Submitting V4.1 as-is to BSPC carries severe desk-reject risk.
+- **Collision Decision for V5 `RECOVER-Guard`:** **`NO_MATERIAL_COLLISION_ESTABLISHED_ON_REVIEWED_ABSTRACTS`** (with explicit `ABSTRACT_ONLY` caveat for publisher paywalled full texts `L01`, `L04`, `L11`, `L13`):
+  1. Neither `L01` nor `L04` implements physical two-phase preprocessing correction candidates (`A = {0, R, G, RG}`), paired action-specific recoverability estimation (`Delta_a = Dice_a - Dice_0`), or an independently calibrated Split-Conformal paired-loss Upper Harm Bound (`U(x) <= 0`) that declines harmful corrections.
+  2. `L11` (`10.1002/mp.70206`) performs longitudinal test-time model weight optimization across serial scans rather than frozen-backbone single-visit action selection with finite-sample harm guarding.
+  3. `L15` (`arXiv:2610.21616`) evaluates human deferral policies rather than automated physical correction with rollback protection.
+- **Acronym Collision Resolution:** The draft working name `RACER` collides with 4 published medical-imaging/conformal entities (`RACER-GRASP` DCE-MRI, MICCAI `RACER` ambiguous segmentation dataset, `RACER` 2026 conformal human-AI routing, and `RACER Trial`). Renamed **`RECOVER-Guard`** (*Recoverability-Aware Correction with Exchangeability-qualified Risk Guard*), verified free of collisions on `2026-12-11`.
+- **Gate G0 Verdict:** **`PROCEED_TO_G1_G2_PILOT`** (reusing frozen V4.1 checkpoints with 0 full-train jobs).

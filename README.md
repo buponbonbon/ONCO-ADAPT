@@ -1,4 +1,43 @@
-# ONCO-ADAPT / PK-SegStop (V4.1 Final Consolidated Retrospective Release)
+# ONCO-ADAPT V5 (`RECOVER-Guard`) & Preserved V4.1 (`PK-SegStop`) Retrospective Audit Release
+
+> **Research Prototype Only — Not FDA/CE Cleared — Not for Clinical Decision-Making or Scan Omission.**  
+> **Sole Author:** Tran An Khang (FPT University, Ho Chi Minh City 700000, Vietnam; ORCID `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`)  
+> **Active V5 Branch:** `feat/pk-segstop-v5-recoverability-guard` | **Clean Frozen V5 Source Commit:** `fe79e0f20e18210e9aba49e5f97df8b779f0aa16` (`dirty: false`)  
+> **Target Journal:** *Biomedical Signal Processing and Control* (Elsevier, Hybrid Subscription `$0` APC)  
+> **Scientific Verdict:** **`Tier B — SCOPE_RESTRICTED_OWNER_REVIEW`** (Provisional Internal Rubric: **`7.5/10`**) | **External Submission:** **`NOT_SUBMITTED`**
+
+## V5 Overview: `RECOVER-Guard` (Zero-Retraining Recoverability-Aware Correction & Split-Conformal Harm Guard)
+**ONCO-ADAPT V5 (`RECOVER-Guard`)** pivots away from passive segmentation quality control and inconclusive early-only pCR stopping toward **active, bounded, harm-guarded physical preprocessing correction** on a strictly frozen V4.1 gain-invariant early-phase 3D U-Net ensemble (`S4`, `0` backbone retraining jobs, `0` longitudinal jobs). Given strictly label-free baseline pre-contrast and single early post-contrast breast DCE-MRI volumes `(Y0, Y1)`, `RECOVER-Guard` evaluates four physical candidate actions $\mathcal{A}=\{0, R, G, RG\}$ (`R`: 6-DOF physical-mm enhancement-preserving weighted NGF+Huber rigid registration `±12 mm, ±5°`, weight floor `0.20`; `G`: non-enhancing interior-foreground `P15` relative gain `[0.72, 1.38]`, `log-MAD <= 0.60`; `RG`: sequential `R -> G`), predicts paired native-grid Dice gain via a bounded patient-grouped Ridge selector fit exclusively on `I-SPY2 val (N=140)`, and guards execution via an independently calibrated split-conformal patient-maximum upper harm bound (`I-SPY2 calibration, N=92, alpha=0.10, q=0.1671`).
+
+All 58 historical V1–V4.1 reports/manifests/checkpoints are verified **byte-for-byte unchanged** (`58/58` SHA-256 matched). Both `I-SPY2 internal_test (N=140)` and `I-SPY1 external (N=160; all 160/160 native NIfTI affines verified, max_diff=0.0e+00)` were previously viewed in V4.1 (`NO_FRESH_CONFIRMATORY_COHORT`) and evaluate **Tier B clinical FTV enhancement targets** (not expert radiologist STV masks).
+
+### Headline V5 Verified True Native-Grid Results (Honest Tier B Summary)
+| Evaluation Axis | I-SPY2 Internal Test (`N=140`, Prev. Viewed) | I-SPY1 External (`N=160`, Sagittal 1.5T) | Candid Scientific Finding |
+|---|---:|---:|---|
+| **Clean Unperturbed (`B10 - B0`)** | `+0.0004 [+0.0000, +0.0011]` (`0.7%` exec, `0.0%` harm) | `-0.0647 [-0.0829, -0.0480]` (`58.8%` exec) | **PASS in-domain**; **FAIL external clean** (sagittal 1.5T baseline shift breaks `G` anchor & exchangeability) |
+| **Locked 6-Stress (`B10 - B0`)** | `+0.0559 [+0.0469, +0.0651]` (`0.5099 -> 0.5658`) | `+0.0383 [+0.0277, +0.0492]` (`0.4735 -> 0.5118`) | Strong positive stress recovery (`PASS >= +0.04` on I-SPY2) |
+| **Motion Subset (`B10 - B0`)** | `+0.0953 [+0.0814, +0.1091]` | `+0.0816 [+0.0659, +0.0972]` | Large motion recovery (`PASS >= +0.05`) |
+| **Held-Out 5-OOD Stress (`B10 - B0`)** | `+0.0923 [+0.0797, +0.1050]` | `+0.0524 [+0.0388, +0.0659]` | Generalizes to unseen oblique/combined corruptions |
+| **Matched Conformal Ablation (`B10 - B13`)** | `+0.0162 [+0.0095, +0.0230]` | `+0.0321 [+0.0220, +0.0421]` | Action-specific recoverability beats conformal unweighted NGF (`B13`) on both cohorts |
+| **Locked Comparator (`B10 - B*` [`B7`])** | `-0.0214 [-0.0268, -0.0161]` (`B*=0.5872`) | `-0.0124 [-0.0203, -0.0043]` (`B*=0.5242`) | **FAIL `>= +0.02`**: simultaneous conformal conservatism (`q=0.1671`, `23.7%` cov) trades mean Dice below unguarded `B*` (unguarded `B9=0.6011` & mixture guard `0.5892` beat `B*`) |
+| **Harm Control & Severe Failures (`<0.50`)** | `0.0%` all-row harm `>0.02` · `0.0%` sim. patient harm · **`-33.2%`** failures (`117` rec / `0` deg) | `18.2%` all-row harm `>0.02` · **`-17.7%`** failures (`127` rec / `46` deg) | Exact marginal protection in-domain; breaks down under unadapted external shift |
+| **3D Phantom & Compute (RTX 2050 4 GB)** | `R TRE = 0.23 mm` (`92.5%` enh. ret. vs `B2 NMI 0.96 mm`) · `T22` non-identifiability `0.0` | GPU p50 `1257.2 ms` · p95 `1555.6 ms` (`<< 15 s`) · Peak VRAM `1600.0 MB` | `0` backbone retraining jobs; independent raw-NIfTI recomputation `max_abs_diff = 0.00e+00` |
+
+### V5 Artifacts & Exact Reproduction Sequence
+- `configs/protocol_v5.yaml` & `splits/freeze_manifest_v5.json` — Prospectively locked V5 protocol, clean pre-inference source commit (`fe79e0f20e`), and artifact SHA-256 digests.
+- `src/onco_adapt/{imaging/phase_correction_v5.py,models/racer_v5.py,evaluation/paired_action_metrics_v5.py}` — Bounded physical `R/G/RG` solvers, label-free `F1/F2/F3` selector, split-conformal harm guard, and native-grid paired evaluator.
+- `reports/scientific_audit_v5/` — Complete Gate G0–G6 immutable audit trail (`independent_recomputation.json` `0.00e+00`, `test_results.json` `117/117 PASS`, `novelty_rubric.md`, `skeptical_reviewer_report.md`, `final_acceptance.json`, `FINAL_OWNER_REVIEW.md`).
+- `manuscript/v5_bspc/` & `submission_package_v5_bspc.zip` — Elsevier BSPC `elsarticle` manuscript (`pk_stop_v5_bspc.pdf`), supplement (`pk_stop_v5_bspc_supplement.pdf`), 3000×1200 px 300 dpi Graphical Abstract, `<=85`-char Highlights, Cover Letter, and CLAIM/TRIPOD+AI/PROBAST+AI checklist (`NOT_SUBMITTED`).
+
+```powershell
+# Run full 117-test verification suite (73 historical + 44 V5 T01-T44):
+$env:CUDA_VISIBLE_DEVICES=""; $env:PYTHONPATH=".;src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+---
+
+## Preserved Historical Release: PK-SegStop (V4.1 Final Consolidated Retrospective Release)
 
 > **Research Prototype Only — Not FDA/CE Cleared — Not for Clinical Decision-Making or Scan Omission.**  
 > **Sole Author:** Tran An Khang (FPT University, Ho Chi Minh City, Vietnam; ORCID `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`)  

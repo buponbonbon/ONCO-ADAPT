@@ -1,0 +1,11 @@
+source,patient_count,phase_validity,native_geometry,fov,reference,license,prior_access,overlap,v5_role,exclusion_or_caveat
+I-SPY2 train,590,942/942 causal <=240s,Native NIfTI verified,Full unilateral/bilateral,Tier B clinical FTV,TCIA CC BY 4.0,Used V1-V4.1,Zero overlap,Backbone frozen (not retrained in V5),40/982 missing raw NIfTI
+I-SPY2 val,147,Causal <=240s,Native NIfTI verified,Full unilateral/bilateral,Tier B clinical FTV,TCIA CC BY 4.0,Used V1-V4.1,Zero overlap,V5 selector 5-fold grouped CV & B* lock,None
+I-SPY2 calibration,99,Causal <=240s,Native NIfTI verified,Full unilateral/bilateral,Tier B clinical FTV,TCIA CC BY 4.0,Used V1-V4.1 (qualified),Zero overlap,V5 Split-Conformal harm guard calibration,Historically viewed -> exchangeability qualified
+I-SPY2 internal_test,146,Causal <=240s,Native NIfTI verified,Full unilateral/bilateral,Tier B clinical FTV,TCIA CC BY 4.0,Viewed V1-V4.1,Zero overlap,V5 frozen internal test (exploratory),Previously viewed
+I-SPY1 external,172,Fixed acq0/acq1 (timing unknown),160/160 native affine checked at G1,Full unilateral sagittal,Tier B clinical FTV,TCIA CC BY 4.0,Viewed V1-V4.1,Zero overlap,V5 frozen external test (exploratory),12/172 absent from BreastDCEDL zip
+BreastDCEDL_AMBL (Zenodo 17253223),88,Pre+post 3D NIfTI,Not downloaded,Full FOV,Mixed benign+malignant STV (NOT FTV),CC BY 4.0,Metadata CSV only (0 masks read),Zero overlap,NOT_DOWNLOADED_15GB_STV_TARGET,15.46 GB archive + STV target mismatch
+MAMA-MIA (Synapse syn60868042),1506,Multi-phase,BLOCKED_DATA,Full FOV,Expert STV,Synapse gated,Never accessed,Overlaps I-SPY1/2/Duke,BLOCKED_DATA_NO_ACCOUNT,Requires owner Synapse account
+I-SPY1-Tumor-SEG-Radiomics,160,Multi-phase,BLOCKED_DATA,Full FOV,Expert STV,TCIA Aspera,Never accessed,Same patients as I-SPY1,BLOCKED_DATA_NO_LOCAL_ASPERA,Not staged locally
+Duke BreastDCEDL MinCrop,0,N/A,Pre-cropped 256x256,Tumor-centered crop,STV,TCIA,Viewed V1-V3,None,EXCLUDED_CROPPED_ROI,Not full-FOV
+QIN-Breast,41,Dynamic DCE,No aligned FTV,Mixed,None aligned,TCIA,Metadata only (0 outcomes read),Zero overlap,EXCLUDED_INSUFFICIENT_FTV,No aligned clinical FTV masks

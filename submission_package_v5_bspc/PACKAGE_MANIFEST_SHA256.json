@@ -1,0 +1,303 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:14:14.041735+00:00",
+  "external_submission_status": "NOT_SUBMITTED",
+  "n_files": 59,
+  "files": [
+    {
+      "path": "audit_reports/ablations.json",
+      "size_bytes": 22393,
+      "sha256": "0059f520338f382db559745d9cea74fdc5c56dc3526f05693d8ea57dcd9dd922"
+    },
+    {
+      "path": "audit_reports/action_gain_and_harm.json",
+      "size_bytes": 74191,
+      "sha256": "a9f3757e2a0815d5a37ff393faee4a8d59807cec0222cc7e971ad3eb545d3d1b"
+    },
+    {
+      "path": "audit_reports/baseline_v4_1_snapshot.json",
+      "size_bytes": 1097,
+      "sha256": "b78514e3e477ef9112e71fcdc7f8cf66a6bc55cbf747b23574cc538107898791"
+    },
+    {
+      "path": "audit_reports/calibration_guard.json",
+      "size_bytes": 3572,
+      "sha256": "8b3f8158552395fee8b920bd5b24263cb7e85d5c38a343b99893f930251e2239"
+    },
+    {
+      "path": "audit_reports/claim_evidence_matrix.csv",
+      "size_bytes": 2937,
+      "sha256": "88a52640879147cd7eace932592e426dad5fc9f1cede840fc5b011282915dc91"
+    },
+    {
+      "path": "audit_reports/cohort_flow.json",
+      "size_bytes": 404,
+      "sha256": "707f2469b1b1b44aab2b50e698d9b1569a356241180c190694c847c21f6250e3"
+    },
+    {
+      "path": "audit_reports/cohort_inventory_v5.csv",
+      "size_bytes": 2136,
+      "sha256": "f19db6069f2442090c6e58949ff54c3ac9acc2139b895aff229208c294f2f8c4"
+    },
+    {
+      "path": "audit_reports/compute_budget.json",
+      "size_bytes": 417,
+      "sha256": "00f6619133ba0c7c6e8ff85a40e1662ae1eecb3d9b5272b0537df86ac83bebec"
+    },
+    {
+      "path": "audit_reports/dependency_reuse_manifest.json",
+      "size_bytes": 10681,
+      "sha256": "bd923035a1a7a0362502d05134180b19ad5f959665dfaa088ef79016b2d4caba"
+    },
+    {
+      "path": "audit_reports/dev_action_headroom.json",
+      "size_bytes": 692,
+      "sha256": "ba5e8e470ce3e21827faf575466626754fce24983f2d938147e71cbcefae8b92"
+    },
+    {
+      "path": "audit_reports/dev_candidate_benchmark.json",
+      "size_bytes": 5247,
+      "sha256": "589452efb7c902701e0cf536f92759b180fa1b942f7c29dc6e61cc95c052e32f"
+    },
+    {
+      "path": "audit_reports/dev_selector_cv.json",
+      "size_bytes": 25484,
+      "sha256": "bde2e7f6a52c9e61c7e1be92b17c74792114ed1002957fcb49df29b5ba932686"
+    },
+    {
+      "path": "audit_reports/external_evaluation.json",
+      "size_bytes": 144169,
+      "sha256": "c86fa087d25a430a76962d0ad395d185d9410012859518d23d930e376ed86d96"
+    },
+    {
+      "path": "audit_reports/final_acceptance.json",
+      "size_bytes": 6357,
+      "sha256": "ac1ab1e91687db7b439c6555a2695568d7b7f847251c226d64483524bb72be87"
+    },
+    {
+      "path": "audit_reports/FINAL_OWNER_REVIEW.md",
+      "size_bytes": 5580,
+      "sha256": "c91737f058ea9a8e05f1a7de6c4132585bd3b1353344bee3af3d71f145f82351"
+    },
+    {
+      "path": "audit_reports/frozen_prediction_manifest.json",
+      "size_bytes": 1904,
+      "sha256": "7b748c045a9a4d9b1927467800c1ba84be8c68b487bc60399fa06901d835aa33"
+    },
+    {
+      "path": "audit_reports/gate_decisions.json",
+      "size_bytes": 645,
+      "sha256": "ecb991ec73851ba65364f0b568636136701b812af52b1bfff6678eca5723bce9"
+    },
+    {
+      "path": "audit_reports/independent_recomputation.json",
+      "size_bytes": 2067,
+      "sha256": "b3b2c97da7241280f9f36aa474b6ac5ee3343528dd3fe1d0a120d6f982c6ccd8"
+    },
+    {
+      "path": "audit_reports/issue_register.json",
+      "size_bytes": 2315,
+      "sha256": "5dff365569545a8e075b024ae40855eccdf7eb92eb1babaff5fb515f8375e0fb"
+    },
+    {
+      "path": "audit_reports/latency_and_compute.json",
+      "size_bytes": 1318,
+      "sha256": "787a120aef91a26d695c3276878dd59620a5f6bd95413cd00aeac87b6c74296e"
+    },
+    {
+      "path": "audit_reports/literature_overlap_v5.csv",
+      "size_bytes": 5868,
+      "sha256": "f17f08b2b577664ec2fd96a4ed4da1cd44343dc85e8954ef0f183d331497c0a1"
+    },
+    {
+      "path": "audit_reports/native_measurement_fidelity.json",
+      "size_bytes": 19564,
+      "sha256": "fb185edb5c75ef9eda0de7f4e908befa471d1f4f083ba6d389e1aa64eaffe976"
+    },
+    {
+      "path": "audit_reports/novelty_collision_decision.md",
+      "size_bytes": 2034,
+      "sha256": "f20677b4f102474c6cfe324b08d737698e2b8eba1961df30f700945256c4885e"
+    },
+    {
+      "path": "audit_reports/novelty_rubric.md",
+      "size_bytes": 2871,
+      "sha256": "2359dae9ba70082d81addbe88e993d2b8274f085b1b2240b50107501127bb6cd"
+    },
+    {
+      "path": "audit_reports/nuisance_phantom_validation.json",
+      "size_bytes": 1942,
+      "sha256": "4c8a4802166a65f306dea4aa6f8465b6caf3b66a261b7f27e24a07377714e0b8"
+    },
+    {
+      "path": "audit_reports/optional_downstream_pcr.json",
+      "size_bytes": 2127,
+      "sha256": "02e097361d0eff1d47d4baa9116ed4adb580b00020e01b4b090c8e355f223d21"
+    },
+    {
+      "path": "audit_reports/perturbation_manifest.json",
+      "size_bytes": 16507,
+      "sha256": "3c89e66583060812f33f94162d5524cd4dde3f1741ab32e0e82dbc6ba1d50da0"
+    },
+    {
+      "path": "audit_reports/phase_access_audit.json",
+      "size_bytes": 1019,
+      "sha256": "85f3c04f600159c154b131ce258ce95ebcc36219de363f322bf477c91257a31c"
+    },
+    {
+      "path": "audit_reports/phase_and_geometry_audit.json",
+      "size_bytes": 1429,
+      "sha256": "9e553335234007e596959ad6d2ff80274c24514d616aabe352ceb5786952767f"
+    },
+    {
+      "path": "audit_reports/protocol_amendments.md",
+      "size_bytes": 1524,
+      "sha256": "b25c8fb20e882ccaf2110be98f36a066d14265ce34daef03674f14ea6d76ff7f"
+    },
+    {
+      "path": "audit_reports/reference_target_audit.json",
+      "size_bytes": 587,
+      "sha256": "a67b70db617ce55549c0a5bfdec9cfca6d9ffbf035ae41775c455cdc11cac9f4"
+    },
+    {
+      "path": "audit_reports/reproducibility_log.md",
+      "size_bytes": 1734,
+      "sha256": "586a82450f4f589d9da9b2630a92096d88d0a362a8ddf94940d93a8cbcc1b663"
+    },
+    {
+      "path": "audit_reports/robustness_results.json",
+      "size_bytes": 70168,
+      "sha256": "3268f8e625046dae8a27753ee3a2a2e0917b3eabd33caf951396075c2687a9da"
+    },
+    {
+      "path": "audit_reports/segmentation_results.json",
+      "size_bytes": 76989,
+      "sha256": "1563b7ef2410b2cbf4442e365e68924906cafa90f34b482a64ed1eb728be8026"
+    },
+    {
+      "path": "audit_reports/selected_baseline_and_policy.json",
+      "size_bytes": 2333,
+      "sha256": "3d1aa6f396260edb5324c8f698e4d068ad5d58468c6c8daea194f8a7b1a68bde"
+    },
+    {
+      "path": "audit_reports/skeptical_reviewer_report.md",
+      "size_bytes": 4509,
+      "sha256": "aa0923f1290d8961e324a56c07c45f55ad121e0eda0b374a324b98589faafad1"
+    },
+    {
+      "path": "audit_reports/source_and_overlap_audit.json",
+      "size_bytes": 520,
+      "sha256": "6db84559c952ecfb4eeea78cbd05cbeacd1a6590e940a10d13dbdd0338c52a07"
+    },
+    {
+      "path": "audit_reports/test_results.json",
+      "size_bytes": 19310,
+      "sha256": "d7fe3136888add1f544403abee3f7aa89f221470e481c4dfe243f6caef94ebcd"
+    },
+    {
+      "path": "CLAIM_TRIPOD_PROBAST_Checklist_V5.md",
+      "size_bytes": 4527,
+      "sha256": "5128968bbe464177c16ce251587ed7e33c7e9a9d506fea6f06402d7da068e36a"
+    },
+    {
+      "path": "Cover_Letter_BSPC.md",
+      "size_bytes": 3914,
+      "sha256": "cc36404648c5a08bcc56e9e3fc0dc2a1c3dc0373560912f2804a9b639f59e688"
+    },
+    {
+      "path": "FINAL_OWNER_REVIEW.md",
+      "size_bytes": 5580,
+      "sha256": "c91737f058ea9a8e05f1a7de6c4132585bd3b1353344bee3af3d71f145f82351"
+    },
+    {
+      "path": "freeze_manifest_v5.json",
+      "size_bytes": 1635,
+      "sha256": "828818498a0b5b0deac89115222261c12f26ae2ff40ff2a34371f9ad02babd2b"
+    },
+    {
+      "path": "Graphical_Abstract_300dpi.pdf",
+      "size_bytes": 61220,
+      "sha256": "f84d3ca01e744bf7d4ef71d8766eac6e0839cb5c2592b66c7393336e934c88ae"
+    },
+    {
+      "path": "Graphical_Abstract_300dpi.tiff",
+      "size_bytes": 14400206,
+      "sha256": "68b0ffd396d09b3938ffd3e2d73ea579efa69c989b2731b15e2dac1f1b243bad"
+    },
+    {
+      "path": "Highlights_BSPC.txt",
+      "size_bytes": 392,
+      "sha256": "fc70d53ba4a103dfe5a188cc45e32fde16c383c4ff8de4f288397d8d46b37550"
+    },
+    {
+      "path": "Manuscript_RECOVER_Guard_V5_BSPC.pdf",
+      "size_bytes": 284110,
+      "sha256": "d8b1532ad2246f40d5fd173a70e332b630b06436a6e3bbea302f9b09a5dad320"
+    },
+    {
+      "path": "protocol_v5.yaml",
+      "size_bytes": 4526,
+      "sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c"
+    },
+    {
+      "path": "source/fig1_architecture_v5.pdf",
+      "size_bytes": 34595,
+      "sha256": "30dfb4b89166ef5273126b6e1a91d975402a019f8c751710e3ce291dce672f17"
+    },
+    {
+      "path": "source/fig1_architecture_v5.tex",
+      "size_bytes": 4706,
+      "sha256": "50eec12cbd068a11e47fc3f02b29ba7083c66196061b5b1e941057e2e5685c50"
+    },
+    {
+      "path": "source/fig2_paired_effects_v5.pdf",
+      "size_bytes": 34773,
+      "sha256": "79c2bc9548c8676083407f978735355eea029756325fae505111f939539629dc"
+    },
+    {
+      "path": "source/fig3_stress_and_benefit_coverage_v5.pdf",
+      "size_bytes": 41123,
+      "sha256": "8bfd38611fa39d67ec8b61b5ae3005111be101eab9c38bf51c082fc2abe866ec"
+    },
+    {
+      "path": "source/fig4_failures_actions_phantom_v5.pdf",
+      "size_bytes": 37398,
+      "sha256": "d4ab64bc6bd10eed77f03012d22ad82801098d7a9391751ef5304d8bff5a68b0"
+    },
+    {
+      "path": "source/fig5_representative_overlays_v5.pdf",
+      "size_bytes": 245336,
+      "sha256": "ff9f0a72ab77294859c577cd4da4151202ed1e3cca79103a2a3944eb0d2c53cd"
+    },
+    {
+      "path": "source/generated_metrics_v5.tex",
+      "size_bytes": 3094,
+      "sha256": "1f3b828e3b0ac7922ab6b406ea8ab42b2a794c16521e34bc41bdf05a033cc93f"
+    },
+    {
+      "path": "source/generated_tables_v5.tex",
+      "size_bytes": 3944,
+      "sha256": "337896a5d51e916509387c80c84ae524b5c482c320644b25f4ec4a76956ba20a"
+    },
+    {
+      "path": "source/pk_stop_v5_bspc.tex",
+      "size_bytes": 38930,
+      "sha256": "99005527ead3630a1d41663e311770477656dd10d4d36a73cc84c4c9f4b5ec43"
+    },
+    {
+      "path": "source/pk_stop_v5_bspc_supplement.tex",
+      "size_bytes": 6940,
+      "sha256": "8e878e91bd40fa4b575524435ff0d344ad1e5ba4f6dee45ec1bc42a67bbd5aae"
+    },
+    {
+      "path": "source/references_v5_bspc.bib",
+      "size_bytes": 12321,
+      "sha256": "dca8d5b9925f931e535d915588cad5ac746734855fba0423c5910ad7d4413c3e"
+    },
+    {
+      "path": "Supplementary_Material_V5_BSPC.pdf",
+      "size_bytes": 321504,
+      "sha256": "2671dcc62ff40c588f6683bcac96997011fb78ac31d03aa40120dd05e76772c6"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T18:04:15.133197+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "freeze_manifest_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "frozen_selector_sha256": "5280dca680f780acad3580a85b3b042ff3d2fad600e514c8d439891249e8a9cc",
+  "frozen_conformal_guard_sha256": "f99bec31eacc92466eafc5685381eaef4dc8e30ded84572a637b58313a02296e",
+  "reference_access_before_hash": false,
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_patients": 140,
+      "n_conditions": 14,
+      "n_rows": 1960,
+      "decisions_parquet": "artifacts/v5_frozen_predictions/ispy2_internal_test_decisions.parquet",
+      "decisions_sha256": "758557435b63e4754aa68da62586b1c33f8c1f709b4820265a7c09433aa39f22",
+      "masks_packed_npz": "artifacts/v5_frozen_predictions/ispy2_internal_test_masks_packed.npz",
+      "masks_packed_sha256": "1b071a3d87781cd47621547c592952d3fa9476c6fcdcd9670359a5a9d8edbc0d",
+      "masks_packed_mb": 15.36,
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "elapsed_sec": 6449.7
+    },
+    "ispy1_external": {
+      "n_patients": 160,
+      "n_conditions": 14,
+      "n_rows": 2240,
+      "decisions_parquet": "artifacts/v5_frozen_predictions/ispy1_external_decisions.parquet",
+      "decisions_sha256": "88cb8125606138b969b7bb91d76ef9cdba50b3fc0495c0a182276e90514ed456",
+      "masks_packed_npz": "artifacts/v5_frozen_predictions/ispy1_external_masks_packed.npz",
+      "masks_packed_sha256": "efd1b38d59b6cddb5d9786640f05b4c63380ffa095a65c4f42edbc48cce727df",
+      "masks_packed_mb": 25.7,
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "elapsed_sec": 7308.67
+    }
+  },
+  "status": "FROZEN_HASHED_PRIOR_TO_EVALUATION"
+}

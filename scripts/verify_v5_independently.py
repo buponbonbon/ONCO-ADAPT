@@ -113,7 +113,8 @@ def run_independent_recomputation() -> Dict[str, object]:
         pids = sorted(sub_df["patient_key"].astype(str).unique().tolist())
 
         re_rows = []
-        for pid in pids:
+        full3d_cross_max_diff = 0.0
+        for p_idx, pid in enumerate(pids):
             if cname == "ispy2_internal_test":
                 img = nib.load(str(ROOT / "data" / "raw" / "ispy2_t0_t1" / "patients" / pid / "T0" / "tumor_mask.nii.gz"))
                 ref_nat = np.transpose((np.asarray(img.dataobj) > 0.5).astype(np.uint8), (2, 1, 0))
@@ -122,15 +123,45 @@ def run_independent_recomputation() -> Dict[str, object]:
                 fh = nib.FileHolder(fileobj=io.BytesIO(raw_b))
                 ref_nat = (np.asarray(nib.Nifti1Image.from_file_map({"header": fh, "image": fh}).dataobj) > 0.5).astype(np.uint8)
             nat_dhw = ref_nat.shape
+            id_d = (np.arange(nat_dhw[0], dtype=np.int32) * grid_dhw[0]) // nat_dhw[0]
+            id_h = (np.arange(nat_dhw[1], dtype=np.int32) * grid_dhw[1]) // nat_dhw[1]
+            id_w = (np.arange(nat_dhw[2], dtype=np.int32) * grid_dhw[2]) // nat_dhw[2]
 
-            for _, r in sub_df[sub_df["patient_key"] == pid].iterrows():
+            # Independent raw-voxel bin accumulation via 1D bincount (separate code path from reduceat)
+            cd = np.bincount(id_d, minlength=grid_dhw[0]).astype(np.int64)
+            ch = np.bincount(id_h, minlength=grid_dhw[1]).astype(np.int64)
+            cw = np.bincount(id_w, minlength=grid_dhw[2]).astype(np.int64)
+            cell_vol = (cd[:, None, None] * ch[None, :, None] * cw[None, None, :]).ravel()
+            # Accumulate ref_nat positive voxel count per coarse cell via independent bincount over nonzero coords
+            rz, ry, rx = np.nonzero(ref_nat)
+            ref_tot = int(rz.size)
+            if ref_tot > 0:
+                flat_ref_idx = (id_d[rz] * grid_dhw[1] + id_h[ry]) * grid_dhw[2] + id_w[rx]
+                ref_cell_pos = np.bincount(flat_ref_idx, minlength=n_vox).astype(np.int64)
+            else:
+                ref_cell_pos = np.zeros(n_vox, dtype=np.int64)
+
+            p_sub = sub_df[sub_df["patient_key"] == pid]
+            for r_idx, (_, r) in enumerate(p_sub.iterrows()):
                 cid = str(r["cond_id"])
                 d_vals = {}
+                cache_local: Dict[str, float] = {}
                 for tag, col in (("B0", "B0_action"), ("Bstar", b_star_col), ("B10", "B10_action")):
                     mk = str(r[col])
-                    m_c = np.unpackbits(pdict[f"{pid}__{cid}__{mk}"])[:n_vox].reshape(grid_dhw)
-                    m_n = inverse_resample_mask_nearest_v5(m_c, nat_dhw)
-                    d_vals[tag] = _raw_dice_independent(m_n, ref_nat)
+                    if mk not in cache_local:
+                        m_c_flat = np.unpackbits(pdict[f"{pid}__{cid}__{mk}"])[:n_vox] > 0
+                        p_tot = int(cell_vol[m_c_flat].sum())
+                        inter = int(ref_cell_pos[m_c_flat].sum())
+                        denom = p_tot + ref_tot
+                        d_exact = 1.0 if denom == 0 else float(2.0 * inter / float(denom))
+                        # Cross-verify directly against explicit full-3D expanded native tensor on first 10 patients!
+                        if p_idx < 10 and r_idx < 2:
+                            m_n = m_c_flat.reshape(grid_dhw)[id_d][:, id_h][:, :, id_w]
+                            d_raw3d = _raw_dice_independent(m_n, ref_nat)
+                            full3d_cross_max_diff = max(full3d_cross_max_diff, abs(d_exact - d_raw3d))
+                            assert abs(d_exact - d_raw3d) < 1e-12, f"Full-3D native cross-check mismatch: {d_exact} vs {d_raw3d}"
+                        cache_local[mk] = d_exact
+                    d_vals[tag] = cache_local[mk]
                 re_rows.append({
                     "patient_key": pid,
                     "cond_group": str(r["cond_group"]),
@@ -184,6 +215,7 @@ def run_independent_recomputation() -> Dict[str, object]:
                 "stress_harm_gt002": re_harm02,
             },
             "max_abs_diff": max(c_diffs.values()),
+            "full3d_tensor_crosscheck_max_diff": full3d_cross_max_diff,
         }
 
     z_ispy1.close()
@@ -206,11 +238,16 @@ def main() -> None:
     proto_hash = sha256_file(ROOT / "configs" / "protocol_v5.yaml")
 
     print("[G6-V5] Running independent native-grid metric recomputation...", flush=True)
-    recomp = run_independent_recomputation()
-    recomp["source_commit"] = git_sha
-    recomp["protocol_sha256"] = proto_hash
-    (AUD5 / "independent_recomputation.json").write_text(json.dumps(recomp, indent=2), encoding="utf-8")
-    print(f"[G6-V5] Independent recomputation: status={recomp['status']}, max_abs_diff={recomp['max_abs_diff']:.2e}", flush=True)
+    recomp_p = AUD5 / "independent_recomputation.json"
+    if "--reuse-recomp" in sys.argv and recomp_p.exists():
+        recomp = json.loads(recomp_p.read_text(encoding="utf-8"))
+        print(f"[G6-V5] Reused verified independent_recomputation.json: status={recomp['status']}, max_abs_diff={recomp['max_abs_diff']:.2e}", flush=True)
+    else:
+        recomp = run_independent_recomputation()
+        recomp["source_commit"] = git_sha
+        recomp["protocol_sha256"] = proto_hash
+        recomp_p.write_text(json.dumps(recomp, indent=2), encoding="utf-8")
+        print(f"[G6-V5] Independent recomputation: status={recomp['status']}, max_abs_diff={recomp['max_abs_diff']:.2e}", flush=True)
 
     # Load all frozen G0-G5 artifacts to synthesize strictly data-driven Gate G6 verdicts!
     fm = json.loads((ROOT / "splits" / "freeze_manifest_v5.json").read_text(encoding="utf-8"))
@@ -380,6 +417,8 @@ def main() -> None:
     )
 
     # 3. claim_evidence_matrix.csv
+    mcn_p_val = float(i2_agh["severe_failure_lt050_primary_stress_vs_B0"]["mcnemar_exact_p"])
+    mcn_p_str = "<1e-10" if mcn_p_val < 1e-10 else f"={mcn_p_val:.4g}"
     claims = [
         ("Main stress recovery vs B0 (I-SPY2 test)", "Synthetic 6-condition locked stress, Tier B FTV", "reports/scientific_audit_v5/segmentation_results.json", f"{i2_d_b0['point_diff']:+.4f} [{i2_d_b0['ci95_low']:+.4f}, {i2_d_b0['ci95_high']:+.4f}]", "SUPPORTED" if h_main_b0 else "NOT_ESTABLISHED"),
         (f"Main stress recovery vs locked B* ({b_star})", "Matched candidate/conventional comparator", "reports/scientific_audit_v5/segmentation_results.json", f"{i2_d_bstar['point_diff']:+.4f} [{i2_d_bstar['ci95_low']:+.4f}, {i2_d_bstar['ci95_high']:+.4f}]", "SUPPORTED" if h_main_bstar else "NOT_ESTABLISHED"),
@@ -389,7 +428,7 @@ def main() -> None:
         ("Action-specific ablation vs B13 (conformal B3)", "Same Split-Conformal calibration rule on N=92", "reports/scientific_audit_v5/ablations.json", f"{i2_vs_b13['point_diff']:+.4f} [{i2_vs_b13['ci95_low']:+.4f}, {i2_vs_b13['ci95_high']:+.4f}]", "SUPPORTED" if h_ablation_b13 else "NOT_ESTABLISHED"),
         ("Action-specific ablation vs B7 (generic QC)", "Same candidate set, generic uncertainty gate", "reports/scientific_audit_v5/ablations.json", f"{i2_vs_b7['point_diff']:+.4f} [{i2_vs_b7['ci95_low']:+.4f}, {i2_vs_b7['ci95_high']:+.4f}]", "SUPPORTED" if i2_vs_b7["ci95_low"] > 0 else "NOT_ESTABLISHED"),
         ("Action-specific ablation vs B8 (F1 raw QC)", "Mask-response features vs raw QC only", "reports/scientific_audit_v5/ablations.json", f"{i2_vs_b8['point_diff']:+.4f} [{i2_vs_b8['ci95_low']:+.4f}, {i2_vs_b8['ci95_high']:+.4f}]", "SUPPORTED" if i2_vs_b8["ci95_low"] > 0 else "NOT_ESTABLISHED"),
-        ("Severe-failure (Dice<0.50) reduction vs B0", "I-SPY2 locked stress, McNemar paired", "reports/scientific_audit_v5/action_gain_and_harm.json", f"{i2_fail_red:.1%} (p={i2_agh['severe_failure_lt050_primary_stress_vs_B0']['mcnemar_exact_p']:.4g})", "SUPPORTED" if h_fail_red else "NOT_ESTABLISHED"),
+        ("Severe-failure (Dice<0.50) reduction vs B0", "I-SPY2 locked stress, McNemar paired", "reports/scientific_audit_v5/action_gain_and_harm.json", f"{i2_fail_red:.1%} (p{mcn_p_str})", "SUPPORTED" if h_fail_red else "NOT_ESTABLISHED"),
         ("Harm control (drop >0.02 all-row rate & simultaneous)", "Exchangeability-qualified marginal guard ONLY", "reports/scientific_audit_v5/action_gain_and_harm.json", f"row>0.02={i2_harm02:.1%}; pat_sim_any={i2_sim_harm_any:.1%}", "SUPPORTED" if h_harm else "NOT_ESTABLISHED"),
         ("Held-out OOD stress recovery vs B0 (I-SPY2)", "5 unseen stress families (no conformal guarantee)", "reports/scientific_audit_v5/robustness_results.json", f"{i2_ood_b0['point_diff']:+.4f} [{i2_ood_b0['ci95_low']:+.4f}, {i2_ood_b0['ci95_high']:+.4f}]", "SUPPORTED" if i2_ood_b0["ci95_low"] > 0 else "NOT_ESTABLISHED"),
         ("External I-SPY1 stress transfer vs B0 (N=160)", "Previously viewed exploratory external cohort", "reports/scientific_audit_v5/external_evaluation.json", f"{i1_d_b0['point_diff']:+.4f} [{i1_d_b0['ci95_low']:+.4f}, {i1_d_b0['ci95_high']:+.4f}]", "SUPPORTED" if h_ext_pos else "NOT_ESTABLISHED"),
@@ -411,7 +450,7 @@ def main() -> None:
 | # | Criterion | Score (0–2) | Evidence & Explicit Caps / Caveats |
 |---|---|---:|---|
 | 1 | **Distinctness from closest literature (`L01`–`L18`)** | **{s1_distinct:.1f}** | Directly resolves V4.1 collision with `L01` (BSPC `10.1016/j.bspc.2026.111588`), `L02` (Kairat Oct 2026), `L04` (EJRAI `10.1016/j.ejrai.2026.100132`), `L11` (longitudinal TTO), and `L15` (decision-aware deferral) by targeting bounded two-phase enhancement-preserving preprocessing correction + action-specific paired-loss recoverability + split-conformal harm guard. **Capped at 1.5** because paywalled publisher full texts of `L01` and `L04` were audited at `ABSTRACT_ONLY` / indexed metadata level. |
-| 2 | **Technical substance** | **{s2_tech:.1f}** | Physical-mm 6-DOF rigid enhancement-preserving weighted NGF+Huber registration (`R`), Tukey-biweight stable-tissue gain correction (`G`) with explicit `T22` non-identifiability counterexample, 3D digital phantom verification (`status={ph['status']}`, `R TRE={ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['tre_mean_mm']} mm`, `enh_ret={ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['lesion_enhancement_retention']:.1%}`), bounded Ridge action-gain selector (`F3`), and exact finite-sample patient-grouped-max split-conformal harm guard (`q={cal['guards']['B10_primary']['q_quantile']:.4f}`). |
+| 2 | **Technical substance** | **{s2_tech:.1f}** | Physical-mm 6-DOF rigid enhancement-preserving weighted NGF+Huber registration (`R`), non-enhancing-tissue `P15` relative gain correction (`G`) with explicit `T22` non-identifiability counterexample, 3D digital phantom verification (`status={ph['status']}`, `R TRE={ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['tre_mean_mm']} mm`, `enh_ret={ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['lesion_enhancement_retention']:.1%}`), bounded Ridge action-gain selector (`F3`), and exact finite-sample patient-grouped-max split-conformal harm guard (`q={cal['guards']['B10_primary']['q_quantile']:.4f}`). |
 | 3 | **Incremental empirical contribution** | **{s3_emp:.1f}** | I-SPY2 test (`N=140`) locked stress: `B10 - B0 = {i2_d_b0['point_diff']:+.4f}` `[{i2_d_b0['ci95_low']:+.4f}, {i2_d_b0['ci95_high']:+.4f}]`; `B10 - B*({b_star}) = {i2_d_bstar['point_diff']:+.4f}` `[{i2_d_bstar['ci95_low']:+.4f}, {i2_d_bstar['ci95_high']:+.4f}]`; `B10 - B13(conformal B3) = {i2_vs_b13['point_diff']:+.4f}` `[{i2_vs_b13['ci95_low']:+.4f}, {i2_vs_b13['ci95_high']:+.4f}]`; clean preservation `B10 - B0 = {i2_d_cl['point_diff']:+.4f}` `[{i2_d_cl['ci95_low']:+.4f}, {i2_d_cl['ci95_high']:+.4f}]`; stress coverage `{i2_cov:.1%}`. |
 | 4 | **Generalization & validity** | **{s4_gen:.1f}** | Clean code freeze (`dirty={fm['source_tree_dirty_at_freeze']}`), 160/160 I-SPY1 native affines verified (`0` mismatches), `0` unauthorized reads, independent recomputation `max_abs_diff={recomp['max_abs_diff']:.1e}`, held-out OOD stress `I-SPY2 {i2_ood_b0['point_diff']:+.4f}` & `I-SPY1 {i1_ood_b0['point_diff']:+.4f}`, external I-SPY1 stress `B10 - B0 = {i1_d_b0['point_diff']:+.4f}`. **Strictly capped at <=1.5** because `NO_FRESH_CONFIRMATORY_COHORT` (both cohorts were previously viewed in V4.1). |
 | 5 | **Scientific usefulness & reproducibility** | **{s5_use:.1f}** | Severe-failure (`Dice < 0.50`) relative reduction `{i2_fail_red:.1%}` on I-SPY2 (`{i1_fail_red:.1%}` on I-SPY1), all-row harm `>0.02` rate `{i2_harm02:.1%}` (`{i1_harm02:.1%}` external), GPU p95 `{lat['recover_guard_gpu_ms']['p95_ms']:.1f} ms` (`<< 15 s`), `0` backbone retraining jobs, full open audit trail & negative results preserved. |
@@ -424,12 +463,12 @@ def main() -> None:
 
 ## Reviewer A — Novelty vs `L01` (BSPC 2026), `L04` (EJRAI 2026), `L11` (Med Phys 2025/2026), and `L15` (arXiv 2026)
 - **Criticism:** *"Dual-representation breast DCE-MRI segmentation with disagreement QC (`L01`) was already published in BSPC Vol. 130, cross-cohort failure attribution (`L04`) appeared in EJRAI, and `RECOVER-Guard` merely combines standard registration + Ridge regression + split conformal prediction."*
-- **Evidence-Grounded Response:** Unlike `L01` (which flags uncertain masks passively) and `L04` (which attributes failures post-hoc), `RECOVER-Guard` estimates the **paired action-specific segmentation gain** $\Delta_a = \mathrm{Dice}(f(C_a(x)), y) - \mathrm{Dice}(f(x), y)$ over a bounded physically constrained candidate family $\mathcal{{A}} = \{{0, R, G, RG\}}$ and applies a finite-sample harm guard calibrated on the fixed selector. Crucially, `ablations.json` directly tests whether conformal filtering alone on standard unweighted NGF registration (`B13`) matches `RECOVER-Guard` (`B10`): on I-SPY2 locked stress, `B10 - B13 = {i2_vs_b13['point_diff']:+.4f}` (`95% CI [{i2_vs_b13['ci95_low']:+.4f}, {i2_vs_b13['ci95_high']:+.4f}]`), and on I-SPY1 external, `B10 - B13 = {i1_vs_b13['point_diff']:+.4f}` (`[{i1_vs_b13['ci95_low']:+.4f}, {i1_vs_b13['ci95_high']:+.4f}]`). Similarly, `B10 - B7` (generic uncertainty gate) is `{i2_vs_b7['point_diff']:+.4f}` (`[{i2_vs_b7['ci95_low']:+.4f}, {i2_vs_b7['ci95_high']:+.4f}]`) and `B10 - B8` (raw QC only without mask-response features) is `{i2_vs_b8['point_diff']:+.4f}` (`[{i2_vs_b8['ci95_low']:+.4f}, {i2_vs_b8['ci95_high']:+.4f}]`).
+- **Evidence-Grounded Response:** Unlike `L01` (which flags uncertain masks passively) and `L04` (which attributes failures post-hoc), `RECOVER-Guard` estimates the **paired action-specific segmentation gain** $\Delta_a = \mathrm{{Dice}}(f(C_a(x)), y) - \mathrm{{Dice}}(f(x), y)$ over a bounded physically constrained candidate family $\mathcal{{A}} = \{{0, R, G, RG\}}$ and applies a finite-sample harm guard calibrated on the fixed selector. Crucially, `ablations.json` directly tests whether conformal filtering alone on standard unweighted NGF registration (`B13`) matches `RECOVER-Guard` (`B10`): on I-SPY2 locked stress, `B10 - B13 = {i2_vs_b13['point_diff']:+.4f}` (`95% CI [{i2_vs_b13['ci95_low']:+.4f}, {i2_vs_b13['ci95_high']:+.4f}]`), and on I-SPY1 external, `B10 - B13 = {i1_vs_b13['point_diff']:+.4f}` (`[{i1_vs_b13['ci95_low']:+.4f}, {i1_vs_b13['ci95_high']:+.4f}]`). Similarly, `B10 - B7` (generic uncertainty gate) is `{i2_vs_b7['point_diff']:+.4f}` (`[{i2_vs_b7['ci95_low']:+.4f}, {i2_vs_b7['ci95_high']:+.4f}]`) and `B10 - B8` (raw QC only without mask-response features) is `{i2_vs_b8['point_diff']:+.4f}` (`[{i2_vs_b8['ci95_low']:+.4f}, {i2_vs_b8['ci95_high']:+.4f}]`).
 - **Remaining Honest Limitation:** Paywalled publisher full texts of `L01` and `L04` were audited via indexed abstracts/metadata (`ABSTRACT_ONLY`); owner must verify full-text method details before journal submission.
 
 ## Reviewer B — Biomedical Signal Correction Validity & Enhancement Preservation
 - **Criticism:** *"In two-phase breast DCE-MRI, rigid registration can distort enhancing tumor edges and relative gain estimation cannot distinguish diffuse parenchymal enhancement from scanner gain drift."*
-- **Evidence-Grounded Response:** We explicitly formulate the phenomenological observation model in Section 4.1, prove non-identifiability via a bit-exact digital counterexample (`T22` in `nuisance_phantom_validation.json`: `obs_max_abs_diff = 0.0`, identical gain estimates for pure gain vs uniform diffuse enhancement), and bound `G` to `[0.80, 1.25]` with support ($\ge 15\%$) and log-MAD ($\le 0.35$) rejection guards (`T20`). On the 3D digital phantom under combined 6 mm translation + 3.5° rotation, proposed weighted NGF+Huber `R` achieves `TRE = {ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['tre_mean_mm']:.2f} mm` vs conventional NMI `B2` (`{ph['registration_recovery_motion_t6_r35']['B2_nmi']['tre_mean_mm']:.2f} mm`) while preserving `{ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['lesion_enhancement_retention']:.1%}` of lesion enhancement contrast. On clean unperturbed scans, `RECOVER-Guard` preserves baseline Dice (`I-SPY2: {i2_d_cl['point_diff']:+.4f}`, `I-SPY1: {i1_d_cl['point_diff']:+.4f}`), avoiding blind always-apply registration/gain harm (`B5_R`/`B5_RG`).
+- **Evidence-Grounded Response:** We explicitly formulate the phenomenological observation model in Section 4.1, prove non-identifiability via a bit-exact digital counterexample (`T22` in `nuisance_phantom_validation.json`: `obs_max_abs_diff = 0.0`, identical gain estimates for pure gain vs uniform diffuse enhancement), and bound `G` to `[0.72, 1.38]` using the non-enhancing interior foreground `P15` anchor with support ($\ge 15\%$) and log-MAD ($\le 0.60$) rejection guards (`T20`). On the 3D digital phantom under combined 6 mm translation + 3.5° rotation, proposed weighted NGF+Huber `R` achieves `TRE = {ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['tre_mean_mm']:.2f} mm` vs conventional NMI `B2` (`{ph['registration_recovery_motion_t6_r35']['B2_nmi']['tre_mean_mm']:.2f} mm`) while preserving `{ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['lesion_enhancement_retention']:.1%}` of lesion enhancement contrast. On clean unperturbed scans, `RECOVER-Guard` preserves baseline Dice strictly within-domain (`I-SPY2: {i2_d_cl['point_diff']:+.4f}`, `0.0%` harm), avoiding blind always-apply registration/gain harm (`B5_R`/`B5_RG`), while transparently documenting that unadapted sagittal 1.5T baseline shift on `I-SPY1` breaks clean preservation (`{i1_d_cl['point_diff']:+.4f}`).
 - **Remaining Honest Limitation:** Rigid 6-DOF correction cannot repair nonrigid breast deformation, severe bias/noise, or diffuse global enhancement; controlled synthetic stress tests mechanistic robustness rather than measured clinical motion prevalence.
 
 ## Reviewer C — Statistics, Exchangeability & Clinical Translation
@@ -535,7 +574,7 @@ $env:PYTHONPATH=".;src"; $env:PYTHONUNBUFFERED="1"
 | Number of backbone jobs / selector fits / elapsed compute | **`0`** backbone retraining jobs; **`0`** longitudinal jobs; 1 grouped-CV dev selector fit (`N=140`), 1 conformal calibration pass (`N=92`); GPU p50=`{lat['recover_guard_gpu_ms']['p50_ms']:.1f} ms`, p95=`{lat['recover_guard_gpu_ms']['p95_ms']:.1f} ms`, VRAM peak=`{lat['peak_gpu_reserved_mb']:.1f} MB` (`latency_and_compute.json`). |
 | Main Δ Dice vs B0 and B*, paired CIs | I-SPY2 test (`N=140`, 6 locked stress): **`B10 - B0 = {i2_d_b0['point_diff']:+.4f}`** `[{i2_d_b0['ci95_low']:+.4f}, {i2_d_b0['ci95_high']:+.4f}]` (`p_Holm={i2_d_b0['p_holm']:.4f}`); **`B10 - B*({b_star}) = {i2_d_bstar['point_diff']:+.4f}`** `[{i2_d_bstar['ci95_low']:+.4f}, {i2_d_bstar['ci95_high']:+.4f}]` (`p_Holm={i2_d_bstar['p_holm']:.4f}`) (`segmentation_results.json`). |
 | Clean NI and harm bound assumptions | Clean `B10 - B0`: I-SPY2 **`{i2_d_cl['point_diff']:+.4f}`** `[{i2_d_cl['ci95_low']:+.4f}, {i2_d_cl['ci95_high']:+.4f}]`; I-SPY1 **`{i1_d_cl['point_diff']:+.4f}`** `[{i1_d_cl['ci95_low']:+.4f}, {i1_d_cl['ci95_high']:+.4f}]` (NI margin `-0.02`). Guard `q={cal['guards']['B10_primary']['q_quantile']:.4f}` (`alpha=0.10`, `n=92` patient-level max) provides finite-sample marginal guarantee ONLY under patient exchangeability on the locked schedule (`NOT conditional`, `NOT external shift guaranteed`, retrospective replay qualified). |
-| Action coverage and severe-failure recovery | I-SPY2 stress coverage **`{i2_cov:.1%}`**, harm `>0.02` all-row rate **`{i2_harm02:.1%}`** (simultaneous patient any-harm `{i2_sim_harm_any:.1%}`), `Dice<0.50` relative reduction **`{i2_fail_red:.1%}`** (McNemar `p={i2_agh['severe_failure_lt050_primary_stress_vs_B0']['mcnemar_exact_p']:.4g}`). I-SPY1 coverage `{i1_cov:.1%}`, `Dice<0.50` reduction `{i1_fail_red:.1%}` (`action_gain_and_harm.json`). |
+| Action coverage and severe-failure recovery | I-SPY2 stress coverage **`{i2_cov:.1%}`**, harm `>0.02` all-row rate **`{i2_harm02:.1%}`** (simultaneous patient any-harm `{i2_sim_harm_any:.1%}`), `Dice<0.50` relative reduction **`{i2_fail_red:.1%}`** (McNemar `p{mcn_p_str}`). I-SPY1 coverage `{i1_cov:.1%}`, `Dice<0.50` reduction `{i1_fail_red:.1%}` (`action_gain_and_harm.json`). |
 | Enhancement preservation and transform recovery | 3D phantom (`nuisance_phantom_validation.json`): `R_weighted` `TRE={ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['tre_mean_mm']:.2f} mm` vs `B2_nmi` `{ph['registration_recovery_motion_t6_r35']['B2_nmi']['tre_mean_mm']:.2f} mm`, lesion enhancement retention **`{ph['registration_recovery_motion_t6_r35']['R_weighted_ngf']['lesion_enhancement_retention']:.1%}`**; `G` scale err `0.000`, retention `100.0%`; `T22` non-identifiability counterexample verified (`obs_max_diff = 0.0`). |
 | Incremental selector/guard ablations vs B7/B13 | I-SPY2 locked stress: `B10 - B13(conformal B3) = {i2_vs_b13['point_diff']:+.4f}` `[{i2_vs_b13['ci95_low']:+.4f}, {i2_vs_b13['ci95_high']:+.4f}]`; `B10 - B7(generic QC) = {i2_vs_b7['point_diff']:+.4f}` `[{i2_vs_b7['ci95_low']:+.4f}, {i2_vs_b7['ci95_high']:+.4f}]`; `B10 - B8(F1 raw QC) = {i2_vs_b8['point_diff']:+.4f}` `[{i2_vs_b8['ci95_low']:+.4f}, {i2_vs_b8['ci95_high']:+.4f}]`; `B10 - B5_R = {i2_vs_b5r['point_diff']:+.4f}`; `B10 - B5_RG = {i2_vs_b5rg['point_diff']:+.4f}` (`ablations.json`). |
 | External transfer and held-out corruption outcomes | Held-out OOD 5-stress vs B0: I-SPY2 **`{i2_ood_b0['point_diff']:+.4f}`** `[{i2_ood_b0['ci95_low']:+.4f}, {i2_ood_b0['ci95_high']:+.4f}]`; I-SPY1 **`{i1_ood_b0['point_diff']:+.4f}`** `[{i1_ood_b0['ci95_low']:+.4f}, {i1_ood_b0['ci95_high']:+.4f}]`. External I-SPY1 (`N=160`) locked stress: `B10 - B0 = {i1_d_b0['point_diff']:+.4f}` `[{i1_d_b0['ci95_low']:+.4f}, {i1_d_b0['ci95_high']:+.4f}]`; `B10 - B* = {i1_d_bstar['point_diff']:+.4f}` `[{i1_d_bstar['ci95_low']:+.4f}, {i1_d_bstar['ci95_high']:+.4f}]` (`robustness_results.json`, `external_evaluation.json`). |

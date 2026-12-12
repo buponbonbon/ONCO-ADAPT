@@ -1,0 +1,2476 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T03:58:37.141053+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "freeze_manifest_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "locked_B_star": "B7_generic_unc_gate",
+  "status": "PASS_EVALUATED_FROM_FROZEN_PREDICTIONS",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_patients": 140,
+      "clean_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 140,
+          "action_coverage_rows": 0.007143,
+          "action_coverage_patients_any_cond": 0.007143,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_any_harm_all_rows": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.975
+            ],
+            "upper95_one_sided": 0.95
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.975
+            ],
+            "upper95_one_sided": 0.95
+          },
+          "conditional_executed_mean_delta_dice": 0.050166,
+          "conditional_executed_median_delta_dice": 0.050166
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 140,
+          "action_coverage_rows": 0.778571,
+          "action_coverage_patients_any_cond": 0.778571,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 61,
+            "n": 140,
+            "rate": 0.435714,
+            "ci95_two_sided": [
+              0.352169,
+              0.522038
+            ],
+            "upper95_one_sided": 0.508748
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 27,
+            "n": 140,
+            "rate": 0.192857,
+            "ci95_two_sided": [
+              0.131109,
+              0.268052
+            ],
+            "upper95_one_sided": 0.256006
+          },
+          "row_any_harm_all_rows": {
+            "k": 61,
+            "n": 140,
+            "rate": 0.435714,
+            "ci95_two_sided": [
+              0.352169,
+              0.522038
+            ],
+            "upper95_one_sided": 0.508748
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 27,
+            "n": 140,
+            "rate": 0.192857,
+            "ci95_two_sided": [
+              0.131109,
+              0.268052
+            ],
+            "upper95_one_sided": 0.256006
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 61,
+            "n": 109,
+            "rate": 0.559633,
+            "ci95_two_sided": [
+              0.461329,
+              0.654615
+            ],
+            "upper95_one_sided": 0.640445
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 27,
+            "n": 109,
+            "rate": 0.247706,
+            "ci95_two_sided": [
+              0.17002,
+              0.339569
+            ],
+            "upper95_one_sided": 0.325051
+          },
+          "conditional_executed_mean_delta_dice": -0.013482,
+          "conditional_executed_median_delta_dice": -0.002493
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 140,
+          "action_coverage_rows": 0.0,
+          "action_coverage_patients_any_cond": 0.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_any_harm_all_rows": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "ci95_two_sided": [
+              null,
+              null
+            ],
+            "upper95_one_sided": null
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "ci95_two_sided": [
+              null,
+              null
+            ],
+            "upper95_one_sided": null
+          },
+          "conditional_executed_mean_delta_dice": 0.0,
+          "conditional_executed_median_delta_dice": 0.0
+        },
+        "B5_R_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 140,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 56,
+            "n": 140,
+            "rate": 0.4,
+            "ci95_two_sided": [
+              0.318196,
+              0.486129
+            ],
+            "upper95_one_sided": 0.472795
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 10,
+            "n": 140,
+            "rate": 0.071429,
+            "ci95_two_sided": [
+              0.034782,
+              0.127436
+            ],
+            "upper95_one_sided": 0.118147
+          },
+          "row_any_harm_all_rows": {
+            "k": 56,
+            "n": 140,
+            "rate": 0.4,
+            "ci95_two_sided": [
+              0.318196,
+              0.486129
+            ],
+            "upper95_one_sided": 0.472795
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 10,
+            "n": 140,
+            "rate": 0.071429,
+            "ci95_two_sided": [
+              0.034782,
+              0.127436
+            ],
+            "upper95_one_sided": 0.118147
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 56,
+            "n": 140,
+            "rate": 0.4,
+            "ci95_two_sided": [
+              0.318196,
+              0.486129
+            ],
+            "upper95_one_sided": 0.472795
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 10,
+            "n": 140,
+            "rate": 0.071429,
+            "ci95_two_sided": [
+              0.034782,
+              0.127436
+            ],
+            "upper95_one_sided": 0.118147
+          },
+          "conditional_executed_mean_delta_dice": -0.004115,
+          "conditional_executed_median_delta_dice": 0.0
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 140,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 95,
+            "n": 140,
+            "rate": 0.678571,
+            "ci95_two_sided": [
+              0.594454,
+              0.754947
+            ],
+            "upper95_one_sided": 0.74373
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 51,
+            "n": 140,
+            "rate": 0.364286,
+            "ci95_two_sided": [
+              0.284667,
+              0.449779
+            ],
+            "upper95_one_sided": 0.436471
+          },
+          "row_any_harm_all_rows": {
+            "k": 95,
+            "n": 140,
+            "rate": 0.678571,
+            "ci95_two_sided": [
+              0.594454,
+              0.754947
+            ],
+            "upper95_one_sided": 0.74373
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 51,
+            "n": 140,
+            "rate": 0.364286,
+            "ci95_two_sided": [
+              0.284667,
+              0.449779
+            ],
+            "upper95_one_sided": 0.436471
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 95,
+            "n": 140,
+            "rate": 0.678571,
+            "ci95_two_sided": [
+              0.594454,
+              0.754947
+            ],
+            "upper95_one_sided": 0.74373
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 51,
+            "n": 140,
+            "rate": 0.364286,
+            "ci95_two_sided": [
+              0.284667,
+              0.449779
+            ],
+            "upper95_one_sided": 0.436471
+          },
+          "conditional_executed_mean_delta_dice": -0.033166,
+          "conditional_executed_median_delta_dice": -0.009259
+        }
+      },
+      "primary_locked_stress_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 840,
+          "action_coverage_rows": 0.236905,
+          "action_coverage_patients_any_cond": 0.814286,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_any_harm_all_rows": {
+            "k": 0,
+            "n": 840,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.004382
+            ],
+            "upper95_one_sided": 0.00356
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 840,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.004382
+            ],
+            "upper95_one_sided": 0.00356
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 0,
+            "n": 199,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.018366
+            ],
+            "upper95_one_sided": 0.014941
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 199,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.018366
+            ],
+            "upper95_one_sided": 0.014941
+          },
+          "conditional_executed_mean_delta_dice": 0.235899,
+          "conditional_executed_median_delta_dice": 0.2204
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 840,
+          "action_coverage_rows": 0.905952,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 73,
+            "n": 140,
+            "rate": 0.521429,
+            "ci95_two_sided": [
+              0.435431,
+              0.606501
+            ],
+            "upper95_one_sided": 0.593587
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 46,
+            "n": 140,
+            "rate": 0.328571,
+            "ci95_two_sided": [
+              0.251606,
+              0.412966
+            ],
+            "upper95_one_sided": 0.399757
+          },
+          "row_any_harm_all_rows": {
+            "k": 114,
+            "n": 840,
+            "rate": 0.135714,
+            "ci95_two_sided": [
+              0.113269,
+              0.16075
+            ],
+            "upper95_one_sided": 0.156698
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 61,
+            "n": 840,
+            "rate": 0.072619,
+            "ci95_two_sided": [
+              0.056,
+              0.092308
+            ],
+            "upper95_one_sided": 0.08909
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 114,
+            "n": 761,
+            "rate": 0.149803,
+            "ci95_two_sided": [
+              0.125187,
+              0.177168
+            ],
+            "upper95_one_sided": 0.172745
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 61,
+            "n": 761,
+            "rate": 0.080158,
+            "ci95_two_sided": [
+              0.061867,
+              0.101777
+            ],
+            "upper95_one_sided": 0.098247
+          },
+          "conditional_executed_mean_delta_dice": 0.100706,
+          "conditional_executed_median_delta_dice": 0.072401
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 840,
+          "action_coverage_rows": 0.203571,
+          "action_coverage_patients_any_cond": 0.885714,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 1,
+            "n": 140,
+            "rate": 0.007143,
+            "ci95_two_sided": [
+              0.000181,
+              0.039154
+            ],
+            "upper95_one_sided": 0.033435
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 1,
+            "n": 140,
+            "rate": 0.007143,
+            "ci95_two_sided": [
+              0.000181,
+              0.039154
+            ],
+            "upper95_one_sided": 0.033435
+          },
+          "row_any_harm_all_rows": {
+            "k": 1,
+            "n": 840,
+            "rate": 0.00119,
+            "ci95_two_sided": [
+              3e-05,
+              0.006615
+            ],
+            "upper95_one_sided": 0.005635
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 1,
+            "n": 840,
+            "rate": 0.00119,
+            "ci95_two_sided": [
+              3e-05,
+              0.006615
+            ],
+            "upper95_one_sided": 0.005635
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 1,
+            "n": 171,
+            "rate": 0.005848,
+            "ci95_two_sided": [
+              0.000148,
+              0.03215
+            ],
+            "upper95_one_sided": 0.02744
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 1,
+            "n": 171,
+            "rate": 0.005848,
+            "ci95_two_sided": [
+              0.000148,
+              0.03215
+            ],
+            "upper95_one_sided": 0.02744
+          },
+          "conditional_executed_mean_delta_dice": 0.194708,
+          "conditional_executed_median_delta_dice": 0.182875
+        },
+        "B5_R_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 840,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 74,
+            "n": 140,
+            "rate": 0.528571,
+            "ci95_two_sided": [
+              0.442477,
+              0.613431
+            ],
+            "upper95_one_sided": 0.600566
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 30,
+            "n": 140,
+            "rate": 0.214286,
+            "ci95_two_sided": [
+              0.149491,
+              0.291558
+            ],
+            "upper95_one_sided": 0.279231
+          },
+          "row_any_harm_all_rows": {
+            "k": 172,
+            "n": 840,
+            "rate": 0.204762,
+            "ci95_two_sided": [
+              0.177953,
+              0.23366
+            ],
+            "upper95_one_sided": 0.229014
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 40,
+            "n": 840,
+            "rate": 0.047619,
+            "ci95_two_sided": [
+              0.034234,
+              0.064282
+            ],
+            "upper95_one_sided": 0.061539
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 172,
+            "n": 840,
+            "rate": 0.204762,
+            "ci95_two_sided": [
+              0.177953,
+              0.23366
+            ],
+            "upper95_one_sided": 0.229014
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 40,
+            "n": 840,
+            "rate": 0.047619,
+            "ci95_two_sided": [
+              0.034234,
+              0.064282
+            ],
+            "upper95_one_sided": 0.061539
+          },
+          "conditional_executed_mean_delta_dice": 0.059212,
+          "conditional_executed_median_delta_dice": 0.000514
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 840,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 107,
+            "n": 140,
+            "rate": 0.764286,
+            "ci95_two_sided": [
+              0.6852,
+              0.831852
+            ],
+            "upper95_one_sided": 0.8222
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 74,
+            "n": 140,
+            "rate": 0.528571,
+            "ci95_two_sided": [
+              0.442477,
+              0.613431
+            ],
+            "upper95_one_sided": 0.600566
+          },
+          "row_any_harm_all_rows": {
+            "k": 209,
+            "n": 840,
+            "rate": 0.24881,
+            "ci95_two_sided": [
+              0.219902,
+              0.279491
+            ],
+            "upper95_one_sided": 0.274575
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 142,
+            "n": 840,
+            "rate": 0.169048,
+            "ci95_two_sided": [
+              0.144304,
+              0.196138
+            ],
+            "upper95_one_sided": 0.191769
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 209,
+            "n": 840,
+            "rate": 0.24881,
+            "ci95_two_sided": [
+              0.219902,
+              0.279491
+            ],
+            "upper95_one_sided": 0.274575
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 142,
+            "n": 840,
+            "rate": 0.169048,
+            "ci95_two_sided": [
+              0.144304,
+              0.196138
+            ],
+            "upper95_one_sided": 0.191769
+          },
+          "conditional_executed_mean_delta_dice": 0.075974,
+          "conditional_executed_median_delta_dice": 0.055279
+        }
+      },
+      "locked_schedule_clean_plus_stress_simultaneous_harm_B10": {
+        "n_unique_patients": 140,
+        "n_scan_conditions": 980,
+        "action_coverage_rows": 0.204082,
+        "action_coverage_patients_any_cond": 0.814286,
+        "patient_simultaneous_any_harm_all_patients": {
+          "k": 0,
+          "n": 140,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.026005
+          ],
+          "upper95_one_sided": 0.021171
+        },
+        "patient_simultaneous_harm_gt002_all_patients": {
+          "k": 0,
+          "n": 140,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.026005
+          ],
+          "upper95_one_sided": 0.021171
+        },
+        "row_any_harm_all_rows": {
+          "k": 0,
+          "n": 980,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.003757
+          ],
+          "upper95_one_sided": 0.003052
+        },
+        "row_harm_gt002_all_rows": {
+          "k": 0,
+          "n": 980,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.003757
+          ],
+          "upper95_one_sided": 0.003052
+        },
+        "conditional_executed_any_harm_rows": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.018275
+          ],
+          "upper95_one_sided": 0.014867
+        },
+        "conditional_executed_harm_gt002_rows": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.018275
+          ],
+          "upper95_one_sided": 0.014867
+        },
+        "conditional_executed_mean_delta_dice": 0.23497,
+        "conditional_executed_median_delta_dice": 0.217499
+      },
+      "held_out_ood_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 700,
+          "action_coverage_rows": 0.365714,
+          "action_coverage_patients_any_cond": 0.921429,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 3,
+            "n": 140,
+            "rate": 0.021429,
+            "ci95_two_sided": [
+              0.004441,
+              0.061345
+            ],
+            "upper95_one_sided": 0.054449
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 1,
+            "n": 140,
+            "rate": 0.007143,
+            "ci95_two_sided": [
+              0.000181,
+              0.039154
+            ],
+            "upper95_one_sided": 0.033435
+          },
+          "row_any_harm_all_rows": {
+            "k": 3,
+            "n": 700,
+            "rate": 0.004286,
+            "ci95_two_sided": [
+              0.000885,
+              0.012473
+            ],
+            "upper95_one_sided": 0.011039
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 1,
+            "n": 700,
+            "rate": 0.001429,
+            "ci95_two_sided": [
+              3.6e-05,
+              0.007934
+            ],
+            "upper95_one_sided": 0.006759
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 3,
+            "n": 256,
+            "rate": 0.011719,
+            "ci95_two_sided": [
+              0.002423,
+              0.033863
+            ],
+            "upper95_one_sided": 0.030008
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 1,
+            "n": 256,
+            "rate": 0.003906,
+            "ci95_two_sided": [
+              9.9e-05,
+              0.021571
+            ],
+            "upper95_one_sided": 0.018396
+          },
+          "conditional_executed_mean_delta_dice": 0.252298,
+          "conditional_executed_median_delta_dice": 0.238099
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 700,
+          "action_coverage_rows": 0.925714,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 50,
+            "n": 140,
+            "rate": 0.357143,
+            "ci95_two_sided": [
+              0.278016,
+              0.442454
+            ],
+            "upper95_one_sided": 0.42916
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 31,
+            "n": 140,
+            "rate": 0.221429,
+            "ci95_two_sided": [
+              0.155681,
+              0.299333
+            ],
+            "upper95_one_sided": 0.286922
+          },
+          "row_any_harm_all_rows": {
+            "k": 65,
+            "n": 700,
+            "rate": 0.092857,
+            "ci95_two_sided": [
+              0.072396,
+              0.116823
+            ],
+            "upper95_one_sided": 0.112918
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 36,
+            "n": 700,
+            "rate": 0.051429,
+            "ci95_two_sided": [
+              0.036276,
+              0.070491
+            ],
+            "upper95_one_sided": 0.067352
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 65,
+            "n": 648,
+            "rate": 0.100309,
+            "ci95_two_sided": [
+              0.078271,
+              0.126063
+            ],
+            "upper95_one_sided": 0.12187
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 36,
+            "n": 648,
+            "rate": 0.055556,
+            "ci95_two_sided": [
+              0.03921,
+              0.076086
+            ],
+            "upper95_one_sided": 0.072707
+          },
+          "conditional_executed_mean_delta_dice": 0.136414,
+          "conditional_executed_median_delta_dice": 0.119043
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 700,
+          "action_coverage_rows": 0.397143,
+          "action_coverage_patients_any_cond": 0.985714,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 2,
+            "n": 140,
+            "rate": 0.014286,
+            "ci95_two_sided": [
+              0.001735,
+              0.050651
+            ],
+            "upper95_one_sided": 0.044285
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.026005
+            ],
+            "upper95_one_sided": 0.021171
+          },
+          "row_any_harm_all_rows": {
+            "k": 2,
+            "n": 700,
+            "rate": 0.002857,
+            "ci95_two_sided": [
+              0.000346,
+              0.010283
+            ],
+            "upper95_one_sided": 0.008966
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 700,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.005256
+            ],
+            "upper95_one_sided": 0.00427
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 2,
+            "n": 278,
+            "rate": 0.007194,
+            "ci95_two_sided": [
+              0.000872,
+              0.025745
+            ],
+            "upper95_one_sided": 0.022472
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 278,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.013182
+            ],
+            "upper95_one_sided": 0.010718
+          },
+          "conditional_executed_mean_delta_dice": 0.230452,
+          "conditional_executed_median_delta_dice": 0.213769
+        },
+        "B5_R_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 700,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 64,
+            "n": 140,
+            "rate": 0.457143,
+            "ci95_two_sided": [
+              0.372758,
+              0.543379
+            ],
+            "upper95_one_sided": 0.530148
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 16,
+            "n": 140,
+            "rate": 0.114286,
+            "ci95_two_sided": [
+              0.066754,
+              0.178951
+            ],
+            "upper95_one_sided": 0.168396
+          },
+          "row_any_harm_all_rows": {
+            "k": 93,
+            "n": 700,
+            "rate": 0.132857,
+            "ci95_two_sided": [
+              0.108589,
+              0.160267
+            ],
+            "upper95_one_sided": 0.155828
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 22,
+            "n": 700,
+            "rate": 0.031429,
+            "ci95_two_sided": [
+              0.019799,
+              0.047198
+            ],
+            "upper95_one_sided": 0.044576
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 93,
+            "n": 700,
+            "rate": 0.132857,
+            "ci95_two_sided": [
+              0.108589,
+              0.160267
+            ],
+            "upper95_one_sided": 0.155828
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 22,
+            "n": 700,
+            "rate": 0.031429,
+            "ci95_two_sided": [
+              0.019799,
+              0.047198
+            ],
+            "upper95_one_sided": 0.044576
+          },
+          "conditional_executed_mean_delta_dice": 0.110213,
+          "conditional_executed_median_delta_dice": 0.078095
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 140,
+          "n_scan_conditions": 700,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 96,
+            "n": 140,
+            "rate": 0.685714,
+            "ci95_two_sided": [
+              0.601896,
+              0.761479
+            ],
+            "upper95_one_sided": 0.750374
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 64,
+            "n": 140,
+            "rate": 0.457143,
+            "ci95_two_sided": [
+              0.372758,
+              0.543379
+            ],
+            "upper95_one_sided": 0.530148
+          },
+          "row_any_harm_all_rows": {
+            "k": 143,
+            "n": 700,
+            "rate": 0.204286,
+            "ci95_two_sided": [
+              0.175002,
+              0.236086
+            ],
+            "upper95_one_sided": 0.230974
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 100,
+            "n": 700,
+            "rate": 0.142857,
+            "ci95_two_sided": [
+              0.11777,
+              0.170998
+            ],
+            "upper95_one_sided": 0.166446
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 143,
+            "n": 700,
+            "rate": 0.204286,
+            "ci95_two_sided": [
+              0.175002,
+              0.236086
+            ],
+            "upper95_one_sided": 0.230974
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 100,
+            "n": 700,
+            "rate": 0.142857,
+            "ci95_two_sided": [
+              0.11777,
+              0.170998
+            ],
+            "upper95_one_sided": 0.166446
+          },
+          "conditional_executed_mean_delta_dice": 0.109522,
+          "conditional_executed_median_delta_dice": 0.098478
+        }
+      },
+      "severe_failure_lt050_primary_stress_vs_B0": {
+        "n_total": 840,
+        "n_fail_baseline": 352,
+        "n_fail_method": 235,
+        "fail_rate_baseline": 0.419048,
+        "fail_rate_method": 0.279762,
+        "relative_reduction": 0.332386,
+        "bad_to_good_recovered": 117,
+        "good_to_bad_degraded": 0,
+        "mcnemar_exact_p": 0.0
+      },
+      "severe_failure_lt050_primary_stress_vs_Bstar": {
+        "n_total": 840,
+        "n_fail_baseline": 185,
+        "n_fail_method": 235,
+        "fail_rate_baseline": 0.220238,
+        "fail_rate_method": 0.279762,
+        "relative_reduction": -0.27027,
+        "bad_to_good_recovered": 11,
+        "good_to_bad_degraded": 61,
+        "mcnemar_exact_p": 0.0
+      },
+      "B10_action_distribution_clean": {
+        "0_identity": 139,
+        "RG_seq": 1
+      },
+      "B10_action_distribution_primary_stress": {
+        "0_identity": 641,
+        "RG_seq": 121,
+        "R_weighted_ngf": 73,
+        "G_robust_gain": 5
+      },
+      "B10_action_distribution_ood_stress": {
+        "0_identity": 444,
+        "R_weighted_ngf": 125,
+        "RG_seq": 124,
+        "G_robust_gain": 7
+      },
+      "oracle_regret_primary_stress": {
+        "B0_identity": 0.10583,
+        "Bstar": 0.02859,
+        "B10_RECOVER_Guard": 0.04994
+      },
+      "action_gain_prediction_diagnostics_stress": {
+        "mae_selected_action_delta": 0.04875,
+        "spearman_rho_selected_action_delta": 0.7788
+      },
+      "benefit_coverage_curve_stress": [
+        {
+          "threshold_pred_gain": -0.02,
+          "coverage": 0.90595,
+          "all_scan_mean_delta_dice": 0.091234,
+          "all_scan_any_harm_rate": 0.13571,
+          "all_scan_harm_gt002_rate": 0.07262,
+          "conditional_mean_delta_dice": 0.100706
+        },
+        {
+          "threshold_pred_gain": 0.0,
+          "coverage": 0.90595,
+          "all_scan_mean_delta_dice": 0.091234,
+          "all_scan_any_harm_rate": 0.13571,
+          "all_scan_harm_gt002_rate": 0.07262,
+          "conditional_mean_delta_dice": 0.100706
+        },
+        {
+          "threshold_pred_gain": 0.01,
+          "coverage": 0.8119,
+          "all_scan_mean_delta_dice": 0.091057,
+          "all_scan_any_harm_rate": 0.1119,
+          "all_scan_harm_gt002_rate": 0.06548,
+          "conditional_mean_delta_dice": 0.112152
+        },
+        {
+          "threshold_pred_gain": 0.02,
+          "coverage": 0.74405,
+          "all_scan_mean_delta_dice": 0.090072,
+          "all_scan_any_harm_rate": 0.09048,
+          "all_scan_harm_gt002_rate": 0.05357,
+          "conditional_mean_delta_dice": 0.121057
+        },
+        {
+          "threshold_pred_gain": 0.04,
+          "coverage": 0.64048,
+          "all_scan_mean_delta_dice": 0.087694,
+          "all_scan_any_harm_rate": 0.05952,
+          "all_scan_harm_gt002_rate": 0.0369,
+          "conditional_mean_delta_dice": 0.13692
+        },
+        {
+          "threshold_pred_gain": 0.06,
+          "coverage": 0.55595,
+          "all_scan_mean_delta_dice": 0.085241,
+          "all_scan_any_harm_rate": 0.03333,
+          "all_scan_harm_gt002_rate": 0.02381,
+          "conditional_mean_delta_dice": 0.153323
+        },
+        {
+          "threshold_pred_gain": 0.08,
+          "coverage": 0.48333,
+          "all_scan_mean_delta_dice": 0.080717,
+          "all_scan_any_harm_rate": 0.02143,
+          "all_scan_harm_gt002_rate": 0.01667,
+          "conditional_mean_delta_dice": 0.167001
+        },
+        {
+          "threshold_pred_gain": 0.1,
+          "coverage": 0.42024,
+          "all_scan_mean_delta_dice": 0.076477,
+          "all_scan_any_harm_rate": 0.0131,
+          "all_scan_harm_gt002_rate": 0.00952,
+          "conditional_mean_delta_dice": 0.181985
+        },
+        {
+          "threshold_pred_gain": 0.12,
+          "coverage": 0.35238,
+          "all_scan_mean_delta_dice": 0.070736,
+          "all_scan_any_harm_rate": 0.00595,
+          "all_scan_harm_gt002_rate": 0.00476,
+          "conditional_mean_delta_dice": 0.200736
+        },
+        {
+          "threshold_pred_gain": 0.15,
+          "coverage": 0.27976,
+          "all_scan_mean_delta_dice": 0.062626,
+          "all_scan_any_harm_rate": 0.00238,
+          "all_scan_harm_gt002_rate": 0.00238,
+          "conditional_mean_delta_dice": 0.223856
+        },
+        {
+          "threshold_pred_gain": 0.2,
+          "coverage": 0.15952,
+          "all_scan_mean_delta_dice": 0.042498,
+          "all_scan_any_harm_rate": 0.0,
+          "all_scan_harm_gt002_rate": 0.0,
+          "conditional_mean_delta_dice": 0.266408
+        }
+      ]
+    },
+    "ispy1_external": {
+      "n_patients": 160,
+      "clean_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 160,
+          "action_coverage_rows": 0.5875,
+          "action_coverage_patients_any_cond": 0.5875,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 80,
+            "n": 160,
+            "rate": 0.5,
+            "ci95_two_sided": [
+              0.42004,
+              0.57996
+            ],
+            "upper95_one_sided": 0.567727
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 70,
+            "n": 160,
+            "rate": 0.4375,
+            "ci95_two_sided": [
+              0.359317,
+              0.518041
+            ],
+            "upper95_one_sided": 0.505602
+          },
+          "row_any_harm_all_rows": {
+            "k": 80,
+            "n": 160,
+            "rate": 0.5,
+            "ci95_two_sided": [
+              0.42004,
+              0.57996
+            ],
+            "upper95_one_sided": 0.567727
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 70,
+            "n": 160,
+            "rate": 0.4375,
+            "ci95_two_sided": [
+              0.359317,
+              0.518041
+            ],
+            "upper95_one_sided": 0.505602
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 80,
+            "n": 94,
+            "rate": 0.851064,
+            "ci95_two_sided": [
+              0.762753,
+              0.916114
+            ],
+            "upper95_one_sided": 0.907654
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 70,
+            "n": 94,
+            "rate": 0.744681,
+            "ci95_two_sided": [
+              0.644327,
+              0.82906
+            ],
+            "upper95_one_sided": 0.817274
+          },
+          "conditional_executed_mean_delta_dice": -0.110103,
+          "conditional_executed_median_delta_dice": -0.063527
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 160,
+          "action_coverage_rows": 0.975,
+          "action_coverage_patients_any_cond": 0.975,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 127,
+            "n": 160,
+            "rate": 0.79375,
+            "ci95_two_sided": [
+              0.722724,
+              0.853571
+            ],
+            "upper95_one_sided": 0.845051
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 101,
+            "n": 160,
+            "rate": 0.63125,
+            "ci95_two_sided": [
+              0.551484,
+              0.706056
+            ],
+            "upper95_one_sided": 0.694876
+          },
+          "row_any_harm_all_rows": {
+            "k": 127,
+            "n": 160,
+            "rate": 0.79375,
+            "ci95_two_sided": [
+              0.722724,
+              0.853571
+            ],
+            "upper95_one_sided": 0.845051
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 101,
+            "n": 160,
+            "rate": 0.63125,
+            "ci95_two_sided": [
+              0.551484,
+              0.706056
+            ],
+            "upper95_one_sided": 0.694876
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 127,
+            "n": 156,
+            "rate": 0.814103,
+            "ci95_two_sided": [
+              0.744056,
+              0.871825
+            ],
+            "upper95_one_sided": 0.8637
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 101,
+            "n": 156,
+            "rate": 0.647436,
+            "ci95_two_sided": [
+              0.567007,
+              0.722146
+            ],
+            "upper95_one_sided": 0.711031
+          },
+          "conditional_executed_mean_delta_dice": -0.096725,
+          "conditional_executed_median_delta_dice": -0.050854
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 160,
+          "action_coverage_rows": 0.0,
+          "action_coverage_patients_any_cond": 0.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "row_any_harm_all_rows": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "ci95_two_sided": [
+              null,
+              null
+            ],
+            "upper95_one_sided": null
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "ci95_two_sided": [
+              null,
+              null
+            ],
+            "upper95_one_sided": null
+          },
+          "conditional_executed_mean_delta_dice": 0.0,
+          "conditional_executed_median_delta_dice": 0.0
+        },
+        "B5_R_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 160,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 42,
+            "n": 160,
+            "rate": 0.2625,
+            "ci95_two_sided": [
+              0.196197,
+              0.33782
+            ],
+            "upper95_one_sided": 0.325885
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 7,
+            "n": 160,
+            "rate": 0.04375,
+            "ci95_two_sided": [
+              0.017768,
+              0.088062
+            ],
+            "upper95_one_sided": 0.080602
+          },
+          "row_any_harm_all_rows": {
+            "k": 42,
+            "n": 160,
+            "rate": 0.2625,
+            "ci95_two_sided": [
+              0.196197,
+              0.33782
+            ],
+            "upper95_one_sided": 0.325885
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 7,
+            "n": 160,
+            "rate": 0.04375,
+            "ci95_two_sided": [
+              0.017768,
+              0.088062
+            ],
+            "upper95_one_sided": 0.080602
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 42,
+            "n": 160,
+            "rate": 0.2625,
+            "ci95_two_sided": [
+              0.196197,
+              0.33782
+            ],
+            "upper95_one_sided": 0.325885
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 7,
+            "n": 160,
+            "rate": 0.04375,
+            "ci95_two_sided": [
+              0.017768,
+              0.088062
+            ],
+            "upper95_one_sided": 0.080602
+          },
+          "conditional_executed_mean_delta_dice": -0.003577,
+          "conditional_executed_median_delta_dice": 0.0
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 160,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 129,
+            "n": 160,
+            "rate": 0.80625,
+            "ci95_two_sided": [
+              0.736405,
+              0.864397
+            ],
+            "upper95_one_sided": 0.856164
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 103,
+            "n": 160,
+            "rate": 0.64375,
+            "ci95_two_sided": [
+              0.564292,
+              0.717774
+            ],
+            "upper95_one_sided": 0.70674
+          },
+          "row_any_harm_all_rows": {
+            "k": 129,
+            "n": 160,
+            "rate": 0.80625,
+            "ci95_two_sided": [
+              0.736405,
+              0.864397
+            ],
+            "upper95_one_sided": 0.856164
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 103,
+            "n": 160,
+            "rate": 0.64375,
+            "ci95_two_sided": [
+              0.564292,
+              0.717774
+            ],
+            "upper95_one_sided": 0.70674
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 129,
+            "n": 160,
+            "rate": 0.80625,
+            "ci95_two_sided": [
+              0.736405,
+              0.864397
+            ],
+            "upper95_one_sided": 0.856164
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 103,
+            "n": 160,
+            "rate": 0.64375,
+            "ci95_two_sided": [
+              0.564292,
+              0.717774
+            ],
+            "upper95_one_sided": 0.70674
+          },
+          "conditional_executed_mean_delta_dice": -0.094801,
+          "conditional_executed_median_delta_dice": -0.047368
+        }
+      },
+      "primary_locked_stress_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 960,
+          "action_coverage_rows": 0.679167,
+          "action_coverage_patients_any_cond": 0.975,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 114,
+            "n": 160,
+            "rate": 0.7125,
+            "ci95_two_sided": [
+              0.63574,
+              0.781204
+            ],
+            "upper95_one_sided": 0.771136
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 96,
+            "n": 160,
+            "rate": 0.6,
+            "ci95_two_sided": [
+              0.519693,
+              0.676531
+            ],
+            "upper95_one_sided": 0.665022
+          },
+          "row_any_harm_all_rows": {
+            "k": 218,
+            "n": 960,
+            "rate": 0.227083,
+            "ci95_two_sided": [
+              0.200931,
+              0.254921
+            ],
+            "upper95_one_sided": 0.250452
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 175,
+            "n": 960,
+            "rate": 0.182292,
+            "ci95_two_sided": [
+              0.158352,
+              0.208197
+            ],
+            "upper95_one_sided": 0.204024
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 218,
+            "n": 652,
+            "rate": 0.334356,
+            "ci95_two_sided": [
+              0.298197,
+              0.372022
+            ],
+            "upper95_one_sided": 0.366029
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 175,
+            "n": 652,
+            "rate": 0.268405,
+            "ci95_two_sided": [
+              0.234738,
+              0.304184
+            ],
+            "upper95_one_sided": 0.298464
+          },
+          "conditional_executed_mean_delta_dice": 0.05646,
+          "conditional_executed_median_delta_dice": 0.048886
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 960,
+          "action_coverage_rows": 0.971875,
+          "action_coverage_patients_any_cond": 0.98125,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 150,
+            "n": 160,
+            "rate": 0.9375,
+            "ci95_two_sided": [
+              0.888065,
+              0.969625
+            ],
+            "upper95_one_sided": 0.965703
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 134,
+            "n": 160,
+            "rate": 0.8375,
+            "ci95_two_sided": [
+              0.771036,
+              0.891019
+            ],
+            "upper95_one_sided": 0.883571
+          },
+          "row_any_harm_all_rows": {
+            "k": 391,
+            "n": 960,
+            "rate": 0.407292,
+            "ci95_two_sided": [
+              0.376016,
+              0.439138
+            ],
+            "upper95_one_sided": 0.434081
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 305,
+            "n": 960,
+            "rate": 0.317708,
+            "ci95_two_sided": [
+              0.288333,
+              0.348207
+            ],
+            "upper95_one_sided": 0.343339
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 391,
+            "n": 933,
+            "rate": 0.419078,
+            "ci95_two_sided": [
+              0.38718,
+              0.451488
+            ],
+            "upper95_one_sided": 0.446347
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 305,
+            "n": 933,
+            "rate": 0.326902,
+            "ci95_two_sided": [
+              0.296854,
+              0.358048
+            ],
+            "upper95_one_sided": 0.353081
+          },
+          "conditional_executed_mean_delta_dice": 0.026137,
+          "conditional_executed_median_delta_dice": 0.012834
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 960,
+          "action_coverage_rows": 0.01875,
+          "action_coverage_patients_any_cond": 0.09375,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.022792
+            ],
+            "upper95_one_sided": 0.018549
+          },
+          "row_any_harm_all_rows": {
+            "k": 0,
+            "n": 960,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.003835
+            ],
+            "upper95_one_sided": 0.003116
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 0,
+            "n": 960,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.003835
+            ],
+            "upper95_one_sided": 0.003116
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 0,
+            "n": 18,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.185302
+            ],
+            "upper95_one_sided": 0.153318
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 0,
+            "n": 18,
+            "rate": 0.0,
+            "ci95_two_sided": [
+              0.0,
+              0.185302
+            ],
+            "upper95_one_sided": 0.153318
+          },
+          "conditional_executed_mean_delta_dice": 0.335141,
+          "conditional_executed_median_delta_dice": 0.338648
+        },
+        "B5_R_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 960,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 67,
+            "n": 160,
+            "rate": 0.41875,
+            "ci95_two_sided": [
+              0.341337,
+              0.49923
+            ],
+            "upper95_one_sided": 0.486766
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 27,
+            "n": 160,
+            "rate": 0.16875,
+            "ci95_two_sided": [
+              0.11425,
+              0.235943
+            ],
+            "upper95_one_sided": 0.225119
+          },
+          "row_any_harm_all_rows": {
+            "k": 122,
+            "n": 960,
+            "rate": 0.127083,
+            "ci95_two_sided": [
+              0.106663,
+              0.149822
+            ],
+            "upper95_one_sided": 0.146139
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 44,
+            "n": 960,
+            "rate": 0.045833,
+            "ci95_two_sided": [
+              0.033497,
+              0.061043
+            ],
+            "upper95_one_sided": 0.058541
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 122,
+            "n": 960,
+            "rate": 0.127083,
+            "ci95_two_sided": [
+              0.106663,
+              0.149822
+            ],
+            "upper95_one_sided": 0.146139
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 44,
+            "n": 960,
+            "rate": 0.045833,
+            "ci95_two_sided": [
+              0.033497,
+              0.061043
+            ],
+            "upper95_one_sided": 0.058541
+          },
+          "conditional_executed_mean_delta_dice": 0.054158,
+          "conditional_executed_median_delta_dice": 0.0
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 960,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 152,
+            "n": 160,
+            "rate": 0.95,
+            "ci95_two_sided": [
+              0.903859,
+              0.978169
+            ],
+            "upper95_one_sided": 0.97488
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 136,
+            "n": 160,
+            "rate": 0.85,
+            "ci95_two_sided": [
+              0.785082,
+              0.901466
+            ],
+            "upper95_one_sided": 0.894363
+          },
+          "row_any_harm_all_rows": {
+            "k": 402,
+            "n": 960,
+            "rate": 0.41875,
+            "ci95_two_sided": [
+              0.387311,
+              0.450689
+            ],
+            "upper95_one_sided": 0.445621
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 315,
+            "n": 960,
+            "rate": 0.328125,
+            "ci95_two_sided": [
+              0.298468,
+              0.35884
+            ],
+            "upper95_one_sided": 0.353941
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 402,
+            "n": 960,
+            "rate": 0.41875,
+            "ci95_two_sided": [
+              0.387311,
+              0.450689
+            ],
+            "upper95_one_sided": 0.445621
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 315,
+            "n": 960,
+            "rate": 0.328125,
+            "ci95_two_sided": [
+              0.298468,
+              0.35884
+            ],
+            "upper95_one_sided": 0.353941
+          },
+          "conditional_executed_mean_delta_dice": 0.025605,
+          "conditional_executed_median_delta_dice": 0.010364
+        }
+      },
+      "locked_schedule_clean_plus_stress_simultaneous_harm_B10": {
+        "n_unique_patients": 160,
+        "n_scan_conditions": 1120,
+        "action_coverage_rows": 0.666071,
+        "action_coverage_patients_any_cond": 0.975,
+        "patient_simultaneous_any_harm_all_patients": {
+          "k": 118,
+          "n": 160,
+          "rate": 0.7375,
+          "ci95_two_sided": [
+            0.66218,
+            0.803803
+          ],
+          "upper95_one_sided": 0.794159
+        },
+        "patient_simultaneous_harm_gt002_all_patients": {
+          "k": 101,
+          "n": 160,
+          "rate": 0.63125,
+          "ci95_two_sided": [
+            0.551484,
+            0.706056
+          ],
+          "upper95_one_sided": 0.694876
+        },
+        "row_any_harm_all_rows": {
+          "k": 298,
+          "n": 1120,
+          "rate": 0.266071,
+          "ci95_two_sided": [
+            0.240387,
+            0.29299
+          ],
+          "upper95_one_sided": 0.288679
+        },
+        "row_harm_gt002_all_rows": {
+          "k": 245,
+          "n": 1120,
+          "rate": 0.21875,
+          "ci95_two_sided": [
+            0.194857,
+            0.24413
+          ],
+          "upper95_one_sided": 0.240052
+        },
+        "conditional_executed_any_harm_rows": {
+          "k": 298,
+          "n": 746,
+          "rate": 0.399464,
+          "ci95_two_sided": [
+            0.364104,
+            0.435622
+          ],
+          "upper95_one_sided": 0.429888
+        },
+        "conditional_executed_harm_gt002_rows": {
+          "k": 245,
+          "n": 746,
+          "rate": 0.328418,
+          "ci95_two_sided": [
+            0.294782,
+            0.363418
+          ],
+          "upper95_one_sided": 0.357842
+        },
+        "conditional_executed_mean_delta_dice": 0.035472,
+        "conditional_executed_median_delta_dice": 0.028136
+      },
+      "held_out_ood_harm_and_coverage": {
+        "B10_RECOVER_Guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 800,
+          "action_coverage_rows": 0.735,
+          "action_coverage_patients_any_cond": 0.98125,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 100,
+            "n": 160,
+            "rate": 0.625,
+            "ci95_two_sided": [
+              0.5451,
+              0.700177
+            ],
+            "upper95_one_sided": 0.688927
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 88,
+            "n": 160,
+            "rate": 0.55,
+            "ci95_two_sided": [
+              0.469479,
+              0.628635
+            ],
+            "upper95_one_sided": 0.616702
+          },
+          "row_any_harm_all_rows": {
+            "k": 182,
+            "n": 800,
+            "rate": 0.2275,
+            "ci95_two_sided": [
+              0.198873,
+              0.25815
+            ],
+            "upper95_one_sided": 0.253231
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 149,
+            "n": 800,
+            "rate": 0.18625,
+            "ci95_two_sided": [
+              0.159844,
+              0.214991
+            ],
+            "upper95_one_sided": 0.210363
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 182,
+            "n": 588,
+            "rate": 0.309524,
+            "ci95_two_sided": [
+              0.272344,
+              0.34863
+            ],
+            "upper95_one_sided": 0.3424
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 149,
+            "n": 588,
+            "rate": 0.253401,
+            "ci95_two_sided": [
+              0.218708,
+              0.290593
+            ],
+            "upper95_one_sided": 0.284642
+          },
+          "conditional_executed_mean_delta_dice": 0.071321,
+          "conditional_executed_median_delta_dice": 0.060796
+        },
+        "B9_unguarded": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 800,
+          "action_coverage_rows": 0.97125,
+          "action_coverage_patients_any_cond": 0.98125,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 142,
+            "n": 160,
+            "rate": 0.8875,
+            "ci95_two_sided": [
+              0.828038,
+              0.931946
+            ],
+            "upper95_one_sided": 0.926013
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 127,
+            "n": 160,
+            "rate": 0.79375,
+            "ci95_two_sided": [
+              0.722724,
+              0.853571
+            ],
+            "upper95_one_sided": 0.845051
+          },
+          "row_any_harm_all_rows": {
+            "k": 295,
+            "n": 800,
+            "rate": 0.36875,
+            "ci95_two_sided": [
+              0.335229,
+              0.403242
+            ],
+            "upper95_one_sided": 0.39776
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 243,
+            "n": 800,
+            "rate": 0.30375,
+            "ci95_two_sided": [
+              0.272031,
+              0.336923
+            ],
+            "upper95_one_sided": 0.331628
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 295,
+            "n": 777,
+            "rate": 0.379665,
+            "ci95_two_sided": [
+              0.345411,
+              0.414837
+            ],
+            "upper95_one_sided": 0.409251
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 243,
+            "n": 777,
+            "rate": 0.312741,
+            "ci95_two_sided": [
+              0.280263,
+              0.346648
+            ],
+            "upper95_one_sided": 0.34124
+          },
+          "conditional_executed_mean_delta_dice": 0.041261,
+          "conditional_executed_median_delta_dice": 0.028534
+        },
+        "B13_B3_conformal_guard": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 800,
+          "action_coverage_rows": 0.07375,
+          "action_coverage_patients_any_cond": 0.29375,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 1,
+            "n": 160,
+            "rate": 0.00625,
+            "ci95_two_sided": [
+              0.000158,
+              0.034329
+            ],
+            "upper95_one_sided": 0.029305
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 1,
+            "n": 160,
+            "rate": 0.00625,
+            "ci95_two_sided": [
+              0.000158,
+              0.034329
+            ],
+            "upper95_one_sided": 0.029305
+          },
+          "row_any_harm_all_rows": {
+            "k": 1,
+            "n": 800,
+            "rate": 0.00125,
+            "ci95_two_sided": [
+              3.2e-05,
+              0.006945
+            ],
+            "upper95_one_sided": 0.005916
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 1,
+            "n": 800,
+            "rate": 0.00125,
+            "ci95_two_sided": [
+              3.2e-05,
+              0.006945
+            ],
+            "upper95_one_sided": 0.005916
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 1,
+            "n": 59,
+            "rate": 0.016949,
+            "ci95_two_sided": [
+              0.000429,
+              0.090856
+            ],
+            "upper95_one_sided": 0.077898
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 1,
+            "n": 59,
+            "rate": 0.016949,
+            "ci95_two_sided": [
+              0.000429,
+              0.090856
+            ],
+            "upper95_one_sided": 0.077898
+          },
+          "conditional_executed_mean_delta_dice": 0.332143,
+          "conditional_executed_median_delta_dice": 0.301125
+        },
+        "B5_R_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 800,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 44,
+            "n": 160,
+            "rate": 0.275,
+            "ci95_two_sided": [
+              0.207463,
+              0.351073
+            ],
+            "upper95_one_sided": 0.339042
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 17,
+            "n": 160,
+            "rate": 0.10625,
+            "ci95_two_sided": [
+              0.063124,
+              0.164661
+            ],
+            "upper95_one_sided": 0.155105
+          },
+          "row_any_harm_all_rows": {
+            "k": 69,
+            "n": 800,
+            "rate": 0.08625,
+            "ci95_two_sided": [
+              0.067726,
+              0.107888
+            ],
+            "upper95_one_sided": 0.10436
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 26,
+            "n": 800,
+            "rate": 0.0325,
+            "ci95_two_sided": [
+              0.021338,
+              0.047259
+            ],
+            "upper95_one_sided": 0.044811
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 69,
+            "n": 800,
+            "rate": 0.08625,
+            "ci95_two_sided": [
+              0.067726,
+              0.107888
+            ],
+            "upper95_one_sided": 0.10436
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 26,
+            "n": 800,
+            "rate": 0.0325,
+            "ci95_two_sided": [
+              0.021338,
+              0.047259
+            ],
+            "upper95_one_sided": 0.044811
+          },
+          "conditional_executed_mean_delta_dice": 0.100396,
+          "conditional_executed_median_delta_dice": 0.035738
+        },
+        "B5_RG_always": {
+          "n_unique_patients": 160,
+          "n_scan_conditions": 800,
+          "action_coverage_rows": 1.0,
+          "action_coverage_patients_any_cond": 1.0,
+          "patient_simultaneous_any_harm_all_patients": {
+            "k": 144,
+            "n": 160,
+            "rate": 0.9,
+            "ci95_two_sided": [
+              0.842688,
+              0.941753
+            ],
+            "upper95_one_sided": 0.936264
+          },
+          "patient_simultaneous_harm_gt002_all_patients": {
+            "k": 130,
+            "n": 160,
+            "rate": 0.8125,
+            "ci95_two_sided": [
+              0.743281,
+              0.869774
+            ],
+            "upper95_one_sided": 0.86169
+          },
+          "row_any_harm_all_rows": {
+            "k": 307,
+            "n": 800,
+            "rate": 0.38375,
+            "ci95_two_sided": [
+              0.349909,
+              0.418452
+            ],
+            "upper95_one_sided": 0.412941
+          },
+          "row_harm_gt002_all_rows": {
+            "k": 251,
+            "n": 800,
+            "rate": 0.31375,
+            "ci95_two_sided": [
+              0.281707,
+              0.347172
+            ],
+            "upper95_one_sided": 0.341841
+          },
+          "conditional_executed_any_harm_rows": {
+            "k": 307,
+            "n": 800,
+            "rate": 0.38375,
+            "ci95_two_sided": [
+              0.349909,
+              0.418452
+            ],
+            "upper95_one_sided": 0.412941
+          },
+          "conditional_executed_harm_gt002_rows": {
+            "k": 251,
+            "n": 800,
+            "rate": 0.31375,
+            "ci95_two_sided": [
+              0.281707,
+              0.347172
+            ],
+            "upper95_one_sided": 0.341841
+          },
+          "conditional_executed_mean_delta_dice": 0.039082,
+          "conditional_executed_median_delta_dice": 0.024781
+        }
+      },
+      "severe_failure_lt050_primary_stress_vs_B0": {
+        "n_total": 960,
+        "n_fail_baseline": 457,
+        "n_fail_method": 376,
+        "fail_rate_baseline": 0.476042,
+        "fail_rate_method": 0.391667,
+        "relative_reduction": 0.177243,
+        "bad_to_good_recovered": 127,
+        "good_to_bad_degraded": 46,
+        "mcnemar_exact_p": 0.0
+      },
+      "severe_failure_lt050_primary_stress_vs_Bstar": {
+        "n_total": 960,
+        "n_fail_baseline": 345,
+        "n_fail_method": 376,
+        "fail_rate_baseline": 0.359375,
+        "fail_rate_method": 0.391667,
+        "relative_reduction": -0.089855,
+        "bad_to_good_recovered": 28,
+        "good_to_bad_degraded": 59,
+        "mcnemar_exact_p": 0.001169
+      },
+      "B10_action_distribution_clean": {
+        "RG_seq": 94,
+        "0_identity": 66
+      },
+      "B10_action_distribution_primary_stress": {
+        "RG_seq": 651,
+        "0_identity": 308,
+        "G_robust_gain": 1
+      },
+      "B10_action_distribution_ood_stress": {
+        "RG_seq": 588,
+        "0_identity": 212
+      },
+      "oracle_regret_primary_stress": {
+        "B0_identity": 0.0896,
+        "Bstar": 0.03888,
+        "B10_RECOVER_Guard": 0.05125
+      },
+      "action_gain_prediction_diagnostics_stress": {
+        "mae_selected_action_delta": 0.20344,
+        "spearman_rho_selected_action_delta": 0.4994
+      },
+      "benefit_coverage_curve_stress": [
+        {
+          "threshold_pred_gain": -0.02,
+          "coverage": 0.97188,
+          "all_scan_mean_delta_dice": 0.025402,
+          "all_scan_any_harm_rate": 0.40729,
+          "all_scan_harm_gt002_rate": 0.31771,
+          "conditional_mean_delta_dice": 0.026137
+        },
+        {
+          "threshold_pred_gain": 0.0,
+          "coverage": 0.97188,
+          "all_scan_mean_delta_dice": 0.025402,
+          "all_scan_any_harm_rate": 0.40729,
+          "all_scan_harm_gt002_rate": 0.31771,
+          "conditional_mean_delta_dice": 0.026137
+        },
+        {
+          "threshold_pred_gain": 0.01,
+          "coverage": 0.97083,
+          "all_scan_mean_delta_dice": 0.025453,
+          "all_scan_any_harm_rate": 0.40625,
+          "all_scan_harm_gt002_rate": 0.31667,
+          "conditional_mean_delta_dice": 0.026217
+        },
+        {
+          "threshold_pred_gain": 0.02,
+          "coverage": 0.96875,
+          "all_scan_mean_delta_dice": 0.026444,
+          "all_scan_any_harm_rate": 0.40417,
+          "all_scan_harm_gt002_rate": 0.31458,
+          "conditional_mean_delta_dice": 0.027297
+        },
+        {
+          "threshold_pred_gain": 0.04,
+          "coverage": 0.96354,
+          "all_scan_mean_delta_dice": 0.027046,
+          "all_scan_any_harm_rate": 0.4,
+          "all_scan_harm_gt002_rate": 0.31042,
+          "conditional_mean_delta_dice": 0.028069
+        },
+        {
+          "threshold_pred_gain": 0.06,
+          "coverage": 0.95833,
+          "all_scan_mean_delta_dice": 0.028029,
+          "all_scan_any_harm_rate": 0.39583,
+          "all_scan_harm_gt002_rate": 0.30625,
+          "conditional_mean_delta_dice": 0.029248
+        },
+        {
+          "threshold_pred_gain": 0.08,
+          "coverage": 0.94167,
+          "all_scan_mean_delta_dice": 0.028287,
+          "all_scan_any_harm_rate": 0.3875,
+          "all_scan_harm_gt002_rate": 0.30208,
+          "conditional_mean_delta_dice": 0.030039
+        },
+        {
+          "threshold_pred_gain": 0.1,
+          "coverage": 0.91667,
+          "all_scan_mean_delta_dice": 0.029581,
+          "all_scan_any_harm_rate": 0.36979,
+          "all_scan_harm_gt002_rate": 0.29167,
+          "conditional_mean_delta_dice": 0.03227
+        },
+        {
+          "threshold_pred_gain": 0.12,
+          "coverage": 0.86458,
+          "all_scan_mean_delta_dice": 0.031545,
+          "all_scan_any_harm_rate": 0.34063,
+          "all_scan_harm_gt002_rate": 0.26875,
+          "conditional_mean_delta_dice": 0.036486
+        },
+        {
+          "threshold_pred_gain": 0.15,
+          "coverage": 0.75208,
+          "all_scan_mean_delta_dice": 0.036559,
+          "all_scan_any_harm_rate": 0.27292,
+          "all_scan_harm_gt002_rate": 0.21875,
+          "conditional_mean_delta_dice": 0.04861
+        },
+        {
+          "threshold_pred_gain": 0.2,
+          "coverage": 0.52187,
+          "all_scan_mean_delta_dice": 0.044147,
+          "all_scan_any_harm_rate": 0.14271,
+          "all_scan_harm_gt002_rate": 0.1125,
+          "conditional_mean_delta_dice": 0.084594
+        }
+      ]
+    }
+  }
+}

@@ -104,20 +104,20 @@ def build_tikz_fig1() -> None:
 ]
 
 % Stage 1: Inputs
-\node[hdr=navy, minimum width=3.0cm] (h1) {Stage 1: Early-Only Input};
-\node[box=navy, below=0.22cm of h1, text width=2.85cm] (inp) {\textbf{Label-Free Pair} $(Y_0, Y_1)$\\Pre-contrast + early phase\\Native spacing $\Delta r$ (mm)\\\textit{Zero delayed / ROI / labels}};
+\node[hdr=navy, minimum width=3.1cm] (h1) {Stage 1: Early-Only Input};
+\node[box=navy, below=0.22cm of h1, text width=2.95cm] (inp) {\textbf{Label-Free Pair}\\$(Y_0, Y_1)$\\Pre-contrast + early\\Native spacing $\Delta r$\\[-1pt]\textit{Zero delayed / ROI / labels}};
 
 % Stage 2: Bounded Candidate Family
-\node[hdr=teal, right=0.85cm of h1, minimum width=3.55cm] (h2) {Stage 2: Bounded Candidates $\mathcal{A}$};
-\node[box=teal, below=0.22cm of h2, text width=3.40cm] (c0) {$a=0$: \textbf{Identity} (unchanged)};
-\node[box=teal, below=0.18cm of c0, text width=3.40cm] (cr) {$a=R$: \textbf{Weighted NGF+Huber}\\6-DOF rigid ($\pm 12$ mm, $\pm 5^\circ$, $w\!\ge\!0.2$)};
-\node[box=teal, below=0.18cm of cr, text width=3.40cm] (cg) {$a=G$: \textbf{Robust Rel. Gain}\\Non-enh. $P_{15}$ ($[0.72,1.38]$, MAD$\le0.60$)};
-\node[box=teal, below=0.18cm of cg, text width=3.40cm] (crg) {$a=RG$: \textbf{Sequential} $G(R(Y_1))$};
+\node[hdr=teal, right=0.80cm of h1, minimum width=3.65cm] (h2) {Stage 2: Bounded Candidates $\mathcal{A}$};
+\node[box=teal, below=0.22cm of h2, text width=3.50cm] (c0) {$a=0$: \textbf{Identity}\\(unchanged pair)};
+\node[box=teal, below=0.18cm of c0, text width=3.50cm] (cr) {$a=R$: \textbf{Weighted NGF+Huber}\\6-DOF rigid ($\pm 12$ mm, $\pm 5^\circ$, $w\!\ge\!0.2$)};
+\node[box=teal, below=0.18cm of cr, text width=3.50cm] (cg) {$a=G$: \textbf{Robust Rel. Gain}\\Non-enh. $P_{15}$ ($[0.72,1.38]$, MAD$\le0.60$)};
+\node[box=teal, below=0.18cm of cg, text width=3.50cm] (crg) {$a=RG$: \textbf{Sequential}\\$G(R(Y_1))$};
 
 % Stage 3: Frozen Backbone + Paired Action-Response Selector
-\node[hdr=navy, right=0.85cm of h2, minimum width=3.75cm] (h3) {Stage 3: Frozen $f$ \& Selector};
-\node[box=navy, below=0.22cm of h3, text width=3.60cm] (seg) {\textbf{Frozen S4 3D U-Net Ensemble}\\3 seeds $\times$ 3 MC passes ($K=9$, $1.42$M params)\\\textit{0 retraining jobs; shared threshold $\tau=0.50$}};
-\node[box=navy, below=0.25cm of seg, text width=3.60cm] (feat) {\textbf{Label-Free Action Descriptors} $z_a$\\Raw QC + Reg/Gain diagnostics +\\Paired $(M_a, P_a)$ vs $(M_0, P_0)$ shift};
+\node[hdr=navy, right=0.80cm of h2, minimum width=3.85cm] (h3) {Stage 3: Frozen $f$ \& Selector};
+\node[box=navy, below=0.22cm of h3, text width=3.70cm] (seg) {\textbf{Frozen S4 3D U-Net Ensemble}\\3 seeds $\times$ 3 MC passes ($K=9$, $1.42$M params)\\\textit{0 retraining jobs; shared threshold $\tau=0.50$}};
+\node[box=navy, below=0.25cm of seg, text width=3.70cm] (feat) {\textbf{Label-Free Descriptors} $z_a$\\Raw QC + Reg/Gain diagnostics +\\Paired $(M_a, P_a)$ vs $(M_0, P_0)$ shift};
 \node[box=navy, below=0.25cm of feat, text width=3.60cm] (ridge) {\textbf{Bounded Ridge Selector} (Dev CV)\\$\hat{g}_a(z_a)\approx \mathbb{E}[\mathrm{Dice}_a-\mathrm{Dice}_0\mid z_a]$\\$a^*(x)=\arg\max_{a\neq 0,\text{valid}} \hat{g}_a(z_a)$ if $>0$};
 
 % Stage 4: Split-Conformal Harm Guard
@@ -225,6 +225,10 @@ def main() -> None:
         f"\\newcommand{{\\VFiveITwoCleanCI}}{{{_fmt_ci(i2_s['clean_contrasts']['B10_vs_B0'])}}}",
         f"\\newcommand{{\\VFiveITwoStressBZero}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B0_identity']['mean'])}}}",
         f"\\newcommand{{\\VFiveITwoStressBStar}}{{{_fmt_f(i2_s['primary_locked_stress_methods'][b_star]['mean'])}}}",
+        f"\\newcommand{{\\VFiveITwoStressBEight}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B8_F1_raw_qc']['mean'])}}}",
+        f"\\newcommand{{\\VFiveITwoStressBNine}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B9_F3_selector_unguarded']['mean'])}}}",
+        f"\\newcommand{{\\VFiveITwoStressBFiveRG}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B5_RG_seq']['mean'])}}}",
+        f"\\newcommand{{\\VFiveITwoStressBTenMix}}{{{_fmt_f(abl['cohorts']['ispy2_internal_test']['guard_sensitivity_variants_stress_mean_dice']['B10_mixture_cal']['mean'])}}}",
         f"\\newcommand{{\\VFiveITwoStressBTen}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B10_RECOVER_Guard']['mean'])}}}",
         f"\\newcommand{{\\VFiveITwoStressOracle}}{{{_fmt_f(i2_s['primary_locked_stress_methods']['B11_oracle']['mean'])}}}",
         f"\\newcommand{{\\VFiveITwoStressDeltaBZero}}{{{_fmt_s(i2_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff'])}}}",
@@ -380,6 +384,7 @@ def main() -> None:
             ax.text(hi + 0.004, yp, f"{pt:+.3f}", va="center", ha="left", fontsize=7.5, color="#222222")
         ax.set_title(title_c, fontweight="bold", color=C_NAVY)
         ax.set_xlabel("Paired Patient-Cluster Mean $\\Delta$ Native Dice (95% CI)")
+        ax.margins(x=0.16)
         ax.grid(axis="x", alpha=0.25)
     axes[0].set_yticks(y_pos)
     axes[0].set_yticklabels([x[0] for x in contrast_specs])
@@ -469,14 +474,15 @@ def main() -> None:
     f1 = i1_a["severe_failure_lt050_primary_stress_vs_B0"]
     cats = ["I-SPY2\n(N=840)", "I-SPY1\n(N=960)"]
     x2 = np.arange(2)
-    ax2.bar(x2 - 0.18, [f2["bad_to_good_recovered"], f1["bad_to_good_recovered"]], 0.34, color=C_TEAL, label="Recovered (<0.50 $\\to \\ge$0.50)")
-    ax2.bar(x2 + 0.18, [f2["good_to_bad_degraded"], f1["good_to_bad_degraded"]], 0.34, color=C_RED, label="Degraded ($\\ge$0.50 $\\to$ <0.50)")
+    ax2.bar(x2 - 0.18, [f2["bad_to_good_recovered"], f1["bad_to_good_recovered"]], 0.34, color=C_TEAL, label="Recovered (<0.50 $\\to \\geq$0.50)")
+    ax2.bar(x2 + 0.18, [f2["good_to_bad_degraded"], f1["good_to_bad_degraded"]], 0.34, color=C_RED, label="Degraded ($\\geq$0.50 $\\to$ <0.50)")
     for xi, (bg, gb) in enumerate([(f2["bad_to_good_recovered"], f2["good_to_bad_degraded"]), (f1["bad_to_good_recovered"], f1["good_to_bad_degraded"])]):
         ax2.text(xi - 0.18, bg + 3, str(bg), ha="center", fontsize=8, fontweight="bold", color=C_TEAL)
         ax2.text(xi + 0.18, gb + 3, str(gb), ha="center", fontsize=8, fontweight="bold", color=C_RED)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(cats)
     ax2.set_ylabel("Scan-Condition Count")
+    ax2.set_ylim(0, max(f2["bad_to_good_recovered"], f1["bad_to_good_recovered"]) * 1.32)
     ax2.set_title("(b) Severe-Failure Transitions", fontweight="bold", color=C_NAVY)
     ax2.legend(loc="upper left", fontsize=7.0, frameon=True)
     ax2.grid(axis="y", alpha=0.25)
@@ -593,9 +599,9 @@ def main() -> None:
         (2.60, 0.65, 2.15, 2.45, C_TEAL, "#E6F4F1", "2. Bounded Actions A",
          "0: Identity (Original)\nR: Weighted NGF+Huber\n    (±12 mm, ±5°, w≥0.2)\nG: Robust Rel. Gain\n    ([0.72, 1.38], MAD≤0.60)\nRG: Sequential R → G\n\nFrozen S4 (0 Retrain)"),
         (5.05, 0.65, 2.25, 2.45, C_CORAL, "#FFF4E5", "3. Selector + Guard",
-         "Action-Response Ridge:\nPredict paired gain\ng_a(z) ≈ Dice_a − Dice_0\n\nSplit-Conformal Guard:\nU(x) = −g_{a*} + q ≤ −η\n(n_cal=92, α=0.10)\nRetain 0 if unsupported"),
-        (7.60, 0.65, 2.15, 2.45, C_NAVY, "#EDF7ED", "4. Verified Recovery",
-         f"I-SPY2 Test (N=140):\nStress Δ vs B0: {i2_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f}\nStress Δ vs B*: {i2_s['primary_locked_stress_contrasts']['B10_vs_Bstar']['point_diff']:+.3f}\nClean Δ vs B0: {i2_s['clean_contrasts']['B10_vs_B0']['point_diff']:+.3f}\nDice<0.50 Red.: {100*i2_a['severe_failure_lt050_primary_stress_vs_B0']['relative_reduction']:.1f}%\n\nI-SPY1 Ext (N=160):\nStress Δ vs B0: {i1_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f}"),
+         "Action-Response Ridge:\nPredict paired gain\n$\\hat{g}_a(z) \\approx \\mathrm{Dice}_a - \\mathrm{Dice}_0$\n\nSplit-Conformal Guard:\n$U(x) = -\\hat{g}_{a^*} + q \\leq -\\eta$\n($n_{\\mathrm{cal}}=92, \\alpha=0.10$)\nRetain 0 if unsupported"),
+        (7.60, 0.65, 2.15, 2.45, C_NAVY, "#EDF7ED", "4. Verified Audit (Tier B)",
+         f"I-SPY2 Test (N=140):\nStress Δ vs B0: {i2_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f}\nStress Δ vs B13: {i2_ab['B10_vs_B13_conformal_B3']['point_diff']:+.3f}\nClean Δ: {i2_s['clean_contrasts']['B10_vs_B0']['point_diff']:+.3f} (0% harm!)\nDice<0.50 Red.: {100*i2_a['severe_failure_lt050_primary_stress_vs_B0']['relative_reduction']:.1f}%\n\nI-SPY1 Shift (N=160):\nStress Δ: {i1_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f} | Clean: {i1_s['clean_contrasts']['B10_vs_B0']['point_diff']:+.3f}"),
     ]
     for x, y, bw, bh, ec, fc, ttl, body in boxes_ga:
         ax.add_patch(patches.FancyBboxPatch((x, y), bw, bh, boxstyle="round,pad=0.06,rounding_size=0.10", facecolor=fc, edgecolor=ec, linewidth=1.6))
@@ -617,11 +623,11 @@ def main() -> None:
 
     # 9. Mandatory BSPC Highlights (5 bullets, EVERY line strictly <= 85 characters!)
     highlights = [
-        "RECOVER-Guard corrects frozen early-phase breast DCE-MRI segmentation safely.",
-        "Bounded enhancement-preserving registration and gain actions keep >92% contrast.",
-        f"Paired stress Dice improves by {i2_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f} (I-SPY2) and {i1_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f} (I-SPY1).",
-        "Split-conformal harm guard preserves unperturbed clean accuracy with low harm.",
-        f"Zero backbone retraining; GPU p95 is {lat['recover_guard_gpu_ms']['p95_ms']:.0f} ms with 117/117 verified tests.",
+        "RECOVER-Guard repairs frozen early-phase breast DCE-MRI masks without retraining.",
+        "Bounded enhancement-preserving R/G/RG actions retain >92% phantom lesion contrast.",
+        f"I-SPY2 stress Dice improves {i2_s['primary_locked_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f} (OOD {i2_r['held_out_ood_stress_contrasts']['B10_vs_B0']['point_diff']:+.3f}) with 0.0% observed harm.",
+        "External I-SPY1 sagittal shift exposes gain-anchor and conformal bound breakdown.",
+        f"GPU p95 is {lat['recover_guard_gpu_ms']['p95_ms']:.0f} ms with 117/117 tests and zero-diff recomputation.",
     ]
     for h in highlights:
         assert len(h) <= 85, f"BSPC Highlight exceeds 85 chars ({len(h)}): {h}"

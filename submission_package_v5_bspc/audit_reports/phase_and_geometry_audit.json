@@ -1,0 +1,46 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T11:46:09.927148+00:00",
+  "source_commit": "b15b40d49bb8e1f3dc8cf5c937d7509f44e490c8",
+  "ispy1_full_native_affine_audit": {
+    "n_checked_all": 160,
+    "n_shape_dhw_exact_match": 160,
+    "n_affine_mismatch_gt_1e4": 0,
+    "max_affine_abs_diff_acq0_acq1_mask": 0.0,
+    "timing_metadata_note": "I-SPY1 BreastDCEDL uses fixed protocol acq0/acq1 without per-scan injection-relative timestamps; timing_known explicitly encoded False (T07).",
+    "all_160_verified_clean": true
+  },
+  "ispy2_splits_audit": {
+    "val": {
+      "n_extracted": 140,
+      "n_native_shape_exact_match": 140,
+      "n_delay_known": 140,
+      "n_delay_missing": 0,
+      "n_delay_gt_240s": 0,
+      "delay_min_s": 115.9,
+      "delay_median_s": 134.4,
+      "delay_max_s": 152.2
+    },
+    "calibration": {
+      "n_extracted": 92,
+      "n_native_shape_exact_match": 92,
+      "n_delay_known": 92,
+      "n_delay_missing": 0,
+      "n_delay_gt_240s": 0,
+      "delay_min_s": 119.8,
+      "delay_median_s": 134.4,
+      "delay_max_s": 181.8
+    },
+    "internal_test": {
+      "n_extracted": 140,
+      "n_native_shape_exact_match": 140,
+      "n_delay_known": 140,
+      "n_delay_missing": 0,
+      "n_delay_gt_240s": 0,
+      "delay_min_s": 120.1,
+      "delay_median_s": 135.7,
+      "delay_max_s": 188.4
+    }
+  },
+  "elapsed_sec": 107.06
+}

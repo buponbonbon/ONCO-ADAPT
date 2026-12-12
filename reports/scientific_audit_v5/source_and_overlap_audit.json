@@ -1,0 +1,18 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T12:33:07.224879+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "pairwise_overlaps": {
+    "train_vs_val": 0,
+    "train_vs_calibration": 0,
+    "train_vs_internal_test": 0,
+    "val_vs_calibration": 0,
+    "val_vs_internal_test": 0,
+    "calibration_vs_internal_test": 0,
+    "train_vs_ispy1": 0,
+    "val_vs_ispy1": 0,
+    "calibration_vs_ispy1": 0,
+    "internal_test_vs_ispy1": 0
+  },
+  "all_zero_overlap": true
+}

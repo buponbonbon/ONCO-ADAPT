@@ -1,0 +1,50 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T18:04:15.118881+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 2050",
+  "backbone_params_single_net": 471809,
+  "backbone_params_3seed_ensemble": 1415427,
+  "backbone_retraining_jobs": 0,
+  "forward_passes_by_method": {
+    "B0_identity": 9,
+    "B1_s2_zscore": 9,
+    "B2_nmi": 9,
+    "B3_ngf_unweighted": 9,
+    "B4_gain_only": 9,
+    "B5_R_weighted": 9,
+    "B5_RG_seq": 9,
+    "B6_tta9": 9,
+    "B6_tta36": 36,
+    "B7_generic_unc_gate": 36,
+    "B8_F1_raw_qc_proposal_only": 18,
+    "B9_F3_selector_unguarded": 36,
+    "B10_RECOVER_Guard": 36,
+    "B13_B3_plus_conformal_guard": 18
+  },
+  "recover_guard_gpu_ms": {
+    "n_samples": 4200,
+    "p50_ms": 1257.24,
+    "p95_ms": 1555.64,
+    "max_ms": 8970.4,
+    "within_15s_cap": true
+  },
+  "all_baselines_combined_gpu_ms": {
+    "p50_ms": 3182.34,
+    "p95_ms": 3857.27
+  },
+  "recover_guard_cpu_ms_3scan_sample": {
+    "samples_ms": [
+      4115.86,
+      3899.88,
+      3809.4
+    ],
+    "median_ms": 3899.88
+  },
+  "peak_gpu_allocated_mb": 1467.89,
+  "peak_gpu_reserved_mb": 1600.0,
+  "process_rss_mb": 2218.19,
+  "total_inference_wall_sec": 13774.42,
+  "status": "PASS"
+}

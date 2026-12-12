@@ -1,0 +1,20 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T13:37:02.792036+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "run_tag": "full_140",
+  "n_dev_patients": 140,
+  "oracle_stress_headroom_mean_dice": 0.11292,
+  "oracle_stress_gain_gt002_frac": 0.6881,
+  "oracle_action_distribution_stress": {
+    "G_robust_gain": 251,
+    "R_weighted_ngf": 234,
+    "RG_seq": 183,
+    "0_identity": 172
+  },
+  "always_apply_R_clean_harm_gt002": 0.05,
+  "always_apply_RG_clean_harm_gt002": 0.44286,
+  "headroom_gate_passed": true,
+  "status": "PASS_PROCEED_TO_G3"
+}

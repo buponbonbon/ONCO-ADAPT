@@ -1,0 +1,8 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T11:46:09.927148+00:00",
+  "source_commit": "b15b40d49bb8e1f3dc8cf5c937d7509f44e490c8",
+  "primary_target": "Tier B UCSF/VOLSER clinical FTV enhancement analysis mask (full-exam supervision & offline evaluation ONLY; zero inference access).",
+  "stv_expert_target_status": "BLOCKED_DATA (MAMA-MIA Synapse syn60868042 & TCIA Aspera I-SPY1-SEG require authenticated access; BreastDCEDL_AMBL Zenodo 17253223 15.46 GB mixed benign+malignant STV deferred per budget/target boundary).",
+  "no_ftv_stv_pooling_asserted": true
+}
