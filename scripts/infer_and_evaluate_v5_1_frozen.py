@@ -45,9 +45,9 @@ from onco_adapt.evaluation.paired_action_metrics_v5 import (
     evaluate_single_scan_native_fast_exact,
     holm_bonferroni_adjust,
     inverse_resample_mask_nearest_v5,
-    paired_mcnemar_failure_reduction,
     paired_patient_bootstrap_diff,
-    patient_cluster_summary,
+    patient_mean_ci,
+    severe_failure_transitions,
 )
 from onco_adapt.imaging.phase_correction_v5 import CANDIDATE_ACTIONS, apply_perturbation_v5
 from onco_adapt.models.racer_v5 import (
@@ -496,7 +496,7 @@ def evaluate_cohort_true_native(
     for gname, gdf in groups.items():
         pat_means = gdf.groupby("patient_key")[[f"dice__{m}" for m in methods]].mean().sort_index()
         summaries[gname] = {
-            m: patient_cluster_summary(pat_means[f"dice__{m}"].to_numpy(), seed=42)
+            m: patient_mean_ci(pat_means[f"dice__{m}"].to_numpy(), seed=42)
             for m in methods
         }
 
@@ -516,9 +516,12 @@ def evaluate_cohort_true_native(
             "B10_vs_B5_R": paired_patient_bootstrap_diff(b10_v, pm["dice__B5_R_weighted"].to_numpy(), n_bootstrap=2000, seed=42),
             "B10_vs_B5_RG": paired_patient_bootstrap_diff(b10_v, pm["dice__B5_RG_seq"].to_numpy(), n_bootstrap=2000, seed=42),
         }
-        p_adj = holm_bonferroni_adjust([c_dict["B10_vs_B0"]["p_boot_two_sided"], c_dict["B10_vs_Bstar_B7"]["p_boot_two_sided"]])
-        c_dict["B10_vs_B0"]["p_holm"] = p_adj[0]
-        c_dict["B10_vs_Bstar_B7"]["p_holm"] = p_adj[1]
+        p_adj = holm_bonferroni_adjust({
+            "B10_vs_B0": float(c_dict["B10_vs_B0"]["p_boot_two_sided"]),
+            "B10_vs_Bstar_B7": float(c_dict["B10_vs_Bstar_B7"]["p_boot_two_sided"]),
+        })
+        c_dict["B10_vs_B0"]["p_holm"] = p_adj["B10_vs_B0"]
+        c_dict["B10_vs_Bstar_B7"]["p_holm"] = p_adj["B10_vs_Bstar_B7"]
         contrasts[gname] = c_dict
 
     # Harm, coverage, severe-failure reduction & action routing
@@ -560,15 +563,15 @@ def evaluate_cohort_true_native(
         "stress_B13": _harm_block(st_df, "dice__B13_B3_conformal_guard", "B13_executed"),
     }
 
-    sev_vs_b0 = paired_mcnemar_failure_reduction(
+    sev_vs_b0 = severe_failure_transitions(
         st_df["dice__B0_identity"].to_numpy(),
         st_df["dice__B10_RECOVER_Guard_Plus"].to_numpy(),
-        threshold=0.50,
+        thresh=0.50,
     )
-    sev_vs_b7 = paired_mcnemar_failure_reduction(
+    sev_vs_b7 = severe_failure_transitions(
         st_df["dice__B7_generic_unc_gate"].to_numpy(),
         st_df["dice__B10_RECOVER_Guard_Plus"].to_numpy(),
-        threshold=0.50,
+        thresh=0.50,
     )
 
     # Per-condition breakdown
