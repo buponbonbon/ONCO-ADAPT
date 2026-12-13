@@ -1,0 +1,56 @@
+schema_version: "v5.2"
+project: "ONCO-ADAPT V5.2 — Scientific Integrity Audit & Final Consolidation"
+baseline_commit: "a4262cb01934018ecf4a173bf92b916473df4b11"
+baseline_branch: "feat/recover-guard-v5-1-mamamia-confirm"
+active_branch: "fix/recover-guard-v5-2-scientific-integrity"
+target_journal: "Biomedical Signal Processing and Control (Elsevier, Hybrid Subscription $0 APC)"
+author:
+  name: "Tran An Khang"
+  short_header: "T.A. Khang"
+  affiliation: "FPT University, Ho Chi Minh City 700000, Vietnam"
+  email: "khangtase201860@fpt.edu.vn"
+  orcid: "0009-0004-7530-1104"
+
+governance_rules:
+  preserve_v1_to_v5_1_immutable: true
+  backbone_retraining_jobs_max: 0
+  longitudinal_retraining_jobs_max: 0
+  max_gpu_hours: 24.0
+  max_additional_storage_gb: 40.0
+  max_focused_algorithmic_reforms: 1
+  require_owner_approval_before_new_primary_policy: true
+  external_submission_allowed: false
+  external_submission_status: "NOT_SUBMITTED"
+
+statistical_audit_parameters:
+  bootstrap_replicates: 10000
+  permutation_replicates: 10000
+  random_seed: 42
+  harm_threshold_primary: -0.02
+  harm_thresholds_sensitivity: [-0.05, -0.10]
+  severe_failure_dice_threshold: 0.50
+  clean_noninferiority_margin: -0.02
+  multiplicity_method: "Holm-Bonferroni"
+  multiplicity_families:
+    primary_original_v5_1: ["B10_vs_B0", "B10_vs_Bstar_B7"]
+    expanded_sensitivity_v5_2: ["clean_B10_vs_B0", "stress_B10_vs_B0", "stress_B10_vs_B7", "stress_B10_vs_B13", "stress_B10_vs_A2_unstrat"]
+  never_report_exact_zero_p: true
+
+ablation_matrix_A0_to_A14:
+  - {id: "A0", label: "Identity (B0)", pool: ["0"], selector: "none", guard: "none"}
+  - {id: "A1", label: "Unguarded F3_inv (B9)", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "none"}
+  - {id: "A2", label: "F3_inv + Unstratified Single-Draw", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "unstrat_single_draw"}
+  - {id: "A3", label: "F3_inv + Action-Stratified Single-Draw (V5.1 B10)", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "strat_single_draw"}
+  - {id: "A4", label: "F3_inv + Unstratified Patient-Max", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "unstrat_patient_max"}
+  - {id: "A5", label: "F3_inv + Action-Stratified Patient-Max (B10-Max)", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "strat_patient_max"}
+  - {id: "A6", label: "Generic Pred-Dice (B7) + Matched Guard Scope", pool: ["0","R","G","RG"], selector: "B7_generic_pred_dice", guard: "strat_single_draw_and_unstrat"}
+  - {id: "A7", label: "Raw-QC F1_inv (B8) + Matched Guard Scope", pool: ["0","R","G","RG"], selector: "F1_inv_clip35", guard: "strat_single_draw_and_unstrat"}
+  - {id: "A8", label: "Conventional Unweighted NGF (B3) + Matched Guard", pool: ["0","B3"], selector: "F2_inv_clip35", guard: "single_draw_matched"}
+  - {id: "A9", label: "Weighted R-only vs Unweighted B3-only + Matched Guard", pool: ["0","R"], selector: "F3_inv_clip35", guard: "single_draw_matched"}
+  - {id: "A10", label: "Original Metadata F3 (V5.0) + Matched Guard", pool: ["0","R","G","RG"], selector: "F3_v5_0_metadata", guard: "single_draw_matched"}
+  - {id: "A11", label: "Metadata Removed, No Clipping + Matched Guard", pool: ["0","R","G","RG"], selector: "F3_inv_noclip", guard: "single_draw_matched"}
+  - {id: "A12", label: "Metadata Removed + Clipping 3.5 (Same as A3/A2)", pool: ["0","R","G","RG"], selector: "F3_inv_clip35", guard: "strat_and_unstrat_single_draw"}
+  - {id: "A13", label: "Oracle Paired Gain (Diagnostic Upper Bound)", pool: ["0","R","G","RG"], selector: "oracle", guard: "none"}
+  - {id: "A14", label: "Dev-Matched Random Control (B12)", pool: ["0","R","G","RG"], selector: "random_dev_matched", guard: "none"}
+
+tracked_issues: ["V52-A01","V52-A02","V52-A03","V52-A04","V52-A05","V52-A06","V52-A07","V52-A08","V52-A09","V52-A10","V52-A11","V52-A12","V52-A13","V52-A14","V52-A15","V52-A16"]

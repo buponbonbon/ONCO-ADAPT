@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T10:44:45.476676+00:00",
+  "gate_G1_status": "PASS_PROVENANCE",
+  "total_evaluated_unique_patients_v5_1": 655,
+  "unique_salted_ids": 655,
+  "zero_training_contamination_verified": true,
+  "cross_split_ispy2_leaks": {
+    "train_vs_val": 0,
+    "train_vs_cal": 0,
+    "train_vs_test": 0,
+    "val_subset_of_v1_val": true,
+    "cal_subset_of_v1_cal": true,
+    "test_subset_of_v1_test": true
+  },
+  "documented_mapping_verification": {
+    "duke_DUKE_nnn_to_Breast_MRI_nnn": {
+      "overlap_with_v1_v3_locked_298": 278,
+      "overlap_with_v1_v3_eval_pcr_240": 225,
+      "strictly_fresh_duke_patients_pre_v5_1": 13,
+      "pcr_label_concordance": "278/278",
+      "age_within_1yr_concordance": "278/278"
+    },
+    "nact_NACT_nn_to_UCSF_BR_nn": {
+      "overlap_with_v3_extracted_60": 60,
+      "unextracted_in_v3_but_in_64_clinical_table": 4,
+      "strictly_fresh_nact_patients_pre_v5_1": 0,
+      "age_within_1yr_concordance": "60/60"
+    }
+  },
+  "pre_v5_1_provenance_breakdown": {
+    "ispy1_external": {
+      "FRESH_PATIENT": 0,
+      "SEEN_PATIENT_NEW_ANNOTATION": 0,
+      "SEEN_PATIENT_NEW_TASK": 0,
+      "SEEN_PATIENT_REEVALUATED": 160
+    },
+    "ispy2_internal_test": {
+      "FRESH_PATIENT": 0,
+      "SEEN_PATIENT_NEW_ANNOTATION": 0,
+      "SEEN_PATIENT_NEW_TASK": 0,
+      "SEEN_PATIENT_REEVALUATED": 140
+    },
+    "mamamia_duke": {
+      "FRESH_PATIENT": 13,
+      "SEEN_PATIENT_NEW_ANNOTATION": 0,
+      "SEEN_PATIENT_NEW_TASK": 278,
+      "SEEN_PATIENT_REEVALUATED": 0
+    },
+    "mamamia_nact": {
+      "FRESH_PATIENT": 0,
+      "SEEN_PATIENT_NEW_ANNOTATION": 4,
+      "SEEN_PATIENT_NEW_TASK": 60,
+      "SEEN_PATIENT_REEVALUATED": 0
+    }
+  },
+  "pre_v5_1_totals": {
+    "FRESH_PATIENT": 13,
+    "SEEN_PATIENT_NEW_TASK_AND_EXPERT_STV": 342,
+    "SEEN_PATIENT_REEVALUATED": 300,
+    "UNKNOWN_HISTORY": 0
+  },
+  "new_expert_stv_segmentation_endpoints_pre_v5_1": 355,
+  "post_v5_1_fresh_patients_remaining_among_these_4_cohorts": 0,
+  "ispy1_vs_nact_note": "TCIA I-SPY1/ACRIN 6657 (multi-center 2002-2006) and TCIA Breast-MRI-NACT-Pilot (UCSF single-center 1995-2002) are distinct TCIA collections with disjoint patient ID namespaces (ISPY1_1xxx vs UCSF-BR-xx) and distinct accrual windows; MAMA-MIA curates them as separate cohorts ('ISPY1' and 'NACT'). No cross-collection demographic linkage was performed.",
+  "claim_corrections_required": [
+    "WITHDRAW '355 brand-new never-viewed patients' -> REPLACE WITH: '355 previously unaccessed MAMA-MIA Expert Radiologist STV segmentation exams (291 DUKE + 64 NACT; zero overlap with segmentation training/val/cal), comprising 13 strictly new DUKE patients plus 342 source-collection patients (278 DUKE, 64 NACT) whose earlier TCIA records had been accessed only for separate historical V1-V3 pCR analyses without ever opening segmentation masks or fitting segmentation parameters.'",
+    "WITHDRAW 'four independent clinical centers' -> REPLACE WITH: 'four distinct public source cohorts spanning single-center (DUKE, NACT-Pilot) and multi-center (I-SPY1, I-SPY2) acquisitions across two distinct reference target tiers (Tier B FTV vs. Tier A STV).'",
+    "STATE EXPLICITLY: After V5.1 single-pass evaluation, all 4 cohorts (N=655) are now viewed; any new V5.2 analyses on them are retrospective/reanalysis."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "v5.2",
+  "local_restricted_file": "artifacts/v5_2_restricted_crosswalk/local_salted_patient_crosswalk.parquet (gitignored)",
+  "fields": [
+    "salted_id",
+    "v5_1_cohort",
+    "source_collection",
+    "reference_type",
+    "patient_previously_seen_pre_v5_1",
+    "exam_previously_seen_pre_v5_1",
+    "reference_previously_seen_pre_v5_1",
+    "task_previously_evaluated_pre_v5_1",
+    "outcome_previously_seen_pre_v5_1",
+    "used_for_backbone_training",
+    "used_for_v5_1_selector_or_cal",
+    "mapping_verified",
+    "pre_v5_1_primary_category",
+    "post_v5_1_status_for_v5_2"
+  ],
+  "primary_categories": [
+    "FRESH_PATIENT",
+    "SEEN_PATIENT_NEW_TASK",
+    "SEEN_PATIENT_NEW_ANNOTATION",
+    "SEEN_PATIENT_REEVALUATED",
+    "UNKNOWN_HISTORY"
+  ]
+}

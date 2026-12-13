@@ -1,0 +1,6 @@
+# ONCO-ADAPT V5.2 Gate G5 — Fresh Cohort Access & License Verification
+
+Both top fresh candidates are **100% open-access `CC BY 4.0`** on Zenodo (requiring ZERO account creation, ZERO credentials, ZERO payments, and ZERO external uploads):
+1. **`BreastDCEDL_AMBL` (`10.5281/zenodo.17253223`, Sheba Medical Center, Israel, `CC BY 4.0`):** Already standardized into 3D NIfTI volumes matching our BreastDCEDL loader (`14.4 GB` DCE archive + `2.5 MB` mask archive); `63` known-cancer malignant patients (`n_tum >= 1` verified in `BreastDCEDL_AMBL_paitents.csv`; `25` benign-only patients excluded a priori by disease eligibility, NOT by outcome).
+2. **`Breast_Cancer_DCE-MRI_Data` (`10.5281/zenodo.8068383`, Yunnan Cancer Hospital, China, `CC BY 4.0`):** `100` known-cancer cases (`1.zip`..`100.zip`, `~29 GB` total, streamable 1 case at a time with `< 3 GB` peak local disk).
+- **Recommended Primary Fresh Holdout:** **`BreastDCEDL_AMBL` (`N = 63` malignant, standardized 3D NIfTI, `14.4 GB`, 100% `FRESH_PATIENT` from Israel)** OR **`Yunnan Breast_Cancer_DCE-MRI_Data` (`N = 100`, China)** — let's inspect the archive file-listing structure of `AMBL` (`sus_tum.tar.gz` 2.5 MB ONLY? No, wait — inspect `1.zip` header or `BreastDCEDL_AMBL` paper/metadata ONLY after freezing the exact V5.2 prospective protocol!).

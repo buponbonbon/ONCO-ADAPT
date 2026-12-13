@@ -1,0 +1,33 @@
+cohort,gate_key,protocol_threshold,estimand,measured,status
+ispy2_internal_test,clean_noninferiority_margin,CI95_low >= -0.02,paired_patient_mean_delta_clean_B10_vs_B0,"-0.0004 [-0.0020, +0.0010]",PASS
+ispy2_internal_test,main_stress_delta_vs_B0_min,point >= +0.04 & CI95_low > 0,paired_patient_mean_delta_stress_B10_vs_B0,"+0.0756 [+0.0677, +0.0840]",PASS
+ispy2_internal_test,main_stress_delta_vs_Bstar_min,point >= 0.00 (V5.1 YAML),paired_patient_mean_delta_stress_B10_vs_B7,"-0.0019 [-0.0066, +0.0028]",FAIL_POINT_ESTIMATE
+ispy2_internal_test,motion_subset_delta_vs_B0_min,point >= +0.05 & CI95_low > 0,paired_patient_mean_delta_motion_B10_vs_B0,"+0.1356 [+0.1240, +0.1474]",PASS
+ispy2_internal_test,min_stress_action_coverage,>= 0.20,locked_stress_row_execution_rate,"0.4845 [0.4607, 0.5083]",PASS
+ispy2_internal_test,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: PATIENT-ANY],<= 0.10 (strict patient-any reading),patient_any_harm_gt002_over_6_locked_stress,14/140 = 0.1000 (upper95=0.1519),PASS_POINT_ONLY_UPPER_GT10
+ispy2_internal_test,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: ROW-HARM],<= 0.10 (V5.1 code row-harm reading),row_harm_gt002_over_6_locked_stress,"19/840 = 0.0226 [0.0107, 0.0357]",PASS
+ispy2_internal_test,target_relative_reduction_dice_lt050,>= 0.20,clustered_within_patient_severe_failure_rel_red,"0.4473 [0.3679, 0.5345]",PASS
+ispy1_external,clean_noninferiority_margin,CI95_low >= -0.02,paired_patient_mean_delta_clean_B10_vs_B0,"-0.0014 [-0.0033, +0.0001]",PASS
+ispy1_external,main_stress_delta_vs_B0_min,point >= +0.04 & CI95_low > 0,paired_patient_mean_delta_stress_B10_vs_B0,"+0.0600 [+0.0514, +0.0691]",PASS
+ispy1_external,main_stress_delta_vs_Bstar_min,point >= 0.00 (V5.1 YAML),paired_patient_mean_delta_stress_B10_vs_B7,"+0.0073 [+0.0000, +0.0156]",PASS_SUPERIOR
+ispy1_external,motion_subset_delta_vs_B0_min,point >= +0.05 & CI95_low > 0,paired_patient_mean_delta_motion_B10_vs_B0,"+0.1134 [+0.0996, +0.1283]",PASS
+ispy1_external,min_stress_action_coverage,>= 0.20,locked_stress_row_execution_rate,"0.4073 [0.3760, 0.4385]",PASS
+ispy1_external,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: PATIENT-ANY],<= 0.10 (strict patient-any reading),patient_any_harm_gt002_over_6_locked_stress,18/160 = 0.1125 (upper95=0.1623),FAIL_PATIENT_ANY_HARM
+ispy1_external,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: ROW-HARM],<= 0.10 (V5.1 code row-harm reading),row_harm_gt002_over_6_locked_stress,"26/960 = 0.0271 [0.0146, 0.0417]",PASS
+ispy1_external,target_relative_reduction_dice_lt050,>= 0.20,clustered_within_patient_severe_failure_rel_red,"0.2440 [0.1879, 0.3079]",PASS
+mamamia_nact,clean_noninferiority_margin,CI95_low >= -0.02,paired_patient_mean_delta_clean_B10_vs_B0,"-0.0055 [-0.0146, +0.0000]",PASS
+mamamia_nact,main_stress_delta_vs_B0_min,point >= +0.04 & CI95_low > 0,paired_patient_mean_delta_stress_B10_vs_B0,"+0.0960 [+0.0754, +0.1173]",PASS
+mamamia_nact,main_stress_delta_vs_Bstar_min,point >= 0.00 (V5.1 YAML),paired_patient_mean_delta_stress_B10_vs_B7,"-0.0002 [-0.0176, +0.0182]",FAIL_POINT_ESTIMATE
+mamamia_nact,motion_subset_delta_vs_B0_min,point >= +0.05 & CI95_low > 0,paired_patient_mean_delta_motion_B10_vs_B0,"+0.1340 [+0.1032, +0.1672]",PASS
+mamamia_nact,min_stress_action_coverage,>= 0.20,locked_stress_row_execution_rate,"0.5234 [0.4870, 0.5625]",PASS
+mamamia_nact,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: PATIENT-ANY],<= 0.10 (strict patient-any reading),patient_any_harm_gt002_over_6_locked_stress,13/64 = 0.2031 (upper95=0.3034),FAIL_PATIENT_ANY_HARM
+mamamia_nact,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: ROW-HARM],<= 0.10 (V5.1 code row-harm reading),row_harm_gt002_over_6_locked_stress,"20/384 = 0.0521 [0.0234, 0.0859]",PASS
+mamamia_nact,target_relative_reduction_dice_lt050,>= 0.20,clustered_within_patient_severe_failure_rel_red,"0.3234 [0.2275, 0.4342]",PASS
+mamamia_duke,clean_noninferiority_margin,CI95_low >= -0.02,paired_patient_mean_delta_clean_B10_vs_B0,"+0.0122 [+0.0016, +0.0243]",PASS
+mamamia_duke,main_stress_delta_vs_B0_min,point >= +0.04 & CI95_low > 0,paired_patient_mean_delta_stress_B10_vs_B0,"+0.0885 [+0.0792, +0.0979]",PASS
+mamamia_duke,main_stress_delta_vs_Bstar_min,point >= 0.00 (V5.1 YAML),paired_patient_mean_delta_stress_B10_vs_B7,"+0.0084 [+0.0028, +0.0140]",PASS_SUPERIOR
+mamamia_duke,motion_subset_delta_vs_B0_min,point >= +0.05 & CI95_low > 0,paired_patient_mean_delta_motion_B10_vs_B0,"+0.1771 [+0.1620, +0.1924]",PASS
+mamamia_duke,min_stress_action_coverage,>= 0.20,locked_stress_row_execution_rate,"0.5269 [0.5097, 0.5441]",PASS
+mamamia_duke,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: PATIENT-ANY],<= 0.10 (strict patient-any reading),patient_any_harm_gt002_over_6_locked_stress,50/291 = 0.1718 (upper95=0.2124),FAIL_PATIENT_ANY_HARM
+mamamia_duke,target_max_all_patient_harm_gt002 [AMBIGUOUS_ORIGINAL: ROW-HARM],<= 0.10 (V5.1 code row-harm reading),row_harm_gt002_over_6_locked_stress,"69/1746 = 0.0395 [0.0281, 0.0527]",PASS
+mamamia_duke,target_relative_reduction_dice_lt050,>= 0.20,clustered_within_patient_severe_failure_rel_red,"0.2927 [0.2470, 0.3421]",PASS

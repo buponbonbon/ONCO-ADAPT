@@ -1,0 +1,56 @@
+schema_version: "v5.2_prospective_fresh_holdout"
+created_before_fresh_download: true
+fresh_holdout:
+  name: "breastdcedl_ambl_malignant"
+  source_doi: "10.5281/zenodo.17253223"
+  institution: "Sheba Medical Center, Israel (TCIA Advanced-MRI-Breast-Lesions via BreastDCEDL_AMBL)"
+  license: "CC BY 4.0"
+  disease_eligibility_rule: "n_tum >= 1 in BreastDCEDL_AMBL_paitents.csv (known-cancer malignant cohort; 25 benign-only patients excluded a priori)"
+  expected_eligible_n: 63
+  reference_mask_rule: "<pid>_tum.nii.gz inside sus_tum.tar.gz (malignant-specific radiologist mask; NOT _sus benign+malignant)"
+  early_phase_rule: "Only phase 0 (pre-contrast) and phase 1 (first early post-contrast) extracted; phases >=2 physically discarded"
+  overlap_with_all_v1_v5_1_cohorts: 0
+  patient_provenance_category: "FRESH_PATIENT (100% never-viewed patients, exams, and masks)"
+
+frozen_policy_reused_unmodified:
+  policy_file: "artifacts/v5_1_frozen_policy/frozen_v5_1_policy.json"
+  policy_sha256: "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b"
+  backbone_retraining_jobs: 0
+  selector_refitting_jobs: 0
+  conformal_recalibration_jobs: 0
+  primary_policy: "A2_F3_unstrat_single_draw"
+  secondary_prespecified_policies:
+    - "A3_F3_strat_single_draw_V51_B10"
+    - "A4_F3_unstrat_patient_max"
+    - "A5_F3_strat_patient_max"
+    - "B7_generic_unc_gate"
+    - "B13_B3_conformal_guard"
+    - "B0_identity"
+
+perturbation_schedule:
+  primary_locked_stress_6:
+    - {id: "trans_6mm", family: "translation", trans_mm: 6.0}
+    - {id: "rot_4deg", family: "rotation", rot_deg: 4.0}
+    - {id: "rel_gain_075", family: "relative_gain", rel_gain: 0.75}
+    - {id: "rel_gain_125", family: "relative_gain", rel_gain: 1.25}
+    - {id: "noise_008_bias_030", family: "noise_bias", noise_std: 0.08, bias_amp: 0.30}
+    - {id: "mix_t4_g25", family: "mixed_motion_gain", trans_mm: 4.0, rel_gain_mag: 0.25}
+  held_out_ood_stress_5:
+    - {id: "ood_trans_8mm_oblique", family: "translation_oblique", trans_mm: 8.0}
+    - {id: "ood_rigid_t4_r4", family: "rigid_combined", trans_mm: 4.0, rot_deg: 4.0}
+    - {id: "ood_rel_gain_30pct", family: "relative_gain_signed", rel_gain_mag: 0.30}
+    - {id: "ood_noise_010", family: "noise", noise_std: 0.10}
+    - {id: "ood_mix_t4_n006", family: "mixed_motion_noise", trans_mm: 4.0, noise_std: 0.06}
+
+prospective_locked_targets_primary_A2:
+  clean_noninferiority: "paired patient-cluster 95% CI_low > -0.02 vs B0"
+  stress_recovery_vs_B0: "point >= +0.04 and 95% CI_low > 0"
+  motion_recovery_vs_B0: "point >= +0.05 and 95% CI_low > 0"
+  matched_conformal_ablation_vs_B13: "point >= +0.01 and 95% CI_low > 0"
+  generic_qc_risk_utility_vs_B7: "noninferiority on stress Dice (CI_low > -0.01) AND strictly lower patient-any stress harm & clean harm than B7"
+  stress_coverage_min: 0.20
+  severe_failure_relative_reduction_min: 0.20
+  row_harm_gt002_max: 0.10
+  patient_any_harm_schedule_note: "Report exact patient-any harm & one-sided 95% upper bound for both primary A2 (single-draw) and secondary A4 (patient-max); do not mislabel row harm as patient-any harm."
+  statistical_unit: "10,000-rep patient-cluster bootstrap + 10,000-rep exact patient sign-flip permutation (seed=42; floor p=1/10001)"
+  one_shot_rule: "Evaluate strictly ONCE; report result verbatim (PASS or VALID_NEGATIVE); NO tuning or V5.3 retry."

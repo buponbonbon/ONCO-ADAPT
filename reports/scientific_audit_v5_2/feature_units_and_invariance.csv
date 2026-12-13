@@ -1,0 +1,38 @@
+feature,unit,strictly_dimensionless,audit_note
+raw_pre_early_ncc,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+raw_pre_early_ngf_loss,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+raw_log_ratio_mad,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+raw_high_grad_mismatch,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+raw_noise_proxy,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_reg_trans_mm,mm (PHYSICAL LENGTH — NOT dimensionless!),False,Physical 6-DOF rigid solver translation magnitude; bounded to <= 20.8 mm by +/-12 mm per axis
+cand_reg_rot_deg,degrees (PHYSICAL ANGLE — NOT dimensionless!),False,Physical 6-DOF rigid solver rotation angle; bounded by +/-5 deg per axis
+cand_reg_ngf_gain,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_reg_valid_overlap,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_reg_inv_consist_mm,mm (PHYSICAL LENGTH — NOT dimensionless!),False,Inverse consistency error of 6-DOF rigid transform
+cand_gain_abs_log_scale,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_gain_log_scale,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_gain_support_frac,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_gain_mad,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_valid_flag,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+b0_prob_entropy,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+b0_ens_disagreement,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+b0_vol_cv,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+b0_peak_prob,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+b0_empty_flag,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_prob_entropy,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_ens_disagreement,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_vol_cv,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_peak_prob,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_empty_flag,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+delta_prob_entropy,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+delta_ens_disagreement,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+delta_vol_cv,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+delta_peak_prob,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+mask_0_vs_a_overlap,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+mask_0_vs_a_iou,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+signed_log_vol_ratio,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+prob_l1_shift_union,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+centroid_shift_mm,mm (PHYSICAL LENGTH — NOT dimensionless!),False,Physical Euclidean shift between B0 and candidate mask centroids
+recovered_from_empty_flag,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+collapsed_to_empty_flag,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
+cand_enh_contrast_ratio,dimensionless ratio / entropy / flag / probability / log-ratio,True,Scale- and timing-invariant dimensionless quantity
