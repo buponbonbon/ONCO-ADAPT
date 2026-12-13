@@ -1,0 +1,16 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-13T06:17:18.942911+00:00",
+  "v5_1_frozen_source_commit": "b4a364a7f9ba3864a2af836a53b27f4057d8ef48",
+  "source_tree_dirty_at_freeze": false,
+  "dirty_source_paths": [],
+  "protocol_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+  "frozen_v5_1_policy_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+  "label_free_input_hashes": {
+    "ispy2_internal_test": "99f56bb6a1d508a4875f9c4901f7bd84c54529777ddc800f6f67fb989a577ca0",
+    "ispy1_external": "6b7eeb9e786db3eeefda60ff89ce1a3879e6851b2e04845807c3b240df8932d9",
+    "mamamia_duke": "b8d846c012e34fcf9b96fc5afcca93140880ec308e494e145ebbe674b117b877",
+    "mamamia_nact": "6101ff2b4e00d2629c7f79e6928a985ff8b08cd54c6e2357d738330844ad97ae"
+  },
+  "external_submission_status": "NOT_SUBMITTED"
+}

@@ -1,0 +1,112 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\footnotesize T.A. Khang}
+\fancyhead[RO]{\footnotesize \textit{Supplementary Material --- RECOVER-Guard+}}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\input{generated_metrics_v5_1}
+\input{generated_tables_v5_1}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary Material: Recoverability-Aware Correction and Mondrian Conformal Harm Guarding for Early-Phase Breast DCE-MRI Segmentation}
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104.}
+\affiliation[fpt]{organization={FPT University}, city={Ho Chi Minh City}, postcode={700000}, country={Vietnam}}
+\end{frontmatter}
+
+\section*{S1. Per-Condition Recovery Breakdown on Fresh MAMA-MIA Tier~A STV Cohorts}
+Table~S1 details true native-grid mean Dice and \textsc{RECOVER-Guard+} ($B_{10}$) execution rate across unperturbed clinical scans, the six locked primary stress conditions, and the five held-out out-of-distribution (OOD) perturbation conditions on both fresh unviewed MAMA-MIA DUKE ($N=291$, GE/Siemens 1.5T/3.0T) and MAMA-MIA NACT ($N=64$, GE 1.5T sagittal), comparing baseline $B_0$, unguarded generic QC ($B^* = B_7$), matched conformal unweighted registration ($B_{13}$), and proposed \textsc{RECOVER-Guard+} ($B_{10}$).
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Per-condition true native-grid mean Dice and \textsc{RECOVER-Guard+} ($B_{10}$) execution frequency across all 12 evaluated conditions on fresh unviewed MAMA-MIA DUKE ($N=291$) and NACT ($N=64$) Tier~A expert STV cohorts.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{5}{c}{MAMA-MIA DUKE ($N=291$, Tier~A STV)} & \multicolumn{5}{c}{MAMA-MIA NACT ($N=64$, Tier~A STV)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Condition & B0 & $B^*$ (B7) & B13 & \textbf{B10} & Exec & B0 & $B^*$ (B7) & B13 & \textbf{B10} & Exec \\
+\midrule
+\VOneTableSOneRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S2. Four-Cohort Native-Grid Measurement Fidelity and Volumetric Error}
+Table~S2 summarizes lesion detection sensitivity ($\mathrm{IoU} \ge 0.10$), empty-prediction counts (retained in all primary Dice denominators as $0$), median absolute volumetric error (cm$^3$), and two-way absolute-agreement volumetric $\mathrm{ICC}(2,1)$ across all four multicenter cohorts ($N=655$ patients total) on the locked six-condition primary stress schedule.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Four-cohort native-grid measurement fidelity on the locked 6-condition primary stress schedule (all empty predictions retained in every denominator).}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Cohort & Policy & Detection ($\mathrm{IoU}\ge 0.10$) & Empty Count & Median Vol.\ AE (cm$^3$) & Vol.\ $\mathrm{ICC}(2,1)$ \\
+\midrule
+\VOneTableSTwoRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S3. De-Identified Fresh MAMA-MIA DUKE Slice Overlays (Frozen Deterministic Selection)}
+Figure~S1 displays representative fresh MAMA-MIA DUKE slices chosen strictly by deterministic predeclared criteria without manual cherry-picking: (Case~A) the top-recovered unperturbed real hospital (\texttt{clean}) scan where \textsc{RECOVER-Guard+} executed correction, (Case~B) the top-recovered 6~mm translation case where $B_{10}$ executed correction, and (Case~C) the median residual hard failure under 6~mm translation where automated correction still yielded native Dice $< 0.50$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_duke_representative_overlays_v5_1.pdf}
+\caption{Representative de-identified fresh MAMA-MIA DUKE slices selected strictly by frozen deterministic rule (green: untouched radiologist Tier~A STV mask; red dashed: baseline $B_0$; cyan: \textsc{RECOVER-Guard+} $B_{10}$).}
+\end{figure}
+
+\section*{S4. Preserved Historical Audit Trail: V4.1 Negative Endpoints and V5.0 $\to$ V5.1 Bug-Fix Provenance}
+To preserve an unedited scientific record:
+\begin{enumerate}
+\item \textbf{Historical V4.1 Negative pCR and Phase-Omission Results:} In prior V4.1 benchmarking on I-SPY2 test ($N=140$) and I-SPY1 external ($N=160$), early-only full-FOV pCR discrimination ($S_5$ AUROC $0.6552$ and $0.7431$) did not establish noninferiority to full-phase features ($S_6$ AUROC $0.6765$ and $0.7341$) or beat a simple clinical logistic model ($0.6636$ and $0.7513$), and selective stopping failed external coverage ($7.5\%$; $83.1\%$ delayed upgrade). All pCR and scan-omission claims remain withdrawn from the present manuscript.
+\item \textbf{V5.0 $\to$ V5.1 Protocol-Shortcut Bug Fix Provenance:} In our earlier V5.0 prototype (archived immutably on branch \texttt{feat/pk-segstop-v5-recoverability-guard}), the 47-feature selector included raw \texttt{early\_delay\_norm} and \texttt{spacing\_d\_mm}. On missing-timing sagittal I-SPY1 scans, \texttt{early\_delay\_norm=0.0} produced a $-16.8\sigma$ standardized outlier and unit spacing produced a $-10.5\sigma$ outlier, injecting $+0.231$ phantom predicted-gain bias into $RG$ and $-0.103$ penalty into $R$, degrading clean I-SPY1 Dice by $-0.0647$ (18.2\% stress harm). Furthermore, V5.0 pooled all actions under one seven-condition patient-max quantile ($q=0.1671$), limiting I-SPY2 stress coverage to $30.1\%$. V5.1 resolved both root causes prior to inspecting MAMA-MIA via 37-feature \texttt{F3\_domain\_invariant} ($z \in [-3.5, +3.5]$) and the Mondrian guard ($q_{\mathrm{geo}}=\VOneQGeo$, $q_{\mathrm{int}}=\VOneQInt$), curing I-SPY1 clean to \VOneIOneCleanDelta{} and cutting stress harm to \VOneIOneStressHarm.
+\end{enumerate}
+
+\section*{S5. Mondrian Action-Stratified Split-Conformal Union-Bound Proof and Edge Cases}
+Let $a^*(x) \in \mathcal{A} = \{0, G, R, RG\}$ denote the fixed, pre-frozen selector trained strictly on development patients (I-SPY2 \texttt{val}, $N=140$), and partition non-identity actions into the geometric stratum $\mathcal{C}_{\mathrm{geo}} = \{R\}$ and intensity-modifying stratum $\mathcal{C}_{\mathrm{int}} = \{G, RG\}$ via $c(a) \in \{\mathrm{geo}, \mathrm{int}\}$. Let $H(x,y) = \mathrm{Dice}(f(x), y) - \mathrm{Dice}(f(C_{a^*}(x)), y)$ denote realized signed harm ($H \equiv 0$ when $a^*=0$) and $\hat{h}(x) = -\hat{g}_{a^*}(z)$ denote predicted harm.
+
+Given $n$ independent calibration patients with deterministic single-condition draws $(x_i, y_i)$ from the locked schedule $\mathcal{J}$ (I-SPY2 \texttt{cal}, $n=92$), define for each stratum $m \in \{\mathrm{geo}, \mathrm{int}\}$ the length-$n$ nonconformity vector
+\[
+s_i^{(m)} = \mathbb{I}\!\big[c(a^*(x_i)) = m\big]\,\big(H(x_i, y_i) - \hat{h}(x_i)\big), \qquad i = 1, \dots, n,
+\]
+and set $q_m = s_{(k)}^{(m)}$ at rank $k = \lceil (n+1)(1-\alpha/2) \rceil$ (with $q_m = +\infty$ if $n=0$ or $k > n$). For $\alpha = 0.10$ and $n = 92$, $\alpha/2 = 0.05$ and $k = \lceil 93 \times 0.95 \rceil = 89$.
+
+At test time, \textsc{RECOVER-Guard+} executes $a^*(x_{\mathrm{new}}) \neq 0$ if and only if valid and $U(x_{\mathrm{new}}) = \hat{h}(x_{\mathrm{new}}) + q_{c(a^*(x_{\mathrm{new}}))} \le -\eta$. Define the stratum-specific harmful-execution event
+\[
+E_m = \big\{ c(a^*(x_{\mathrm{new}})) = m,\; U(x_{\mathrm{new}}) \le -\eta,\; H(x_{\mathrm{new}}, y_{\mathrm{new}}) > -\eta \big\}, \qquad m \in \{\mathrm{geo}, \mathrm{int}\}.
+\]
+Whenever $E_m$ occurs,
+\[
+H(x_{\mathrm{new}}, y_{\mathrm{new}}) > -\eta \ge \hat{h}(x_{\mathrm{new}}) + q_m \implies s_{\mathrm{new}}^{(m)} = H(x_{\mathrm{new}}, y_{\mathrm{new}}) - \hat{h}(x_{\mathrm{new}}) > q_m.
+\]
+Hence $E_m \subseteq \{s_{\mathrm{new}}^{(m)} > q_m\}$. Under exchangeability of $(x_1, y_1), \dots, (x_n, y_n), (x_{\mathrm{new}}, y_{\mathrm{new}})$ on $\mathcal{J}$, standard split-conformal rank validity gives $\mathbb{P}(s_{\mathrm{new}}^{(m)} > q_m) \le \alpha/2$ for each $m \in \{\mathrm{geo}, \mathrm{int}\}$. By the union bound,
+\[
+\mathbb{P}\big(\text{harmful execution}\big) = \mathbb{P}(E_{\mathrm{geo}} \cup E_{\mathrm{int}}) \le \mathbb{P}(E_{\mathrm{geo}}) + \mathbb{P}(E_{\mathrm{int}}) \le \frac{\alpha}{2} + \frac{\alpha}{2} = \alpha = 0.10.
+\]
+The identical proof applies to the conservative sensitivity variant \texttt{B10-Max} by replacing single-draw scores with per-patient stratum maxima across all $j \in \mathcal{J}$ ($q_{\mathrm{geo}}^{\max}=\VOneQMMaxGeo$, $q_{\mathrm{int}}^{\max}=\VOneQMMaxInt$). As stated in the main text, this finite-sample guarantee is strictly \emph{marginal} over exchangeable patients on $\mathcal{J}$ and does not claim conditional harm control among executed corrections or theoretical guarantees under external scanner shift.
+
+\section*{S6. Verification Suite, Geometry Audit, and Independent Recomputation}
+All 121 automated unit and integration tests (73 historical V1--V4.1 regression checks plus 48 V5/V5.1 tests \texttt{T01}--\texttt{T48}, including \texttt{T45} bit-exact timing/spacing invariance, \texttt{T46} Winsorization clipping, \texttt{T47} Mondrian conformal exactness and edge cases, and \texttt{T48} 6-cohort zero overlap) passed with zero modifications to historical artifacts. All 515/515 external native NIfTI affines (291 MAMA-MIA DUKE + 64 MAMA-MIA NACT + 160 I-SPY1) verified clean. Independent raw-NIfTI metric recomputation from frozen bit-packed masks across all 655 patients matched every reported metric with maximum absolute difference \VOneRecompDiff.
+
+\end{document}

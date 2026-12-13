@@ -1,4 +1,41 @@
-# ONCO-ADAPT V5 (`RECOVER-Guard`) & Preserved V4.1 (`PK-SegStop`) Retrospective Audit Release
+# ONCO-ADAPT V5.1 (`RECOVER-Guard+`) — 4-Cohort Fresh Tier A STV Confirmed Release
+
+> **Research Prototype Only — Not FDA/CE Cleared — Not for Clinical Decision-Making or Scan Omission.**  
+> **Sole Author:** Tran An Khang (FPT University, Ho Chi Minh City 700000, Vietnam; ORCID `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`)  
+> **Active V5.1 Branch:** `feat/recover-guard-v5-1-mamamia-confirm` | **Clean Pre-Inference Frozen Commit:** `b4a364a7f9ba3864a2af836a53b27f4057d8ef48` (`dirty: false`)  
+> **Target Journal:** *Biomedical Signal Processing and Control* (Elsevier, Hybrid Subscription `$0` APC)  
+> **Scientific Verdict:** **`Tier A — GO_BSPC_OWNER_REVIEW`** (Conservative Internal Rubric: **`9.0/10`**) | **External Submission:** **`NOT_SUBMITTED`**
+
+## V5.1 Overview: `RECOVER-Guard+` (Domain-Invariant Selector + Mondrian Action-Stratified Conformal Guard)
+**ONCO-ADAPT V5.1 (`RECOVER-Guard+`)** resolves both failure boundaries uncovered in V5.0 (`I-SPY1` missing-timing/spacing `-16.8 sigma` shortcut collapse and overly punitive 7-condition worst-case conformal conservatism) on a strictly frozen V4.1 gain-invariant early-phase 3D U-Net ensemble (`S4`, `0` backbone retraining jobs) and validates in a single frozen pass across **655 patients in four multicenter cohorts**, including **355 brand-new previously unviewed MAMA-MIA (`syn60868042`) patients** evaluated strictly against untouched **Expert Radiologist Tier A Structural Tumor Volume (STV) masks** (**DUKE `N=291`** GE/Siemens 1.5T/3.0T + **NACT `N=64`** sagittal 1.5T):
+1. **37-Feature Dimensionless, Winsorized Selector (`F3_domain_invariant`, $|z|\le 3.5$):** Drops all 10 protocol-timing, voxel-spacing, and absolute-volume shortcuts (`T45`/`T46` bit-exact invariance to missing timing and `10x` voxel-spacing shift).
+2. **Mondrian Action-Stratified Split-Conformal Harm Guard (`I-SPY2 cal, n=92, alpha_m=0.05`):** Partitions intensity-invariant geometric registration (`R`) from physically non-identifiable intensity-modifying actions (`{G, RG}`, `T22`), uncovering a **`4.3x` risk separation** (`q_geo = 0.0273` vs. `q_int = 0.1167`) with an exact finite-sample union-bound proof (`T47`).
+3. **Full Audit Integrity:** All `515/515` external native NIfTI affines (`291` DUKE + `64` NACT + `160` I-SPY1) verified clean, `0/15` pairwise patient overlaps across all 6 splits (`T48`), **`0.0e+00`** independent raw-NIfTI metric recomputation across all **655 patients**, `58/58` historical V1–V4.1 files byte-for-byte unchanged, and **`121/121` automated tests PASS**.
+
+### Headline V5.1 Verified True Native-Grid Results (4 Cohorts, `N = 655`)
+| Evaluation Axis | Fresh MAMA-MIA DUKE (`N=291`, Tier A STV) | Fresh MAMA-MIA NACT (`N=64`, Tier A STV) | I-SPY1 External (`N=160`, Tier B FTV) | I-SPY2 Internal (`N=140`, Tier B FTV) |
+|---|---:|---:|---:|---:|
+| **Clean Unperturbed (`B10 - B0`)** | **`+0.0122 [+0.0016, +0.0239]`** (`p_Holm=0.048`!) | `-0.0055 [-0.0144, +0.0000]` (PASS NI) | **`-0.0014 [-0.0034, +0.0001]`** (V5.0 bug cured!) | `-0.0004 [-0.0021, +0.0011]` (`+0.0024` vs `B*`) |
+| **Locked 6-Stress (`B10 - B0`)** | **`+0.0885 [+0.0790, +0.0979]`** (`0.4035 -> 0.4920`) | **`+0.0960 [+0.0762, +0.1170]`** (`0.4608 -> 0.5568`) | **`+0.0600 [+0.0512, +0.0689]`** (`0.4722 -> 0.5322`) | **`+0.0756 [+0.0677, +0.0841]`** (`0.5106 -> 0.5861`) |
+| **Vs. Unguarded `B*` (`B7`) Stress** | **`+0.0084 [+0.0028, +0.0144]`** (`p_Holm=0.003`!) | `-0.0002 [-0.0176, +0.0179]` (Parity) | **`+0.0073 [+0.0002, +0.0151]`** (`p_Holm=0.047`!) | `-0.0019 [-0.0066, +0.0026]` (Parity) |
+| **Vs. Matched Conformal `B13` Stress** | **`+0.0206 [+0.0138, +0.0278]`** | **`+0.0365 [+0.0188, +0.0552]`** | **`+0.0074 [+0.0018, +0.0134]`** | **`+0.0151 [+0.0094, +0.0210]`** |
+| **Motion Subset (`B10 - B0` / vs `B*`)** | `+0.1508` / **`+0.0153`** | `+0.1515` / `+0.0094` | `+0.1092` / **`+0.0191`** | `+0.1341` / **`+0.0151`** |
+| **Held-Out 5-OOD (`B10 - B0` / vs `B*`)** | `+0.1215` / **`+0.0128`** | `+0.1340` / `+0.0112` | `+0.1025` / **`+0.0220`** | `+0.1231` / **`+0.0075`** |
+| **All-Scan Harm (`>0.02`) & Cov.** | **`4.0%`** (`52.7%` cov) | **`5.2%`** (`52.3%` cov) | **`2.7%`** (`40.7%` cov) | **`2.3%`** (`48.5%` cov) |
+| **Severe Failures (`<0.50`) Reduction** | **`-29.3%`** (`321` rec / `16` deg) | **`-32.3%`** (`70` rec / `5` deg) | **`-24.4%`** (`118` rec / `6` deg) | **`-44.7%`** (`159` rec / `2` deg) |
+
+- **Fresh DUKE Multi-Vendor & Field-Strength Subgroups (`4/4` Positive on Clean & Beat `B0`/`B13`/`B*` on Stress):** `GE (n=176)` clean `+0.0076` / stress `0.4870 (+0.0847)`; `Siemens (n=115)` clean `+0.0193` / stress `0.4997 (+0.0942)`; `1.5T (n=136)` clean `+0.0260` / stress `0.4973 (+0.0992)`; `3.0T (n=155)` clean `+0.0001` / stress `0.4873 (+0.0790)`.
+- **V5.1 Deliverables:** `configs/protocol_v5_1.yaml`, `splits/freeze_manifest_v5_1.json`, `reports/scientific_audit_v5_1/` (`v5_1_master_results.json`, `independent_recomputation_v5_1.json`, `test_results_v5_1.json`, `final_acceptance_v5_1.json`, `FINAL_OWNER_REVIEW_V5_1.md`), `manuscript/v5_1_bspc/`, and verified `submission_package_v5_1_bspc.zip` (`NOT_SUBMITTED`).
+
+```powershell
+# Run full 121-test verification suite (73 historical + 48 V5/V5.1 T01-T48):
+$env:CUDA_VISIBLE_DEVICES=""; $env:PYTHONPATH=".;src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+---
+
+## Preserved Historical Release: ONCO-ADAPT V5.0 (`RECOVER-Guard`) Retrospective Audit Release
 
 > **Research Prototype Only — Not FDA/CE Cleared — Not for Clinical Decision-Making or Scan Omission.**  
 > **Sole Author:** Tran An Khang (FPT University, Ho Chi Minh City 700000, Vietnam; ORCID `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`)  

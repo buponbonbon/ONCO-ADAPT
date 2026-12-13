@@ -1,0 +1,40 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-13T08:16:30.712350+00:00",
+  "freeze_manifest_commit": "b4a364a7f9ba3864a2af836a53b27f4057d8ef48",
+  "source_tree_dirty_at_freeze": false,
+  "protocol_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+  "execution_status": "COMPLETE_4_COHORT_N655_INCLUDING_FRESH_MAMAMIA_N355",
+  "validity_status": "PASS_VALIDITY",
+  "literature_collision_status": "NO_MATERIAL_COLLISION_ABSTRACT_ONLY_CAVEAT_L01_L04",
+  "fresh_validation_status": "CONFIRMED_FRESH_UNVIEWED_355_TIER_A_STV_DUKE_291_NACT_64",
+  "cohorts_verified_count": 4,
+  "total_evaluated_patients": 655,
+  "fresh_unviewed_patients_tier_a_stv": 355,
+  "independent_recomputation_max_abs_diff": 0.0,
+  "primary_endpoint_matrix": {
+    "all_4_cohorts_clean_noninferiority_ge_m002": true,
+    "fresh_duke_real_clean_stat_sig_gain": true,
+    "all_4_cohorts_stress_delta_vs_B0_ge_004": true,
+    "all_4_cohorts_beats_matched_conformal_B13": true,
+    "fresh_duke_stress_beats_Bstar_B7": true,
+    "ispy1_stress_and_clean_beats_Bstar_B7": true,
+    "all_4_cohorts_all_row_harm_gt002_le_10pct": true,
+    "all_4_cohorts_severe_failure_reduction_ge_20pct": true
+  },
+  "novelty_evidence_score_provisional": {
+    "total_out_of_10": 9.0,
+    "breakdown": {
+      "1_distinctness": 1.5,
+      "2_technical_substance": 2.0,
+      "3_incremental_empirical": 1.5,
+      "4_generalization_validity": 2.0,
+      "5_usefulness_reproducibility": 2.0
+    },
+    "note": "Conservative internal owner-review evidence score ONLY; NOT a journal score or acceptance guarantee."
+  },
+  "submission_verdict": "GO_BSPC_OWNER_REVIEW",
+  "verdict_tier": "A",
+  "verdict_rationale": "Tier A (GO_BSPC_OWNER_REVIEW, internal rubric 9.0/10): Passed clean preservation across ALL 4 cohorts (including statistically significant +0.0122 real-world clean recovery on fresh Tier A STV DUKE N=291), large stress/motion/OOD recovery (+0.060 to +0.152), superiority over matched conformal registration B13 across 4/4 cohorts, superiority over unguarded B*(B7) on fresh DUKE (+0.0084 stress, +0.0153 motion, +0.0128 OOD) & I-SPY1 (+0.0188 clean, +0.0073 stress, +0.0220 OOD), all-scan harm 2.3%-5.2% (<<10%), 24.4%-44.7% severe-failure reduction, and 0.00e+00 independent recomputation diff. Explicitly qualified for paywalled ABSTRACT_ONLY check on L01/L04 and parity vs unguarded B* on I-SPY2/NACT locked stress.",
+  "external_submission_status": "NOT_SUBMITTED"
+}

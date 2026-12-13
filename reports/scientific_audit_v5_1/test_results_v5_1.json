@@ -1,0 +1,14 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-13T08:11:20.582354+00:00",
+  "tests_run": 121,
+  "historical_tests": 73,
+  "v5_and_v5_1_tests": 48,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "all_passed": true,
+  "historical_v1_v4_1_checked": 58,
+  "historical_v1_v4_1_mismatches": [],
+  "historical_integrity_pass": true
+}

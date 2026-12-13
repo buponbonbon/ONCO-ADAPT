@@ -1,0 +1,47 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-13T07:58:28.856006+00:00",
+  "tolerance": 1e-10,
+  "max_abs_diff": 0.0,
+  "status": "PASS",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_patients": 140,
+      "max_abs_diff": 0.0,
+      "full3d_crosscheck_max_diff": 0.0
+    },
+    "ispy1_external": {
+      "n_patients": 160,
+      "max_abs_diff": 0.0,
+      "full3d_crosscheck_max_diff": 0.0
+    },
+    "mamamia_nact": {
+      "n_patients": 64,
+      "max_abs_diff": 0.0,
+      "full3d_crosscheck_max_diff": 0.0
+    },
+    "mamamia_duke": {
+      "n_patients": 291,
+      "max_abs_diff": 0.0,
+      "full3d_crosscheck_max_diff": 0.0
+    }
+  },
+  "diffs_by_metric": {
+    "ispy2_internal_test__stress_B10": 0.0,
+    "ispy2_internal_test__stress_delta_B0": 0.0,
+    "ispy2_internal_test__stress_delta_B7": 0.0,
+    "ispy2_internal_test__clean_delta_B0": 0.0,
+    "ispy1_external__stress_B10": 0.0,
+    "ispy1_external__stress_delta_B0": 0.0,
+    "ispy1_external__stress_delta_B7": 0.0,
+    "ispy1_external__clean_delta_B0": 0.0,
+    "mamamia_nact__stress_B10": 0.0,
+    "mamamia_nact__stress_delta_B0": 0.0,
+    "mamamia_nact__stress_delta_B7": 0.0,
+    "mamamia_nact__clean_delta_B0": 0.0,
+    "mamamia_duke__stress_B10": 0.0,
+    "mamamia_duke__stress_delta_B0": 0.0,
+    "mamamia_duke__stress_delta_B7": 0.0,
+    "mamamia_duke__clean_delta_B0": 0.0
+  }
+}
