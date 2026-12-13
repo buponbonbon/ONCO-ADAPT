@@ -1,0 +1,12 @@
+split_name,n_unique,I-SPY2_train_split_v1 (590),I-SPY2_val_V5 (140),I-SPY2_cal_V5 (92),I-SPY2_test_V5 (140),I-SPY1_locked_v1_v3 (172),I-SPY1_ext_V5 (160),DUKE_locked_v1_v3_pCR (298),DUKE_eval_v1_v3_pCR (240),NACT_extracted_v3_pCR (60),MAMA-MIA_DUKE_V5_1 (291),MAMA-MIA_NACT_V5_1 (64)
+I-SPY2_train_split_v1 (590),590,590,0,0,0,0,0,0,0,0,0,0
+I-SPY2_val_V5 (140),140,0,140,0,0,0,0,0,0,0,0,0
+I-SPY2_cal_V5 (92),92,0,0,92,0,0,0,0,0,0,0,0
+I-SPY2_test_V5 (140),140,0,0,0,140,0,0,0,0,0,0,0
+I-SPY1_locked_v1_v3 (172),172,0,0,0,0,172,160,0,0,0,0,0
+I-SPY1_ext_V5 (160),160,0,0,0,0,160,160,0,0,0,0,0
+DUKE_locked_v1_v3_pCR (298),298,0,0,0,0,0,0,298,240,0,278,0
+DUKE_eval_v1_v3_pCR (240),240,0,0,0,0,0,0,240,240,0,225,0
+NACT_extracted_v3_pCR (60),60,0,0,0,0,0,0,0,0,60,0,60
+MAMA-MIA_DUKE_V5_1 (291),291,0,0,0,0,0,0,278,225,0,291,0
+MAMA-MIA_NACT_V5_1 (64),64,0,0,0,0,0,0,0,0,60,0,64

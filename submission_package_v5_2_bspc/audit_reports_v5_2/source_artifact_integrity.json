@@ -1,0 +1,130 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T10:44:36.831553+00:00",
+  "git_branch": "fix/recover-guard-v5-2-scientific-integrity",
+  "git_head_sha": "a4262cb01934018ecf4a173bf92b916473df4b11",
+  "remote_v5_1_sha": "a4262cb01934018ecf4a173bf92b916473df4b11",
+  "v5_1_base_is_ancestor": true,
+  "historical_v1_v4_1_hashes": {
+    "verified": 58,
+    "total": 58,
+    "mismatches": []
+  },
+  "reused_frozen_checkpoints": {
+    "verified": 12,
+    "total": 12,
+    "mismatches": []
+  },
+  "v5_1_core_manifest_hashes": {
+    "protocol_v5_1.yaml": {
+      "path": "configs/protocol_v5_1.yaml",
+      "exists": true,
+      "expected_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+      "actual_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+      "match": true
+    },
+    "frozen_v5_1_policy.json": {
+      "path": "artifacts/v5_1_frozen_policy/frozen_v5_1_policy.json",
+      "exists": true,
+      "expected_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+      "actual_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+      "match": true
+    },
+    "input_ispy2_internal_test": {
+      "path": "data/v5_early_inputs/ispy2_internal_test_label_free.parquet",
+      "exists": true,
+      "expected_sha256": "99f56bb6a1d508a4875f9c4901f7bd84c54529777ddc800f6f67fb989a577ca0",
+      "actual_sha256": "99f56bb6a1d508a4875f9c4901f7bd84c54529777ddc800f6f67fb989a577ca0",
+      "match": true
+    },
+    "input_ispy1_external": {
+      "path": "data/v5_early_inputs/ispy1_external_label_free.parquet",
+      "exists": true,
+      "expected_sha256": "6b7eeb9e786db3eeefda60ff89ce1a3879e6851b2e04845807c3b240df8932d9",
+      "actual_sha256": "6b7eeb9e786db3eeefda60ff89ce1a3879e6851b2e04845807c3b240df8932d9",
+      "match": true
+    },
+    "input_mamamia_duke": {
+      "path": "data/v5_1_early_inputs/mamamia_duke_label_free.parquet",
+      "exists": true,
+      "expected_sha256": "b8d846c012e34fcf9b96fc5afcca93140880ec308e494e145ebbe674b117b877",
+      "actual_sha256": "b8d846c012e34fcf9b96fc5afcca93140880ec308e494e145ebbe674b117b877",
+      "match": true
+    },
+    "input_mamamia_nact": {
+      "path": "data/v5_1_early_inputs/mamamia_nact_label_free.parquet",
+      "exists": true,
+      "expected_sha256": "6101ff2b4e00d2629c7f79e6928a985ff8b08cd54c6e2357d738330844ad97ae",
+      "actual_sha256": "6101ff2b4e00d2629c7f79e6928a985ff8b08cd54c6e2357d738330844ad97ae",
+      "match": true
+    }
+  },
+  "v5_1_frozen_prediction_hashes": {
+    "ispy2_internal_test__decisions_parquet": {
+      "path": "artifacts/v5_1_frozen_predictions/ispy2_internal_test_decisions.parquet",
+      "exists": true,
+      "expected_sha256": "a96d762426bd8a0103fb4523f30873f3825d6a8c749d2fcddc930ee9400d0c18",
+      "actual_sha256": "a96d762426bd8a0103fb4523f30873f3825d6a8c749d2fcddc930ee9400d0c18",
+      "match": true
+    },
+    "ispy2_internal_test__masks_packed_npz": {
+      "path": "artifacts/v5_1_frozen_predictions/ispy2_internal_test_masks_packed.npz",
+      "exists": true,
+      "expected_sha256": "bdf87b5b5ab491b2de39c97907ceeea9af47d161602fec89e3e571cad761ca06",
+      "actual_sha256": "bdf87b5b5ab491b2de39c97907ceeea9af47d161602fec89e3e571cad761ca06",
+      "match": true
+    },
+    "ispy1_external__decisions_parquet": {
+      "path": "artifacts/v5_1_frozen_predictions/ispy1_external_decisions.parquet",
+      "exists": true,
+      "expected_sha256": "1d8462cafdf60e88a20f7b619d739f1d3c3e838cede4c51c38c4bf129225c5a3",
+      "actual_sha256": "1d8462cafdf60e88a20f7b619d739f1d3c3e838cede4c51c38c4bf129225c5a3",
+      "match": true
+    },
+    "ispy1_external__masks_packed_npz": {
+      "path": "artifacts/v5_1_frozen_predictions/ispy1_external_masks_packed.npz",
+      "exists": true,
+      "expected_sha256": "b76a039a5b1f125c1d6806e03c184bcee9d17e9bbc2190a83c7e931ee395edde",
+      "actual_sha256": "b76a039a5b1f125c1d6806e03c184bcee9d17e9bbc2190a83c7e931ee395edde",
+      "match": true
+    },
+    "mamamia_nact__decisions_parquet": {
+      "path": "artifacts/v5_1_frozen_predictions/mamamia_nact_decisions.parquet",
+      "exists": true,
+      "expected_sha256": "3d7f8494c7bd35cb35b51c8a8b8b3d9cf363231464dd8ec8280e0388fc9ece78",
+      "actual_sha256": "3d7f8494c7bd35cb35b51c8a8b8b3d9cf363231464dd8ec8280e0388fc9ece78",
+      "match": true
+    },
+    "mamamia_nact__masks_packed_npz": {
+      "path": "artifacts/v5_1_frozen_predictions/mamamia_nact_masks_packed.npz",
+      "exists": true,
+      "expected_sha256": "146b4115559b6b3293eae9e892bdd5685c96bb7c76492cec23d4219b7cd0b90e",
+      "actual_sha256": "146b4115559b6b3293eae9e892bdd5685c96bb7c76492cec23d4219b7cd0b90e",
+      "match": true
+    },
+    "mamamia_duke__decisions_parquet": {
+      "path": "artifacts/v5_1_frozen_predictions/mamamia_duke_decisions.parquet",
+      "exists": true,
+      "expected_sha256": "63d19b56cde42ca088b84dd4e54d9564eefee0ed78dd89b48c50de24e3b1e0fe",
+      "actual_sha256": "63d19b56cde42ca088b84dd4e54d9564eefee0ed78dd89b48c50de24e3b1e0fe",
+      "match": true
+    },
+    "mamamia_duke__masks_packed_npz": {
+      "path": "artifacts/v5_1_frozen_predictions/mamamia_duke_masks_packed.npz",
+      "exists": true,
+      "expected_sha256": "c1e2e6abca365e343651f89b15d50ee424a54e60a2c89c8d51a05d4782bf1fc0",
+      "actual_sha256": "c1e2e6abca365e343651f89b15d50ee424a54e60a2c89c8d51a05d4782bf1fc0",
+      "match": true
+    }
+  },
+  "all_v5_1_hashes_match": true,
+  "v5_1_frozen_source_commit": "b4a364a7f9ba3864a2af836a53b27f4057d8ef48",
+  "v5_1_frozen_source_commit_utc": "2026-12-12T22:07:57+07:00",
+  "secret_and_privacy_scan": {
+    "dot_env_present": false,
+    "sensitive_tracked_files_count": 0,
+    "sensitive_tracked_files": []
+  },
+  "chronology_discrepancy_V52_A03_confirmed": true,
+  "chronology_discrepancy_summary": "V5.1 manuscript inaccurately stated MAMA-MIA DUKE was 'downloaded strictly after freezing the V5.1 source commit'. Actual UTC logs prove MAMA-MIA was downloaded and header-audited on 2026-12-12T14:18Z (BEFORE policy fit at 15:05Z and BEFORE clean commit b4a364a7f9 / freeze_manifest at 2026-12-13T06:17Z). No MAMA-MIA reference voxel labels were read during policy fit/calibration (which read only I-SPY2 val/cal), but local hashes prove file identity only \u2014 NOT external independent preregistration."
+}

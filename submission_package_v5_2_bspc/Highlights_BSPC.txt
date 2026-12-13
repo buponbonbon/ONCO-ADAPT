@@ -1,0 +1,5 @@
+Selective physical repair improves frozen breast DCE-MRI masks without retraining.
+Pruning timing/spacing shortcuts cures external clean failure on 1.5T sagittal MRI.
+Split-conformal guarding cuts generic-QC patient harm 2-3.5x across 5 cohorts.
+Pre-download-frozen Israel holdout (N=63) passes 7/9 gates; stress Dice +0.069.
+Measured RTX 2050 p95 is 1960 ms with 133/133 tests and 0.0e+00 scratch recompute.

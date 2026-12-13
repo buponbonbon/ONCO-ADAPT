@@ -45,7 +45,10 @@ import yaml
 from scipy.stats import beta as sp_beta
 from scipy.stats import binomtest
 
-from onco_adapt.evaluation.paired_action_metrics_v5 import evaluate_single_scan_native_fast_exact
+from onco_adapt.evaluation.paired_action_metrics_v5 import (
+    evaluate_single_scan_native_fast_exact,
+    inverse_resample_mask_nearest_v5,
+)
 from onco_adapt.imaging.phase_correction_v5 import apply_perturbation_v5
 from onco_adapt.models.racer_v5 import (
     GenericUncertaintyGateB7,
@@ -126,47 +129,61 @@ def lock_pre_download_freeze(require_clean_source: bool = True) -> Dict[str, obj
 
 def download_file_resumable(url: str, dst: Path, expected_md5: Optional[str] = None) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and dst.stat().st_size > 0:
-        if expected_md5 is None:
-            return
-        # Check quick md5 if small or check existing size via HEAD
-        req_h = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ONCO-ADAPT-V5.2"})
-        with urllib.request.urlopen(req_h, timeout=30) as rh:
-            exp_len = int(rh.headers.get("Content-Length", "0"))
-        if exp_len > 0 and dst.stat().st_size == exp_len:
-            print(f"[AMBL-DL] Already complete: {dst.name} ({exp_len/(1024**2):.1f} MB)", flush=True)
-            return
+    req_h = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ONCO-ADAPT-V5.2"})
+    with urllib.request.urlopen(req_h, timeout=30) as rh:
+        exp_len = int(rh.headers.get("Content-Length", "0"))
 
-    existing = dst.stat().st_size if dst.exists() else 0
-    headers = {"User-Agent": "ONCO-ADAPT-V5.2"}
-    mode = "wb"
-    if existing > 0:
-        headers["Range"] = f"bytes={existing}-"
-        mode = "ab"
-    req = urllib.request.Request(url, headers=headers)
-    t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        status = getattr(resp, "status", 200)
-        if existing > 0 and status != 206:
-            existing = 0
-            mode = "wb"
-        total = int(resp.headers.get("Content-Length", "0")) + existing
-        done = existing
-        last_log = t0
-        with dst.open(mode) as f:
-            while True:
-                buf = resp.read(1 << 20)
-                if not buf:
-                    break
-                f.write(buf)
-                done += len(buf)
-                now = time.perf_counter()
-                if now - last_log >= 15.0:
-                    mb_s = (done - existing) / max(now - t0, 1e-6) / (1024**2)
-                    pct = (100.0 * done / total) if total > 0 else 0.0
-                    print(f"[AMBL-DL] {dst.name}: {done/(1024**2):.1f}/{total/(1024**2):.1f} MB ({pct:.1f}%) @ {mb_s:.1f} MB/s", flush=True)
-                    last_log = now
-    print(f"[AMBL-DL] Finished {dst.name} ({dst.stat().st_size/(1024**2):.1f} MB in {time.perf_counter()-t0:.1f}s)", flush=True)
+    if dst.exists() and exp_len > 0 and dst.stat().st_size == exp_len:
+        print(f"[AMBL-DL] Already complete: {dst.name} ({exp_len/(1024**2):.1f} MB)", flush=True)
+        return
+
+    t_start = time.perf_counter()
+    attempts = 0
+    while True:
+        existing = dst.stat().st_size if dst.exists() else 0
+        if exp_len > 0 and existing >= exp_len:
+            break
+        attempts += 1
+        if attempts > 40:
+            raise RuntimeError(f"Exceeded 40 resume attempts for {dst.name} (got {existing}/{exp_len})")
+        headers = {"User-Agent": "ONCO-ADAPT-V5.2"}
+        mode = "wb"
+        if existing > 0:
+            headers["Range"] = f"bytes={existing}-"
+            mode = "ab"
+            print(f"[AMBL-DL] Resuming {dst.name} from {existing/(1024**2):.1f}/{exp_len/(1024**2):.1f} MB (attempt {attempts})...", flush=True)
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            t0 = time.perf_counter()
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                status = getattr(resp, "status", 200)
+                if existing > 0 and status != 206:
+                    existing = 0
+                    mode = "wb"
+                total = exp_len if exp_len > 0 else (int(resp.headers.get("Content-Length", "0")) + existing)
+                done = existing
+                last_log = t0
+                with dst.open(mode) as f:
+                    while True:
+                        buf = resp.read(1 << 20)
+                        if not buf:
+                            break
+                        f.write(buf)
+                        done += len(buf)
+                        now = time.perf_counter()
+                        if now - last_log >= 30.0:
+                            mb_s = (done - existing) / max(now - t0, 1e-6) / (1024**2)
+                            pct = (100.0 * done / total) if total > 0 else 0.0
+                            print(f"[AMBL-DL] {dst.name}: {done/(1024**2):.1f}/{total/(1024**2):.1f} MB ({pct:.1f}%) @ {mb_s:.2f} MB/s", flush=True)
+                            last_log = now
+            if exp_len == 0 or (dst.exists() and dst.stat().st_size >= exp_len):
+                break
+            print(f"[AMBL-DL] Server closed stream at {dst.stat().st_size/(1024**2):.1f}/{exp_len/(1024**2):.1f} MB; auto-resuming in 5s...", flush=True)
+            time.sleep(5)
+        except Exception as e:
+            print(f"[AMBL-DL] Transient error on attempt {attempts}: {e}; retrying in 10s...", flush=True)
+            time.sleep(10)
+    print(f"[AMBL-DL] Verified complete: {dst.name} ({dst.stat().st_size/(1024**2):.1f} MB in {time.perf_counter()-t_start:.1f}s)", flush=True)
 
 
 def _canonical_resize_trilinear(vol_dhw: np.ndarray, target_dhw: Tuple[int, int, int] = (48, 128, 128)) -> np.ndarray:
@@ -181,6 +198,32 @@ def _extract_phase_idx(name: str) -> Optional[int]:
         m = re.search(pat, bn)
         if m:
             return int(m.group(1))
+    return None
+
+
+def _build_ambl_alias_map(elig: pd.DataFrame) -> Dict[str, str]:
+    """Map deterministic BreastDCEDL filename prefixes (`sh_<num>`, `<num>sh`, `tcpid`) -> canonical CSV `pid`."""
+    amap: Dict[str, str] = {}
+    for _, r in elig.iterrows():
+        pid = str(r["pid"]).strip()
+        p_low = pid.lower()
+        amap[p_low] = pid
+        if p_low.startswith("sh_"):
+            amap[f"{p_low[3:]}sh"] = pid
+        tcp = str(r.get("tcpid", "")).strip().lower()
+        if tcp and tcp != "nan":
+            amap[tcp] = pid
+    return amap
+
+
+def _match_ambl_pid(member_name: str, alias_map: Dict[str, str]) -> Optional[str]:
+    bn_low = Path(member_name).name.lower()
+    first_tok = bn_low.split("_")[0].split(".")[0]
+    if first_tok in alias_map:
+        return alias_map[first_tok]
+    for alias, pid in alias_map.items():
+        if bn_low.startswith(alias + "_") or bn_low.startswith(alias + ".") or f"/{alias}/" in member_name.lower().replace("\\", "/"):
+            return pid
     return None
 
 
@@ -204,65 +247,37 @@ def stage_label_free_ambl_early() -> pd.DataFrame:
 
     meta = pd.read_csv(csv_p)
     elig = meta[meta["n_tum"] >= 1].sort_values("pid").reset_index(drop=True)
-    elig_set = set(elig["pid"].astype(str).tolist())
+    elig_rows = {str(r["pid"]): r for _, r in elig.iterrows()}
+    elig_set = set(elig_rows.keys())
+    alias_map = _build_ambl_alias_map(elig)
     print(f"[AMBL-STAGE] Total AMBL patients={len(meta)} | Eligible malignant (n_tum>=1)={len(elig_set)} | Benign-only excluded a priori={len(meta)-len(elig_set)}", flush=True)
 
-    # Stream-scan tar.gz ONCE, reading ONLY phase 0 (pre) and phase 1 (first early) for eligible malignant pids!
+    def _load_bytes_nii(raw_b: bytes, is_gz: bool = True) -> Tuple[np.ndarray, np.ndarray, Tuple[float, float, float], str]:
+        buf = gzip.decompress(raw_b) if (is_gz and raw_b[:2] == b"\x1f\x8b") else raw_b
+        fh = nib.FileHolder(fileobj=io.BytesIO(buf))
+        im = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
+        arr = np.asarray(im.dataobj, dtype=np.float32)
+        ax = "".join(nib.aff2axcodes(im.affine))
+        zooms = tuple(float(z) for z in im.header.get_zooms()[:3])
+        return arr, im.affine.astype(np.float64), zooms, ax
+
+    rows: List[Dict[str, object]] = []
+    skipped: List[Dict[str, object]] = []
+    done_pids: set = set()
     patient_phases: Dict[str, Dict[int, bytes]] = {p: {} for p in elig_set}
     patient_names: Dict[str, List[str]] = {p: [] for p in elig_set}
-    t0 = time.perf_counter()
-    with tarfile.open(dce_tar, "r:gz") as tf:
-        for mem in tf:
-            if not mem.isfile():
-                continue
-            bn = Path(mem.name).name
-            if not (bn.endswith(".nii.gz") or bn.endswith(".nii")):
-                continue
-            # Match eligible pid prefix
-            matched_pid = None
-            for pid in elig_set:
-                if bn.startswith(pid + "_") or bn.startswith(pid + ".") or f"/{pid}/" in mem.name.replace("\\", "/"):
-                    matched_pid = pid
-                    break
-            if matched_pid is None:
-                continue
-            patient_names[matched_pid].append(bn)
-            pidx = _extract_phase_idx(bn)
-            if pidx in (0, 1):
-                fobj = tf.extractfile(mem)
-                if fobj is not None:
-                    patient_phases[matched_pid][pidx] = fobj.read()
-    print(f"[AMBL-STAGE] Streamed tar.gz in {time.perf_counter()-t0:.1f}s; parsing early-only NIfTIs...", flush=True)
 
-    rows = []
-    skipped = []
-    for _, r in elig.iterrows():
-        pid = str(r["pid"])
-        ph = patient_phases.get(pid, {})
-        if 0 not in ph or 1 not in ph:
-            skipped.append({"pid": pid, "reason": f"missing_phase_0_or_1 (found={sorted(ph.keys())}, files={patient_names[pid][:6]})"})
-            continue
-
-        def _load_bytes_nii(raw_b: bytes, is_gz: bool = True) -> Tuple[np.ndarray, np.ndarray, Tuple[float, float, float], str]:
-            buf = gzip.decompress(raw_b) if (is_gz and raw_b[:2] == b"\x1f\x8b") else raw_b
-            fh = nib.FileHolder(fileobj=io.BytesIO(buf))
-            im = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
-            arr = np.asarray(im.dataobj, dtype=np.float32)
-            # Detect BreastDCEDL convention: if 3D (D,H,W) vs standard NIfTI (X,Y,Z)
-            ax = "".join(nib.aff2axcodes(im.affine))
-            zooms = tuple(float(z) for z in im.header.get_zooms()[:3])
-            return arr, im.affine.astype(np.float64), zooms, ax
-
+    def _flush_patient(pid: str) -> None:
+        r = elig_rows[pid]
+        ph = patient_phases.pop(pid, {})
         a0_raw, aff0, z0, ax0 = _load_bytes_nii(ph[0])
         a1_raw, aff1, z1, ax1 = _load_bytes_nii(ph[1])
         aff_diff = float(np.max(np.abs(aff0 - aff1)))
         if a0_raw.shape != a1_raw.shape or aff_diff > 1e-3:
             skipped.append({"pid": pid, "reason": f"shape_or_affine_mismatch ({a0_raw.shape} vs {a1_raw.shape}, aff_diff={aff_diff})"})
-            continue
+            done_pids.add(pid)
+            return
 
-        # Standard NIfTI (X,Y,Z) -> (D,H,W) = transpose(2,1,0) if Z is last (smallest slice dim typically),
-        # UNLESS already stored in (D,H,W) like BreastDCEDL spy1! Check zooms/shape deterministically from header:
-        # In BreastDCEDL NIfTI files, axis 2 is Z (slice count typically < X,Y) OR axis 0 is Z if already transposed.
         if a0_raw.shape[2] <= a0_raw.shape[0] and a0_raw.shape[2] <= a0_raw.shape[1]:
             pre_dhw = np.transpose(a0_raw, (2, 1, 0))
             ear_dhw = np.transpose(a1_raw, (2, 1, 0))
@@ -282,7 +297,6 @@ def stage_label_free_ambl_early() -> pd.DataFrame:
 
         pre_c = _canonical_resize_trilinear(pre_dhw, (48, 128, 128))
         ear_c = _canonical_resize_trilinear(ear_dhw, (48, 128, 128))
-        # Physical spacing on canonical (48, 128, 128) grid!
         sp_c = (
             sp_dhw[0] * (pre_dhw.shape[0] / 48.0),
             sp_dhw[1] * (pre_dhw.shape[1] / 128.0),
@@ -311,7 +325,40 @@ def stage_label_free_ambl_early() -> pd.DataFrame:
             "timing_known": False,
             "early_delay_s": -1.0,
         })
+        done_pids.add(pid)
+        if len(rows) % 10 == 0 or len(done_pids) == len(elig_set):
+            print(f"  [AMBL-STAGE] Staged {len(rows)}/{len(elig_set)} label-free early pairs ({time.perf_counter()-t0:.1f}s)", flush=True)
 
+    # Single-pass stream (`r|gz`), immediately flushing each patient's (acq0, acq1) to disk to keep RAM < 250 MB!
+    t0 = time.perf_counter()
+    with tarfile.open(dce_tar, "r|gz") as tf:
+        for mem in tf:
+            if not mem.isfile():
+                continue
+            bn = Path(mem.name).name
+            if not (bn.endswith(".nii.gz") or bn.endswith(".nii")):
+                continue
+            matched_pid = _match_ambl_pid(mem.name, alias_map)
+            if matched_pid is None or matched_pid in done_pids:
+                continue
+            patient_names[matched_pid].append(bn)
+            pidx = _extract_phase_idx(bn)
+            if pidx in (0, 1):
+                fobj = tf.extractfile(mem)
+                if fobj is not None:
+                    patient_phases[matched_pid][pidx] = fobj.read()
+                if 0 in patient_phases[matched_pid] and 1 in patient_phases[matched_pid]:
+                    _flush_patient(matched_pid)
+                    if len(done_pids) == len(elig_set):
+                        break
+    print(f"[AMBL-STAGE] Streamed tar.gz in {time.perf_counter()-t0:.1f}s; finalizing audit...", flush=True)
+
+    for pid in sorted(elig_set - done_pids):
+        ph = patient_phases.get(pid, {})
+        skipped.append({"pid": pid, "reason": f"missing_phase_0_or_1 (found={sorted(ph.keys())}, files={patient_names[pid][:6]})"})
+
+    if not rows:
+        raise RuntimeError(f"AMBL staging produced 0 patients! First skipped: {skipped[:5]}")
     df_lf = pd.DataFrame(rows).sort_values("patient_key").reset_index(drop=True)
     df_lf.to_parquet(lf_pq, index=False)
     stage_audit = {
@@ -483,22 +530,32 @@ def evaluate_once_and_independent_recompute_ambl(df_lf: pd.DataFrame) -> Dict[st
     with np.load(PRED52 / "ambl_malignant_masks_packed.npz") as z:
         pdict = {k: z[k] for k in z.files}
 
-    # Load untouched `<pid>_tum` malignant masks from sus_tum.tar.gz
-    elig_set = set(df_lf["patient_key"].tolist())
-    tum_bytes: Dict[str, bytes] = {}
+    # Load untouched malignant tumor masks (`<alias>_tum*.nii.gz`) from sus_tum.tar.gz (logical union if multi-lesion files)
+    alias_map = _build_ambl_alias_map(df_lf.rename(columns={"patient_key": "pid"}))
+    tum_bytes: Dict[str, List[Tuple[str, bytes]]] = {}
+    sample_mask_members: List[str] = []
     with tarfile.open(mask_tar, "r:gz") as tf:
         for mem in tf:
             if not mem.isfile():
                 continue
             bn = Path(mem.name).name.lower()
-            if "_tum" not in bn or not (bn.endswith(".nii.gz") or bn.endswith(".nii")):
+            if not (bn.endswith(".nii.gz") or bn.endswith(".nii")):
                 continue
-            for pid in elig_set:
-                if bn.startswith(pid.lower() + "_"):
-                    fobj = tf.extractfile(mem)
-                    if fobj is not None:
-                        tum_bytes[pid] = fobj.read()
-                    break
+            if len(sample_mask_members) < 10:
+                sample_mask_members.append(mem.name)
+            if "_bng" in bn or "benign" in bn:
+                continue
+            norm_path = mem.name.lower().replace("\\", "/")
+            is_tum = ("_tum" in bn) or ("/tum/" in f"/{norm_path}") or bn.endswith("_tumor.nii.gz")
+            if not is_tum:
+                continue
+            pid = _match_ambl_pid(mem.name, alias_map)
+            if pid is None:
+                continue
+            fobj = tf.extractfile(mem)
+            if fobj is not None:
+                tum_bytes.setdefault(pid, []).append((mem.name, fobj.read()))
+    print(f"[AMBL-EVAL] Mask archive members sample={sample_mask_members[:6]} | Matched malignant patients={len(tum_bytes)}/{len(df_lf)}", flush=True)
 
     n_vox = 48 * 128 * 128
     policies_map = [
@@ -528,26 +585,32 @@ def evaluate_once_and_independent_recompute_ambl(df_lf: pd.DataFrame) -> Dict[st
 
     for _, lr in df_lf.iterrows():
         pid = str(lr["patient_key"])
-        if pid not in tum_bytes:
+        if pid not in tum_bytes or not tum_bytes[pid]:
             missing_masks.append(pid)
             continue
-        raw_b = tum_bytes[pid]
-        buf = gzip.decompress(raw_b) if raw_b[:2] == b"\x1f\x8b" else raw_b
-        fh = nib.FileHolder(fileobj=io.BytesIO(buf))
-        im = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
-        arr = (np.asarray(im.dataobj) > 0.5).astype(np.uint8)
-        m_aff = im.affine.astype(np.float64)
         with np.load(IN_AMBL / f"{pid}.npz") as z:
             img_aff = z["native_affine"].astype(np.float64)
             nat_shape = tuple(int(v) for v in z["native_shape_dhw"].tolist())
             nat_sp = tuple(float(v) for v in z["native_spacing_dhw_mm"].tolist())
-        ad = float(np.max(np.abs(m_aff - img_aff)))
-        max_mask_aff_diff = max(max_mask_aff_diff, ad)
-        if ad > 1e-3:
-            affine_mismatches += 1
-        ref_dhw = np.transpose(arr, (2, 1, 0)) if bool(lr["transposed_xyz"]) else arr
-        if ref_dhw.shape != nat_shape:
-            affine_mismatches += 1
+        ref_dhw = None
+        bad_shape = False
+        for mname, raw_b in sorted(tum_bytes[pid], key=lambda x: x[0]):
+            buf = gzip.decompress(raw_b) if raw_b[:2] == b"\x1f\x8b" else raw_b
+            fh = nib.FileHolder(fileobj=io.BytesIO(buf))
+            im = nib.Nifti1Image.from_file_map({"header": fh, "image": fh})
+            arr = (np.asarray(im.dataobj) > 0.5).astype(np.uint8)
+            m_aff = im.affine.astype(np.float64)
+            ad = float(np.max(np.abs(m_aff - img_aff)))
+            max_mask_aff_diff = max(max_mask_aff_diff, ad)
+            if ad > 1e-3:
+                affine_mismatches += 1
+            cur_dhw = np.transpose(arr, (2, 1, 0)) if bool(lr["transposed_xyz"]) else arr
+            if cur_dhw.shape != nat_shape:
+                affine_mismatches += 1
+                bad_shape = True
+                break
+            ref_dhw = cur_dhw if ref_dhw is None else np.maximum(ref_dhw, cur_dhw)
+        if bad_shape or ref_dhw is None:
             continue
         if int(ref_dhw.sum()) == 0:
             empty_ref_masks.append(pid)
@@ -563,7 +626,8 @@ def evaluate_once_and_independent_recompute_ambl(df_lf: pd.DataFrame) -> Dict[st
             for ak in ("0_identity", "G_robust_gain", "R_weighted_ngf", "RG_seq", "B3_ngf_unweighted", "B6_tta9"):
                 mc = np.unpackbits(pdict[f"{pid}__{cid}__{ak}"])[:n_vox].reshape((48, 128, 128))
                 mc_eval = mc[:, ::-1, :].copy() if flip_h else mc
-                d_fast = float(evaluate_single_scan_native_fast_exact(mc_eval, ref_dhw, nat_sp)["dice"])
+                pred_nat = inverse_resample_mask_nearest_v5(mc_eval, ref_dhw.shape)
+                d_fast = float(evaluate_single_scan_native_fast_exact(pred_nat, ref_dhw, nat_sp)["dice"])
                 cand_dice[ak] = d_fast
                 # Independent from-scratch recomputation cross-check on A2/B0/clean/trans_6mm!
                 if cid in ("clean", "trans_6mm") and ak in ("0_identity", str(dr["A2_action"])):

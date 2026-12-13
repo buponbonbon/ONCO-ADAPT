@@ -1,0 +1,58 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T15:44:37.218797+00:00",
+  "base_commit": "a4262cb01934018ecf4a173bf92b916473df4b11",
+  "pre_download_freeze_commit": "2d884d0a7279de50aacac397b2107f8921f74fd1",
+  "final_commit": null,
+  "execution_status": "COMPLETE_G0_TO_G7_WITH_FRESH_AMBL_HOLDOUT",
+  "scientific_validity": "PASS_STATISTICAL_AND_PROVENANCE_VALIDITY",
+  "historical_patient_provenance": {
+    "verified": true,
+    "unknown_count": 0,
+    "retrospective_4_cohort_unique_patients": 655,
+    "zero_training_contamination": true,
+    "pre_v5_1_fresh_duke": 13,
+    "pre_v5_1_seen_pcr_new_stv": 342,
+    "v5_2_strictly_fresh_ambl_malignant": 63
+  },
+  "fresh_confirmation_status": "CONFIRMED_FRESH_PARTIAL_7OF9",
+  "original_protocol_status": "PARTIAL_FAIL_PATIENT_ANY_HARM_3OF4_AND_BSTAR_POINT_2OF4",
+  "prospective_protocol_status": "CONFIRMED_FRESH_PARTIAL_7OF9",
+  "mechanism_evidence_status": "PASS_F3_ACTION_CONFORMAL_VALID_NEGATIVE_MONDRIAN_STRAT",
+  "literature_collision_status": "PROVISIONAL_NO_COLLISION_OWNER_CHECK_L01_L04",
+  "novelty_evidence_score_provisional": 8.0,
+  "novelty_dimensions": {
+    "conceptual_algorithmic_originality_out_of_10": 6.5,
+    "mathematical_theory_originality_out_of_10": 4.5,
+    "applied_signal_processing_engineering_out_of_10": 8.5,
+    "evidence_completeness_and_validity_out_of_10": 8.5,
+    "bspc_submission_readiness_out_of_10": 8.0
+  },
+  "gate_results": {
+    "G0": "PASS",
+    "G1": "PASS_PROVENANCE",
+    "G2": "PASS_STATISTICAL_VALIDITY",
+    "G3": "PASS_MECHANISM_NARROW_WITH_VALID_NEGATIVE_MONDRIAN",
+    "G4": "PROVISIONAL_NO_COLLISION",
+    "G5": "PASS_FRESH_FEASIBILITY",
+    "G6": "CONFIRMED_FRESH_PARTIAL_7OF9",
+    "G7": "READY_FOR_OWNER_REVIEW"
+  },
+  "critical_open_issues": [
+    "V52-A08: Owner 5-minute browser full-text verification of closed-access L01 (10.1016/j.bspc.2026.111588) & OA L04 (10.1016/j.ejrai.2026.100132) before journal upload."
+  ],
+  "withdrawn_claims": [
+    "WITHDRAWN: '355 brand-new never-viewed confirmatory patients' -> replaced by exact V1-V5.1 crosswalk (13 fresh + 342 seen-pCR/new-STV) + truly fresh BreastDCEDL_AMBL.",
+    "WITHDRAWN: 'Mondrian Conformal' superiority & title claim -> A3 vs A2 stratification gain is VALID_NEGATIVE; simpler unstratified A2 adopted as primary.",
+    "WITHDRAWN: '37 strictly dimensionless features' -> corrected to 33 dimensionless + 4 bounded physical mm/deg features (10 timing/spacing/abs-vol shortcuts removed).",
+    "WITHDRAWN: 'MAMA-MIA downloaded after freeze commit' -> corrected UTC chronology documented; V5.2 AMBL frozen strictly before download.",
+    "WITHDRAWN: Row-level McNemar p=0 and conflating row harm with patient-any harm -> replaced by 10k patient-cluster inference."
+  ],
+  "owner_actions": [
+    "Perform 5-min browser full-text check of L01 (institutional Elsevier) & L04 (open-access ScienceDirect) before upload.",
+    "Confirm Synapse token `mamamia_dl` has been revoked on accounts.synapse.org.",
+    "Review V5.2 manuscript, supplement, Graphical Abstract, Highlights, and disclosures before deciding on BSPC Editorial Manager upload."
+  ],
+  "submission_verdict": "SCOPE_RESTRICTED_GO_OWNER_REVIEW",
+  "external_submission_status": "NOT_SUBMITTED"
+}

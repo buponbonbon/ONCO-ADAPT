@@ -1,3 +1,24 @@
+# ONCO-ADAPT V5.2 (`RECOVER-Guard`) — Scientific-Integrity Consolidation + Pre-Download-Frozen Fresh AMBL Holdout
+
+> **Research Prototype Only — Not for Clinical Use.** Sole author: Tran An Khang (FPT University; ORCID `0009-0004-7530-1104`; `khangtase201860@fpt.edu.vn`).
+> **Branch:** `fix/recover-guard-v5-2-scientific-integrity` | **Pre-download freeze commit:** `2d884d0a7279de50aacac397b2107f8921f74fd1`
+> **Verdict:** `SCOPE_RESTRICTED_GO_OWNER_REVIEW` | **Fresh holdout:** `CONFIRMED_FRESH_PARTIAL_7OF9` | **External submission:** `NOT_SUBMITTED`
+
+## What V5.2 changed vs V5.1
+- Withdrew unsupported claims: "Mondrian" superiority (A3 vs A2 = valid negative), "355 never-viewed patients" (exact crosswalk: 13 fresh DUKE + 342 seen-in-pCR / new-STV, 0 training leakage), "37 strictly dimensionless" (33 + 4 mm/deg).
+- Primary policy is now parsimonious unstratified single-draw guard `A2` (q = 0.0887); 10,000-rep patient-cluster bootstrap/permutation everywhere; original V5.1 gate failures recorded.
+- Real RTX 2050 standalone latency: p50 1521.1 ms, p95 1960.4 ms, peak VRAM 986.3 MB.
+- One-shot frozen evaluation on **BreastDCEDL_AMBL** (Sheba, Israel, CC BY 4.0, N = 63 malignant, never seen), protocol locked before download, 0 retraining / 0 recalibration:
+  - Clean A2-B0 **+0.0309** [+0.0052, +0.0652]; stress A2-B0 **+0.0690** [+0.0436, +0.0961]; motion +0.1075; OOD +0.0842
+  - A2-B13 **+0.0366** [+0.0192, +0.0558]; patient-any stress harm A2 4.8% vs B7 9.5% (A4 0/63)
+  - FAIL (disclosed): A2-B7 stress Dice -0.0149 [-0.0288, -0.0025]; severe-failure reduction 11.2% (< 20% target)
+- 133/133 tests pass; independent scratch Dice recompute max diff 0.0.
+
+Reproduce: `python scripts/run_v5_2_g6_fresh_holdout_ambl.py --cleanup-tar` then `python scripts/build_v5_2_bspc_manuscript_and_package.py --package`.
+Manuscript: `manuscript/v5_2_bspc/pk_stop_v5_2_bspc.pdf` | Package: `submission_package_v5_2_bspc.zip`
+
+---
+
 # ONCO-ADAPT V5.1 (`RECOVER-Guard+`) — 4-Cohort Fresh Tier A STV Confirmed Release
 
 > **Research Prototype Only — Not FDA/CE Cleared — Not for Clinical Decision-Making or Scan Omission.**  

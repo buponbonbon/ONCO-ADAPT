@@ -1,0 +1,14 @@
+{
+  "schema_version": "v5.2_fresh_ambl",
+  "generated_utc": "2026-12-13T14:38:12.010150+00:00",
+  "freeze_manifest_commit": "2d884d0a7279de50aacac397b2107f8921f74fd1",
+  "policy_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+  "reference_masks_opened_before_hash": false,
+  "decisions_parquet": "artifacts/v5_2_fresh_ambl_predictions/ambl_malignant_decisions.parquet",
+  "masks_packed_npz": "artifacts/v5_2_fresh_ambl_predictions/ambl_malignant_masks_packed.npz",
+  "decisions_sha256": "6bc8100acaee382c8dd21a4d82a6a86b35da9464b606991407fa70f60ee5272f",
+  "masks_packed_sha256": "736027f72d017d5ed2d838fc20f1a863b9b14ad5cd96f83238cf8c31741d0412",
+  "n_patients": 63,
+  "n_rows": 756,
+  "elapsed_sec": 1615.88
+}

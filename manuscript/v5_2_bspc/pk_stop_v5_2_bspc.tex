@@ -1,0 +1,225 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\footnotesize T.A. Khang}
+\fancyhead[RO]{\footnotesize \textit{Biomedical Signal Processing and Control}}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\input{generated_metrics_v5_2}
+\input{generated_tables_v5_2}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Recoverability-Aware Selective Correction and Split-Conformal Harm Guarding for Early-Phase Breast DCE-MRI Segmentation}
+
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104.}
+\affiliation[fpt]{organization={FPT University}, city={Ho Chi Minh City}, postcode={700000}, country={Vietnam}}
+
+\begin{abstract}
+\noindent\textbf{Background and Objective:} Early-phase breast DCE-MRI tumor segmentation degrades sharply under inter-phase motion and relative gain drift, whereas indiscriminate preprocessing harms unperturbed scans and passive quality control only flags errors. We evaluate a zero-retraining selective physical correction and split-conformal harm-guarding framework (\textsc{RECOVER-Guard}) on a frozen 3D U-Net ensemble.
+
+\noindent\textbf{Methods:} From label-free pre-contrast and early post-contrast scans ($Y_0, Y_1$), the framework evaluates bounded physical actions $\mathcal{A}=\{0, R, G, RG\}$: weighted normalized-gradient-field rigid registration ($R$; $\pm 12$~mm, $\pm 5^\circ$), non-enhancing $P_{15}$ relative gain ($G$; $[0.72,1.38]$), and sequential $RG$. A 37-feature metadata-pruned, Winsorized ($|z|\le 3.5$) Ridge selector (I-SPY2 \texttt{val}, $N=140$) predicts paired native-grid Dice gain while eliminating ten timing, voxel-spacing, and volume shortcuts. Independent split-conformal calibration (I-SPY2 \texttt{cal}, $n=92$, $\alpha=0.10$) guards execution via an unstratified single-draw quantile ($A_2$, $q=0.0887$), audited against stratified ($A_3$) and patient-max ($A_4$) variants.
+
+\noindent\textbf{Results:} Across four retrospective cohorts ($N=655$: I-SPY2, I-SPY1, MAMA-MIA DUKE/NACT) and a pre-download-frozen, unseen external malignant holdout (BreastDCEDL\_AMBL, Israel, $N=\VTwoFreshN$), $A_2$ preserved unperturbed accuracy (\VTwoAmblCleanDelta{} on AMBL), improved locked-stress native Dice by \VTwoIOneStressDeltaBZero{} to \VTwoNactStressDeltaBZero{} (\VTwoAmblStressDeltaBZero{} on AMBL), beat conformal unweighted registration ($B_{13}$) across all five cohorts, reduced generic-QC ($B_7$) patient-any stress harm 2--3.5$\times$, and cut $\mathrm{Dice}<0.50$ failures by \VTwoIOneFailRedATwo{}--\VTwoITwoFailRedATwo{} (\VTwoAmblFailRedATwo{} on AMBL; standalone RTX~2050 p95 \VTwoGpuPninetyfive~ms). Action stratification ($A_3$) did not beat simpler $A_2$.
+
+\noindent\textbf{Conclusions:} Metadata-pruned paired-gain selection with split-conformal fallback provides practical, zero-retraining robustness repair for frozen early-phase breast DCE-MRI segmenters across scanners.
+\end{abstract}
+
+\begin{keyword}
+Breast DCE-MRI \sep Enhancement-preserving registration \sep Action-conditioned recoverability \sep Split-conformal harm guard \sep 3D tumor segmentation \sep Biomedical signal processing
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+Dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) supports baseline tumor burden quantification in locally advanced breast cancer \cite{hylton2012locally,li2020ispy2multifeature}. Abbreviated early-phase protocols acquiring only pre-contrast ($Y_0$) and one early post-contrast volume ($Y_1$) reduce acquisition time \cite{kuhl2014abbreviated,chen2026abbreviated,wang2026timeinformed}, while standardized public archives including MAMA-MIA, Duke-Breast-Cancer-MRI, BreastDCEDL, and BreastDCEDL\_AMBL have accelerated deep segmentation benchmarking \cite{garrucho2025mamamia,saha2018duke,fridman2026breastdcedl,ambl2025zenodo,garrucho2026challenge,isensee2021nnunet}. Yet two obstacles limit dependable early-phase automation. First, pre-registered multicenter phase ablations across 980 I-SPY2 exams confirmed uneven cross-scanner reliability \cite{kairat2026phases}, and automated pipelines experience steep accuracy loss under modest inter-phase spatial misregistration or relative gain mismatch \cite{tan2026measurement,krikun2026failure}. Second, recent biomedical signal-processing studies---including dual-representation disagreement quality control in \emph{Biomedical Signal Processing and Control} \cite{tsai2027dualrep}, ensemble uncertainty population QC \cite{norajitra2027ensemble}, cross-cohort failure attribution \cite{krikun2026failure}, and decision-aware deferral \cite{maganti2026decision}---act \emph{passively}: they flag suspect masks without deciding which bounded physical signal correction will improve a frozen segmenter without causing harm.
+
+Universal test-time preprocessing is equally unreliable. Conventional normalized mutual information (NMI) or normalized gradient field (NGF) registration \cite{haber2006ngf,heinrich2012mind} can drift on already aligned scans or distort newly enhancing tumor margins, whereas four-dimensional kinetic registration \cite{mattusch2023fourdim} requires multi-phase series absent in two-phase acquisitions. Geometric test-time augmentation (TTA) \cite{wang2019aleatoric} and generative TTA \cite{ma2025ttga} do not align inter-phase displacement between $Y_0$ and $Y_1$. Conversely, test-time adaptation (TTA) and optimization (TTO) frameworks---including per-image normalization subnetwork adaptation \cite{karani2021tta}, uncertainty- and shape-aware continual TTA \cite{zhu2025ctta}, single-image continual TTA (\textsc{SicTTA}) \cite{wu2026sictta}, and longitudinal TTO \cite{chun2025tto}---modify neural weights or normalization layers rather than repairing physical 3D inter-phase geometry on a strictly frozen model. Meanwhile, recent conformal registration work (\textsc{CONReg} \cite{conreg2026}) quantifies spatial displacement uncertainty rather than guarding downstream segmentation Dice harm across discrete preprocessing actions.
+
+Conceptually inspired by baseline-bootstrapped safe policy improvement \cite{laroche2019spibb}, selective prediction \cite{geifman2017selective}, and split-conformal risk calibration \cite{vovk2005algorithmic,bates2021rcps,angelopoulos2024conformal,cortesgomez2025utility}, we investigate a focused biomedical signal-processing question: \emph{On a strictly frozen early-phase breast DCE-MRI segmenter, can selecting among bounded physical corrections $\mathcal{A}=\{0, R, G, RG\}$ via a metadata-pruned paired-gain selector and a calibrated split-conformal harm fallback recover segmentation accuracy under motion and gain nuisances while controlling degradation across unseen scanners and target definitions?}
+
+Rather than claiming new conformal theory, first conformal registration, or state-of-the-art absolute segmentation accuracy, our defensible applied contributions are:
+\begin{enumerate}
+\item \textbf{Bounded Enhancement-Preserving Physical Actions ($\mathcal{A}=\{0, R, G, RG\}$):} We pair a 6-DOF physical-mm weighted NGF+Huber rigid registration solver ($R$, contrast-consistency weight floor $0.20$; explicitly NGF \cite{haber2006ngf}, not MIND \cite{heinrich2012mind}) with a non-enhancing $P_{15}$ relative gain estimator ($G$, audited via a bit-exact diffuse-enhancement non-identifiability counterexample) on a strictly frozen 3D U-Net ensemble ($0$ backbone retraining jobs).
+\item \textbf{Metadata-Pruned Action-Conditioned Recoverability Selector:} Removing ten protocol-timing, voxel-spacing, and absolute-volume shortcuts that caused a $-16.8\sigma$ external clean failure ($-0.0647$ Dice) in our archived V5.0 prototype, a Winsorized ($|z|\le 3.5$) 37-feature Ridge selector predicts paired native-grid Dice gain $\Delta_a = \mathrm{Dice}_a - \mathrm{Dice}_0$ and outperforms both matched-guard generic predicted-Dice QC ($A_6$) and raw-QC ($A_7$).
+\item \textbf{Controlled Mechanism Ablation ($A_0$--$A_{14}$) Including Transparent Negative Stratification Result:} Comparing unstratified single-draw ($A_2$, $q=0.0887$), action-stratified union-bound ($A_3$), and schedule-level patient-max ($A_4$) guards at identical action pool and calibration scope reveals that simpler unstratified $A_2$ matches or outperforms $A_3$ with lower patient-any harm; we therefore adopt parsimonious $A_2$ as primary and explicitly report the negative stratification increment alongside the risk--coverage frontier vs.\ unguarded $B_7$.
+\item \textbf{Five-Cohort Native-Grid Audit ($N=\VTwoTotalN$) with Pre-Download-Frozen Fresh Holdout:} Using 10,000-replicate patient-cluster inference \cite{genders2012clustered} and from-scratch independent raw-NIfTI recomputation (\VTwoFreshRecompDiff), we evaluate four retrospective cohorts with full historical patient crosswalk ($N=655$, zero training contamination) plus one strictly pre-download-frozen, 100\% previously unseen external malignant cohort (BreastDCEDL\_AMBL, Israel, $N=\VTwoFreshN$, commit \texttt{\VTwoFreezeSha}).
+\end{enumerate}
+
+\section{Materials and Methods}
+
+\subsection{Multicenter Cohorts, Full Historical Provenance, and Reference Separation}
+To eliminate provenance ambiguity, we audited all historical V1--V5.1 manifests (zero training, validation, or calibration leakage across every evaluated cohort) and strictly separate Tier~B clinical functional tumor volume (FTV) enhancement targets from radiologist-drawn structural/malignant tumor volume (STV) targets without ever pooling absolute Dice across tiers:
+\begin{itemize}
+\item \textbf{I-SPY2 (TCIA, Multi-Center Trial, Tier~B Clinical FTV \cite{li2022ispy2tcia}):} $N=942$ extracted baseline full-FOV exams partitioned strictly at patient level into \texttt{train} ($N=570$, used solely in prior V4.1 backbone training; untouched here), \texttt{val} ($N=140$, exclusive selector 5-fold patient-grouped CV and comparator lock), \texttt{calibration} ($N=92$, split-conformal quantile calibration), and \texttt{internal\_test} ($N=140$, retrospective evaluation; zero overlap with \texttt{train}/\texttt{val}/\texttt{cal}).
+\item \textbf{I-SPY1 / ACRIN 6657 (BreastDCEDL/TCIA, Multi-Center Trial, Tier~B Clinical FTV \cite{newitt2016ispy1tcia,fridman2026breastdcedl}):} $N=160$ unilateral sagittal 1.5T exams with unknown per-scan injection delay (\texttt{timing\_known=False}); 160/160 native NIfTI affines verified (max diff $0.0$).
+\item \textbf{MAMA-MIA DUKE ($N=291$, Single-Center Axial 1.5T/3.0T GE+Siemens, Tier~A Expert STV \cite{garrucho2025mamamia,saha2018duke}) \& NACT ($N=64$, Single-Center Sagittal 1.5T GE, Tier~A Expert STV \cite{garrucho2025mamamia}):} Only pre-contrast (\texttt{\_0000}) and first early (\texttt{\_0001}) volumes were ingested; delayed phases were excluded; 355/355 native NIfTI affines verified. \textbf{Full Historical Crosswalk Disclosure:} Exact ID crosswalk (278/278 pCR and age concordance on DUKE; 60/60 age concordance on NACT) established that 278/291 DUKE patients (225 evaluated for pCR) and 64/64 NACT patients (60 extracted) had appeared in separate historical V1--V3 pCR studies, while 13 DUKE patients were strictly unseen prior to V5.1. All 355/355 MAMA-MIA Expert Radiologist STV segmentation masks were newly opened in V5.1 with \textbf{zero overlap} with segmentation backbone training ($N=570$), selector development ($N=140$), or calibration ($N=92$). Because all four cohorts ($N=655$) were viewed in V5.1, every V5.2 analysis on them is explicitly labeled retrospective. Because DUKE headers encode Anterior-bottom (\texttt{LAI}), a header-driven anterior--posterior flip was applied upon canonical ingestion and inverted bit-exactly prior to native evaluation.
+\item \textbf{Fresh Pre-Download-Frozen Confirmatory Holdout --- BreastDCEDL\_AMBL (Sheba Medical Center, Israel, CC BY 4.0 \cite{ambl2025zenodo}):} Strictly \textbf{after} committing \texttt{prospective\_protocol\_v5\_2.yaml} and locking clean Git commit \texttt{\VTwoFreezeSha} (\texttt{created\_before\_any\_ambl\_download=True}), we downloaded this completely unseen 1.5T GE bilateral axial $512\times 512$ cohort (zero patients ever touched in V1--V5.1; native BreastDCEDL NIfTI files ship with isotropic $(1.0,1.0,1.0)$ header zooms). Applying the a priori disease eligibility filter (\texttt{n\_tum} $\ge 1$, excluding 25 benign-only exams) yielded $N=\VTwoFreshN$ known-cancer malignant patients evaluated once strictly on untouched malignant-specific radiologist NIfTI masks (\texttt{<pid>\_tum.nii.gz}; 0 affine mismatches) using the unmodified frozen V5.1 policy (0 retraining, 0 recalibration).
+\end{itemize}
+
+\subsection{Phenomenological Two-Phase Signal Model and Identifiability Limits}
+In pre-contrast physical coordinates $r \in \mathbb{R}^3$ (mm), observed magnitude volumes are represented phenomenologically as $Y_0(r) = g_0 b_0(r) X_0(r) + \varepsilon_0(r)$ and $Y_1(r) = g_1 b_1(r)[X_0(\phi^{-1}(r)) + E(\phi^{-1}(r), t)] + \varepsilon_1(r)$, where $X_0$ is baseline tissue, $E \ge 0$ is contrast enhancement, $\phi$ is inter-phase motion, $g_0, g_1 > 0$ are gains, $b_0, b_1$ are smooth bias fields, and $\varepsilon_k$ is noise. With two magnitude volumes, global relative gain $g_1/g_0$ and uniform diffuse enhancement $E$ are mathematically non-identifiable ($0.0$ max voxel difference in our digital counterexample). Rigid motion recovery $R$ is likewise conditional rather than universally identifiable: it requires stable anatomical gradient texture (skin, chest wall, parenchyma), valid overlap $\ge 0.70$, and small rigid motion ($\pm 12$~mm, $\pm 5^\circ$); large nonrigid breast deformation, intense diffuse BPE, and severe fat-suppression artifacts remain explicit failure boundaries.
+
+\subsection{Frozen Backbone and Bounded Physical Candidate Actions $\mathcal{A}=\{0, R, G, RG\}$}
+We reuse the frozen gain-invariant 3D Residual U-Net three-seed ensemble ($S_4$, seeds $\{17,29,43\}$; 471,809 parameters/network, 1,415,427 total; $K=9$ coherent passes via $3\text{ seeds}\times 3$ MC passes at $32\times 96\times 96$ upsampled to $48\times 128\times 128$, shared $\tau=0.50$) with \textbf{zero backbone retraining}. Candidate actions operate strictly in the pre-contrast physical frame (Fig.~\ref{fig:arch}):
+\begin{itemize}
+\item \textbf{Identity ($0$):} Unmodified $(Y_0, Y_1)$.
+\item \textbf{Weighted NGF+Huber Rigid Registration ($R$):} Optimizes 6-DOF physical parameters $T=(t_d,t_h,t_w,\theta_d,\theta_h,\theta_w)$ bounded via smooth $\tanh$ to $\pm 12$~mm and $\pm 5^\circ$ with non-periodic border padding, minimizing
+\begin{equation}
+J(T) = \frac{\sum_r w(r)\,\rho_\delta\!\big(1 - (d_0(r)\cdot d_1(T(r)))^2\big)}{\sum_r w(r)} + \lambda P(T),
+\end{equation}
+where $d_k(r)=\nabla \tilde{Y}_k(r)/\sqrt{\|\nabla \tilde{Y}_k(r)\|^2+\epsilon^2}$ \cite{haber2006ngf} ($\epsilon=0.03$), $\rho_\delta$ is Huber loss ($\delta=0.25$), $P(T)=\|t/12\|^2+\|\theta/5\|^2$ ($\lambda=3\times 10^{-4}$), and $w(r)$ combines pre-contrast foreground, valid overlap, pre-gradient prominence, and coarse-aligned contrast consistency $w_{\mathrm{cons}}(r)=\max(0.20,[1+(z_{\mathrm{mis}}(r)/3)^2]^{-1})$. Coarse $2\times$ search plus 12 downsampled and 3 full-resolution Adam steps refine $T$; candidates with overlap $<0.70$, non-finite loss, or no objective gain deterministically revert to identity.
+\item \textbf{Non-Enhancing $P_{15}$ Gain ($G$) and Sequential $RG$:} Within interior positive pre-contrast tissue ($[P_{25},P_{85}]$ of $Y_0 > 0.20 A_0$, $Y_1 > 0.05 A_0$; zero tumor ROI), $G$ computes $\hat{\mu}=P_{15}(\log(Y_1/Y_0))$ and scales $Y_1 \leftarrow \mathrm{clip}(\exp(-\hat{\mu}), 0.72, 1.38)\,Y_1$ if support $\ge 0.15$ and $\log$-$\mathrm{MAD} \le 0.60$. $RG$ applies $G$ to $R(Y_1)$.
+\end{itemize}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_architecture_v5_2.pdf}
+\caption{Architecture of \textsc{RECOVER-Guard}: label-free early-phase pair $(Y_0, Y_1)$, bounded physical candidate actions $\mathcal{A}=\{0, R, G, RG\}$ on a frozen 3D U-Net ensemble ($0$ retraining jobs), 37-feature metadata-pruned Winsorized paired-gain Ridge selector, and split-conformal harm guard (primary parsimonious unstratified single-draw $A_2$, $q=0.0887$, audited alongside action-stratified $A_3$ and schedule-level patient-max $A_4$).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Metadata-Pruned Recoverability Selector and Feature Units Audit}
+In our archived V5.0 prototype, including protocol-timing (\texttt{early\_delay\_norm}) and voxel-spacing (\texttt{spacing\_d\_mm}) covariates produced $-16.8\sigma$ and $-10.5\sigma$ standardized outliers on missing-timing sagittal I-SPY1 scans, degrading clean Dice by $-0.0647$. Pruning all ten timing, native voxel-spacing, and absolute-volume covariates yields a 37-feature strictly label-free set (\texttt{F3\_inv}) comprising \textbf{33 dimensionless image/uncertainty/mask-response ratios} plus \textbf{4 bounded physical displacement diagnostics} (\texttt{cand\_reg\_trans\_mm}, \texttt{cand\_reg\_rot\_deg}, \texttt{cand\_reg\_inv\_consist\_mm}, and \texttt{centroid\_shift\_mm} in mm/degrees; explicitly not claimed universally dimensionless). Standardizing and Winsorizing features to $z \in [-3.5, +3.5]$ inside 5-fold patient-grouped CV on I-SPY2 \texttt{val} ($N=140$, equal patient weights, Ridge $\alpha \in \{0.1, 1.0, 10.0\}$) predicts clipped paired Dice gain $\hat{g}_a(z_a) \in [-1, 1]$, selecting $a^*(x)=\arg\max_{a\neq 0,\text{valid}}\hat{g}_a(z_a)$ if positive, else $0$.
+
+\subsection{Split-Conformal Harm Guard, Exact Scope, and Matched Ablation Matrix ($A_0$--$A_{14}$)}
+With $a^*(x)$ frozen on \texttt{val} ($N=140$), define realized signed Dice harm $H(x,y) = \mathrm{Dice}_0 - \mathrm{Dice}_{a^*}$ ($H\equiv 0$ when $a^*=0$) and predicted harm $\hat{h}(x)=-\hat{g}_{a^*}(z)$. On independent I-SPY2 \texttt{cal} ($n=92$ unique patients) over the 7-condition locked schedule $\mathcal{J}=\{\text{clean}\}\cup\{\text{6 locked stress}\}$, we audit three exact finite-sample split-conformal constructions without claiming new conformal theory:
+\begin{enumerate}
+\item \textbf{Primary Parsimonious Unstratified Single-Draw Guard ($A_2$):} One deterministic draw $j_i \in \mathcal{J}$ per patient gives $s_i = H_{i,j_i} - \hat{h}_{i,j_i}$ ($s_i=0$ if $a^*=0$) and $q = s_{(\lceil 93\times 0.90\rceil)} = s_{(84)} = 0.0887$ ($\alpha=0.10$), executing $a^*$ iff valid and $U(x)=\hat{h}(x)+q \le 0$.
+\item \textbf{Action-Stratified Union-Bound Sensitivity ($A_3$, V5.1 $B_{10}$):} Partitioning geometric $\{R\}$ vs.\ intensity $\{G, RG\}$ with zero-padded length-$n$ vectors $s_i^{(m)} = \mathbb{I}[c(a^*)=m](H_{i,j_i}-\hat{h}_{i,j_i})$ at $\alpha_m=\alpha/2=0.05$ ($k=89$) yields $q_{\mathrm{geo}}=0.0273$ (27 active) and $q_{\mathrm{int}}=0.1167$ (51 active). Because zeros pad inactive strata across all $n=92$, this proves a \emph{marginal joint-event union bound} $\mathbb{P}(E_{\mathrm{geo}}\cup E_{\mathrm{int}})\le \alpha$, \textbf{not} conditional within-stratum Mondrian coverage (Supplementary Section~S5).
+\item \textbf{Schedule-Level Patient-Max Sensitivity ($A_4$ unstratified / $A_5$ stratified):} Uses $s_i = \max_{j \in \mathcal{J}}(H_{ij}-\hat{h}_{ij})$ ($q_{\max}=0.1667$), directly targeting simultaneous schedule-level patient-any harm at reduced coverage.
+\end{enumerate}
+\textbf{Explicit Exchangeability Qualification:} Single-draw calibration bounds marginal harm on one exchangeable draw from $\mathcal{J}$, \emph{not} 6-condition patient-any harm, conditional harm among executed cases, or non-exchangeable external shifts (and \texttt{cal} $n=92$ is retrospective-replay qualified due to historical V4.1 pCR use). We compare 15 controlled policies ($A_0$--$A_{14}$) isolating candidate pool, feature set, metadata pruning, clipping, and guard scope at matched compute, including matched-guard generic predicted-Dice QC ($A_6$), matched-guard raw-QC ($A_7$), matched-guard unweighted NGF ($A_8/B_{13}$), and matched-guard weighted $R$-only ($A_9$).
+
+\subsection{Perturbations and Patient-Cluster Statistical Protocol}
+Six locked primary stress conditions (6~mm translation, $\pm 4^\circ$ rotation, $0.75\times$ and $1.25\times$ relative gain, $8\%$ noise + $30\%$ bias, and 4~mm + $\pm 25\%$ gain) and five held-out OOD stress conditions (8~mm oblique, 4~mm + $4^\circ$, $\pm 30\%$ gain, $10\%$ noise, 4~mm + $6\%$ noise) are applied deterministically to raw unnormalized $(Y_0, Y_1)$ before normalization. All empty masks remain as $\mathrm{Dice}=0$. Following clustered diagnostic imaging standards \cite{genders2012clustered}, every paired contrast, row-harm rate, conditional executed harm ratio (returning \texttt{NA} when executions $=0$), and within-patient severe-failure ($\mathrm{Dice}<0.50$) reduction uses \textbf{10,000-replicate whole-patient cluster bootstrapping} and \textbf{10,000-replicate exact patient sign-flip permutation tests} (seed 42; minimum finite $p=1/10001$, never $p=0$). Repeated-row McNemar tests are strictly excluded; exact McNemar is restricted to independent patient-level binary indicators.
+
+\section{Results}
+
+\subsection{3D Digital Phantom and Controlled Mechanism Isolation ($A_0$--$A_{14}$)}
+On the 3D digital phantom under 6~mm + $3.5^\circ$ motion (Fig.~\ref{fig:abl}c), weighted NGF+Huber $R$ achieved \VTwoPhantomRTRE~mm TRE (\VTwoPhantomREnhRet{} lesion contrast retention) vs.\ NMI ($B_2$: \VTwoPhantomBTwoTRE~mm) and unweighted NGF ($B_3$: \VTwoPhantomBThreeTRE~mm), while the gain/diffuse-enhancement counterexample verified $0.0$ max voxel difference.
+
+On controlled I-SPY2 \texttt{cal} ($n=92$) ablations at \textbf{identical split-conformal guard scope} (Fig.~\ref{fig:abl}a, Supplementary Table~S1), metadata-pruned action-conditioned \texttt{F3\_inv} ($A_2$: $0.5507$, cov $38.6\%$, pat-any harm $5.4\%$) substantially outperformed matched-guard generic predicted-Dice QC ($A_6$: $0.5315$, $q=0.1412$, cov $24.8\%$), matched-guard raw-QC ($A_7$: $0.5415$), matched-guard unweighted NGF ($A_8/B_{13}$: $0.5357$), and matched-guard weighted $R$-only ($A_9$: $0.5399$). Crucially, head-to-head comparison across all four retrospective cohorts ($N=655$) showed that action-stratified $A_3$ did \emph{not} provide a consistent advantage over simpler unstratified $A_2$: $A_3 - A_2$ was \VTwoITwoStressAThreeMinusATwo{} on I-SPY2 (pat-any harm \VTwoITwoPatHarmAThree{} vs.\ \VTwoITwoPatHarmATwo), \VTwoDukeStressAThreeMinusATwo{} on DUKE (\VTwoDukePatHarmAThree{} vs.\ \VTwoDukePatHarmATwo), \VTwoIOneStressAThreeMinusATwo{} on I-SPY1 (\VTwoIOnePatHarmAThree{} vs.\ \VTwoIOnePatHarmATwo), and \VTwoNactStressAThreeMinusATwo{} on NACT. Similarly, $A_9$ ($R$-only) and $A_8$ ($B_3$-only) were nearly equal across the four cohorts, confirming that incremental gain over $B_{13}$ arises primarily from joint $\{R,G,RG\}$ selection with paired action-response descriptors rather than weighted $R$ or stratification alone.
+
+\subsection{Five-Cohort Native-Grid Performance Including Pre-Download-Frozen Fresh AMBL ($N=\VTwoTotalN$)}
+Table~\ref{tab:main} and Fig.~\ref{fig:forest} present true native-grid mean Dice across all five cohorts ($N=\VTwoTotalN$ total patients), separating retrospective Tier~B FTV, retrospective Tier~A STV, and the one-shot fresh Israel malignant holdout.
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\caption{Patient-averaged true native-grid mean Dice across 11 policies and all five cohorts ($N=\VTwoTotalN$): retrospective I-SPY2/I-SPY1 (Tier~B FTV), retrospective MAMA-MIA NACT/DUKE (Tier~A STV), and pre-download-frozen fresh external BreastDCEDL\_AMBL (Israel, $N=\VTwoFreshN$ malignant). Targets are never pooled across tiers.}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{2}{c}{I-SPY2 ($N=140$, FTV)} & \multicolumn{2}{c}{I-SPY1 ($N=160$, FTV)} & \multicolumn{2}{c}{NACT ($N=64$, STV)} & \multicolumn{2}{c}{DUKE ($N=291$, STV)} & \multicolumn{2}{c}{\textbf{Fresh AMBL ($N=\VTwoFreshN$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Policy & Clean & Stress & Clean & Stress & Clean & Stress & Clean & Stress & Clean & Stress \\
+\midrule
+\VTwoTableOneRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig2_five_cohort_forest_v5_2.pdf}
+\caption{Five-cohort paired patient-cluster mean $\Delta$ native Dice (10,000-replicate bootstrap 95\% CIs) for primary parsimonious policy $A_2$ across four retrospective cohorts ($N=655$) and the pre-download-frozen fresh BreastDCEDL\_AMBL malignant cohort ($N=\VTwoFreshN$, Israel).}
+\label{fig:forest}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Four Retrospective Cohorts ($N=655$):} Primary $A_2$ preserved unperturbed accuracy within the $-0.02$ NI margin everywhere (I-SPY2 \VTwoITwoCleanDelta, I-SPY1 \VTwoIOneCleanDelta{} [curing V5.0's $-0.0647$], NACT \VTwoNactCleanDelta, and DUKE \VTwoDukeCleanDelta{} [\VTwoDukeCleanCI]). Under locked stress, $A_2$ improved native Dice over $B_0$ by \VTwoITwoStressDeltaBZero{} (I-SPY2), \VTwoIOneStressDeltaBZero{} (I-SPY1), \VTwoNactStressDeltaBZero{} (NACT), and \VTwoDukeStressDeltaBZero{} (DUKE; motion \VTwoIOneMotionDeltaBZero{}--\VTwoNactMotionDeltaBZero{}; held-out OOD \VTwoIOneOodDeltaBZero{}--\VTwoNactOodDeltaBZero{}), significantly outperformed matched conformal $B_{13}$ in \textbf{4/4 cohorts} (\VTwoIOneStressDeltaBThirteen{} to \VTwoNactStressDeltaBThirteen{}), outperformed unguarded $B_7$ on DUKE (\VTwoDukeStressDeltaBSeven, \VTwoDukeStressCIBSeven) and trended above on I-SPY1 (\VTwoIOneStressDeltaBSeven), while matching $B_7$ within CI on I-SPY2 (\VTwoITwoStressDeltaBSeven) and NACT (\VTwoNactStressDeltaBSeven). Formal two-sample subgroup interaction CIs across overlapping DUKE vendor (GE vs.\ Siemens) and field-strength (1.5T vs.\ 3.0T) partitions confirmed positive stress recovery in every partition without claiming four independent replications.
+\item \textbf{Pre-Download-Frozen Fresh Confirmatory Holdout --- BreastDCEDL\_AMBL ($N=\VTwoFreshN$ Malignant, Israel):} In a strict one-shot pass of the unmodified frozen policy (0 retraining, 0 recalibration; commit \texttt{\VTwoFreezeSha}), \textbf{7 of 9} predeclared prospective gates passed (Supplementary Table~S2): $A_2$ significantly improved unperturbed clean Dice (\VTwoAmblCleanATwo{} vs.\ \VTwoAmblCleanBZero, paired $\Delta=\VTwoAmblCleanDelta$, 95\% CI \VTwoAmblCleanCI), improved locked-stress Dice from \VTwoAmblStressBZero{} to \VTwoAmblStressATwo{} ($\Delta=\VTwoAmblStressDeltaBZero$, \VTwoAmblStressCIBZero; motion \VTwoAmblMotionDeltaBZero{}; OOD \VTwoAmblOodDeltaBZero{}), outperformed matched conformal $B_{13}$ by \VTwoAmblStressDeltaBThirteen{} (\VTwoAmblStressCIBThirteen), achieved \VTwoAmblRowHarmATwo{} row harm and \VTwoAmblCovATwo{} coverage, halved patient-any stress harm vs.\ $B_7$ (\VTwoAmblPatHarmATwo{} vs.\ \VTwoAmblPatHarmBSeven; $A_4$ patient-max: \VTwoAmblPatHarmAFour{} [$0/63$]; equal clean harm \VTwoAmblCleanHarmATwo{} vs.\ \VTwoAmblCleanHarmBSeven), and rescued 37 severe failures with 0 degradations. Transparently, \textbf{2 of 9} prospective gates failed without re-tuning under AMBL's extreme cross-center baseline shift on unadapted $512\times 512$ bilateral scans ($B_0$ stress Dice \VTwoAmblStressBZero, $87.0\%$ baseline $\mathrm{Dice}<0.50$): unguarded $B_7$ attained higher stress Dice ($A_2 - B_7 = \VTwoAmblStressDeltaBSeven$, \VTwoAmblStressCIBSeven) at double the stress patient-any harm, and relative severe-failure reduction was \VTwoAmblFailRedATwo{} (95\% CI $[5.6\%, 18.0\%]$ vs.\ $20\%$ target). Again, $A_3 - A_2$ was \VTwoAmblStressAThreeMinusATwo, confirming parsimony of $A_2$ on a fifth independent cohort.
+\end{itemize}
+
+\subsection{Risk--Utility Advantage, Harm Denominators, and Standalone Compute}
+Table~\ref{tab:harm} and Fig.~\ref{fig:rcu} present both row-level and patient-any harm ($>0.02$ Dice loss) across all five cohorts, exposing why unguarded $B_7$ is unsafe despite competitive stress mean Dice:
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\caption{Five-cohort harm and coverage audit separating unperturbed clean patient harm, locked-stress row harm, and locked-stress patient-any harm ($>0.02$ Dice drop across 6 conditions). Harm denotes Dice degradation, not clinical adverse events.}
+\label{tab:harm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Cohort & Policy & Clean Patient Harm & Stress Row Harm & Stress Patient-Any Harm ($k/n$) & Stress Coverage \\
+\midrule
+\VTwoTableTwoRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig3_risk_coverage_utility_v5_2.pdf}
+\caption{(a) Retrospective diagnostic risk--coverage--utility sweeps across four cohorts (never used to select operating points). (b) Locked-stress patient-any harm ($>0.02$ Dice loss across 6 conditions) across all five cohorts ($N=\VTwoTotalN$), showing dramatic harm reduction of primary $A_2$ and patient-max $A_4$ relative to unguarded $B_7$.}
+\label{fig:rcu}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig4_ablation_failures_phantom_v5_2.pdf}
+\caption{(a) Controlled matched-guard ablation on I-SPY2 \texttt{cal} ($n=92$): action-conditioned $A_2$ outperforms matched-guard $B_7$ ($A_6$), $B_8$ ($A_7$), $B_3$ ($A_8$), and $R$-only ($A_9$). (b) Five-cohort clustered relative severe-failure ($\mathrm{Dice}<0.50$) reductions with 10,000-replicate patient-cluster 95\% CIs. (c) 3D digital phantom motion recovery TRE and enhancement retention.}
+\label{fig:abl}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Harm Control vs.\ Unguarded $B_7$:} Across external cohorts, unguarded $B_7$ degraded \VTwoIOneCleanHarmBSeven{}--\VTwoDukeCleanHarmBSeven{} (\VTwoAmblCleanHarmBSeven{} on AMBL) of unperturbed clinical scans and caused patient-any stress harm in \VTwoIOnePatHarmBSeven{}--\VTwoDukePatHarmBSeven{} (\VTwoAmblPatHarmBSeven{} on AMBL) of patients. Primary $A_2$ reduced clean harm 4--9$\times$ on the retrospective external cohorts (\VTwoIOneCleanHarmATwo{}--\VTwoDukeCleanHarmATwo{}; equal on AMBL at \VTwoAmblCleanHarmATwo, a single patient) and patient-any stress harm 2--3.5$\times$ (\VTwoIOnePatHarmATwo{}--\VTwoNactPatHarmATwo{}; AMBL \VTwoAmblPatHarmATwo), while holding single-draw row harm to \VTwoITwoRowHarmATwo{}--\VTwoNactRowHarmATwo{} (AMBL \VTwoAmblRowHarmATwo). Transparently, under a strict 6-condition patient-any $\le 10\%$ reading of our original V5.1 YAML target, single-draw guards ($A_2/A_3$) fail on external cohorts whereas schedule-level patient-max ($A_4$) reduces patient-any harm to \VTwoITwoPatHarmAFour{}--\VTwoNactPatHarmAFour{} (AMBL \VTwoAmblPatHarmAFour) at lower coverage (9.6\%--19\%).
+\item \textbf{Clustered Severe-Failure Reduction ($\mathrm{Dice}<0.50$):} Across all five cohorts, $A_2$ reduced within-patient severe-failure rates by \VTwoITwoFailRedATwo{} (I-SPY2), \VTwoIOneFailRedATwo{} (I-SPY1), \VTwoNactFailRedATwo{} (NACT), \VTwoDukeFailRedATwo{} (DUKE), and \VTwoAmblFailRedATwo{} (fresh AMBL; Fig.~\ref{fig:abl}b).
+\item \textbf{Measured Standalone Compute \& Verification:} Synchronized standalone CUDA benchmarking of the frozen end-to-end pipeline on a single RTX~2050 laptop GPU (2 warmup + 16 timed scans across clean and 6~mm motion stress) measured \VTwoGpuPfifty~ms median, \VTwoGpuPninetyfive~ms p95, and \VTwoGpuMax~ms max latency ($\ll 15$~s cap) with \VTwoVramAlloc~MB allocated (\VTwoVramRes~MB reserved) peak VRAM. Independent from-scratch native-grid Dice recomputation matched all results within \VTwoFreshRecompDiff{} (and $0.0\times 10^0$ across the 655 retrospective patients), and all 133/133 automated verification tests passed.
+\end{itemize}
+
+\section{Discussion and Limitations}
+This consolidation study demonstrates an applied biomedical signal-processing pipeline that repairs frozen early-phase breast DCE-MRI segmentations without retraining while enforcing strict statistical and provenance honesty. Three core conclusions stand after adversarial auditing:
+\begin{enumerate}
+\item \textbf{Action-Conditioned Selection + Conformal Guarding Drives the Real Gain:} When placed on an equal conformal risk budget ($A_6$ vs.\ $A_2$), generic predicted-Dice QC degrades sharply ($0.5315$ vs.\ $0.5507$), whereas leaving $B_7$ unguarded incurs unacceptable clean ($10.9\%$--$13.4\%$) and patient-any stress ($28.8\%$--$37.1\%$) degradation. Pairing multi-action $\{0, R, G, RG\}$ candidates with metadata-pruned action-response features and split-conformal fallback resolves both extremes across five cohorts including the pre-download-frozen Israel AMBL holdout.
+\item \textbf{Parsimony Over Unproven Complexity:} Contrary to our earlier V5.1 hypothesis, action-stratified guarding ($A_3$) did not outperform simpler unstratified single-draw guarding ($A_2$) across cohorts. Reporting this \texttt{VALID\_NEGATIVE} result transparently prevents overclaiming conformal theory novelty and clarifies the genuine engineering contribution.
+\item \textbf{Metadata Hygiene Matters Across Scanners:} Removing ten timing/spacing/volume shortcuts cured cross-protocol external clean failure ($-0.0647 \to \VTwoIOneCleanDelta$) and generalized cleanly to unseen 1.5T/3.0T GE/Siemens scans across USA and Israel \cite{silva2025shift}.
+\end{enumerate}
+
+Important limitations bound interpretation:
+\begin{enumerate}
+\item \textbf{Modest Absolute Segmentation Dice and Severe Cross-Center Baseline Shift:} Frozen early-phase absolute Dice remains modest on US external cohorts (e.g., DUKE \VTwoDukeCleanATwo{} clean / \VTwoDukeStressATwo{} stress) and very low on unadapted $512\times 512$ bilateral Israeli AMBL scans ($B_0$ \VTwoAmblCleanBZero{} clean / \VTwoAmblStressBZero{} stress, $87.0\%$ baseline $\mathrm{Dice}<0.50$); post-hoc correction recovers large relative signal loss without retraining but cannot replace domain-adapted backbone training for clinical deployment.
+\item \textbf{No Independent Clinical Artifact Labels:} Unperturbed archived scans (\texttt{clean}) are not verified artifact-free; therefore, empirical clean Dice improvements on DUKE (\VTwoDukeCleanDelta) cannot be attributed definitively to confirmed clinical motion repair without radiologist motion grading.
+\item \textbf{Conformal Scope vs.\ Schedule-Level Harm:} Single-draw calibration does not theoretically guarantee 6-condition patient-any harm $\le 10\%$ or external transfer under distribution shift (and I-SPY2 \texttt{cal} $n=92$ carries retrospective-replay qualification). Tight schedule-level harm control requires patient-max guarding ($A_4$) at lower coverage.
+\item \textbf{Rigid Motion Scope, Literature Access, and Preserved Negatives:} Nonrigid breast deformation, diffuse BPE mimicking relative gain, and low-texture exams remain hard failure modes (Supplementary Fig.~S1c). Closed-access \cite{tsai2027dualrep} and bot-gated OA \cite{krikun2026failure} were verified at abstract/API metadata level pending final institutional browser verification; historical negative V4.1 pCR and phase-omission results remain excluded from primary claims (Supplementary Section~S4).
+\end{enumerate}
+
+\section{Conclusion}
+Coupling bounded enhancement-preserving preprocessing candidates ($\{0, R, G, RG\}$) with a metadata-pruned action-conditioned recoverability selector and parsimonious split-conformal non-harm fallback ($A_2$, $q=0.0887$) reliably repairs frozen early-phase breast DCE-MRI tumor segmentations without retraining. Across four retrospective multicenter cohorts ($N=655$, zero training contamination) and a strictly pre-download-frozen, unseen external malignant holdout (BreastDCEDL\_AMBL, Israel, $N=\VTwoFreshN$; 7/9 prospective gates passed, with extreme cross-center baseline shift limits disclosed), the framework preserved unperturbed accuracy, achieved large stress/motion/OOD Dice recovery, beat matched conformal unweighted registration across all five cohorts, cut generic-QC patient-any stress harm 2--3.5$\times$, and reduced clustered $\mathrm{Dice}<0.50$ failures by \VTwoIOneFailRedATwo{}--\VTwoITwoFailRedATwo{} (\VTwoAmblFailRedATwo{} on AMBL) at \VTwoGpuPninetyfive~ms measured RTX~2050 p95 latency.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Tran An Khang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics Approval and Data Availability}
+This retrospective secondary analysis used strictly de-identified, publicly available imaging archives under their respective open/controlled research licenses (CC BY 4.0 / CC BY-NC 4.0): TCIA I-SPY2 \cite{li2022ispy2tcia}, TCIA/BreastDCEDL I-SPY1 \cite{newitt2016ispy1tcia,fridman2026breastdcedl}, MAMA-MIA DUKE/NACT (\texttt{syn60868042} \cite{garrucho2025mamamia,saha2018duke}), and BreastDCEDL\_AMBL (\texttt{10.5281/zenodo.17253223} \cite{ambl2025zenodo}), with no new human-subject enrollment or patient re-identification (secondary public-data exemption; no separate institutional IRB claimed). Complete code, frozen protocols, audit trails, and all 133 tests are archived at \url{https://github.com/buponbonbon/ONCO-ADAPT}.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the author used generative AI coding and language-editing assistance for software engineering scaffolding, test automation, and English manuscript refinement. All mathematical specifications, statistical verifications, and scientific claims were independently audited against immutable raw-data logs by the author, who takes full responsibility for the content of the publication.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references_v5_2_bspc}
+
+\end{document}

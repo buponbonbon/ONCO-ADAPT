@@ -1,0 +1,11 @@
+{
+  "schema_version": "v5.2_prospective_fresh_holdout",
+  "generated_utc": "2026-12-13T11:03:17.690015+00:00",
+  "created_before_any_ambl_download": true,
+  "v5_2_frozen_source_commit": "2d884d0a7279de50aacac397b2107f8921f74fd1",
+  "source_tree_dirty_at_freeze": false,
+  "dirty_source_paths": [],
+  "prospective_protocol_sha256": "780022839968c697af206e86bedc11b178c5b31560c72f0ba29a0894be2665b3",
+  "reused_frozen_policy_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+  "external_submission_status": "NOT_SUBMITTED"
+}

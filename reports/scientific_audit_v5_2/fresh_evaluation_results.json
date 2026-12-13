@@ -1,0 +1,230 @@
+{
+  "schema_version": "v5.2_fresh_ambl_one_shot",
+  "generated_utc": "2026-12-13T15:37:34.189271+00:00",
+  "cohort": "BreastDCEDL_AMBL_Malignant (Sheba Medical Center, Israel, CC BY 4.0)",
+  "provenance_category": "100% FRESH_PATIENT (never viewed in V1-V5.1; 0 overlap)",
+  "n_evaluated_patients": 63,
+  "missing_masks": [],
+  "empty_ref_masks": [],
+  "native_affine_mismatches": 0,
+  "max_mask_affine_diff": 0.0,
+  "independent_scratch_recomp_checks": 194,
+  "independent_scratch_recomp_max_abs_diff": 0.0,
+  "policy_means": {
+    "clean": {
+      "B0_identity": 0.18507164178406113,
+      "B3_ngf_unweighted": 0.18948117460458497,
+      "B4_gain_only": 0.2756687967083318,
+      "B5_R_weighted": 0.18659395558951197,
+      "B5_RG_seq": 0.27341784740802905,
+      "B6_tta9": 0.20005755588885413,
+      "B7_generic_unc_gate": 0.24749404478369477,
+      "B8_F1_domain_inv": 0.27144619246916213,
+      "B9_F3_unguarded": 0.26316590133246803,
+      "A2_F3_unstrat_single_draw": 0.21602019931969724,
+      "A3_F3_strat_single_draw_V51_B10": 0.21677005772894764,
+      "A4_F3_unstrat_patient_max": 0.21082309806019392,
+      "A5_F3_strat_patient_max": 0.2061083315999664,
+      "B12_random_control": 0.23013069697818858,
+      "B13_B3_conformal_guard": 0.18802131143965173,
+      "B11_oracle": 0.2791182502951211
+    },
+    "locked_stress": {
+      "B0_identity": 0.13850493080168425,
+      "B3_ngf_unweighted": 0.17137837553566518,
+      "B4_gain_only": 0.19168853384365828,
+      "B5_R_weighted": 0.16769496124324065,
+      "B5_RG_seq": 0.2356121834542968,
+      "B6_tta9": 0.14402685656672579,
+      "B7_generic_unc_gate": 0.22236284381549987,
+      "B8_F1_domain_inv": 0.21453585493283947,
+      "B9_F3_unguarded": 0.22163005623073978,
+      "A2_F3_unstrat_single_draw": 0.20750732855922793,
+      "A3_F3_strat_single_draw_V51_B10": 0.20741027635245451,
+      "A4_F3_unstrat_patient_max": 0.1952370921603475,
+      "A5_F3_strat_patient_max": 0.18296557571501762,
+      "B12_random_control": 0.16960836943220323,
+      "B13_B3_conformal_guard": 0.17095344894374362,
+      "B11_oracle": 0.24430238131344217
+    },
+    "motion": {
+      "B0_identity": 0.0976610275687263,
+      "B3_ngf_unweighted": 0.16793334910922383,
+      "B4_gain_only": 0.13681587592412167,
+      "B5_R_weighted": 0.16383826734374576,
+      "B5_RG_seq": 0.23536792046866675,
+      "B6_tta9": 0.09861325849668126,
+      "B7_generic_unc_gate": 0.223940483856625,
+      "B8_F1_domain_inv": 0.16672206280812682,
+      "B9_F3_unguarded": 0.2099404373163607,
+      "A2_F3_unstrat_single_draw": 0.20516650859009852,
+      "A3_F3_strat_single_draw_V51_B10": 0.20585377906043267,
+      "A4_F3_unstrat_patient_max": 0.1915570634515867,
+      "A5_F3_strat_patient_max": 0.17242619084132843,
+      "B12_random_control": 0.15494292583226468,
+      "B13_B3_conformal_guard": 0.16668248310282036,
+      "B11_oracle": 0.2419240678074609
+    },
+    "held_out_ood": {
+      "B0_identity": 0.12905282461995274,
+      "B3_ngf_unweighted": 0.1731391088564661,
+      "B4_gain_only": 0.1827390749897605,
+      "B5_R_weighted": 0.17097879412985814,
+      "B5_RG_seq": 0.2415989935592755,
+      "B6_tta9": 0.13452025073365168,
+      "B7_generic_unc_gate": 0.2254729449195216,
+      "B8_F1_domain_inv": 0.2012060709747662,
+      "B9_F3_unguarded": 0.22872604508034758,
+      "A2_F3_unstrat_single_draw": 0.2133013054876622,
+      "A3_F3_strat_single_draw_V51_B10": 0.21011237947129588,
+      "A4_F3_unstrat_patient_max": 0.19920841169819103,
+      "A5_F3_strat_patient_max": 0.18747846722381745,
+      "B12_random_control": 0.16898386881276947,
+      "B13_B3_conformal_guard": 0.17284083763179162,
+      "B11_oracle": 0.24783408406326615
+    }
+  },
+  "primary_A2_contrasts": {
+    "clean_vs_B0": {
+      "mean_m1": 0.21602019931969724,
+      "mean_m2": 0.18507164178406113,
+      "point_diff": 0.030948557535636103,
+      "ci95_low": 0.005163009652562506,
+      "ci95_high": 0.06524637040858568,
+      "p_perm": 0.0301969803019698
+    },
+    "stress_vs_B0": {
+      "mean_m1": 0.20750732855922793,
+      "mean_m2": 0.13850493080168425,
+      "point_diff": 0.06900239775754369,
+      "ci95_low": 0.043629089862588566,
+      "ci95_high": 0.09608874267887821,
+      "p_perm": 9.999000099990002e-05
+    },
+    "stress_vs_B7": {
+      "mean_m1": 0.20750732855922793,
+      "mean_m2": 0.22236284381549987,
+      "point_diff": -0.014855515256271925,
+      "ci95_low": -0.028771100216465513,
+      "ci95_high": -0.002513148261259297,
+      "p_perm": 0.027197280271972803
+    },
+    "stress_vs_B13": {
+      "mean_m1": 0.20750732855922793,
+      "mean_m2": 0.17095344894374362,
+      "point_diff": 0.036553879615484335,
+      "ci95_low": 0.019197987690455044,
+      "ci95_high": 0.055832254415725965,
+      "p_perm": 9.999000099990002e-05
+    },
+    "stress_A3_vs_A2": {
+      "mean_m1": 0.20741027635245451,
+      "mean_m2": 0.20750732855922793,
+      "point_diff": -9.70522067734487e-05,
+      "ci95_low": -0.0037103183600988706,
+      "ci95_high": 0.003566917654857691,
+      "p_perm": 0.9656034396560343
+    },
+    "motion_vs_B0": {
+      "mean_m1": 0.20516650859009852,
+      "mean_m2": 0.0976610275687263,
+      "point_diff": 0.10750548102137221,
+      "ci95_low": 0.07098236342514547,
+      "ci95_high": 0.14753763227578062,
+      "p_perm": 9.999000099990002e-05
+    },
+    "ood_vs_B0": {
+      "mean_m1": 0.2133013054876622,
+      "mean_m2": 0.12905282461995274,
+      "point_diff": 0.08424848086770946,
+      "ci95_low": 0.0565088784616083,
+      "ci95_high": 0.11481001123150758,
+      "p_perm": 9.999000099990002e-05
+    }
+  },
+  "harm_and_coverage": {
+    "clean_A2": {
+      "row_harm_gt002": 0.015873015873015872,
+      "pat_any_harm_k": 1,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.015873015873015872,
+      "pat_any_harm_upper95": 0.07309861726047191,
+      "cond_exec_harm": 0.06666666666666667,
+      "coverage": 0.23809523809523808
+    },
+    "clean_A3": {
+      "row_harm_gt002": 0.0,
+      "pat_any_harm_k": 0,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.0,
+      "pat_any_harm_upper95": 0.04643845148393823,
+      "cond_exec_harm": 0.0,
+      "coverage": 0.19047619047619047
+    },
+    "clean_B7": {
+      "row_harm_gt002": 0.015873015873015872,
+      "pat_any_harm_k": 1,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.015873015873015872,
+      "pat_any_harm_upper95": 0.07309861726047191,
+      "cond_exec_harm": 0.037037037037037035,
+      "coverage": 0.42857142857142855
+    },
+    "stress_A2": {
+      "row_harm_gt002": 0.007936507936507936,
+      "pat_any_harm_k": 3,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.047619047619047616,
+      "pat_any_harm_upper95": 0.11849877635383625,
+      "cond_exec_harm": 0.014492753623188406,
+      "coverage": 0.5476190476190477
+    },
+    "stress_A3": {
+      "row_harm_gt002": 0.0026455026455026454,
+      "pat_any_harm_k": 1,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.015873015873015872,
+      "pat_any_harm_upper95": 0.07309861726047191,
+      "cond_exec_harm": 0.0049261083743842365,
+      "coverage": 0.5370370370370371
+    },
+    "stress_A4_pat_max": {
+      "row_harm_gt002": 0.0,
+      "pat_any_harm_k": 0,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.0,
+      "pat_any_harm_upper95": 0.04643845148393823,
+      "cond_exec_harm": 0.0,
+      "coverage": 0.328042328042328
+    },
+    "stress_B7": {
+      "row_harm_gt002": 0.015873015873015872,
+      "pat_any_harm_k": 6,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.09523809523809523,
+      "pat_any_harm_upper95": 0.1793395463252923,
+      "cond_exec_harm": 0.03076923076923077,
+      "coverage": 0.5158730158730159
+    },
+    "stress_B13": {
+      "row_harm_gt002": 0.007936507936507936,
+      "pat_any_harm_k": 3,
+      "pat_any_harm_n": 63,
+      "pat_any_harm_rate": 0.047619047619047616,
+      "pat_any_harm_upper95": 0.11849877635383625,
+      "cond_exec_harm": 0.020689655172413793,
+      "coverage": 0.3835978835978836
+    }
+  },
+  "severe_failure_A2_stress": {
+    "within_pat_fail_B0": 0.8703703703703705,
+    "within_pat_fail_A2": 0.7724867724867726,
+    "rel_reduction": 0.11246200607902737,
+    "rel_reduction_ci95": [
+      0.056213017751479376,
+      0.18042813455657486
+    ],
+    "desc_row_rec": 37,
+    "desc_row_deg": 0
+  }
+}

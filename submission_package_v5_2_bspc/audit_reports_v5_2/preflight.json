@@ -1,0 +1,20 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T10:44:36.831553+00:00",
+  "gate_G0_status": "PASS",
+  "baseline_commit": "a4262cb01934018ecf4a173bf92b916473df4b11",
+  "active_branch": "fix/recover-guard-v5-2-scientific-integrity",
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 2050",
+    "vram_total_mb": 4095.5,
+    "torch_version": "2.5.1+cu121",
+    "python_version": "3.10.11",
+    "os": "Windows-10-10.0.26300-SP0"
+  },
+  "disk_free_gb": 59.23,
+  "v5_1_artifacts_verified": true,
+  "historical_v1_v4_1_immutable": true,
+  "secret_scan_clean": true,
+  "chronology_discrepancy_flagged": true
+}

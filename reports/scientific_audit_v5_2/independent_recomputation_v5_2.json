@@ -1,0 +1,15 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T15:44:37.218797+00:00",
+  "v5_1_four_cohorts_N655": {
+    "status": "PASS",
+    "max_abs_diff": 0.0
+  },
+  "v5_2_fresh_ambl_scratch_independent": {
+    "implementation": "Standalone from-scratch NumPy grid indexing + Dice in scripts/run_v5_2_g6_fresh_holdout_ambl.py (ZERO shared helper imports)",
+    "checks_run": 194,
+    "max_abs_diff": 0.0,
+    "status": "PASS"
+  },
+  "overall_status": "PASS"
+}

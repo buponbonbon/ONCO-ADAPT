@@ -1,0 +1,9 @@
+gate,status,evidence_artifact,summary_and_caveats
+G0,PASS,reports/scientific_audit_v5_2/source_artifact_integrity.json,"58/58 hist hashes, 12/12 ckpts, 100% V5.1 hashes verified, 0 secrets; V5.1 chronology flaw logged & fixed for V5.2"
+G1,PASS_PROVENANCE,reports/scientific_audit_v5_2/historical_cohort_registry_summary.json,"Exact V1-V5.1 crosswalk completed (278/278 DUKE, 60/60 NACT verified; 0 train leakage; 355 never-viewed claim withdrawn)"
+G2,PASS_STATISTICAL_VALIDITY,reports/scientific_audit_v5_2/patient_cluster_results.json,10k patient-cluster bootstrap/perm complete; original V5.1 patient-any harm & B* point-estimate failures recorded transparently
+G3,PASS_MECHANISM_NARROW_WITH_VALID_NEGATIVE_MONDRIAN,reports/scientific_audit_v5_2/matched_ablation_results.json,"F3+{0,R,G,RG}+conformal guard validated vs A6(B7+guard), A7(B8+guard), A8(B13); Mondrian A3 vs A2 stratification gain is VALID_NEGATIVE & withdrawn; real RTX 2050 p95=1960.4ms measured"
+G4,PROVISIONAL_NO_COLLISION,reports/scientific_audit_v5_2/novelty_collision_decision.md,"16 prior works audited (incl. CONReg, Karani, Zhu, SicTTA, SPIBB); L01 closed-access & L04 HTTP-403 require 5-min owner browser verification"
+G5,PASS_FRESH_FEASIBILITY,reports/scientific_audit_v5_2/fresh_cohort_feasibility.csv,Identified 2 open CC BY 4.0 never-viewed hospital cohorts (AMBL N=63 malignant 98.8% power; Yunnan N=100 100% power); selected AMBL N=63 malignant
+G6,CONFIRMED_FRESH_PARTIAL_7OF9,reports/scientific_audit_v5_2/fresh_evaluation_results.json,Pre-download freeze locked (2d884d0) before AMBL download; 0 retraining; N=63 fresh Israel malignant patients evaluated once
+G7,READY_FOR_OWNER_REVIEW,manuscript/v5_2_bspc/pk_stop_v5_2_bspc.pdf,"Rebuilt honest V5.2 BSPC manuscript (no Mondrian in title, zero hardcode, Abstract <=250w, 133 tests, verified package)"

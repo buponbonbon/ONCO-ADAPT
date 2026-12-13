@@ -1,0 +1,96 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\footnotesize T.A. Khang}
+\fancyhead[RO]{\footnotesize \textit{Supplementary Material --- RECOVER-Guard V5.2}}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\input{generated_metrics_v5_2}
+\input{generated_tables_v5_2}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary Material: Recoverability-Aware Selective Correction and Split-Conformal Harm Guarding for Early-Phase Breast DCE-MRI Segmentation}
+\author[fpt]{Tran An Khang\corref{cor1}}
+\ead{khangtase201860@fpt.edu.vn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-7530-1104.}
+\affiliation[fpt]{organization={FPT University}, city={Ho Chi Minh City}, postcode={700000}, country={Vietnam}}
+\end{frontmatter}
+
+\section*{S1. Controlled Matched-Guard Mechanism Ablation on I-SPY2 Calibration ($n=92$)}
+Table~S1 isolates feature set, selector target, metadata pruning, Winsorization, and candidate pool at \textbf{identical split-conformal calibration scope} on I-SPY2 \texttt{cal} ($n=92$). Under equal risk control, action-conditioned \texttt{F3\_inv} ($A_{12}/A_2$) outperforms matched-guard generic predicted-Dice QC ($A_6$), raw-QC ($A_7$), unweighted NGF ($A_8$), and weighted $R$-only ($A_9$).
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Controlled matched-guard ablation on I-SPY2 \texttt{cal} ($n=92$) comparing unstratified ($A_2$) and action-stratified ($A_3$) single-draw conformal calibration across selectors, candidate pools, and feature handling.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Ablation Variant & $q_{\mathrm{unstrat}}$ & Clean ($A_2$) & Stress ($A_2$) & Pat-Any Harm ($A_2$) & Cov ($A_2$) & Stress ($A_3$) & Pat-Any Harm ($A_3$) \\
+\midrule
+\VTwoTableSOneRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S2. Pre-Download-Frozen Fresh Holdout Prospective Gate Matrix (BreastDCEDL\_AMBL, $N=\VTwoFreshN$)}
+Table~S2 reports every predeclared prospective gate from \texttt{configs/prospective\_protocol\_v5\_2.yaml} locked in clean commit \texttt{\VTwoFreezeSha} prior to downloading BreastDCEDL\_AMBL (CC BY 4.0, Sheba Medical Center, Israel; 100\% \texttt{FRESH\_PATIENT}, \texttt{n\_tum} $\ge 1$). Seven of nine gates passed (including clean non-inferiority, stress/motion recovery, matched conformal $B_{13}$, coverage, row harm, and zero-harm patient-max $A_4$), while two failed transparently under AMBL's extreme baseline domain shift ($87.0\%$ baseline $\mathrm{Dice}<0.50$) without re-tuning.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{One-shot blinded prospective gate adjudication on fresh external malignant cohort BreastDCEDL\_AMBL ($N=\VTwoFreshN$, Israel).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Prospective Gate & Locked Pre-Download Target & Measured Fresh AMBL Result & Adjudication \\
+\midrule
+\VTwoTableSTwoRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S3. Illustrative De-Identified MAMA-MIA DUKE Slice Overlays (Frozen Deterministic Selection)}
+Figure~S1 displays de-identified MAMA-MIA DUKE slices chosen strictly by deterministic rule (Case~A: top-recovered unperturbed archived hospital scan; Case~B: top-recovered 6~mm translation case; Case~C: median residual hard failure with native Dice $<0.50$ after correction). \textbf{Honest Caption Qualification:} Because archived hospital scans lack independent radiologist motion grading, Case~A illustrates an empirical segmentation improvement on an unperturbed scan rather than confirmed real-world motion repair.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.90\textwidth]{fig5_duke_representative_overlays_v5_2.pdf}
+\caption{Illustrative de-identified MAMA-MIA DUKE slices selected by deterministic rule (green: untouched radiologist Tier~A STV mask; red dashed: baseline $B_0$; cyan: guarded correction).}
+\end{figure}
+
+\section*{S4. Preserved Historical Audit Trail: V4.1 Negative pCR Endpoints, V5.0 Bug Fix, and V5.1 Crosswalk Corrections}
+To maintain an unedited scientific record:
+\begin{enumerate}
+\item \textbf{Historical V4.1 Negative pCR and Phase-Omission Results:} Early-only pCR AUROC ($0.6552$ I-SPY2, $0.7431$ I-SPY1) did not demonstrate noninferiority to full-phase features ($0.6765$, $0.7341$) or outperform clinical logistic regression ($0.6636$, $0.7513$), and selective stopping failed external coverage ($7.5\%$). All pCR and scan-omission claims remain withdrawn.
+\item \textbf{V5.0 $\to$ V5.1 Software Shortcut Remediation:} Removing 10 timing/spacing/volume covariates cured V5.0's I-SPY1 clean degradation ($-0.0647 \to \VTwoIOneCleanDelta$); explicitly documented as an engineering shortcut fix rather than a mathematical theorem.
+\item \textbf{V5.1 $\to$ V5.2 Provenance \& Gate Transparency:} Exact crosswalk verified 278/291 DUKE (278/278 pCR/age match) and 64/64 NACT (60/60 age match) had historical V1--V3 pCR exposure (0 segmentation training/val/cal leakage; 355/355 STV masks newly opened in V5.1). Original V5.1 YAML targets had ambiguous patient-any harm $\le 10\%$ (failed on 3/4 cohorts under single-draw; satisfied by patient-max $A_4$ at $0.6\%$--$3.1\%$) and nonnegative $B^*$ point estimate (failed on I-SPY2 $-0.0019$ and NACT $-0.0002$).
+\end{enumerate}
+
+\section*{S5. Split-Conformal Scope Audit: Single-Draw vs.\ Union-Bound vs.\ Patient-Max}
+Let $a^*(x)$ be the frozen dev selector, $H(x,y) = \mathrm{Dice}_0 - \mathrm{Dice}_{a^*}$, and $\hat{h}(x) = -\hat{g}_{a^*}(z)$.
+\begin{itemize}
+\item \textbf{Primary Unstratified Single-Draw ($A_2$):} For $n=92$ calibration patients with one draw $j_i \in \mathcal{J}$, $s_i = H_{i,j_i} - \hat{h}_{i,j_i}$ ($0$ if $a^*=0$) and $q = s_{(\lceil (n+1)(1-\alpha)\rceil)} = s_{(84)} = 0.0887$ guarantee $\mathbb{P}(\text{execute } a^* \text{ and } H > 0) \le \alpha = 0.10$ marginally over a single exchangeable draw from $\mathcal{J}$.
+\item \textbf{Action-Stratified Marginal Union-Bound ($A_3$):} Setting $s_i^{(m)} = \mathbb{I}[c(a^*)=m](H_{i,j_i} - \hat{h}_{i,j_i})$ across all $n=92$ (zero-padded for inactive strata) with $\alpha_m = \alpha/2 = 0.05$ ($k=89$) yields $E_m \subseteq \{s_{\mathrm{new}}^{(m)} > q_m\}$ and $\mathbb{P}(E_{\mathrm{geo}} \cup E_{\mathrm{int}}) \le \alpha/2 + \alpha/2 = \alpha$. Crucially, zero-padding across all $n$ proves a \emph{marginal joint-event union bound}, \textbf{not} conditional within-stratum Mondrian coverage. Because $A_3$ did not improve upon simpler $A_2$ empirically, $A_2$ is retained as primary.
+\item \textbf{Schedule-Level Patient-Max ($A_4$):} Replacing single-draw residuals with $s_i = \max_{j \in \mathcal{J}}(H_{ij} - \hat{h}_{ij})$ bounds simultaneous patient-any harm across all 7 conditions marginally under exchangeability, at reduced coverage ($9.6\%$--$18.7\%$).
+\end{itemize}
+
+\section*{S6. Reproducibility, Verification Suite, and Independent Recomputation}
+All 133 automated unit and integration tests (73 V1--V4.1 historical + 48 V5/V5.1 \texttt{T01}--\texttt{T48} + 12 V5.2 scientific-integrity checks \texttt{T49}--\texttt{T60}) pass with 58/58 historical V1--V4.1 SHA-256 hashes and 12/12 frozen checkpoints verified unchanged. Independent from-scratch native-grid Dice recomputation matched all reported values within \VTwoFreshRecompDiff{} on fresh AMBL and $0.0\times 10^0$ on the 655 retrospective patients.
+
+\end{document}
