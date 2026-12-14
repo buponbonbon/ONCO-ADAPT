@@ -1,0 +1,85 @@
+{
+  "seed_count": 20,
+  "patients_per_seed": 600,
+  "calibration_patients_per_seed": 92,
+  "modes": {
+    "structured": {
+      "same_band_no_closure": {
+        "patient_any_executed_violation": 8.333333333333334e-05,
+        "coverage": 0.12848809523809523,
+        "mean_gain_vs_unchanged": 0.02085846859537494,
+        "mean_gain_vs_anchor": -0.05393993841857778
+      },
+      "closure": {
+        "patient_any_executed_violation": 0.00025,
+        "coverage": 0.4760119047619047,
+        "mean_gain_vs_unchanged": 0.07585346476421465,
+        "mean_gain_vs_anchor": 0.0010550577502619145
+      },
+      "direct_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.00041666666666666664,
+        "coverage": 0.20932142857142857,
+        "mean_gain_vs_unchanged": 0.031242618396799905,
+        "mean_gain_vs_anchor": -0.04355578861715282
+      },
+      "point_utility_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.2511547619047619,
+        "mean_gain_vs_unchanged": 0.04538798479179584,
+        "mean_gain_vs_anchor": -0.029410422222156875
+      }
+    },
+    "homogeneous": {
+      "same_band_no_closure": {
+        "patient_any_executed_violation": 0.0001666666666666667,
+        "coverage": 0.2830595238095238,
+        "mean_gain_vs_unchanged": 0.0514480252710738,
+        "mean_gain_vs_anchor": -0.023350381742878932
+      },
+      "closure": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.2903809523809524,
+        "mean_gain_vs_unchanged": 0.05254874657577833,
+        "mean_gain_vs_anchor": -0.022249660438174394
+      },
+      "direct_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.3338809523809524,
+        "mean_gain_vs_unchanged": 0.05802265454576069,
+        "mean_gain_vs_anchor": -0.016775752468192028
+      },
+      "point_utility_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.2511547619047619,
+        "mean_gain_vs_unchanged": 0.04538798479179584,
+        "mean_gain_vs_anchor": -0.029410422222156875
+      }
+    },
+    "noisy_anchor": {
+      "same_band_no_closure": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.014547619047619049,
+        "mean_gain_vs_unchanged": 0.0028282108424150824,
+        "mean_gain_vs_anchor": -0.07197019617153763
+      },
+      "closure": {
+        "patient_any_executed_violation": 0.0001666666666666667,
+        "coverage": 0.018833333333333334,
+        "mean_gain_vs_unchanged": 0.003800906021966146,
+        "mean_gain_vs_anchor": -0.07099750099198657
+      },
+      "direct_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.0026666666666666657,
+        "coverage": 0.02983333333333334,
+        "mean_gain_vs_unchanged": 0.005370586700834049,
+        "mean_gain_vs_anchor": -0.06942782031311868
+      },
+      "point_utility_two_anchor_recalibrated": {
+        "patient_any_executed_violation": 0.0005,
+        "coverage": 0.2511547619047619,
+        "mean_gain_vs_unchanged": 0.04538798479179584,
+        "mean_gain_vs_anchor": -0.029410422222156875
+      }
+    }
+  }
+}

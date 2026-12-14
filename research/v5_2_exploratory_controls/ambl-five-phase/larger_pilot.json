@@ -1,0 +1,39 @@
+{
+  "partial_source": true,
+  "grid_stride_each_axis": 2,
+  "file_sets_in_prefix": 7,
+  "scored": 6,
+  "phase_counts": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "skip": {
+    "incomplete_series": 1
+  },
+  "aggregate": {
+    "early_logratio": {
+      "average_precision": 0.0010061400406893338,
+      "dice_top_0.1pct_of_support": 0.0
+    },
+    "mean_all_phases": {
+      "average_precision": 0.0016319939368118583,
+      "dice_top_0.1pct_of_support": 0.000352802539513261
+    },
+    "median_all_phases": {
+      "average_precision": 0.0015761425911839102,
+      "dice_top_0.1pct_of_support": 0.0004161498092459355
+    },
+    "conditional_early": {
+      "average_precision": 0.0013929379238797341,
+      "dice_top_0.1pct_of_support": 6.334726973267453e-05
+    },
+    "conditional_median": {
+      "average_precision": 0.0024047103562202716,
+      "dice_top_0.1pct_of_support": 0.0006485637693688593
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "scope": "synthetic reference phantom",
+  "inferred": 1,
+  "aggregate": {
+    "clean": {
+      "n": 1,
+      "mean_dice": {
+        "0_identity": 0.8246445497630331,
+        "R_weighted_ngf": 0.8246445497630331,
+        "G_robust_gain": 0.8246445497630331,
+        "RG_seq": 0.8246445497630331,
+        "RG_matched_mc": 0.8246445497630331,
+        "symmetric": 0.7924528301886793,
+        "one_sided": 0.8246445497630331,
+        "validated": 0.8246445497630331
+      },
+      "mean_paired_delta_vs_rg_matched": {
+        "symmetric": -0.03219171957435385,
+        "one_sided": 0.0,
+        "validated": 0.0
+      },
+      "wins_ties_losses_vs_rg_matched": {
+        "symmetric": [
+          0,
+          0,
+          1
+        ],
+        "one_sided": [
+          0,
+          1,
+          0
+        ],
+        "validated": [
+          0,
+          1,
+          0
+        ]
+      },
+      "mean_fraction_new_outside_union": {
+        "RG_matched_mc": 0.011494252873563218,
+        "symmetric": 0.056818181818181816,
+        "one_sided": 0.011494252873563218,
+        "validated": 0.011494252873563218
+      },
+      "mean_warp_fraction": {
+        "symmetric": 0.021640488656195462,
+        "one_sided": 0.0,
+        "validated": 0.0
+      },
+      "GTpositive_native_voxels_added_outside_old_union_total": {
+        "RG_matched_mc": 1,
+        "symmetric": 1,
+        "one_sided": 1,
+        "validated": 1
+      }
+    },
+    "smooth_motion_le_4mm": {
+      "n": 1,
+      "mean_dice": {
+        "0_identity": 0.8928571428571429,
+        "R_weighted_ngf": 0.8977777777777778,
+        "G_robust_gain": 0.9074889867841409,
+        "RG_seq": 0.9074889867841409,
+        "RG_matched_mc": 0.9074889867841409,
+        "symmetric": 0.8430493273542601,
+        "one_sided": 0.8888888888888888,
+        "validated": 0.8888888888888888
+      },
+      "mean_paired_delta_vs_rg_matched": {
+        "symmetric": -0.06443965942988084,
+        "one_sided": -0.018600097895252077,
+        "validated": -0.018600097895252077
+      },
+      "wins_ties_losses_vs_rg_matched": {
+        "symmetric": [
+          0,
+          0,
+          1
+        ],
+        "one_sided": [
+          0,
+          0,
+          1
+        ],
+        "validated": [
+          0,
+          0,
+          1
+        ]
+      },
+      "mean_fraction_new_outside_union": {
+        "RG_matched_mc": 0.0,
+        "symmetric": 0.06060606060606061,
+        "one_sided": 0.019801980198019802,
+        "validated": 0.019801980198019802
+      },
+      "mean_warp_fraction": {
+        "symmetric": 0.728773861107858,
+        "one_sided": 0.7218351094975992,
+        "validated": 0.5566225553343482
+      },
+      "GTpositive_native_voxels_added_outside_old_union_total": {
+        "RG_matched_mc": 0,
+        "symmetric": 1,
+        "one_sided": 1,
+        "validated": 1
+      }
+    }
+  },
+  "prediction_sha_before_score": "0cd182e6dbbed9c16e48103f4e9e5f9d0cb56f03ba95317ee57312065787b41c",
+  "time_s": 24.3
+}

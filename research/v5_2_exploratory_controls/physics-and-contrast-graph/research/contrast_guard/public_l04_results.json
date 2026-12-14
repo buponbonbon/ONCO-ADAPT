@@ -1,0 +1,111 @@
+{
+  "provided_rows": 526,
+  "rows_with_finite_allowlisted_fields": 526,
+  "folds": [
+    {
+      "cohort": "DUKE",
+      "n": 291,
+      "ncal": 79,
+      "raw": 0.5541633790805967,
+      "LCC": 0.5925374849063632,
+      "closure": {
+        "coverage": 0.0,
+        "mean_dice": 0.5541633790805967,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03837410582576672,
+        "harm_gt_002": 0.0
+      },
+      "same_band_raw": {
+        "coverage": 0.0,
+        "mean_dice": 0.5541633790805967,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03837410582576672,
+        "harm_gt_002": 0.0
+      },
+      "direct": {
+        "coverage": 0.0,
+        "mean_dice": 0.5541633790805967,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03837410582576672,
+        "harm_gt_002": 0.0
+      },
+      "absolute": {
+        "coverage": 0.0,
+        "mean_dice": 0.5541633790805967,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03837410582576672,
+        "harm_gt_002": 0.0
+      }
+    },
+    {
+      "cohort": "ISPY1",
+      "n": 171,
+      "ncal": 119,
+      "raw": 0.5303211317258638,
+      "LCC": 0.5336710308024728,
+      "closure": {
+        "coverage": 0.0,
+        "mean_dice": 0.5303211317258638,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.003349899076608985,
+        "harm_gt_002": 0.0
+      },
+      "same_band_raw": {
+        "coverage": 0.0,
+        "mean_dice": 0.5303211317258638,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.003349899076608985,
+        "harm_gt_002": 0.0
+      },
+      "direct": {
+        "coverage": 0.0,
+        "mean_dice": 0.5303211317258638,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.003349899076608985,
+        "harm_gt_002": 0.0
+      },
+      "absolute": {
+        "coverage": 0.0,
+        "mean_dice": 0.5303211317258638,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.003349899076608985,
+        "harm_gt_002": 0.0
+      }
+    },
+    {
+      "cohort": "NACT",
+      "n": 64,
+      "ncal": 154,
+      "raw": 0.5616053732299022,
+      "LCC": 0.5959355946402533,
+      "closure": {
+        "coverage": 0.0,
+        "mean_dice": 0.5616053732299022,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03433022141035096,
+        "harm_gt_002": 0.0
+      },
+      "same_band_raw": {
+        "coverage": 0.0,
+        "mean_dice": 0.5616053732299022,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03433022141035096,
+        "harm_gt_002": 0.0
+      },
+      "direct": {
+        "coverage": 0.0,
+        "mean_dice": 0.5616053732299022,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03433022141035096,
+        "harm_gt_002": 0.0
+      },
+      "absolute": {
+        "coverage": 0.0,
+        "mean_dice": 0.5616053732299022,
+        "delta_vs_unchanged": 0.0,
+        "delta_vs_LCC": -0.03433022141035096,
+        "harm_gt_002": 0.0
+      }
+    }
+  ]
+}

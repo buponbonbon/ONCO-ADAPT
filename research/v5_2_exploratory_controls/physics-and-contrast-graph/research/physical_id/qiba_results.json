@@ -1,0 +1,34 @@
+{
+  "archive": "efec973e12cb78f2bb1424fe730cbe81410005c6cb4e895bc7d5a2c0ef2a5df8",
+  "frames": [
+    1,
+    120,
+    240,
+    480
+  ],
+  "results": {
+    "affine": {
+      "N": 540,
+      "truth_containment": 1.0,
+      "width_joint": 0.4611015458001818,
+      "width_individual_only": 0.4858557853691137,
+      "mae_joint": 0.06680195193487395,
+      "mae_individual_only": 0.0700690102429328,
+      "mae_median": 0.08061430419848029,
+      "mae_p15": 0.08869503398162436,
+      "mae_affine_consensus": 0.01000417768849351
+    },
+    "nonlinear": {
+      "N": 540,
+      "truth_containment": 1.0,
+      "width_joint": 0.46245430725674747,
+      "width_individual_only": 0.4875473941934592,
+      "mae_joint": 0.08475715973710651,
+      "mae_individual_only": 0.0900515372660384,
+      "mae_median": 0.09908254450279386,
+      "mae_p15": 0.10713636229908949,
+      "mae_affine_consensus": 0.06572852759866062
+    }
+  },
+  "independent_units": "One open digital object; frames/patches/stress draws not patients."
+}

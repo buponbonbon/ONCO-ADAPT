@@ -1,0 +1,17 @@
+{
+  "scope": "public previously used AMBL, first two available malignant early pairs, native-grid Dice, CPU, not full V5.2 policy or validation",
+  "inferred_cases": 2,
+  "scored_cases": 2,
+  "prediction_sha256_before_scoring": "480000574a91e86ab63f05bc789792bb9c85431a2795a52652756acbcac0ba9b",
+  "means": {
+    "clean": {
+      "0_identity": 0.3099890843763159,
+      "RG_seq": 0.47817458406308866
+    },
+    "trans_6mm": {
+      "0_identity": 0.0,
+      "RG_seq": 0.4004386777912131
+    }
+  },
+  "elapsed_s": 42.645673418000115
+}
