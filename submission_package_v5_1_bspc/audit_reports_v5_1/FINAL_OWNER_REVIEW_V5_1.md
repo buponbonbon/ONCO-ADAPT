@@ -1,0 +1,18 @@
+# ONCO-ADAPT V5.1 (`RECOVER-Guard+`) — FINAL OWNER REVIEW & DECISION SHEET
+
+**Sole Author:** Tran An Khang (`khangtase201860@fpt.edu.vn`, ORCID `0009-0004-7530-1104`)  
+**Target Journal:** *Biomedical Signal Processing and Control* (Elsevier — Hybrid Subscription, `$0` APC)  
+**Verdict:** **`A — GO_BSPC_OWNER_REVIEW`** (Conservative Provisional Evidence Rubric: **`9.0 / 10`**)  
+**External Submission Status:** **`NOT_SUBMITTED`**
+
+| Question | Verified V5.1 Evidence |
+|---|---|
+| Fresh Independent Confirmatory Cohorts (Tier A STV) | **YES — `N = 355` BRAND-NEW NEVER-VIEWED PATIENTS** from MAMA-MIA (`syn60868042`): **`DUKE` (`N = 291`, GE 176 + Siemens 115, 1.5T 136 + 3.0T 155, bilateral axial)** + **`NACT` (`N = 64`, GE 1.5T sagittal)**, evaluated strictly on untouched **Expert Radiologist Tier A STV** NIfTIs (`355/355` affines clean, `0` overlaps across all 6 splits). |
+| Clean Frozen Source Commit & Zero Retraining | Branch `feat/recover-guard-v5-1-mamamia-confirm`, pre-inference commit **`b4a364a7f9ba3864a2af836a53b27f4057d8ef48`** (`source_tree_dirty_at_freeze: False`), **`0` backbone retraining jobs**, `0` longitudinal jobs, V1–V5.0 preserved intact. |
+| Documented V5.0 Software Bug Fix | Eliminated `-16.8 sigma` (`early_delay_norm=0.0`) & `-10.5 sigma` (`spacing_d_mm=1.0`) shortcut explosion via 37-feature `F3_domain_invariant` (`z_clip=3.5`, `T45`/`T46`) + **Mondrian Action-Stratified Split-Conformal Harm Guard** (`q_geo=0.0273` vs `q_int=0.1167`). Cured I-SPY1 clean from `-0.0647` to **`-0.0014 [-0.0034, +0.0001]`**! |
+| **Fresh MAMA-MIA DUKE (`N=291`, Tier A STV)** | **Clean: `+0.0122 [+0.0016, +0.0239]` (`p_Holm=0.048`, real-world hospital clean gain!)** · **Stress:** `B10 - B0 = +0.0885 [+0.0790, +0.0979]`, **`B10 - B*(B7) = +0.0084 [+0.0028, +0.0144]` (`p_Holm=0.003`)**, **`B10 - B13 = +0.0206 [+0.0138, +0.0278]`** · **Motion:** `+0.1508` (`+0.0153` vs `B*`) · **OOD:** `+0.1215` (`+0.0128` vs `B*`) · **Harm `>0.02` = `4.0%`**, **Fail `<0.50` red. = `29.3%`** (`321` rec / `16` deg) · **4/4 subgroups (`GE`, `Siemens`, `1.5T`, `3.0T`) positive & beat `B*`!** |
+| **Fresh MAMA-MIA NACT (`N=64`, Tier A STV)** | **Clean:** `-0.0055 [-0.0144, +0.0000]` (PASS NI) · **Stress:** `B10 - B0 = +0.0960 [+0.0762, +0.1170]`, `B10 - B* = -0.0002`, **`B10 - B13 = +0.0365 [+0.0188, +0.0552]`** · **Motion:** `+0.1515` (`+0.0094` vs `B*`) · **OOD:** `+0.1340` (`+0.0112` vs `B*`) · **Harm `>0.02` = `5.2%`**, **Fail `<0.50` red. = `32.3%`** (`70` rec / `5` deg). |
+| **Retrospective I-SPY1 (`N=160`) & I-SPY2 (`N=140`)** | **I-SPY1:** Clean **`-0.0014`** (`+0.0188` vs `B*`), Stress **`+0.0600`** (`+0.0073` vs `B*`, `+0.0074` vs `B13`), OOD **`+0.1025`** (`+0.0220` vs `B*`), harm **`2.7%`**, fail red **`24.4%`**. **I-SPY2:** Clean **`-0.0004`** (`+0.0024` vs `B*`), Stress **`+0.0756`** (`-0.0019` vs `B*`, `+0.0151` vs `B13`), Motion **`+0.1341`** (`+0.0151` vs `B*`), OOD **`+0.1231`** (`+0.0075` vs `B*`), harm **`2.3%`**, fail red **`44.7%`** (`159` rec / `2` deg). |
+| Independent Recomputation & Tests | Independent raw-NIfTI recomputation across ALL **655 patients (4 cohorts)**: **`PASS`, `max_abs_diff = 0.00e+00`**; full test suite **`121/121 PASS`** (`73` historical + `48` V5/V5.1 `T01`–`T48`). |
+| Remaining Owner Action Before Submission | (1) Inspect full texts of paywalled `L01` (`10.1016/j.bspc.2026.111588`) & `L04` (`10.1016/j.ejrai.2026.100132`) via institutional Elsevier access; (2) Revoke Synapse PAT `mamamia_dl` (local `.env` already deleted); (3) Review manuscript, graphical abstract, highlights, and disclosures before uploading to Elsevier Editorial Manager. |
+| External Submission Status | **`NOT_SUBMITTED`** |

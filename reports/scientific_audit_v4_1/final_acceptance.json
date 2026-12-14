@@ -1,0 +1,123 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.847861+00:00",
+  "protocol_version": "4.1",
+  "chosen_manuscript_scope": "SCOPE_B_SCOPE_RESTRICTED_RETROSPECTIVE",
+  "execution_status": {
+    "C0_preflight": "COMPLETE",
+    "C1_strict_oof_and_isolation": "COMPLETE",
+    "C2_native_seg_and_perturbation": "COMPLETE",
+    "C3_matched_downstream_refit": "COMPLETE",
+    "C4_src_voi_and_calibration": "COMPLETE",
+    "C5_frozen_eval_and_recompute": "COMPLETE",
+    "overall": "COMPLETE"
+  },
+  "validity_status": {
+    "historical_v3_v4_immutability": "PASS",
+    "split_zero_overlap": "PASS",
+    "strict_oof_r01_r03": "PASS",
+    "phase_availability_r06": "PASS",
+    "label_free_isolation_r07": "PASS",
+    "clean_source_freeze_r05": "PASS",
+    "independent_recomputation": "PASS",
+    "target_scope_r09": "SCOPE_RESTRICTED_TIER_B_FTV (BLOCKED_DATA for gated STV portals)",
+    "overall": "PASS_SCOPE_RESTRICTED"
+  },
+  "hypotheses": {
+    "H_Seg_automation_vs_PE": {
+      "status": "SUPPORTED_EXPLORATORY",
+      "ispy2_native_delta": {
+        "point_diff": 0.5381439564675455,
+        "ci95_low": 0.5022175581677119,
+        "ci95_high": 0.5737178991858574,
+        "p_boot_two_sided": 0.0,
+        "n_paired": 140
+      },
+      "ispy1_native_delta": {
+        "point_diff": 0.47841637727985037,
+        "ci95_low": 0.43438539078971056,
+        "ci95_high": 0.5209893373325111,
+        "p_boot_two_sided": 0.0,
+        "n_paired": 160
+      }
+    },
+    "H_Seg_learned_S4_vs_S2": {
+      "status": "NOT_ESTABLISHED_EQUIVALENT_INTERNALLY",
+      "ispy2_native_delta": {
+        "point_diff": -0.0018787394297393734,
+        "ci95_low": -0.009643732019839413,
+        "ci95_high": 0.006464526953974974,
+        "p_boot_two_sided": 0.622,
+        "n_paired": 140
+      },
+      "ispy1_native_delta": {
+        "point_diff": 0.011045079573655525,
+        "ci95_low": -0.0011480264043790655,
+        "ci95_high": 0.025042477285803916,
+        "p_boot_two_sided": 0.085,
+        "n_paired": 160
+      }
+    },
+    "H_Pred_early_vs_full_NI": {
+      "status": "NOT_ESTABLISHED_NEGATIVE_RESULT",
+      "margin": -0.02,
+      "ispy2_met": false,
+      "ispy1_met": false,
+      "ispy2_delta_auroc": -0.021286549707602354,
+      "ispy2_ci95": [
+        -0.07508989694515993,
+        0.034261805555555386
+      ],
+      "ispy1_delta_auroc": 0.009012539184953039,
+      "ispy1_ci95": [
+        -0.03862191716476454,
+        0.05684482597533724
+      ]
+    },
+    "H_Prop_original_P6_vs_P5": {
+      "status": "NOT_ESTABLISHED_NEGATIVE_RESULT",
+      "ispy2_utility_delta": {
+        "point_diff": 0.0071428571428571175,
+        "ci95_low": -0.02499999999999991,
+        "ci95_high": 0.040000000000000036,
+        "p_boot_two_sided": 0.631,
+        "n_paired": 140
+      },
+      "ispy1_utility_delta": {
+        "point_diff": -0.03281250000000013,
+        "ci95_low": -0.07843749999999972,
+        "ci95_high": 0.0024999999999999523,
+        "p_boot_two_sided": 0.074,
+        "n_paired": 160
+      }
+    },
+    "H_Prop_V41_SRC_VoI_P9b_vs_P9a": {
+      "status": "NOT_ESTABLISHED_NEGATIVE_RESULT",
+      "dev_p9b_feasibility": "FEASIBLE_SELECTED_ON_DEV",
+      "ispy2_utility_delta": {
+        "point_diff": -0.0971428571428572,
+        "ci95_low": -0.23752678571428576,
+        "ci95_high": 0.022142857142857027,
+        "p_boot_two_sided": 0.134,
+        "n_paired": 140
+      },
+      "ispy1_utility_delta": {
+        "point_diff": 0.0050000000000001155,
+        "ci95_low": -0.035937499999999956,
+        "ci95_high": 0.04062499999999991,
+        "p_boot_two_sided": 0.741,
+        "n_paired": 160
+      },
+      "p9b_beats_always_abstain_cref035": {
+        "ispy2": false,
+        "ispy1": false
+      }
+    },
+    "H_Dyn_secondary_longitudinal": {
+      "status": "ARCHIVED_EXPLORATORY_NEGATIVE_FROM_V4_NO_RETRAINING"
+    }
+  },
+  "fresh_confirmation": "NO_FRESH_CONFIRMATORY_COHORT",
+  "submission_verdict": "SCOPE_RESTRICTED_OWNER_REVIEW",
+  "external_submission_status": "NOT_SUBMITTED",
+  "rationale": "All technical/validity checks passed (SCOPE_B_SCOPE_RESTRICTED_RETROSPECTIVE). Strong automated early full-FOV FTV estimation vs thresholding and high mask-error detection AUROC are confirmed on true native grids, whereas strict pCR noninferiority (CI lower >= -0.02) and/or incremental mask-aware utility advantage over matched baselines were not jointly established across both previously viewed cohorts. Accordingly, manuscript claims are strictly narrowed to a defensible retrospective methodological & failure-characterization study awaiting owner approval."
+}

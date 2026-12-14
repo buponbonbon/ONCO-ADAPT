@@ -1,0 +1,9 @@
+claim,denominator_or_method,measured_evidence,status,section
+Primary A2 (unstratified single-draw) preserves clean accuracy across all 4 retrospective cohorts,patient-cluster 95% CI_low > -0.02 vs B0,"I-SPY2 -0.0009, I-SPY1 -0.0016, NACT -0.0026, DUKE +0.0128",SUPPORTED,Section 3.2
+Primary A2 significantly improves stress native Dice vs B0 and vs matched conformal B13 across all 4 retrospective cohorts,10k patient-cluster bootstrap,vs B0: +0.0562..+0.0922; vs B13: +0.0036..+0.0327,SUPPORTED,Section 3.2
+Primary A2 reduces patient-any stress harm & clean harm dramatically vs unguarded B7 (B*),exact patient denominators,DUKE pat-any harm 16.2% vs 37.1% (clean 2.8% vs 13.4%); I-SPY1 8.1% vs 28.8% (clean 1.3% vs 11.3%),SUPPORTED,Section 3.3
+Action-stratified Mondrian (A3) outperforms unstratified single-draw (A2) at matched budget,head-to-head A3 vs A2,"I-SPY2 -0.0014, DUKE -0.0001 (higher harm on A3); I-SPY1 +0.0038 (+3.1% higher harm)",WITHDRAWN_VALID_NEGATIVE,Section 3.3 / 4
+355 MAMA-MIA patients were brand-new never-viewed patients,V1-V5.1 crosswalk,278/291 DUKE & 64/64 NACT appeared in V1-V3 pCR (0 train leakage; 355/355 STV masks newly opened),WITHDRAWN_REPLACED,Section 2.1
+37 features are strictly dimensionless,unit-by-unit code audit,33 dimensionless + 4 bounded physical mm/deg features,WITHDRAWN_REPLACED,Section 2.4
+"True one-shot fresh BreastDCEDL_AMBL malignant holdout (Sheba, Israel, CC BY 4.0) confirms frozen A2",pre-download commit 2d884d0 -> 1-shot eval,"N=63, stress vs B0=+0.0690, vs B13=+0.0366, clean=+0.0309",QUALIFIED,Section 3.4
+Standalone RTX 2050 GPU p95 latency <= 15 s,measured synchronized CUDA,"p50=1521.1 ms, p95=1960.4 ms, VRAM=986.3 MB",SUPPORTED,Section 3.5

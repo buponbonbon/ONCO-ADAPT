@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-10T18:07:12.347879+00:00",
+  "branch": "fix/pk-stop-v4.1-final-consolidation",
+  "base_commit_v4": "f2487ab4fd637995acc802aa8f53bf5e45ffeb81",
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11",
+    "torch": "2.5.1+cu121",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "gpu_vram_gb": 4.0,
+    "ram_total_gb": 15.32,
+    "disk_free_gb": 106.8
+  },
+  "compute_budget_plan": {
+    "full_train_retraining_jobs": 0,
+    "strict_oof_new_jobs": 9,
+    "strict_oof_breakdown": "3 gaininv_early + 3 zscore_early + 3 authorized_full_phase, fixed 9 epochs, ZERO target-fold access",
+    "longitudinal_retraining_jobs": 0,
+    "estimated_gpu_minutes": 42
+  },
+  "r06_early_volumes_reusable": true,
+  "r08_native_eval_feasible": true
+}

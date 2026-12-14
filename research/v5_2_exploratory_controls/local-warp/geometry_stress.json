@@ -1,0 +1,23 @@
+{
+  "n_scenes_per_condition": 8,
+  "mean_residual_deformation_endpoint_error_mm": {
+    "0.0": {
+      "rigid_unchanged": 1.8169995546340942,
+      "symmetric": 0.5758412629365921,
+      "one_sided": 0.7138234600424767,
+      "validated": 0.766954205930233
+    },
+    "0.3": {
+      "rigid_unchanged": 1.8169995546340942,
+      "symmetric": 0.6244311034679413,
+      "one_sided": 0.7537465766072273,
+      "validated": 0.8202738538384438
+    },
+    "0.8": {
+      "rigid_unchanged": 1.8169995546340942,
+      "symmetric": 0.6502086445689201,
+      "one_sided": 0.701880969107151,
+      "validated": 0.7696526721119881
+    }
+  }
+}

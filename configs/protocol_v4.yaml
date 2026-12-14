@@ -1,0 +1,72 @@
+protocol_version: "4.0"
+created_utc: "2026-12-10T07:51:00Z"
+baseline_v3_commit: "d21b4c409dae474419e9f806a68e87156fafa679"
+branch: "feat/pk-stop-v4-segmentation-risk-utility"
+scope: "Retrospective Research Prototype Only - Not FDA/CE cleared"
+
+primary_research_goal:
+  title: "Automated Early-Only Full-FOV 3D Breast DCE-MRI Lesion Segmentation with Mask-Uncertainty Propagation for Risk-Utility Controlled pCR Prediction"
+  target_landmark: "T0 baseline (strictly pre + protocol-defined early post-contrast; zero delayed/SER/expert-ROI/future/outcome access)"
+  reference_mask_policy:
+    primary_available_reference: "Clinical VOLSER / UCSF FTV Analysis Mask (Quality Tier B; full-exam supervision only, NEVER inference input)"
+    expert_stv_status: "Audit public accessibility of I-SPY1-Tumor-SEG-Radiomics and MAMA-MIA without bypassing login/auth; never conflate Tier A STV with Tier B FTV"
+    strict_early_naming: "Predicted volume named predicted_early_lesion_vol_cc (or predicted_STV when trained on Tier A STV), NEVER ground-truth clinical FTV"
+
+predeclared_hypotheses:
+  H_Seg:
+    primary_contrast: "S3 (Gain-Invariant 3D U-Net) vs S0b (Whole-FOV PE Threshold) and S2 (Standard Z-Score 3D U-Net) on identical full-FOV and identical reference target"
+    estimand: "Paired patient-level native-grid Dice difference (including Dice=0 for detection failures), plus HD95 mm, detection sensitivity, FP components/scan, and volume/habitat measurement fidelity"
+    dev_engineering_milestones:
+      milestone_1_median_dice: 0.60
+      milestone_2_strong_dice: 0.75
+  H_Pred:
+    primary_contrast: "Automated Early-Only (S5 PK-SegStop, OOF-trained, zero oracle ROI) vs Separately Authorized Full-Phase Automated (S6) on paired patients"
+    estimand: "Paired Delta-AUROC and Delta-Brier with 2,000-replicate patient bootstrap 95% CIs (exploratory noninferiority reference margin -0.02 AUROC)"
+  H_Prop:
+    primary_contrast: "P6 (Propagated Coherent Mask + Predictor Uncertainty Conformal Stopping) vs P5 (Predictor-Only Conformal) and P2/P3/P8 (Simple & Utility-Oriented Sequential Conformal) on identical predictions"
+    estimand: "Paired decision utility (expected acquisition + referral + asymmetric wrong-decision loss) at matched risk budgets (alpha_FN=0.12, alpha_FP=0.15) and nontrivial coverage (>=30% dev target)"
+  H_Dyn_secondary_conditional:
+    primary_contrast: "D10 (Support-Aware Drug Masking) & D11 (Dev-Gated Adaptive ODE-SDE) vs D5 (Deterministic Neural ODE) and D6 (Standard Neural SDE) on leave-one-drug-class-out & missing-visit dev stress tests"
+    estimand: "Paired AUROC/Brier/ECE under held-out regimen classes and 25%-50% missing T1 visits; retain only if empirically justified on dev"
+
+data_governance:
+  previously_viewed_pcr_cohorts:
+    - "ispy2_internal_test (N=140 T0 / N=114 longitudinal)"
+    - "ispy1_t0_and_longitudinal (N=158 T0 / N=133 overlapping longitudinal)"
+    - "duke_nat_t0 (N=240 T0)"
+    - "breast_mri_nact_pilot (N=59 outcome-labeled, 6 pCR+)"
+  fresh_confirmatory_policy: "NO previously viewed cohort may be labeled fresh untouched pCR holdout; check public QIN-Breast non-overlap without viewing outcomes or explicitly declare NO_FRESH_CONFIRMATORY_COHORT"
+  banned_pretrained_weights:
+    - "Triad 3D MRI FM (I-SPY2 overlap)"
+    - "MAMA-MIA pretrained nnU-Net weights (I-SPY1/I-SPY2/Duke/NACT-Pilot overlap)"
+  disjoint_calibration_rule:
+    segmentation_train_split: "train (3-fold OOF inside train for downstream pCR training)"
+    hyperparameter_and_temperature_split: "val (strictly disjoint from train and calibration)"
+    conformal_calibration_split: "calibration (100% untouched during segmentation training, pCR training, temperature fitting, and policy hyperparameter selection)"
+
+segmentation_config:
+  canonical_full_fov_grid_dhw: [48, 128, 128]
+  gain_invariant_channels: ["Z0=S0/A(S0)", "Z1=S1/A(S0)", "D=(S1-S0)/A(S0)", "PE=(S1-S0)/(S0+eta*A(S0))"]
+  foreground_anchor_rule: "A(S0) = 75th percentile of positive voxels (S0 > 0) within whole acquired FOV (strictly homogeneous of degree 1 under gamma > 0)"
+  eta: 0.05
+  ensemble_seeds: [17, 29, 43]
+  mc_samples_per_seed: 3
+  coherent_mask_samples_K: 9
+  oof_folds_within_train: 3
+
+conformal_and_utility_config:
+  alpha_fn: 0.12
+  alpha_fp: 0.15
+  two_stage_unequal_fn: [0.04, 0.08]
+  two_stage_unequal_fp: [0.05, 0.10]
+  two_stage_equal_fn: [0.06, 0.06]
+  two_stage_equal_fp: [0.075, 0.075]
+  cost_oracle:
+    c_abbreviated: 1.00
+    c_delayed_upgrade: 0.15
+    c_visit_overhead: 0.40
+    c_referral_primary: 0.35
+    c_referral_sensitivity: [0.00, 0.20, 0.35, 0.60]
+    c_wrong_fn: 4.00
+    c_wrong_fp: 2.00
+  note_cost_scope: "Hypothetical research utility weights (not empirical hospital billing); V3 c_ref=0.00 reported alongside primary c_ref=0.35 for comparability."

@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2026-12-10T18:06:57.977836+00:00",
+  "r06_phase_rule_audit": {
+    "causal_rule_description": "I-SPY2: p0=0 (pre), p1 selected strictly from pre-recorded DICOM effective acquisition delay schedule (closest to 150s with <=240s; NEVER from image intensities or late peak). I-SPY1: fixed protocol acq0 (pre), acq1 (early), acq2 (late).",
+    "ispy2_n_extracted": 942,
+    "ispy2_n_known_timing": 942,
+    "ispy2_n_unknown_timing": 0,
+    "ispy2_n_delay_gt_240s": 0,
+    "ispy2_delay_s_quantiles_known": {
+      "min": 88.1,
+      "p10": 126.0,
+      "median": 134.9,
+      "p90": 146.7,
+      "max": 188.4
+    },
+    "ispy2_n_p_pre_eq_p_early": 0,
+    "ispy2_n_p_early_eq_p_late": 0,
+    "ispy2_n_pixel_identical_pre_early": 0,
+    "ispy2_n_zero_pre": 0,
+    "ispy1_n_extracted": 160,
+    "ispy1_n_pixel_identical_pre_early": 0,
+    "reusable_early_volumes_valid": true
+  },
+  "cohort_reconciliation": {
+    "ispy2_splits_total": 982,
+    "ispy2_extracted_full_fov": 942,
+    "ispy2_excluded_missing_raw_nifti": 40,
+    "ispy1_locked_total": 172,
+    "ispy1_locked_with_pcr": 172,
+    "ispy1_extracted_full_fov": 160,
+    "ispy1_extracted_with_pcr": 160,
+    "ispy1_extracted_without_pcr": 0,
+    "ispy1_v3_158_vs_v4_160_note": "BreastDCEDL_spy1.zip contains 160 full-FOV masks matching private_external_ispy1_locked.parquet (172 total locked, 12 absent from zip; all 160 extracted cases have non-null pCR outcomes; V3 T0 tabular feature table had 158 cases after V3 ROI crop filter)."
+  },
+  "reference_tier_audit_r09": {
+    "primary_reference": "Quality Tier B clinical VOLSER / UCSF FTV Analysis Mask (full-exam supervision and offline evaluation ONLY; zero inference access).",
+    "mama_mia_local_status": "BLOCKED_DATA (Synapse syn60868042 requires authenticated account/terms; no auth bypass performed; also overlaps I-SPY1/I-SPY2/Duke/NACT-Pilot).",
+    "ispy1_expert_stv_local_status": "BLOCKED_DATA (TCIA I-SPY1-Tumor-SEG-Radiomics requires Aspera/faspex retrieval not locally staged).",
+    "duke_full_fov_status": "Excluded from automated full-FOV localization because local BreastDCEDL Duke archive is verified tumor-centered MinCrop (centroid 0.502/0.502)."
+  },
+  "fresh_cohort_metadata_r15": {
+    "qin_breast_status": "NO_FRESH_CONFIRMATORY_COHORT (QIN-Breast clinical outcomes remain 100% unread; prior IDC probe showed only 41 dynamic DCE-MRI subjects without aligned clinical FTV reference masks or authorization for first unblinding).",
+    "previously_viewed_disclosure": "I-SPY2 internal_test (N=140) and I-SPY1 (N=160) pCR outcomes were previously evaluated in V1-V4 and are permanently labeled previously_viewed_exploratory."
+  }
+}

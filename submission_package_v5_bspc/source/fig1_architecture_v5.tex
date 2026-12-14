@@ -1,0 +1,77 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{teal}{HTML}{00796B}
+\definecolor{coral}{HTML}{C65102}
+\definecolor{slate}{HTML}{455A64}
+\definecolor{softblue}{HTML}{EBF2F7}
+\definecolor{softteal}{HTML}{E6F4F1}
+\definecolor{softamber}{HTML}{FFF4E5}
+\definecolor{softgray}{HTML}{F4F6F8}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    node distance=0.55cm and 0.65cm,
+    box/.style={draw=#1, thick, rounded corners=3pt, fill=#1!8, align=center, inner sep=5pt, minimum height=1.05cm},
+    hdr/.style={fill=#1, text=white, font=\sffamily\bfseries\footnotesize, rounded corners=2pt, inner sep=3.5pt, minimum width=2.8cm, align=center},
+    arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, thick, color=slate},
+    dashbox/.style={draw=slate!65, dashed, rounded corners=4pt, inner sep=7pt}
+]
+
+% Stage 1: Inputs
+\node[hdr=navy, minimum width=3.1cm] (h1) {Stage 1: Early-Only Input};
+\node[box=navy, below=0.22cm of h1, text width=2.95cm] (inp) {\textbf{Label-Free Pair}\\$(Y_0, Y_1)$\\Pre-contrast + early\\Native spacing $\Delta r$\\[-1pt]\textit{Zero delayed / ROI / labels}};
+
+% Stage 2: Bounded Candidate Family
+\node[hdr=teal, right=0.80cm of h1, minimum width=3.65cm] (h2) {Stage 2: Bounded Candidates $\mathcal{A}$};
+\node[box=teal, below=0.22cm of h2, text width=3.50cm] (c0) {$a=0$: \textbf{Identity}\\(unchanged pair)};
+\node[box=teal, below=0.18cm of c0, text width=3.50cm] (cr) {$a=R$: \textbf{Weighted NGF+Huber}\\6-DOF rigid ($\pm 12$ mm, $\pm 5^\circ$, $w\!\ge\!0.2$)};
+\node[box=teal, below=0.18cm of cr, text width=3.50cm] (cg) {$a=G$: \textbf{Robust Rel. Gain}\\Non-enh. $P_{15}$ ($[0.72,1.38]$, MAD$\le0.60$)};
+\node[box=teal, below=0.18cm of cg, text width=3.50cm] (crg) {$a=RG$: \textbf{Sequential}\\$G(R(Y_1))$};
+
+% Stage 3: Frozen Backbone + Paired Action-Response Selector
+\node[hdr=navy, right=0.80cm of h2, minimum width=3.85cm] (h3) {Stage 3: Frozen $f$ \& Selector};
+\node[box=navy, below=0.22cm of h3, text width=3.70cm] (seg) {\textbf{Frozen S4 3D U-Net Ensemble}\\3 seeds $\times$ 3 MC passes ($K=9$, $1.42$M params)\\\textit{0 retraining jobs; shared threshold $\tau=0.50$}};
+\node[box=navy, below=0.25cm of seg, text width=3.70cm] (feat) {\textbf{Label-Free Descriptors} $z_a$\\Raw QC + Reg/Gain diagnostics +\\Paired $(M_a, P_a)$ vs $(M_0, P_0)$ shift};
+\node[box=navy, below=0.25cm of feat, text width=3.60cm] (ridge) {\textbf{Bounded Ridge Selector} (Dev CV)\\$\hat{g}_a(z_a)\approx \mathbb{E}[\mathrm{Dice}_a-\mathrm{Dice}_0\mid z_a]$\\$a^*(x)=\arg\max_{a\neq 0,\text{valid}} \hat{g}_a(z_a)$ if $>0$};
+
+% Stage 4: Split-Conformal Harm Guard
+\node[hdr=coral, right=0.85cm of h3, minimum width=3.55cm] (h4) {Stage 4: Harm Guard \& Output};
+\node[box=coral, below=0.22cm of h4, text width=3.40cm] (cal) {\textbf{Calibration Quantile} $q$ ($n_{\mathrm{cal}}=92$)\\Patient max $s_i=\max_j(H_{ij}-\hat{h}_{ij})$\\Rank $k=\lceil(n+1)(1-\alpha)\rceil$, $\alpha=0.10$};
+\node[box=coral, below=0.28cm of cal, text width=3.40cm] (guard) {\textbf{Upper Harm Bound Check}\\$U(x) = -\hat{g}_{a^*}(z) + q \le -\eta$\\(\textit{Exchangeability-qualified marginal bound})};
+\node[box=teal, below=0.28cm of guard, text width=1.55cm, xshift=-0.92cm] (exec) {\textbf{Execute $a^*$}\\Return $M_{a^*}$\\(if $U\le -\eta$)};
+\node[box=slate, below=0.28cm of guard, text width=1.55cm, xshift=0.92cm] (keep) {\textbf{Retain $0$}\\Return $M_0$\\(if $U> -\eta$)};
+
+% Arrows
+\draw[arr] (inp.east) -- ++(0.32,0) |- (c0.west);
+\draw[arr] (inp.east) -- ++(0.32,0) |- (cr.west);
+\draw[arr] (inp.east) -- ++(0.32,0) |- (cg.west);
+\draw[arr] (inp.east) -- ++(0.32,0) |- (crg.west);
+
+\draw[arr] (c0.east) -- ++(0.30,0) |- (seg.west);
+\draw[arr] (cr.east) -- ++(0.30,0) |- (seg.west);
+\draw[arr] (cg.east) -- ++(0.30,0) |- (seg.west);
+\draw[arr] (crg.east) -- ++(0.30,0) |- (seg.west);
+
+\draw[arr] (seg.south) -- (feat.north);
+\draw[arr] (feat.south) -- (ridge.north);
+
+\draw[arr] (ridge.east) -- ++(0.32,0) |- (guard.west);
+\draw[arr] (cal.south) -- (guard.north);
+\draw[arr] (guard.south) -- ++(0,-0.12) -| (exec.north);
+\draw[arr] (guard.south) -- ++(0,-0.12) -| (keep.north);
+
+% Stage group boxes
+\begin{scope}[on background layer]
+  \node[dashbox, fill=softgray, fit=(h1)(inp)] {};
+  \node[dashbox, fill=softteal, fit=(h2)(c0)(cr)(cg)(crg)] {};
+  \node[dashbox, fill=softblue, fit=(h3)(seg)(feat)(ridge)] {};
+  \node[dashbox, fill=softamber, fit=(h4)(cal)(guard)(exec)(keep)] {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

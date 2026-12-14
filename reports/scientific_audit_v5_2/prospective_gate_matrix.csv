@@ -1,0 +1,10 @@
+gate,locked_target,measured_fresh_ambl,status
+clean_noninferiority,CI95_low > -0.02,"+0.0309 [+0.0052, +0.0652]",PASS
+stress_recovery_vs_B0,point >= +0.04 & CI95_low > 0,"+0.0690 [+0.0436, +0.0961]",PASS
+motion_recovery_vs_B0,point >= +0.05 & CI95_low > 0,"+0.1075 [+0.0710, +0.1475]",PASS
+matched_conformal_ablation_vs_B13,point >= +0.01 & CI95_low > 0,"+0.0366 [+0.0192, +0.0558]",PASS
+risk_utility_vs_B7,CI95_low > -0.01 AND lower pat-any stress & clean harm than B7,"Dice=-0.0149 [-0.0288, -0.0025]; patH=4.8% vs 9.5%; cleanH=1.6% vs 1.6%",FAIL
+stress_coverage_min,>= 20%,54.8%,PASS
+row_harm_gt002_max,<= 10%,0.79%,PASS
+patient_any_harm_A2_and_A4_transparent,Descriptive on A2; <= 10% point on A4 pat-max,"A2=3/63 (4.8%, up95=11.8%) | A4=0/63 (0.0%, up95=4.6%)",PASS_A4
+severe_failure_rel_reduction,>= 20%,"11.2% [5.6%, 18.0%]",FAIL

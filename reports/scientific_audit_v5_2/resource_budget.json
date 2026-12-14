@@ -1,0 +1,20 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T10:44:36.831553+00:00",
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 2050",
+    "vram_total_mb": 4095.5,
+    "torch_version": "2.5.1+cu121",
+    "python_version": "3.10.11",
+    "os": "Windows-10-10.0.26300-SP0"
+  },
+  "disk_free_gb": 59.23,
+  "disk_total_gb": 449.42,
+  "budget_caps": {
+    "max_gpu_hours": 24.0,
+    "max_additional_storage_gb": 40.0,
+    "backbone_retraining_jobs": 0,
+    "longitudinal_retraining_jobs": 0
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "ispy2_internal_test": {
+    "original_v5_1_clean_2contrast_holm": {
+      "clean_B10_vs_B7": 0.1401859814018598,
+      "clean_B10_vs_B0": 0.5923407659234077
+    },
+    "original_v5_1_stress_2contrast_holm": {
+      "stress_B10_vs_B0": 0.00019998000199980003,
+      "stress_B10_vs_B7": 0.43545645435456454
+    },
+    "expanded_v5_2_5contrast_family_holm": {
+      "stress_B10_vs_B0": 0.0004999500049995,
+      "stress_B10_vs_B13": 0.0004999500049995,
+      "stress_B10_vs_A2_unstrat": 0.6479352064793521,
+      "stress_B10_vs_B7": 0.8709129087091291,
+      "clean_B10_vs_B0": 0.8709129087091291
+    }
+  },
+  "ispy1_external": {
+    "original_v5_1_clean_2contrast_holm": {
+      "clean_B10_vs_B7": 0.004399560043995601,
+      "clean_B10_vs_B0": 0.1451854814518548
+    },
+    "original_v5_1_stress_2contrast_holm": {
+      "stress_B10_vs_B0": 0.00019998000199980003,
+      "stress_B10_vs_B7": 0.066993300669933
+    },
+    "expanded_v5_2_5contrast_family_holm": {
+      "stress_B10_vs_B0": 0.0004999500049995,
+      "stress_B10_vs_A2_unstrat": 0.0403959604039596,
+      "stress_B10_vs_B13": 0.0403959604039596,
+      "stress_B10_vs_B7": 0.133986601339866,
+      "clean_B10_vs_B0": 0.1451854814518548
+    }
+  },
+  "mamamia_nact": {
+    "original_v5_1_clean_2contrast_holm": {
+      "clean_B10_vs_B0": 0.5087491250874913,
+      "clean_B10_vs_B7": 0.9582041795820418
+    },
+    "original_v5_1_stress_2contrast_holm": {
+      "stress_B10_vs_B0": 0.00019998000199980003,
+      "stress_B10_vs_B7": 0.9842015798420158
+    },
+    "expanded_v5_2_5contrast_family_holm": {
+      "stress_B10_vs_B0": 0.0004999500049995,
+      "stress_B10_vs_B13": 0.0007999200079992001,
+      "stress_B10_vs_A2_unstrat": 0.32966703329667035,
+      "clean_B10_vs_B0": 0.5087491250874913,
+      "stress_B10_vs_B7": 0.9842015798420158
+    }
+  },
+  "mamamia_duke": {
+    "original_v5_1_clean_2contrast_holm": {
+      "clean_B10_vs_B0": 0.06319368063193681,
+      "clean_B10_vs_B7": 0.08959104089591041
+    },
+    "original_v5_1_stress_2contrast_holm": {
+      "stress_B10_vs_B0": 0.00019998000199980003,
+      "stress_B10_vs_B7": 0.005099490050994901
+    },
+    "expanded_v5_2_5contrast_family_holm": {
+      "stress_B10_vs_B0": 0.0004999500049995,
+      "stress_B10_vs_B13": 0.0004999500049995,
+      "stress_B10_vs_B7": 0.015298470152984703,
+      "clean_B10_vs_B0": 0.06319368063193681,
+      "stress_B10_vs_A2_unstrat": 0.9164083591640836
+    }
+  }
+}

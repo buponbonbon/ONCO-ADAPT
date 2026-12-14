@@ -1,0 +1,48 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T03:59:09.352617+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "freeze_manifest_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "locked_B_star": "B7_generic_unc_gate",
+  "status": "NOT_REQUIRED_FOR_PRIMARY_V5",
+  "rationale": "Per V5 Section 6.4, primary V5 claim is early-phase breast DCE-MRI signal correction and harm-guarded segmentation recovery, NOT pCR response prediction or MRI phase omission. No extra pCR retraining performed; historical V4.1 negative/inconclusive pCR results are preserved transparently below.",
+  "historical_v4_1_pcr_reference": {
+    "ispy2_internal_test_n140": {
+      "S5_early_auroc": 0.6552,
+      "S6_full_auroc": 0.6765,
+      "clinical_only_auroc": 0.6636,
+      "all_v4_1_model_aurocs": {
+        "ClinicalContextOnly": 0.6561,
+        "ClinicalSimpleLogistic": 0.6636,
+        "ClinicalPlusPredEarlyVol": 0.6386,
+        "S2_Independent_OOF_Early": 0.6643,
+        "S2_Crossed_Into_S5_Sensitivity": 0.6578,
+        "S5_StrictOOF_Early_Coherent": 0.6552,
+        "S5_SimpleLogistic_Early": 0.6264,
+        "S5_ConsensusHard_Ablation": 0.6475,
+        "S6_StrictOOF_FullPhase": 0.6765,
+        "S7_OracleRef_Early_Control": 0.6648,
+        "S7_OracleRef_Full_Control": 0.6671
+      }
+    },
+    "ispy1_external_n160": {
+      "S5_early_auroc": 0.7431,
+      "S6_full_auroc": 0.7341,
+      "clinical_only_auroc": 0.7513,
+      "all_v4_1_model_aurocs": {
+        "ClinicalContextOnly": 0.7252,
+        "ClinicalSimpleLogistic": 0.7513,
+        "ClinicalPlusPredEarlyVol": 0.7441,
+        "S2_Independent_OOF_Early": 0.7222,
+        "S2_Crossed_Into_S5_Sensitivity": 0.7565,
+        "S5_StrictOOF_Early_Coherent": 0.7431,
+        "S5_SimpleLogistic_Early": 0.7361,
+        "S5_ConsensusHard_Ablation": 0.7416,
+        "S6_StrictOOF_FullPhase": 0.7341,
+        "S7_OracleRef_Early_Control": 0.7337,
+        "S7_OracleRef_Full_Control": 0.7049
+      }
+    }
+  }
+}

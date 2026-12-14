@@ -1,0 +1,58 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-13T06:17:21.488155+00:00",
+  "freeze_manifest_commit": "b4a364a7f9ba3864a2af836a53b27f4057d8ef48",
+  "protocol_sha256": "c8a016675154b102b9f84c0a7eb4428f779727ab95a060e2b6905ee9b2c6fc68",
+  "policy_sha256": "fac253f2a0ed190e90351da326006d3107dc599871d3f9d624a615fec28e933b",
+  "reference_access_before_hash": false,
+  "cohorts": {
+    "ispy2_internal_test": {
+      "decisions_parquet": "artifacts/v5_1_frozen_predictions/ispy2_internal_test_decisions.parquet",
+      "masks_packed_npz": "artifacts/v5_1_frozen_predictions/ispy2_internal_test_masks_packed.npz",
+      "decisions_sha256": "a96d762426bd8a0103fb4523f30873f3825d6a8c749d2fcddc930ee9400d0c18",
+      "masks_packed_sha256": "bdf87b5b5ab491b2de39c97907ceeea9af47d161602fec89e3e571cad761ca06",
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "n_rows": 1680
+    },
+    "ispy1_external": {
+      "decisions_parquet": "artifacts/v5_1_frozen_predictions/ispy1_external_decisions.parquet",
+      "masks_packed_npz": "artifacts/v5_1_frozen_predictions/ispy1_external_masks_packed.npz",
+      "decisions_sha256": "1d8462cafdf60e88a20f7b619d739f1d3c3e838cede4c51c38c4bf129225c5a3",
+      "masks_packed_sha256": "b76a039a5b1f125c1d6806e03c184bcee9d17e9bbc2190a83c7e931ee395edde",
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "n_rows": 1920
+    },
+    "mamamia_nact": {
+      "decisions_parquet": "artifacts/v5_1_frozen_predictions/mamamia_nact_decisions.parquet",
+      "masks_packed_npz": "artifacts/v5_1_frozen_predictions/mamamia_nact_masks_packed.npz",
+      "decisions_sha256": "3d7f8494c7bd35cb35b51c8a8b8b3d9cf363231464dd8ec8280e0388fc9ece78",
+      "masks_packed_sha256": "146b4115559b6b3293eae9e892bdd5685c96bb7c76492cec23d4219b7cd0b90e",
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "n_rows": 768
+    },
+    "mamamia_duke": {
+      "decisions_parquet": "artifacts/v5_1_frozen_predictions/mamamia_duke_decisions.parquet",
+      "masks_packed_npz": "artifacts/v5_1_frozen_predictions/mamamia_duke_masks_packed.npz",
+      "decisions_sha256": "63d19b56cde42ca088b84dd4e54d9564eefee0ed78dd89b48c50de24e3b1e0fe",
+      "masks_packed_sha256": "c1e2e6abca365e343651f89b15d50ee424a54e60a2c89c8d51a05d4782bf1fc0",
+      "mask_grid_dhw": [
+        48,
+        128,
+        128
+      ],
+      "n_rows": 3492
+    }
+  }
+}

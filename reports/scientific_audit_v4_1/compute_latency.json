@@ -1,0 +1,86 @@
+{
+  "generated_utc": "2026-12-11T09:38:50.569706+00:00",
+  "real_stage_safe_clinical_context_used": true,
+  "dummy_context_used": false,
+  "scope_disclaimers": {
+    "dicom_scanner_pacs": "NOT_MEASURED (local retrospective NPZ and NIfTI benchmarks only; clinical PACS/DICOM ingestion and scanner console latency are outside scope).",
+    "k1_single_seed": "Engineering-only latency profile; K1 single-seed does NOT inherit K9 calibrated conformal coverage or SRC-VoI utility.",
+    "stage2_note": "Stage-2 compute latency measures inference compute ONLY and excludes physical MRI delayed-phase acquisition wait time."
+  },
+  "model_footprint": {
+    "single_3d_unet_params": 471809,
+    "stage1_ensemble_3seeds_params": 1415427,
+    "stage1_plus_stage2_6ckpts_mb": 10.94,
+    "gpu_name": "NVIDIA GeForce RTX 2050"
+  },
+  "gpu_benchmark": {
+    "cold_first_scan": {
+      "canonical_stage1_k9_cold_ms": 1613.51,
+      "native_nifti_decode_resample_cold_ms": 383.29,
+      "native_to_stage1_k9_e2e_cold_ms": 1472.22,
+      "stage2_full_upgrade_cold_ms": 1439.58
+    },
+    "warm_canonical_npz_to_stage1_k9": {
+      "n_warm": 15,
+      "p50_ms": 956.08,
+      "p95_ms": 1173.66,
+      "max_ms": 1327.36,
+      "mean_ms": 977.08
+    },
+    "warm_native_nifti_decode_resample_only": {
+      "n_warm": 15,
+      "p50_ms": 399.27,
+      "p95_ms": 447.07,
+      "max_ms": 505.02,
+      "mean_ms": 403.79
+    },
+    "warm_native_nifti_to_stage1_k9_e2e": {
+      "n_warm": 15,
+      "p50_ms": 1343.11,
+      "p95_ms": 1630.97,
+      "max_ms": 1840.4,
+      "mean_ms": 1390.23
+    },
+    "warm_stage2_authorized_full_upgrade_only": {
+      "n_warm": 15,
+      "p50_ms": 1184.67,
+      "p95_ms": 1532.16,
+      "max_ms": 1680.59,
+      "mean_ms": 1252.9
+    },
+    "warm_canonical_stage1_k1_engineering_only": {
+      "n_warm": 15,
+      "p50_ms": 212.34,
+      "p95_ms": 251.02,
+      "max_ms": 274.98,
+      "mean_ms": 218.51
+    },
+    "gpu_peak_allocated_mb": 101.57,
+    "gpu_peak_reserved_mb": 122.0
+  },
+  "cpu_benchmark": {
+    "warm_canonical_npz_to_stage1_k9": {
+      "n_warm": 5,
+      "p50_ms": 2923.36,
+      "p95_ms": 3293.37,
+      "max_ms": 3323.48,
+      "mean_ms": 3022.2
+    },
+    "warm_native_nifti_to_stage1_k9_e2e": {
+      "n_warm": 5,
+      "p50_ms": 3395.23,
+      "p95_ms": 3807.65,
+      "max_ms": 3831.67,
+      "mean_ms": 3480.08
+    },
+    "warm_stage2_authorized_full_upgrade_only": {
+      "n_warm": 5,
+      "p50_ms": 3413.33,
+      "p95_ms": 4144.27,
+      "max_ms": 4181.49,
+      "mean_ms": 3656.8
+    },
+    "process_rss_mb": 1430.14
+  },
+  "elapsed_sec": 127.25
+}

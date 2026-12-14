@@ -1,0 +1,31 @@
+{
+  "schema_version": "v5.2_measured_standalone",
+  "generated_utc": "2026-12-13T10:58:03.276541+00:00",
+  "device": "NVIDIA GeForce RTX 2050",
+  "warmup_scans": 2,
+  "timed_scans": 7,
+  "scope": "End-to-end standalone RECOVER-Guard+ per scan (clean + 6mm stress mix across DUKE & I-SPY2): raw QC + 4 physical candidates {0,R,G,RG} + batched frozen S4 K=9 + 37-feature extraction + Ridge selector + conformal guard (synchronized CUDA timing)",
+  "candidates_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "frozen_ensemble_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "selector_and_guard_ms": {
+    "p50": 1.329,
+    "p95": 1.369,
+    "max": 1.371
+  },
+  "total_standalone_ms": {
+    "p50": 1521.1,
+    "p95": 1960.4,
+    "max": 1966.2
+  },
+  "peak_vram_allocated_mb": 986.3,
+  "peak_vram_reserved_mb": 1084.0,
+  "meets_15s_cap": true
+}

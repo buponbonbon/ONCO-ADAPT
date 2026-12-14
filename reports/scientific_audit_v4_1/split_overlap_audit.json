@@ -1,0 +1,25 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.779150+00:00",
+  "ispy2_split_counts": {
+    "train": 590,
+    "val": 147,
+    "calibration": 99,
+    "internal_test": 146
+  },
+  "ispy1_locked_count": 172,
+  "duplicate_patient_keys_ispy2": 0,
+  "duplicate_patient_keys_ispy1": 0,
+  "pairwise_overlaps": {
+    "train_vs_val": 0,
+    "train_vs_calibration": 0,
+    "train_vs_internal_test": 0,
+    "val_vs_calibration": 0,
+    "val_vs_internal_test": 0,
+    "calibration_vs_internal_test": 0,
+    "train_vs_ispy1": 0,
+    "val_vs_ispy1": 0,
+    "calibration_vs_ispy1": 0,
+    "internal_test_vs_ispy1": 0
+  },
+  "all_zero_overlap": true
+}

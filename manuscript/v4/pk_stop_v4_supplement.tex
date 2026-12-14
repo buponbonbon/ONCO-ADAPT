@@ -1,0 +1,82 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\input{v4_metrics_macros.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Supplementary Material for PK-SegStop (V4):}\\
+\large Mathematical Proofs, Physical Isolation Audit, Complete Failure \& Shift Diagnostics, and CLAIM/TRIPOD+AI Checklist}
+\author{Tran An Khang (FPT University, Ho Chi Minh City, Vietnam; \texttt{khangtase201860@fpt.edu.vn})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{S1. Proof of ROI-Free Common Positive Gain Invariance}
+\begin{proposition}
+Let $(S_0, S_1)$ be non-degenerate 3D pre-contrast and early post-contrast MRI volumes with positive foreground set $\mathcal{F}(S_0)=\{v : S_0(v) > 0\}$ satisfying $|\mathcal{F}(S_0)|/|\Omega| \ge 0.005$ and $A(S_0) = \mathrm{percentile}_{75}(S_0[\mathcal{F}(S_0)]) > 0$. For any common positive scalar $\gamma > 0$, define $(S'_0, S'_1) = (\gamma S_0, \gamma S_1)$. Then $(Z'_0, Z'_1, D', \mathrm{PE}') \equiv (Z_0, Z_1, D, \mathrm{PE})$ identically at every voxel.
+\end{proposition}
+\begin{proof}
+Because $\gamma > 0$, $\gamma S_0(v) > 0 \iff S_0(v) > 0$, so $\mathcal{F}(S'_0) = \mathcal{F}(S_0)$. Order statistics are strictly positive-homogeneous of degree 1: $A(\gamma S_0) = \mathrm{percentile}_{75}(\gamma S_0[\mathcal{F}(S_0)]) = \gamma A(S_0)$. Consequently, $\gamma$ cancels algebraically in every channel ratio:
+$Z'_0 = \mathrm{clip}(\gamma S_0 / (\gamma A(S_0)), 0, 6) = Z_0$,
+$Z'_1 = \mathrm{clip}(\gamma S_1 / (\gamma A(S_0)), 0, 8) = Z_1$,
+$D' = \mathrm{clip}(\gamma(S_1-S_0)/(\gamma A(S_0)), -2, 6) = D$, and
+$\mathrm{PE}' = \mathrm{clip}(\gamma(S_1-S_0)/(\gamma S_0 + \eta\gamma A(S_0)), -1, 5) = \mathrm{PE}$.
+Image-derived breast foreground $\{S_0 > 0.08 A(S_0)\}$ is likewise strictly invariant. Scope limitation: additive DC offsets, spatially non-uniform $B_1$ bias fields, or additive Rician noise are not exact common positive gain perturbations and are evaluated empirically rather than claimed analytically.
+\end{proof}
+
+\section*{S2. Proof of Exact Law-of-Total-Variance Decomposition}
+Let $P_{m,e} = p_e(Y{=}1 \mid M_m, X)$ denote the calibrated pCR probability emitted by ensemble predictor $e\in\{1,\dots,E\}$ on coherent 3D mask sample $M_m$ ($m\in\{1,\dots,K\}$), with equal probability weight $(KE)^{-1}$. Define $\mu_m = E^{-1}\sum_{e=1}^E P_{m,e}$, $\bar{p} = K^{-1}\sum_{m=1}^K \mu_m$, and $v_m = E^{-1}\sum_{e=1}^E (P_{m,e}-\mu_m)^2$. Expanding total variance:
+\begin{align*}
+    U_{\mathrm{tot}} &= \frac{1}{KE}\sum_{m,e} (P_{m,e} - \mu_m + \mu_m - \bar{p})^2 \\
+    &= \frac{1}{K}\sum_{m=1}^K (\mu_m - \bar{p})^2 + \frac{1}{K}\sum_{m=1}^K \frac{1}{E}\sum_{e=1}^E (P_{m,e}-\mu_m)^2 \\
+    &= U_{\mathrm{mask}} + U_{\mathrm{pred}},
+\end{align*}
+since the cross-term vanishes identically ($\sum_e (P_{m,e}-\mu_m) = 0$). Unit test \texttt{V4-T18} and full test-cohort evaluations confirm $|(U_{\mathrm{mask}}+U_{\mathrm{pred}}) - U_{\mathrm{tot}}| < 10^{-12}$.
+
+\section*{S3. Physical Isolation, MAMA-MIA Overlap, and Reference Quality}
+\begin{itemize}
+    \item \textbf{Physical Directory Separation:} All 1,102 extracted full-FOV exams reside in three disjoint trees: \texttt{data/v4\_early\_only} ($S_0, S_1$, spacing, causal early delay only), \texttt{data/v4\_late\_authorized} ($S_2$ only), and \texttt{data/v4\_references} (Tier~B clinical FTV masks only). Unit tests \texttt{V4-T01}--\texttt{T04} physically delete the late and reference trees via \texttt{shutil.rmtree} and mutate delayed pixels to $10^9$, verifying bit-identical early predictions.
+    \item \textbf{MAMA-MIA \& Triad Contamination Prevention:} MAMA-MIA (Garrucho et al., \emph{Sci.\ Data} 2025) aggregates I-SPY1, I-SPY2, Duke, and NACT-Pilot ($N{=}1{,}506$), and Triad pretrains on I-SPY2. Neither is treated as an independent cohort; all V4 segmenters and pCR heads are trained strictly from scratch.
+    \item \textbf{Duke Full-FOV Exclusion:} Gate G1 audit confirmed local BreastDCEDL Duke scans are tumor-centered MinCrops (mean centroid $[0.502, 0.502]$); they are excluded from automated full-FOV localization claims.
+    \item \textbf{Previously-Viewed Disclosure:} Because pCR labels on I-SPY2 internal and I-SPY1 were evaluated in V1--V3, both are explicitly labeled \texttt{previously\_viewed\_exploratory}; \texttt{NO\_FRESH\_CONFIRMATORY\_COHORT} is declared while public QIN-Breast outcomes remain 100\% unread.
+\end{itemize}
+
+\section*{S4. Gate G5 Longitudinal Support-Aware Stress Tests}
+Table~\ref{tab:s_g5} summarizes our separate feature-based longitudinal conditional track (\texttt{regimen\_support\_and\_dynamics.json}). Setting $g_{\mathrm{support}}{=}0$ for drug classes with $<10$ exposed training cases yields 3/3 dev LODCO improvements for \textbf{D11 Adaptive ODE-SDE} over unmasked \textbf{D5 Neural ODE} (platinum \VFourGFivePlatAdp{} vs.\ \VFourGFivePlatODE{}; immunotherapy \VFourGFiveImmAdp{} vs.\ \VFourGFiveImmODE{}) and lifts anthracycline-shifted I-SPY1 (\VFourGFiveISPYOneAdp{} vs.\ \VFourGFiveISPYOneSDE{}), while transparently confirming that support-masked linear \textbf{D1 LogReg} (\VFourGFiveValLogReg{} on dev \texttt{val}) remains the strongest parsimonious tabular model.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Gate G5 Support-Aware Longitudinal Stress Tests (AUROC).}
+\label{tab:s_g5}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Regime & D5 Unmasked ODE & D11 Adaptive ODE-SDE & D1 Support LogReg \\
+\midrule
+LODCO Platinum (dev) & \VFourGFivePlatODE{} & \VFourGFivePlatAdp{} & 0.918 \\
+LODCO Immunotherapy (dev) & \VFourGFiveImmODE{} & \VFourGFiveImmAdp{} & 0.765 \\
+I-SPY1 Unseen AC ($g_{\mathrm{sup}}{=}0$) & 0.751 (SDE \VFourGFiveISPYOneSDE{}) & \VFourGFiveISPYOneAdp{} & 0.722 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{S5. 43-Test Automated Verification Suite}
+All 27 legacy V3 anti-leakage tests plus 16 multi-ID V4 tests covering \texttt{V4-T01}--\texttt{V4-T35} execute via \texttt{python -m unittest discover -s tests -v} (43/43 PASS, 5.4\,s). Independent post-freeze verification (\texttt{verify\_v4\_independent\_and\_build\_audit.py}) verifies every SHA-256 digest in \texttt{splits/freeze\_manifest\_v4.json}, recomputes test metrics directly from frozen predictions (absolute difference $<10^{-6}$), and confirms zero modification of archived V3 audit artifacts.
+
+\section*{S6. CLAIM 2024, TRIPOD+AI 2024, and PROBAST+AI Summary}
+\begin{itemize}
+    \item \textbf{Title/Abstract (TRIPOD+AI 1--2):} Retrospective design, full-FOV abbreviated input scope, and Tier~B reference supervision explicitly disclosed.
+    \item \textbf{Data Lineage \& Splits (CLAIM 7--21):} Strict patient-level disjoint \texttt{train/val/calibration/internal\_test}, OOF hash audit, zero MAMA-MIA/Triad pretraining, and explicit \texttt{previously\_viewed\_exploratory} labeling.
+    \item \textbf{Failure Accounting \& Negative Results (CLAIM 28--38):} Empty predictions included as $\mathrm{Dice}{=}0$, infinite HD95 counts reported alongside finite medians, dual conformal estimands separated with `NA` on zero denominators, and Gate G5 parsimonious linear superiority preserved without cherry-picking.
+    \item \textbf{PROBAST+AI Risk-of-Bias Assessment:} Low risk in Predictors and Analysis (frozen hashes, OOF masks, disjoint calibration); Moderate applicability risk due to retrospective Tier~B clinical FTV supervision and absence of a fresh prospective multi-site cohort.
+\end{itemize}
+
+\end{document}

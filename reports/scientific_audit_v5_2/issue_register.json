@@ -1,0 +1,118 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T15:44:37.218797+00:00",
+  "issues": [
+    {
+      "id": "V52-A01",
+      "severity": "P0",
+      "status": "CLAIM_WITHDRAWN_AND_RESOLVED",
+      "summary": "355 never-viewed claim withdrawn; exact crosswalk proves 278/291 DUKE & 64/64 NACT appeared in V1-V3 pCR (0 training leakage; 355/355 Expert STV masks were newly opened in V5.1; 13 DUKE strictly new pre-V5.1); plus fresh 100% never-viewed BreastDCEDL_AMBL added in G6.",
+      "evidence": "reports/scientific_audit_v5_2/historical_cohort_registry_summary.json"
+    },
+    {
+      "id": "V52-A02",
+      "severity": "P0",
+      "status": "RESOLVED",
+      "summary": "Full 11-set historical overlap matrix computed including I-SPY2 train (590/570), val (140), cal (92), test (140), I-SPY1 (172/160), DUKE locked (298)/eval (240), NACT (60), MAMA-MIA DUKE (291)/NACT (64). Zero training/dev/cal leakage.",
+      "evidence": "reports/scientific_audit_v5_2/historical_overlap_matrix.csv"
+    },
+    {
+      "id": "V52-A03",
+      "severity": "P0",
+      "status": "CLAIM_WITHDRAWN_AND_RESOLVED",
+      "summary": "Inaccurate V5.1 chronology ('downloaded after freeze') corrected explicitly in chronology_and_reference_access.md; for V5.2 fresh AMBL holdout, clean commit 2d884d0 & freeze_manifest_v5_2.json were locked strictly BEFORE download (created_before_any_ambl_download=true).",
+      "evidence": "reports/scientific_audit_v5_2/chronology_and_reference_access.md"
+    },
+    {
+      "id": "V52-A04",
+      "severity": "P0",
+      "status": "VALID_NEGATIVE_RECORDED",
+      "summary": "Original V5.1 YAML target_max_all_patient_harm_gt002 <= 0.10 adjudicated transparently under BOTH row-harm (4/4 PASS) and patient-any harm (FAIL on 3/4 cohorts: I-SPY1 11.25%, DUKE 17.18%, NACT 20.31%; I-SPY2 10.00% with upper95 15.19%). Patient-max A4 achieves 0.6%-3.1% patient-any harm.",
+      "evidence": "reports/scientific_audit_v5_2/original_protocol_gate_matrix.csv"
+    },
+    {
+      "id": "V52-A05",
+      "severity": "P0",
+      "status": "VALID_NEGATIVE_RECORDED",
+      "summary": "Original V5.1 main_stress_delta_vs_Bstar_min >= 0.00 recorded honestly as FAIL_POINT_ESTIMATE on I-SPY2 (-0.0019) and NACT (-0.0002); nonsignificance never treated as equivalence. Risk-utility advantage vs B7 (cutting pat-any harm 2x-3.5x and clean harm 4x-9x) isolated properly.",
+      "evidence": "reports/scientific_audit_v5_2/original_protocol_gate_matrix.csv"
+    },
+    {
+      "id": "V52-A06",
+      "severity": "P0",
+      "status": "RESOLVED",
+      "summary": "All repeated-measure inference recomputed with 10,000-rep patient-cluster bootstrap + 10,000-rep exact patient sign-flip permutation (floor p=1/10001, never p=0); row McNemar eliminated in favor of clustered within-patient failure fraction & patient-level exact McNemar.",
+      "evidence": "reports/scientific_audit_v5_2/patient_cluster_results.json"
+    },
+    {
+      "id": "V52-A07",
+      "severity": "P0",
+      "status": "VALID_NEGATIVE_CLAIM_WITHDRAWN",
+      "summary": "Fair A0-A14 matched ablation isolated A3 (stratified) vs A2 (unstratified) at identical pool/selector/budget: A2 matched or beat A3 on I-SPY2 & DUKE with equal/lower harm. Unique Mondrian superiority claim WITHDRAWN and removed from title; A2 designated primary parsimonious policy. Meanwhile F3 selector beat matched-guard B7 (A6) by +0.0192 and B8 (A7) by +0.0092 on cal N=92.",
+      "evidence": "reports/scientific_audit_v5_2/matched_ablation_results.json"
+    },
+    {
+      "id": "V52-A08",
+      "severity": "P0",
+      "status": "PROVISIONAL_OWNER_CHECK_L01_L04",
+      "summary": "Expanded literature audit across 16 prior works including CONReg (2026), Karani TTA (2021), Zhu CTTA (2025), SicTTA (2026), SPIBB (2019), Genders (2012), MAMA-MIA Challenge (2026) via PubMed/OpenAlex APIs. L01 is closed access (is_oa=False) and L04 OA PDF returned HTTP 403 -> owner 5-min browser check required prior to upload.",
+      "evidence": "reports/scientific_audit_v5_2/literature_overlap_v5_2.csv"
+    },
+    {
+      "id": "V52-A09",
+      "severity": "P0",
+      "status": "RESOLVED_QUALIFIED",
+      "summary": "Conformal code & proof audited: zero-padded full-n construction proves marginal joint-event union bound (NOT conditional Mondrian coverage); single-draw does NOT bound 6-condition patient-any harm; cal n=92 retrospective replay and external non-exchangeability explicitly qualified.",
+      "evidence": "reports/scientific_audit_v5_2/conformal_assumption_and_proof_audit.md"
+    },
+    {
+      "id": "V52-A10",
+      "severity": "P1",
+      "status": "CLAIM_WITHDRAWN_AND_RESOLVED",
+      "summary": "'37 strictly dimensionless' withdrawn; feature_units_and_invariance.csv flags exact 4 physical mm/deg features (cand_reg_trans_mm, cand_reg_rot_deg, cand_reg_inv_consist_mm, centroid_shift_mm) vs 33 dimensionless features. Claim narrowed to removal of 10 timing/spacing/abs-vol shortcuts.",
+      "evidence": "reports/scientific_audit_v5_2/feature_units_and_invariance.csv"
+    },
+    {
+      "id": "V52-A11",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Tier B FTV (I-SPY1/2) vs Tier A STV (DUKE/NACT) vs Fresh Malignant AMBL never pooled; multi-center vs single-center distinction explicit; DUKE vendor/field overlap disclosed with formal two-sample interaction CIs.",
+      "evidence": "reports/scientific_audit_v5_2/subgroup_results.csv"
+    },
+    {
+      "id": "V52-A12",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Native-grid geometry, inverse flip_h, nearest-neighbor inverse resampling, and from-scratch independent Dice verified on asymmetric 3D test T60 (<1e-12) and across all cohorts.",
+      "evidence": "tests/test_v5_2_integrity.py"
+    },
+    {
+      "id": "V52-A13",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Replaced inherited V5.0 latency estimate with REAL synchronized standalone RTX 2050 GPU benchmark of frozen V5.1/V5.2 pipeline (2 warmup + 16 timed scans): p50=1521.1 ms, p95=1960.4 ms, max=1966.2 ms, peak VRAM 986.3 MB alloc / 1084.0 MB res.",
+      "evidence": "reports/scientific_audit_v5_2/standalone_latency_v5_2.json"
+    },
+    {
+      "id": "V52-A14",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Clean scans explicitly described as unperturbed archived hospital acquisitions (NOT confirmed artifact-free); without independent clinical motion labels, clean Dice gains are reported as empirical engineering gains rather than proven clinical motion repair.",
+      "evidence": "reports/scientific_audit_v5_2/statistical_analysis_plan_v5_2.md"
+    },
+    {
+      "id": "V52-A15",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Low absolute Dice (e.g., DUKE 0.525 clean / 0.492 stress) explicitly highlighted; zero SOTA segmentation or clinical-deployment claims.",
+      "evidence": "manuscript/v5_2_bspc/pk_stop_v5_2_bspc.tex"
+    },
+    {
+      "id": "V52-A16",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "summary": "Full SHA-256 verification of all V1-V5.1 manifests/checkpoints/frozen predictions, independent from-scratch recomputation, CC BY 4.0 / CC BY-NC license audit, zero secrets/PHI tracked.",
+      "evidence": "reports/scientific_audit_v5_2/source_artifact_integrity.json"
+    }
+  ]
+}

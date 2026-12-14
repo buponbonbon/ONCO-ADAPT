@@ -1,0 +1,155 @@
+{
+  "generated_utc": "2026-12-10T17:14:00.527443+00:00",
+  "independent_verification": {
+    "freeze_manifest_all_digests_verified": true,
+    "freeze_manifest_n_artifacts": 22,
+    "independent_raw_prediction_recomputation_match": true,
+    "recomputation_details": {
+      "ispy2_internal_test": {
+        "auroc_abs_diff": 0.0,
+        "brier_abs_diff": 0.0,
+        "n": 140
+      },
+      "ispy1": {
+        "auroc_abs_diff": 0.0,
+        "brier_abs_diff": 0.0,
+        "n": 160
+      }
+    },
+    "early_store_zero_unauthorized_paths": true,
+    "v3_historical_artifacts_unmodified": true
+  },
+  "gates": [
+    {
+      "gate_id": "G0",
+      "run_status": "PASS",
+      "hypothesis_status": "NOT_APPLICABLE",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "configs/protocol_v4.yaml",
+        "reports/scientific_audit_v4/baseline_v3_snapshot.json",
+        "reports/scientific_audit_v4/external_access_history.md",
+        "reports/scientific_audit_v4/literature_overlap_v4.csv"
+      ],
+      "remaining_risks": [
+        "All 4 existing pCR cohorts previously viewed in V1-V3; QIN-Breast untouched."
+      ]
+    },
+    {
+      "gate_id": "G1",
+      "run_status": "PASS",
+      "hypothesis_status": "NOT_APPLICABLE",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/data_availability.json",
+        "reports/scientific_audit_v4/cohort_flow.json",
+        "reports/scientific_audit_v4/reference_quality_summary.json"
+      ],
+      "remaining_risks": [
+        "Local Duke archive is tumor-centered MinCrop (excluded from full-FOV); reference masks are Tier B clinical FTV masks."
+      ]
+    },
+    {
+      "gate_id": "G2",
+      "run_status": "PASS",
+      "hypothesis_status": "NOT_APPLICABLE",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "src/onco_adapt/data/phase_safe_io_v4.py",
+        "tests/test_v4_comprehensive_suite.py",
+        "reports/scientific_audit_v4/phase_access_and_perturbation.json"
+      ],
+      "remaining_risks": []
+    },
+    {
+      "gate_id": "G3",
+      "run_status": "PASS",
+      "hypothesis_status": "SUPPORTED_EXPLORATORY",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/dev_segmentation_selection.json",
+        "reports/scientific_audit_v4/segmentation_results.json",
+        "reports/scientific_audit_v4/segmentation_failure_summary.json"
+      ],
+      "remaining_risks": [
+        "Evaluated against Tier B clinical FTV target rather than Tier A expert STV; Duke full-FOV not locally extracted."
+      ]
+    },
+    {
+      "gate_id": "G4",
+      "run_status": "PASS",
+      "hypothesis_status": "SUPPORTED_EXPLORATORY",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/oof_provenance_audit.json",
+        "reports/scientific_audit_v4/pcr_results.json",
+        "reports/scientific_audit_v4/mask_uncertainty_ablations.json"
+      ],
+      "remaining_risks": [
+        "Previously viewed pCR labels on I-SPY2 internal_test and I-SPY1 (exploratory comparative evaluation only)."
+      ]
+    },
+    {
+      "gate_id": "G5",
+      "run_status": "PASS",
+      "hypothesis_status": "SUPPORTED_ON_DEV",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/regimen_support_and_dynamics.json"
+      ],
+      "remaining_risks": [
+        "Feature-based longitudinal track separate from automated T0 segmentation; no causal drug-effect claim."
+      ]
+    },
+    {
+      "gate_id": "G6",
+      "run_status": "PASS",
+      "hypothesis_status": "SUPPORTED_EXPLORATORY",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/risk_coverage_cost.json"
+      ],
+      "remaining_risks": [
+        "Hypothetical research utility weights (c_ref=0.35 primary); finite-sample calibration N=92 yields wide empirical error CIs."
+      ]
+    },
+    {
+      "gate_id": "G7",
+      "run_status": "PASS",
+      "hypothesis_status": "EXPLORATORY_NO_FRESH_COHORT",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "splits/freeze_manifest_v4.json",
+        "artifacts/v4_frozen_predictions/prediction_manifest_v4.json",
+        "reports/scientific_audit_v4/external_evaluation.json"
+      ],
+      "remaining_risks": [
+        "NO_FRESH_CONFIRMATORY_COHORT declared; independent verification performed via separate automated script rather than human auditor."
+      ]
+    },
+    {
+      "gate_id": "G8",
+      "run_status": "PASS",
+      "hypothesis_status": "READY_FOR_OWNER_REVIEW",
+      "code_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+      "protocol_hash": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+      "artifacts": [
+        "reports/scientific_audit_v4/compute_latency.json",
+        "reports/scientific_audit_v4/issue_register.json",
+        "reports/scientific_audit_v4/claim_evidence_matrix.csv",
+        "reports/scientific_audit_v4/submission_verdict.md"
+      ],
+      "remaining_risks": [
+        "Retrospective research prototype only; requires prospective evaluation prior to any clinical claim."
+      ]
+    }
+  ]
+}

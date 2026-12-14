@@ -1,0 +1,87 @@
+{
+  "cohort": "digital phantoms",
+  "cases_inferred": 4,
+  "scored_conditions": 8,
+  "prediction_digest_before_reference_scoring": "4868cde13faad02aec97335b70e40defc16cf1e8d0ff293e242c0d9832201a6c",
+  "aggregate": {
+    "clean": {
+      "n": 4,
+      "mean_dice": {
+        "0_identity": 0.7710368430234752,
+        "R_weighted_ngf": 0.7710368430234752,
+        "G_robust_gain": 0.7710368430234752,
+        "RG_seq": 0.7710368430234752,
+        "vote_tie_rg": 0.7710368430234752,
+        "union": 0.7710368430234752,
+        "intersection": 0.7710368430234752,
+        "local_vote": 0.7710368430234752,
+        "local_rank": 0.7710368430234752,
+        "pattern_oracle": 0.7710368430234752,
+        "component_oracle": 0.7710368430234752,
+        "global_action_oracle": 0.7710368430234752
+      },
+      "versus_rg_seq": {
+        "local_vote": {
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "local_rank": {
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "vote_tie_rg": {
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "component_oracle": {
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        }
+      }
+    },
+    "trans_6mm": {
+      "n": 4,
+      "mean_dice": {
+        "0_identity": 0.559693305959967,
+        "R_weighted_ngf": 0.7719554174383758,
+        "G_robust_gain": 0.5638061900928603,
+        "RG_seq": 0.7809119778528602,
+        "vote_tie_rg": 0.7757030287287654,
+        "union": 0.7810834998704933,
+        "intersection": 0.5055005768831617,
+        "local_vote": 0.785313305830772,
+        "local_rank": 0.7809119778528602,
+        "pattern_oracle": 0.8202538806265646,
+        "component_oracle": 0.824251094799942,
+        "global_action_oracle": 0.7809119778528602
+      },
+      "versus_rg_seq": {
+        "local_vote": {
+          "wins": 2,
+          "ties": 2,
+          "losses": 0
+        },
+        "local_rank": {
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "vote_tie_rg": {
+          "wins": 1,
+          "ties": 1,
+          "losses": 2
+        },
+        "component_oracle": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 46.6
+}

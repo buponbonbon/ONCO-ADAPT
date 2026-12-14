@@ -1,0 +1,15 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:08:27.131370+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "gates": {
+    "G0_literature_and_feasibility": "PASS_DISTINCT_SUBJECT_TO_ABSTRACT_ONLY_CAVEAT",
+    "G1_data_geometry_and_isolation": "PASS",
+    "G2_candidate_correction_and_phantom": "PASS",
+    "G3_recoverability_selector_and_Bstar_lock": "PASS",
+    "G4_conformal_calibration_and_clean_freeze": "PASS",
+    "G5_frozen_inference_eval_and_recomp": "PASS",
+    "G6_scientific_acceptance_verdict": "SCOPE_RESTRICTED_OWNER_REVIEW"
+  },
+  "status": "SCOPE_RESTRICTED_OWNER_REVIEW"
+}

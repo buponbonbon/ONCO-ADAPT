@@ -1,0 +1,112 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{hdrgray}{HTML}{334155}
+\definecolor{earlybg}{HTML}{EFF6FF}
+\definecolor{earlybd}{HTML}{1D4ED8}
+\definecolor{habbg}{HTML}{F0FDFA}
+\definecolor{habbd}{HTML}{0D9488}
+\definecolor{uncbg}{HTML}{FAF5FF}
+\definecolor{uncbd}{HTML}{7C3AED}
+\definecolor{polbg}{HTML}{FFFBEB}
+\definecolor{polbd}{HTML}{D97706}
+\definecolor{latebg}{HTML}{FEF2F2}
+\definecolor{latebd}{HTML}{DC2626}
+\definecolor{stopgreen}{HTML}{15803D}
+
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+    font=\scriptsize\sffamily,
+    >=Latex,
+    box/.style={draw=#1, fill=#1!8, rounded corners=3.5pt, line width=0.85pt, align=center, inner sep=5pt, minimum height=1.32cm},
+    arr/.style={->, line width=0.95pt, draw=hdrgray},
+    darr/.style={->, line width=0.95pt, dashed, draw=latebd},
+]
+
+% ================= TOP ROW: STRICTLY EARLY-ONLY FULL-FOV RUNTIME =================
+\node[box=earlybd, text width=3.30cm] (raw) at (0, 0) {
+    \textbf{Full-FOV Abbreviated MRI}\\[2pt]
+    $S_0$ (pre) + $S_1$ (early $\le 240$\,s)\\
+    \texttt{data/v4\_early\_only/}\\
+    {\tiny Zero oracle ROI $\cdot$ Zero delayed $\cdot$ Zero FTV}
+};
+
+\node[box=earlybd, text width=3.30cm, right=0.62cm of raw] (norm) {
+    \textbf{Gain-Invariant Transform}\\[2pt]
+    $A(S_0)=\mathrm{p}_{75}(S_0 > 0)$\\
+    $[Z_0, Z_1, D, \mathrm{PE}]$ (4 ch)\\
+    {\tiny Exact degree-1 invariance ($\gamma > 0$)}
+};
+
+\node[box=earlybd, text width=3.35cm, right=0.62cm of norm] (seg) {
+    \textbf{Coherent 3D U-Net Ensemble}\\[2pt]
+    3 Seeds $\times$ MC=3 $\Rightarrow K{=}9$ masks\\
+    3-Fold OOF inside \texttt{train}\\
+    {\tiny Tier B clinical FTV supervision only}
+};
+
+\node[box=habbd, text width=3.45cm, right=0.62cm of seg] (hab) {
+    \textbf{Physical-mm Soft Habitats}\\[2pt]
+    Anisotropic EDT (mm):\\
+    Core $\cup$ Rim (0--5\,mm) $\cup$ Bg (5--12\,mm)\\
+    {\tiny Stage-safe \texttt{pred\_early\_lesion\_vol\_cc}}
+};
+
+% ================= BOTTOM ROW: PROPAGATION & RISK-UTILITY STOPPING =================
+\node[box=uncbd, text width=3.85cm, below=1.45cm of hab, minimum height=1.78cm] (pcr) {
+    \textbf{OOF pCR Ensemble + LTV}\\[2pt]
+    $E{=}5$ heads $\times K{=}9$ masks $\Rightarrow 45$ draws\\[2pt]
+    $U_{\mathrm{tot}} = \underbrace{\mathrm{Var}_M(\mathbb{E}[p|M])}_{U_{\mathrm{mask}}} + \underbrace{\mathbb{E}_M[\mathrm{Var}(p|M)]}_{U_{\mathrm{pred}}}$
+};
+
+\node[box=polbd, text width=3.85cm, left=0.62cm of pcr, minimum height=1.78cm] (pol) {
+    \textbf{Risk--Utility Conformal Gate}\\[2pt]
+    $s_y(x) = |y - p| / (\sigma_{\mathrm{tot}}(x) + \tau)$\\
+    $\sigma_{\mathrm{tot}}^2 = U_{\mathrm{pred}} + w_m U_{\mathrm{mask}} + w_s^2\sigma_{\mathrm{seg}}^2$\\
+    Path Ledger: $\sum_j \alpha_{j,y} \le \alpha_y$\\
+    {\tiny Explicit $c_{\mathrm{ref}}{=}0.35$ (P6 / COINS-Vopt P8)}
+};
+
+\node[box=stopgreen, text width=3.10cm, anchor=south east, minimum height=0.88cm] (stop) at ($(pol.west)+(-0.78cm, 0.14cm)$) {
+    \textbf{Early Stop / Refer}\\[1pt]
+    \texttt{STOP\_0}, \texttt{STOP\_1}, \texttt{ABSTAIN}\\
+    {\tiny Zero delayed-phase access!}
+};
+
+\node[box=latebd, text width=3.10cm, below=0.26cm of stop, minimum height=0.88cm] (late) {
+    \textbf{Authorized Late Unlock}\\[1pt]
+    Logged \texttt{UPGRADE\_PHASE} token\\
+    \texttt{LateExamProvider} $\to$ S6 (6 ch)
+};
+
+\node[box=hdrgray, text width=3.30cm, below=1.48cm of raw, minimum height=1.65cm] (clin) {
+    \textbf{$T_0$ Clinical + Regimen Guard}\\[2pt]
+    Age, HR, HER2, TNBC\\
+    Support Gate $g_{\mathrm{support}} \in [0,1]$\\
+    {\tiny Unseen drug classes masked ($g_{\mathrm{sup}}{=}0$)}
+};
+
+% ================= GROUPING BOXES (ZERO OVERLAP!) =================
+\begin{scope}[on background layer]
+    \node[draw=earlybd, dashed, line width=0.9pt, rounded corners=5pt, fill=earlybg!45,
+          fit=(raw)(norm)(seg)(hab), inner sep=7pt,
+          label={[font=\scriptsize\bfseries, text=earlybd]above:Physically Isolated Stage-1 Early-Only Runtime (\texttt{EarlyExamStore} --- Zero Late / Ref / Outcome Access)}] (grp1) {};
+    \node[draw=polbd, dotted, line width=0.9pt, rounded corners=5pt, fill=polbg!35,
+          fit=(pcr)(pol), inner sep=7pt,
+          label={[font=\scriptsize\bfseries, text=polbd]above:Coherent Uncertainty Propagation \& Valid Sequential Conformal Controller (Cal $N{=}92$)}] (grp2) {};
+\end{scope}
+
+% ================= ARROWS =================
+\draw[arr] (raw) -- (norm);
+\draw[arr] (norm) -- (seg);
+\draw[arr] (seg) -- (hab);
+\draw[arr] (hab) -- (pcr);
+\draw[arr] (pcr) -- (pol);
+\draw[arr, draw=stopgreen] ($(pol.west)+(0,0.48cm)$) -| ($(stop.east)+(0.32cm,0)$) -- (stop.east);
+\draw[darr] ($(pol.west)+(0,-0.48cm)$) -| node[pos=0.25, above, font=\tiny\bfseries, text=latebd]{ambig.} ($(late.east)+(0.32cm,0)$) -- (late.east);
+\draw[arr, dashed, draw=hdrgray] (clin.south) -- ++(0,-1.32cm) -| node[pos=0.35, below, font=\tiny, text=hdrgray]{stage-safe $T_0$ covariates + support-masked regimen prior} (pcr.south);
+
+\end{tikzpicture}
+\end{document}

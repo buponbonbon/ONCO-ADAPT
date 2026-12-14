@@ -1,0 +1,117 @@
+{
+  "generated_utc": "2026-12-10T17:14:00.527443+00:00",
+  "issues": [
+    {
+      "id": "V4-01",
+      "priority": "P0",
+      "title": "Full-FOV acquisition geometry verified (zero tumor-centered crop)",
+      "status": "RESOLVED",
+      "evidence": "data_availability.json & G1 QC overlays; Duke MinCrop explicitly excluded from full-FOV"
+    },
+    {
+      "id": "V4-02",
+      "priority": "P0",
+      "title": "Reference mask quality tier & STV vs FTV provenance separated",
+      "status": "RESOLVED_WITH_SCOPE",
+      "evidence": "reference_quality_summary.json (Tier B clinical FTV supervision only; zero expert-STV overclaim)"
+    },
+    {
+      "id": "V4-03",
+      "priority": "P0",
+      "title": "MAMA-MIA cohort overlap audited & pretrained weights banned",
+      "status": "RESOLVED",
+      "evidence": "split_overlap_audit.json & literature_overlap_v4.csv (all models trained strictly from scratch)"
+    },
+    {
+      "id": "V4-04",
+      "priority": "P0",
+      "title": "Physical data isolation & runtime phase-safe I/O enforced",
+      "status": "RESOLVED",
+      "evidence": "phase_safe_io_v4.py, V4-T01..T04 physical deletion tests PASS, phase_access_and_perturbation.json"
+    },
+    {
+      "id": "V4-05",
+      "priority": "P0",
+      "title": "Matched full-FOV automated segmentation benchmark (S0b..S6)",
+      "status": "RESOLVED",
+      "evidence": "segmentation_results.json: I-SPY2 S4 mean Dice=0.612 (med=0.639) vs S0b=0.077, S2=0.613"
+    },
+    {
+      "id": "V4-06",
+      "priority": "P0",
+      "title": "All-patient failure accounting (Dice=0, infinite HD95 counts)",
+      "status": "RESOLVED",
+      "evidence": "segmentation_failure_summary.json: empty_S4=1, miss_lt010=1"
+    },
+    {
+      "id": "V4-07",
+      "priority": "P0",
+      "title": "Whole-FOV common-gain-invariant input transform (degree-1 anchor)",
+      "status": "RESOLVED",
+      "evidence": "invariant_representation_v4.py & V4-T06 max_diff<1e-5 across gamma in {0.25..10}"
+    },
+    {
+      "id": "V4-08",
+      "priority": "P0",
+      "title": "3-fold OOF predicted masks & stage-safe early priors (zero full-exam FTV)",
+      "status": "RESOLVED",
+      "evidence": "oof_provenance_audit.json (zero overlap hashes) & train_freeze_v4.py stage-safe predicted_early_lesion_vol_cc"
+    },
+    {
+      "id": "V4-09",
+      "priority": "P0",
+      "title": "Physical-mm soft habitats & exact Law-of-Total-Variance propagation",
+      "status": "RESOLVED",
+      "evidence": "probabilistic_habitats_v4.py, V4-T09/T18, mask_uncertainty_ablations.json (max residual=1.39e-17)"
+    },
+    {
+      "id": "V4-10",
+      "priority": "P1",
+      "title": "Support-aware regimen conditioning & adaptive ODE-SDE stress test",
+      "status": "RESOLVED_CONDITIONAL",
+      "evidence": "regimen_support_and_dynamics.json -> PASS_SECONDARY_SUPPORT_AWARE_TRACK"
+    },
+    {
+      "id": "V4-11",
+      "priority": "P0",
+      "title": "Risk-utility stopping with explicit referral cost c_ref=0.35 + sensitivity",
+      "status": "RESOLVED",
+      "evidence": "risk_coverage_cost.json: I-SPY2 P6 cov=0.179, loss=1.578; P8 cov=0.436, loss=1.636"
+    },
+    {
+      "id": "V4-12",
+      "priority": "P0",
+      "title": "Dual estimands (population wrong-singleton vs decided-only) + valid quantiles",
+      "status": "RESOLVED",
+      "evidence": "risk_utility_stopping_v4.py & V4-T24..T30 PASS"
+    },
+    {
+      "id": "V4-13",
+      "priority": "P0",
+      "title": "Strict split governance & previously_viewed cohort labeling",
+      "status": "RESOLVED",
+      "evidence": "external_access_history.md & external_evaluation.json (NO_FRESH_CONFIRMATORY_COHORT declared honestly)"
+    },
+    {
+      "id": "V4-14",
+      "priority": "P0",
+      "title": "Separated train_freeze -> infer_frozen -> evaluate_predictions pipeline",
+      "status": "RESOLVED",
+      "evidence": "freeze_manifest_v4.json (22 digests) & independent recomputation PASS"
+    },
+    {
+      "id": "V4-15",
+      "priority": "P0",
+      "title": "Measured end-to-end whole-pipeline latency & VRAM on RTX 2050 + CPU",
+      "status": "RESOLVED",
+      "evidence": "compute_latency.json: GPU S4(K=9) p50=1231.5ms, VRAM=89.4MB"
+    },
+    {
+      "id": "V4-16",
+      "priority": "P0",
+      "title": "V1-V3 historical archive immutability & claim-evidence alignment",
+      "status": "RESOLVED",
+      "evidence": "v3_historical_artifacts_unmodified=True & claim_evidence_matrix.csv"
+    }
+  ]
+}

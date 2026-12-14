@@ -1,0 +1,269 @@
+{
+  "generated_utc": "2026-12-11T07:12:48.175048+00:00",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_total": 140,
+      "n_empty_native_S4": 1,
+      "n_native_dice_lt_010_S4": 1,
+      "n_native_dice_lt_050_S4": 23,
+      "error_detection_native": {
+        "seg_dice_disagreement": {
+          "spearman_rho_vs_1_minus_native_dice": 0.6939,
+          "detect_native_dice_lt_050": {
+            "n_events": 23,
+            "n_total": 140,
+            "auroc": 0.9086,
+            "auroc_ci95": [
+              0.8517,
+              0.9545
+            ],
+            "auprc": 0.6854,
+            "auprc_ci95": [
+              0.4925,
+              0.8462
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 1,
+            "n_total": 140,
+            "auroc": 0.9281,
+            "auroc_ci95": [
+              0.8841,
+              0.964
+            ],
+            "auprc": 0.0909,
+            "auprc_ci95": [
+              0.0625,
+              0.3333
+            ]
+          }
+        },
+        "seg_prob_entropy": {
+          "spearman_rho_vs_1_minus_native_dice": 0.7406,
+          "detect_native_dice_lt_050": {
+            "n_events": 23,
+            "n_total": 140,
+            "auroc": 0.8781,
+            "auroc_ci95": [
+              0.8045,
+              0.9334
+            ],
+            "auprc": 0.6643,
+            "auprc_ci95": [
+              0.4706,
+              0.8075
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 1,
+            "n_total": 140,
+            "auroc": 0.5612,
+            "auroc_ci95": [
+              0.482,
+              0.6498
+            ],
+            "auprc": 0.0161,
+            "auprc_ci95": [
+              0.0141,
+              0.0615
+            ]
+          }
+        },
+        "seg_vol_cv": {
+          "spearman_rho_vs_1_minus_native_dice": 0.5906,
+          "detect_native_dice_lt_050": {
+            "n_events": 23,
+            "n_total": 140,
+            "auroc": 0.8792,
+            "auroc_ci95": [
+              0.8132,
+              0.9344
+            ],
+            "auprc": 0.6404,
+            "auprc_ci95": [
+              0.4382,
+              0.8056
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 1,
+            "n_total": 140,
+            "auroc": 0.9928,
+            "auroc_ci95": [
+              0.9776,
+              1.0
+            ],
+            "auprc": 0.5,
+            "auprc_ci95": [
+              0.25,
+              1.0
+            ]
+          }
+        },
+        "seg_centroid_spread_mm": {
+          "spearman_rho_vs_1_minus_native_dice": 0.4597,
+          "detect_native_dice_lt_050": {
+            "n_events": 23,
+            "n_total": 140,
+            "auroc": 0.7685,
+            "auroc_ci95": [
+              0.6671,
+              0.8646
+            ],
+            "auprc": 0.4085,
+            "auprc_ci95": [
+              0.2394,
+              0.6034
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 1,
+            "n_total": 140,
+            "auroc": 0.9928,
+            "auroc_ci95": [
+              0.9781,
+              1.0
+            ],
+            "auprc": 0.5,
+            "auprc_ci95": [
+              0.25,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "ispy1": {
+      "n_total": 160,
+      "n_empty_native_S4": 3,
+      "n_native_dice_lt_010_S4": 8,
+      "n_native_dice_lt_050_S4": 43,
+      "error_detection_native": {
+        "seg_dice_disagreement": {
+          "spearman_rho_vs_1_minus_native_dice": 0.5796,
+          "detect_native_dice_lt_050": {
+            "n_events": 43,
+            "n_total": 160,
+            "auroc": 0.8058,
+            "auroc_ci95": [
+              0.7118,
+              0.8878
+            ],
+            "auprc": 0.6622,
+            "auprc_ci95": [
+              0.5233,
+              0.7908
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 8,
+            "n_total": 160,
+            "auroc": 0.8273,
+            "auroc_ci95": [
+              0.5509,
+              0.991
+            ],
+            "auprc": 0.5853,
+            "auprc_ci95": [
+              0.2222,
+              0.8995
+            ]
+          }
+        },
+        "seg_prob_entropy": {
+          "spearman_rho_vs_1_minus_native_dice": 0.6745,
+          "detect_native_dice_lt_050": {
+            "n_events": 43,
+            "n_total": 160,
+            "auroc": 0.871,
+            "auroc_ci95": [
+              0.8046,
+              0.9275
+            ],
+            "auprc": 0.7038,
+            "auprc_ci95": [
+              0.5565,
+              0.8293
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 8,
+            "n_total": 160,
+            "auroc": 0.8914,
+            "auroc_ci95": [
+              0.7925,
+              0.9706
+            ],
+            "auprc": 0.4531,
+            "auprc_ci95": [
+              0.133,
+              0.7819
+            ]
+          }
+        },
+        "seg_vol_cv": {
+          "spearman_rho_vs_1_minus_native_dice": 0.4454,
+          "detect_native_dice_lt_050": {
+            "n_events": 43,
+            "n_total": 160,
+            "auroc": 0.739,
+            "auroc_ci95": [
+              0.6407,
+              0.8317
+            ],
+            "auprc": 0.5946,
+            "auprc_ci95": [
+              0.4503,
+              0.7259
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 8,
+            "n_total": 160,
+            "auroc": 0.81,
+            "auroc_ci95": [
+              0.5431,
+              0.976
+            ],
+            "auprc": 0.4587,
+            "auprc_ci95": [
+              0.1221,
+              0.7828
+            ]
+          }
+        },
+        "seg_centroid_spread_mm": {
+          "spearman_rho_vs_1_minus_native_dice": 0.49,
+          "detect_native_dice_lt_050": {
+            "n_events": 43,
+            "n_total": 160,
+            "auroc": 0.7782,
+            "auroc_ci95": [
+              0.6978,
+              0.852
+            ],
+            "auprc": 0.549,
+            "auprc_ci95": [
+              0.4228,
+              0.6939
+            ]
+          },
+          "detect_native_dice_lt_010": {
+            "n_events": 8,
+            "n_total": 160,
+            "auroc": 0.8561,
+            "auroc_ci95": [
+              0.6844,
+              0.9755
+            ],
+            "auprc": 0.4084,
+            "auprc_ci95": [
+              0.1175,
+              0.729
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "generated_utc": "2026-12-11T09:07:26.783396+00:00",
+  "r11_mc9_vs_3x3_val_diagnostic": {
+    "n_val": 140,
+    "single_MC9_mean_dice_disagreement": 0.0242,
+    "deploy_3x3_mean_dice_disagreement": 0.1208,
+    "ratio_3x3_over_MC9_disagreement": 4.994,
+    "single_MC9_mean_prob_entropy": 0.3669,
+    "deploy_3x3_mean_prob_entropy": 0.3858,
+    "disclosure": "Training OOF used single-model MC=9 for compute efficiency; deployment (val/cal/test) uses identically configured 3-seed x MC=3=9 ensemble. 3x3 captures inter-seed epistemic spread and yields higher spatial disagreement than single-model MC9."
+  },
+  "p6_val_hyperparams": {
+    "w_mask": 1.0,
+    "w_seg": 0.0,
+    "tau": 0.05,
+    "val_loss": 1.620714285714286
+  },
+  "p8_DevUtility_AlphaSplit_Entropy_val": {
+    "objective": 1.4135714285714285,
+    "val_cv_loss": 1.4135714285714285,
+    "val_cv_coverage": 0.4642857142857143,
+    "frac_fn_stage1": 0.8,
+    "frac_fp_stage1": 0.67,
+    "stage_alphas_fn": [
+      0.096,
+      0.024
+    ],
+    "stage_alphas_fp": [
+      0.1005,
+      0.0495
+    ],
+    "voi_entropy_threshold": 0.6,
+    "tau": 0.05
+  },
+  "p0d_val_margin": 0.35,
+  "p9a_PredOnly_VoI": {
+    "name": "P9a_PredOnly_VoI",
+    "feasibility_status": "FEASIBLE_SELECTED_ON_DEV",
+    "n_candidates_evaluated": 81,
+    "n_feasible": 27,
+    "chosen": {
+      "candidate_id": "P9a_PredOnly_VoI_fn0.75_fp0.50_r10.0_b0.025",
+      "f_fn": 0.75,
+      "f_fp": 0.5,
+      "stage_alphas_fn": [
+        0.09,
+        0.03
+      ],
+      "stage_alphas_fp": [
+        0.075,
+        0.075
+      ],
+      "ridge_alpha": 10.0,
+      "benefit_threshold": 0.025,
+      "val_cv_loss": 1.45393,
+      "val_cv_coverage": 0.3214,
+      "val_cv_min_class_cov": 0.2609,
+      "val_cv_upgrade_rate": 0.0143,
+      "val_cv_pop_fn": 0.1087,
+      "val_cv_pop_fp": 0.0532,
+      "feasible": true
+    },
+    "top5_candidates": [
+      {
+        "candidate_id": "P9a_PredOnly_VoI_fn0.25_fp0.25_r10.0_b0.050",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.37964,
+        "val_cv_coverage": 0.05,
+        "val_cv_min_class_cov": 0.0319,
+        "val_cv_upgrade_rate": 0.0286,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9a_PredOnly_VoI_fn0.25_fp0.25_r0.1_b0.025",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 0.1,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.39286,
+        "val_cv_coverage": 0.0929,
+        "val_cv_min_class_cov": 0.087,
+        "val_cv_upgrade_rate": 0.1214,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0426,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9a_PredOnly_VoI_fn0.25_fp0.25_r10.0_b0.000",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.0,
+        "val_cv_loss": 1.39321,
+        "val_cv_coverage": 0.0857,
+        "val_cv_min_class_cov": 0.0851,
+        "val_cv_upgrade_rate": 0.1071,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0426,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9a_PredOnly_VoI_fn0.25_fp0.25_r0.1_b0.050",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 0.1,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.39357,
+        "val_cv_coverage": 0.0786,
+        "val_cv_min_class_cov": 0.0745,
+        "val_cv_upgrade_rate": 0.0929,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0426,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9a_PredOnly_VoI_fn0.25_fp0.25_r1.0_b0.050",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 1.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.39357,
+        "val_cv_coverage": 0.0786,
+        "val_cv_min_class_cov": 0.0745,
+        "val_cv_upgrade_rate": 0.0929,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0426,
+        "feasible": false
+      }
+    ]
+  },
+  "p9b_SRC_VoI": {
+    "name": "P9b_SRC_VoI",
+    "feasibility_status": "FEASIBLE_SELECTED_ON_DEV",
+    "n_candidates_evaluated": 81,
+    "n_feasible": 35,
+    "chosen": {
+      "candidate_id": "P9b_SRC_VoI_fn0.50_fp0.50_r10.0_b0.025",
+      "f_fn": 0.5,
+      "f_fp": 0.5,
+      "stage_alphas_fn": [
+        0.06,
+        0.06
+      ],
+      "stage_alphas_fp": [
+        0.075,
+        0.075
+      ],
+      "ridge_alpha": 10.0,
+      "benefit_threshold": 0.025,
+      "val_cv_loss": 1.40964,
+      "val_cv_coverage": 0.3,
+      "val_cv_min_class_cov": 0.2609,
+      "val_cv_upgrade_rate": 0.05,
+      "val_cv_pop_fn": 0.0652,
+      "val_cv_pop_fp": 0.0532,
+      "feasible": true
+    },
+    "top5_candidates": [
+      {
+        "candidate_id": "P9b_SRC_VoI_fn0.50_fp0.25_r10.0_b0.025",
+        "f_fn": 0.5,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.06,
+          0.06
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.39857,
+        "val_cv_coverage": 0.25,
+        "val_cv_min_class_cov": 0.1522,
+        "val_cv_upgrade_rate": 0.05,
+        "val_cv_pop_fn": 0.0652,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9b_SRC_VoI_fn0.50_fp0.25_r10.0_b0.050",
+        "f_fn": 0.5,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.06,
+          0.06
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.4,
+        "val_cv_coverage": 0.2429,
+        "val_cv_min_class_cov": 0.1522,
+        "val_cv_upgrade_rate": 0.0429,
+        "val_cv_pop_fn": 0.0652,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9b_SRC_VoI_fn0.50_fp0.25_r1.0_b0.050",
+        "f_fn": 0.5,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.06,
+          0.06
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 1.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.40179,
+        "val_cv_coverage": 0.25,
+        "val_cv_min_class_cov": 0.1522,
+        "val_cv_upgrade_rate": 0.0714,
+        "val_cv_pop_fn": 0.0652,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9b_SRC_VoI_fn0.50_fp0.25_r10.0_b0.000",
+        "f_fn": 0.5,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.06,
+          0.06
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.0,
+        "val_cv_loss": 1.40179,
+        "val_cv_coverage": 0.25,
+        "val_cv_min_class_cov": 0.1522,
+        "val_cv_upgrade_rate": 0.0714,
+        "val_cv_pop_fn": 0.0652,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9b_SRC_VoI_fn0.25_fp0.25_r10.0_b0.025",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.40214,
+        "val_cv_coverage": 0.1071,
+        "val_cv_min_class_cov": 0.1064,
+        "val_cv_upgrade_rate": 0.1214,
+        "val_cv_pop_fn": 0.0217,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      }
+    ]
+  },
+  "p9_ShuffledMaskUnc_NegCtrl": {
+    "name": "P9_ShuffledMaskUnc_NegCtrl",
+    "feasibility_status": "FEASIBLE_SELECTED_ON_DEV",
+    "n_candidates_evaluated": 81,
+    "n_feasible": 27,
+    "chosen": {
+      "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.75_fp0.50_r10.0_b0.050",
+      "f_fn": 0.75,
+      "f_fp": 0.5,
+      "stage_alphas_fn": [
+        0.09,
+        0.03
+      ],
+      "stage_alphas_fp": [
+        0.075,
+        0.075
+      ],
+      "ridge_alpha": 10.0,
+      "benefit_threshold": 0.05,
+      "val_cv_loss": 1.45607,
+      "val_cv_coverage": 0.3214,
+      "val_cv_min_class_cov": 0.2609,
+      "val_cv_upgrade_rate": 0.0286,
+      "val_cv_pop_fn": 0.1087,
+      "val_cv_pop_fp": 0.0532,
+      "feasible": true
+    },
+    "top5_candidates": [
+      {
+        "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.25_fp0.25_r10.0_b0.025",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.37821,
+        "val_cv_coverage": 0.0786,
+        "val_cv_min_class_cov": 0.0745,
+        "val_cv_upgrade_rate": 0.0857,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.25_fp0.25_r10.0_b0.050",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.37893,
+        "val_cv_coverage": 0.0643,
+        "val_cv_min_class_cov": 0.0532,
+        "val_cv_upgrade_rate": 0.0571,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.25_fp0.25_r1.0_b0.050",
+        "f_fn": 0.25,
+        "f_fp": 0.25,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.0375,
+          0.1125
+        ],
+        "ridge_alpha": 1.0,
+        "benefit_threshold": 0.05,
+        "val_cv_loss": 1.38036,
+        "val_cv_coverage": 0.0786,
+        "val_cv_min_class_cov": 0.0745,
+        "val_cv_upgrade_rate": 0.1,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0319,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.25_fp0.50_r0.1_b0.025",
+        "f_fn": 0.25,
+        "f_fp": 0.5,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.075,
+          0.075
+        ],
+        "ridge_alpha": 0.1,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.39107,
+        "val_cv_coverage": 0.1357,
+        "val_cv_min_class_cov": 0.117,
+        "val_cv_upgrade_rate": 0.1143,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0532,
+        "feasible": false
+      },
+      {
+        "candidate_id": "P9_ShuffledMaskUnc_NegCtrl_fn0.25_fp0.50_r10.0_b0.025",
+        "f_fn": 0.25,
+        "f_fp": 0.5,
+        "stage_alphas_fn": [
+          0.03,
+          0.09
+        ],
+        "stage_alphas_fp": [
+          0.075,
+          0.075
+        ],
+        "ridge_alpha": 10.0,
+        "benefit_threshold": 0.025,
+        "val_cv_loss": 1.39179,
+        "val_cv_coverage": 0.1214,
+        "val_cv_min_class_cov": 0.0957,
+        "val_cv_upgrade_rate": 0.0857,
+        "val_cv_pop_fn": 0.0,
+        "val_cv_pop_fp": 0.0532,
+        "feasible": false
+      }
+    ]
+  },
+  "dev_locked_random_upgrade_rate": 0.05
+}

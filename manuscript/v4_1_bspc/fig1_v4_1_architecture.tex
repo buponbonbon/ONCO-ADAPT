@@ -1,0 +1,112 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{hdrgray}{HTML}{334155}
+\definecolor{earlybg}{HTML}{EFF6FF}
+\definecolor{earlybd}{HTML}{1D4ED8}
+\definecolor{habbg}{HTML}{F0FDFA}
+\definecolor{habbd}{HTML}{0D9488}
+\definecolor{uncbg}{HTML}{FAF5FF}
+\definecolor{uncbd}{HTML}{7C3AED}
+\definecolor{polbg}{HTML}{FFFBEB}
+\definecolor{polbd}{HTML}{D97706}
+\definecolor{latebg}{HTML}{FEF2F2}
+\definecolor{latebd}{HTML}{DC2626}
+\definecolor{stopgreen}{HTML}{15803D}
+
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+    font=\scriptsize\sffamily,
+    >=Latex,
+    box/.style={draw=#1, fill=#1!8, rounded corners=3.5pt, line width=0.85pt, align=center, inner sep=5pt, minimum height=1.32cm},
+    arr/.style={->, line width=0.95pt, draw=hdrgray},
+    darr/.style={->, line width=0.95pt, dashed, draw=latebd},
+]
+
+% ================= TOP ROW: STRICTLY EARLY-ONLY FULL-FOV RUNTIME =================
+\node[box=earlybd, text width=3.35cm] (raw) at (0, 0) {
+    \textbf{Full-FOV Abbreviated MRI}\\[2pt]
+    $S_0$ (pre) + $S_1$ (early $\le 240$\,s)\\
+    \texttt{EarlyExamStore} (isolated)\\
+    {\tiny Label-free inputs $\cdot$ Zero ref./delayed}
+};
+
+\node[box=earlybd, text width=3.30cm, right=0.58cm of raw] (norm) {
+    \textbf{Gain-Invariant Transform}\\[2pt]
+    $A(S_0)=\mathrm{p}_{75}(S_0 > 0)$\\
+    $[Z_0, Z_1, D, \mathrm{PE}]$ (4 ch)\\
+    {\tiny Common-gain invariant ($\gamma > 0$)}
+};
+
+\node[box=earlybd, text width=3.40cm, right=0.58cm of norm] (seg) {
+    \textbf{Coherent 3D U-Net Ensemble}\\[2pt]
+    3 Seeds $\times$ MC=3 $\Rightarrow K{=}9$ masks\\
+    Strict Fixed-Epoch OOF (train)\\
+    {\tiny Tier B clinical FTV supervision}
+};
+
+\node[box=habbd, text width=3.45cm, right=0.58cm of seg] (hab) {
+    \textbf{Physical-mm Habitats}\\[2pt]
+    Anisotropic EDT (mm):\\
+    Core $\cup$ Rim (0--5\,mm) $\cup$ Bg (5--12\,mm)\\
+    {\tiny Coherent sampled masks + QC signals}
+};
+
+% ================= BOTTOM ROW: PROPAGATION & RETROSPECTIVE CONFORMAL / SRC-VoI =================
+\node[box=uncbd, text width=3.85cm, below=1.42cm of hab, minimum height=1.78cm] (pcr) {
+    \textbf{Strict-OOF pCR + LTV}\\[2pt]
+    $E{=}5$ heads $\times K{=}9$ masks $\Rightarrow 45$ draws\\[2pt]
+    $U_{\mathrm{tot}} = \underbrace{\mathrm{Var}_M(\mathbb{E}[p|M])}_{U_{\mathrm{mask}}} + \underbrace{\mathbb{E}_M[\mathrm{Var}(p|M)]}_{U_{\mathrm{pred}}}$
+};
+
+\node[box=polbd, text width=3.95cm, left=0.58cm of pcr, minimum height=1.78cm] (pol) {
+    \textbf{Conformal + Bounded SRC-VoI}\\[2pt]
+    Classwise rank $\lceil (n_y{+}1)(1{-}\alpha_{j,y})\rceil$\\
+    Path Ledger: $\sum_j \alpha_{j,y} \le \alpha_y$\\
+    Ridge $V(x){=}c_{\mathrm{ref}}{-}(c_{\mathrm{upg}}{+}\hat{L}_2(x))$\\
+    {\tiny Retrospective proxy ($c_{\mathrm{ref}}{=}0.35$, Cal $N{=}92$)}
+};
+
+\node[box=stopgreen, text width=3.15cm, anchor=south east, minimum height=0.88cm] (stop) at ($(pol.west)+(-0.72cm, 0.14cm)$) {
+    \textbf{Early Stop / Refer}\\[1pt]
+    \texttt{STOP\_0}, \texttt{STOP\_1}, \texttt{ABSTAIN}\\
+    {\tiny Zero delayed-phase access}
+};
+
+\node[box=latebd, text width=3.15cm, below=0.26cm of stop, minimum height=0.88cm] (late) {
+    \textbf{Authorized Late Unlock}\\[1pt]
+    Logged \texttt{UPGRADE\_PHASE} token\\
+    \texttt{LateExamProvider} $\to$ S6 (6 ch)
+};
+
+\node[box=hdrgray, text width=3.35cm, below=1.45cm of raw, minimum height=1.65cm] (clin) {
+    \textbf{$T_0$ Clinical + Regimen Guard}\\[2pt]
+    Age, HR, HER2, TNBC\\
+    Support Gate $g_{\mathrm{support}} \in [0,1]$\\
+    {\tiny Planned regimen; unseen masked}
+};
+
+% ================= GROUPING BOXES =================
+\begin{scope}[on background layer]
+    \node[draw=earlybd, dashed, line width=0.9pt, rounded corners=5pt, fill=earlybg!45,
+          fit=(raw)(norm)(seg)(hab), inner sep=7pt,
+          label={[font=\scriptsize\bfseries, text=earlybd]above:Physically Isolated Stage-1 Early-Only Runtime (Zero Late / Reference / Outcome Access)}] (grp1) {};
+    \node[draw=polbd, dotted, line width=0.9pt, rounded corners=5pt, fill=polbg!35,
+          fit=(pcr)(pol), inner sep=7pt,
+          label={[font=\scriptsize\bfseries, text=polbd]above:Finite-Ensemble LTV Decomposition \& Sequential Conformal / SRC-VoI Evaluation}] (grp2) {};
+\end{scope}
+
+% ================= ARROWS =================
+\draw[arr] (raw) -- (norm);
+\draw[arr] (norm) -- (seg);
+\draw[arr] (seg) -- (hab);
+\draw[arr] (hab) -- (pcr);
+\draw[arr] (pcr) -- (pol);
+\draw[arr, draw=stopgreen] ($(pol.west)+(0,0.48cm)$) -| ($(stop.east)+(0.30cm,0)$) -- (stop.east);
+\draw[darr] ($(pol.west)+(0,-0.48cm)$) -| node[pos=0.78, right, font=\tiny\bfseries, text=latebd]{$V{\ge}\delta$} ($(late.east)+(0.30cm,0)$) -- (late.east);
+\draw[arr, dashed, draw=hdrgray] (clin.south) -- ++(0,-1.28cm) -| node[pos=0.35, below, font=\tiny, text=hdrgray]{stage-safe $T_0$ clinical context + support-masked planned regimen} (pcr.south);
+
+\end{tikzpicture}
+\end{document}

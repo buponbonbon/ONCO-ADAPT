@@ -1,0 +1,1663 @@
+{
+  "generated_utc": "2026-12-10T16:57:50.399143+00:00",
+  "primary_cost_oracle": {
+    "c_abbreviated": 1.0,
+    "c_delayed_upgrade": 0.15,
+    "c_visit_overhead": 0.4,
+    "c_referral": 0.35,
+    "c_wrong_fn": 4.0,
+    "c_wrong_fp": 2.0
+  },
+  "cohorts": {
+    "ispy2_internal_test": {
+      "previously_viewed_status": "previously_viewed_exploratory",
+      "policies": {
+        "P6_propagated_mask_pred": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 25,
+          "n_abstained": 115,
+          "n_upgraded_phase": 138,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.17857142857142858,
+          "coverage_pos": 0.24444444444444444,
+          "coverage_neg": 0.14736842105263157,
+          "abstain_rate": 0.8214285714285714,
+          "early_stop_rate": 0.014285714285714285,
+          "upgrade_phase_rate": 0.9857142857142858,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.07865159873288836
+          ],
+          "fp_wrong_singleton_count": 10,
+          "pop_fp_wrong_singleton_rate": 0.10526315789473684,
+          "pop_fp_wilson_ci95": [
+            0.05818852425158532,
+            0.1830205706479986
+          ],
+          "selective_fn_rate_decided_only": 0.0,
+          "selective_fn_denom": 11,
+          "selective_fn_wilson_ci95": [
+            0.0,
+            0.2588329669680317
+          ],
+          "selective_fp_rate_decided_only": 0.7142857142857143,
+          "selective_fp_denom": 14,
+          "selective_fp_wilson_ci95": [
+            0.4535091567010681,
+            0.8827862135542308
+          ],
+          "decided_accuracy": 0.6,
+          "decided_acc_wilson_ci95": [
+            0.40739457358966996,
+            0.7659669762225203
+          ],
+          "mean_acquisition_cost": 1.1478571428571431,
+          "mean_referral_cost": 0.2875000000000001,
+          "mean_error_cost": 0.14285714285714285,
+          "mean_total_utility_loss": 1.5782142857142856,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2907142857142861,
+            "c_ref_0.20": 1.4549999999999996,
+            "c_ref_0.35": 1.5782142857142856,
+            "c_ref_0.60": 1.7835714285714286
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 115,
+            "stage2_full_STOP_1": 19,
+            "stage1_early_STOP_1": 2,
+            "stage2_full_STOP_0": 4
+          }
+        },
+        "P5_pred_unc_only": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 28,
+          "n_abstained": 112,
+          "n_upgraded_phase": 137,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.2,
+          "coverage_pos": 0.3111111111111111,
+          "coverage_neg": 0.14736842105263157,
+          "abstain_rate": 0.8,
+          "early_stop_rate": 0.02142857142857143,
+          "upgrade_phase_rate": 0.9785714285714285,
+          "fn_wrong_singleton_count": 1,
+          "pop_fn_wrong_singleton_rate": 0.022222222222222223,
+          "pop_fn_wilson_ci95": [
+            0.003933598882833428,
+            0.1156668176841488
+          ],
+          "fp_wrong_singleton_count": 10,
+          "pop_fp_wrong_singleton_rate": 0.10526315789473684,
+          "pop_fp_wilson_ci95": [
+            0.05818852425158532,
+            0.1830205706479986
+          ],
+          "selective_fn_rate_decided_only": 0.07142857142857142,
+          "selective_fn_denom": 14,
+          "selective_fn_wilson_ci95": [
+            0.012722215247890939,
+            0.31468704424151117
+          ],
+          "selective_fp_rate_decided_only": 0.7142857142857143,
+          "selective_fp_denom": 14,
+          "selective_fp_wilson_ci95": [
+            0.4535091567010681,
+            0.8827862135542308
+          ],
+          "decided_accuracy": 0.6071428571428571,
+          "decided_acc_wilson_ci95": [
+            0.42409044296597176,
+            0.764343134584204
+          ],
+          "mean_acquisition_cost": 1.1467857142857145,
+          "mean_referral_cost": 0.28,
+          "mean_error_cost": 0.17142857142857143,
+          "mean_total_utility_loss": 1.5982142857142858,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.318214285714286,
+            "c_ref_0.20": 1.4782142857142855,
+            "c_ref_0.35": 1.5982142857142858,
+            "c_ref_0.60": 1.7982142857142858
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 112,
+            "stage2_full_STOP_1": 20,
+            "stage1_early_STOP_1": 3,
+            "stage2_full_STOP_0": 5
+          }
+        },
+        "P3_unequal_split": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 61,
+          "n_abstained": 79,
+          "n_upgraded_phase": 101,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.4357142857142857,
+          "coverage_pos": 0.4888888888888889,
+          "coverage_neg": 0.4105263157894737,
+          "abstain_rate": 0.5642857142857143,
+          "early_stop_rate": 0.2785714285714286,
+          "upgrade_phase_rate": 0.7214285714285714,
+          "fn_wrong_singleton_count": 4,
+          "pop_fn_wrong_singleton_rate": 0.08888888888888889,
+          "pop_fn_wilson_ci95": [
+            0.03511111672637024,
+            0.20733575334289356
+          ],
+          "fp_wrong_singleton_count": 15,
+          "pop_fp_wrong_singleton_rate": 0.15789473684210525,
+          "pop_fp_wilson_ci95": [
+            0.09808516244102737,
+            0.24429605313861202
+          ],
+          "selective_fn_rate_decided_only": 0.18181818181818182,
+          "selective_fn_denom": 22,
+          "selective_fn_wilson_ci95": [
+            0.07306884583422052,
+            0.38516607437126543
+          ],
+          "selective_fp_rate_decided_only": 0.38461538461538464,
+          "selective_fp_denom": 39,
+          "selective_fp_wilson_ci95": [
+            0.24891373465561348,
+            0.5410093854307493
+          ],
+          "decided_accuracy": 0.6885245901639344,
+          "decided_acc_wilson_ci95": [
+            0.5640856563035855,
+            0.7906256721938473
+          ],
+          "mean_acquisition_cost": 1.108214285714286,
+          "mean_referral_cost": 0.19749999999999998,
+          "mean_error_cost": 0.32857142857142857,
+          "mean_total_utility_loss": 1.6342857142857143,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.4367857142857146,
+            "c_ref_0.20": 1.549642857142857,
+            "c_ref_0.35": 1.6342857142857143,
+            "c_ref_0.60": 1.7753571428571429
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 27,
+            "stage2_full_ABSTAIN_REFER": 79,
+            "stage2_full_STOP_1": 21,
+            "stage1_early_STOP_1": 12,
+            "stage2_full_STOP_0": 1
+          }
+        },
+        "P2_equal_split": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 58,
+          "n_abstained": 82,
+          "n_upgraded_phase": 93,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.4142857142857143,
+          "coverage_pos": 0.4666666666666667,
+          "coverage_neg": 0.3894736842105263,
+          "abstain_rate": 0.5857142857142857,
+          "early_stop_rate": 0.3357142857142857,
+          "upgrade_phase_rate": 0.6642857142857143,
+          "fn_wrong_singleton_count": 4,
+          "pop_fn_wrong_singleton_rate": 0.08888888888888889,
+          "pop_fn_wilson_ci95": [
+            0.03511111672637024,
+            0.20733575334289356
+          ],
+          "fp_wrong_singleton_count": 13,
+          "pop_fp_wrong_singleton_rate": 0.1368421052631579,
+          "pop_fp_wilson_ci95": [
+            0.08174793559632484,
+            0.22016443171129238
+          ],
+          "selective_fn_rate_decided_only": 0.19047619047619047,
+          "selective_fn_denom": 21,
+          "selective_fn_wilson_ci95": [
+            0.07667565052761793,
+            0.40000564690204926
+          ],
+          "selective_fp_rate_decided_only": 0.35135135135135137,
+          "selective_fp_denom": 37,
+          "selective_fp_wilson_ci95": [
+            0.2182560713392713,
+            0.5124097687744917
+          ],
+          "decided_accuracy": 0.7068965517241379,
+          "decided_acc_wilson_ci95": [
+            0.5798709910321587,
+            0.808218172090378
+          ],
+          "mean_acquisition_cost": 1.0996428571428574,
+          "mean_referral_cost": 0.20500000000000002,
+          "mean_error_cost": 0.3,
+          "mean_total_utility_loss": 1.6046428571428573,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.3996428571428574,
+            "c_ref_0.20": 1.516785714285714,
+            "c_ref_0.35": 1.6046428571428573,
+            "c_ref_0.60": 1.7510714285714284
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 27,
+            "stage2_full_ABSTAIN_REFER": 82,
+            "stage1_early_STOP_1": 20,
+            "stage2_full_STOP_1": 10,
+            "stage2_full_STOP_0": 1
+          }
+        },
+        "P1_naive_invalid": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 74,
+          "n_abstained": 66,
+          "n_upgraded_phase": 82,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.5285714285714286,
+          "coverage_pos": 0.5333333333333333,
+          "coverage_neg": 0.5263157894736842,
+          "abstain_rate": 0.4714285714285714,
+          "early_stop_rate": 0.4142857142857143,
+          "upgrade_phase_rate": 0.5857142857142857,
+          "fn_wrong_singleton_count": 4,
+          "pop_fn_wrong_singleton_rate": 0.08888888888888889,
+          "pop_fn_wilson_ci95": [
+            0.03511111672637024,
+            0.20733575334289356
+          ],
+          "fp_wrong_singleton_count": 22,
+          "pop_fp_wrong_singleton_rate": 0.23157894736842105,
+          "pop_fp_wilson_ci95": [
+            0.15819679922789248,
+            0.3258253853038246
+          ],
+          "selective_fn_rate_decided_only": 0.16666666666666666,
+          "selective_fn_denom": 24,
+          "selective_fn_wilson_ci95": [
+            0.06678676328632951,
+            0.3585307064969906
+          ],
+          "selective_fp_rate_decided_only": 0.44,
+          "selective_fp_denom": 50,
+          "selective_fp_wilson_ci95": [
+            0.3116219921125717,
+            0.5769397197834315
+          ],
+          "decided_accuracy": 0.6486486486486487,
+          "decided_acc_wilson_ci95": [
+            0.535007626173502,
+            0.747618115087032
+          ],
+          "mean_acquisition_cost": 1.0878571428571429,
+          "mean_referral_cost": 0.16499999999999998,
+          "mean_error_cost": 0.42857142857142855,
+          "mean_total_utility_loss": 1.6814285714285715,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.5164285714285715,
+            "c_ref_0.20": 1.6107142857142858,
+            "c_ref_0.35": 1.6814285714285715,
+            "c_ref_0.60": 1.7992857142857144
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 31,
+            "stage2_full_ABSTAIN_REFER": 66,
+            "stage1_early_STOP_1": 27,
+            "stage2_full_STOP_1": 15,
+            "stage2_full_STOP_0": 1
+          },
+          "validity_label": "INVALID_NEGATIVE_CONTROL_UNCORRECTED_SEQUENTIAL"
+        },
+        "P8_coins_vopt": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 61,
+          "n_abstained": 79,
+          "n_upgraded_phase": 49,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.4357142857142857,
+          "coverage_pos": 0.5111111111111111,
+          "coverage_neg": 0.4,
+          "abstain_rate": 0.5642857142857143,
+          "early_stop_rate": 0.38571428571428573,
+          "upgrade_phase_rate": 0.35,
+          "fn_wrong_singleton_count": 6,
+          "pop_fn_wrong_singleton_rate": 0.13333333333333333,
+          "pop_fn_wilson_ci95": [
+            0.06257148747568075,
+            0.2617730182617707
+          ],
+          "fp_wrong_singleton_count": 15,
+          "pop_fp_wrong_singleton_rate": 0.15789473684210525,
+          "pop_fp_wilson_ci95": [
+            0.09808516244102737,
+            0.24429605313861202
+          ],
+          "selective_fn_rate_decided_only": 0.2608695652173913,
+          "selective_fn_denom": 23,
+          "selective_fn_wilson_ci95": [
+            0.12548616044986347,
+            0.4647000483742537
+          ],
+          "selective_fp_rate_decided_only": 0.39473684210526316,
+          "selective_fp_denom": 38,
+          "selective_fp_wilson_ci95": [
+            0.25598075748160104,
+            0.5528213200395746
+          ],
+          "decided_accuracy": 0.6557377049180327,
+          "decided_acc_wilson_ci95": [
+            0.5304974914056818,
+            0.7625249103965454
+          ],
+          "mean_acquisition_cost": 1.0525000000000002,
+          "mean_referral_cost": 0.19749999999999998,
+          "mean_error_cost": 0.38571428571428573,
+          "mean_total_utility_loss": 1.6357142857142857,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.438214285714286,
+            "c_ref_0.20": 1.5510714285714284,
+            "c_ref_0.35": 1.6357142857142857,
+            "c_ref_0.60": 1.7767857142857142
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 29,
+            "stage1_early_STOP_1": 25,
+            "stage1_early_ABSTAIN_REFER": 37,
+            "stage2_full_ABSTAIN_REFER": 42,
+            "stage2_full_STOP_1": 7
+          }
+        },
+        "P4_weighted_exploratory": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 51,
+          "n_abstained": 89,
+          "n_upgraded_phase": 114,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.36428571428571427,
+          "coverage_pos": 0.4444444444444444,
+          "coverage_neg": 0.3263157894736842,
+          "abstain_rate": 0.6357142857142857,
+          "early_stop_rate": 0.18571428571428572,
+          "upgrade_phase_rate": 0.8142857142857143,
+          "fn_wrong_singleton_count": 3,
+          "pop_fn_wrong_singleton_rate": 0.06666666666666667,
+          "pop_fn_wilson_ci95": [
+            0.022932032599250987,
+            0.17856601963591895
+          ],
+          "fp_wrong_singleton_count": 13,
+          "pop_fp_wrong_singleton_rate": 0.1368421052631579,
+          "pop_fp_wilson_ci95": [
+            0.08174793559632484,
+            0.22016443171129238
+          ],
+          "selective_fn_rate_decided_only": 0.15,
+          "selective_fn_denom": 20,
+          "selective_fn_wilson_ci95": [
+            0.052368745896216595,
+            0.36041886474075696
+          ],
+          "selective_fp_rate_decided_only": 0.41935483870967744,
+          "selective_fp_denom": 31,
+          "selective_fp_wilson_ci95": [
+            0.2641554306731223,
+            0.5923373750463029
+          ],
+          "decided_accuracy": 0.6862745098039216,
+          "decided_acc_wilson_ci95": [
+            0.5497300046930566,
+            0.7967232153447456
+          ],
+          "mean_acquisition_cost": 1.1221428571428573,
+          "mean_referral_cost": 0.2225,
+          "mean_error_cost": 0.2714285714285714,
+          "mean_total_utility_loss": 1.6160714285714286,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.3935714285714287,
+            "c_ref_0.20": 1.5207142857142857,
+            "c_ref_0.35": 1.6160714285714286,
+            "c_ref_0.60": 1.775
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 15,
+            "stage2_full_ABSTAIN_REFER": 89,
+            "stage2_full_STOP_1": 19,
+            "stage2_full_STOP_0": 6,
+            "stage1_early_STOP_1": 11
+          },
+          "p4_diagnostics": {
+            "ess_y0": 50.92779310080218,
+            "ess_y1": 22.327357397879762,
+            "cal_weight_range": [
+              0.14604547966138257,
+              3.2118222168181325
+            ],
+            "test_weight_range": [
+              0.27496356540000816,
+              10.0
+            ],
+            "inf_quantile_rate_stage1": 0.40714285714285714,
+            "inf_quantile_rate_stage2": 0.02142857142857143,
+            "scope_label": "EXPLORATORY_TRANSDUCTIVE_STAGE1_COVARIATE_SHIFT_SENSITIVITY"
+          }
+        },
+        "P0a_always_clinical": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 140,
+          "n_abstained": 0,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 1.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 31,
+          "pop_fn_wrong_singleton_rate": 0.6888888888888889,
+          "pop_fn_wilson_ci95": [
+            0.5433519442263318,
+            0.804713007363466
+          ],
+          "fp_wrong_singleton_count": 8,
+          "pop_fp_wrong_singleton_rate": 0.08421052631578947,
+          "pop_fp_wilson_ci95": [
+            0.0432881153842945,
+            0.15745213124326723
+          ],
+          "selective_fn_rate_decided_only": 0.6888888888888889,
+          "selective_fn_denom": 45,
+          "selective_fn_wilson_ci95": [
+            0.5433519442263318,
+            0.804713007363466
+          ],
+          "selective_fp_rate_decided_only": 0.08421052631578947,
+          "selective_fp_denom": 95,
+          "selective_fp_wilson_ci95": [
+            0.0432881153842945,
+            0.15745213124326723
+          ],
+          "decided_accuracy": 0.7214285714285714,
+          "decided_acc_wilson_ci95": [
+            0.6420160868875002,
+            0.7890140243774739
+          ],
+          "mean_acquisition_cost": 0.0,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 1.0,
+          "mean_total_utility_loss": 1.0,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.0,
+            "c_ref_0.20": 1.0,
+            "c_ref_0.35": 1.0,
+            "c_ref_0.60": 1.0
+          },
+          "stage_stop_counts": {}
+        },
+        "P0b_always_full_phase": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 140,
+          "n_abstained": 0,
+          "n_upgraded_phase": 140,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 0.0,
+          "upgrade_phase_rate": 1.0,
+          "fn_wrong_singleton_count": 27,
+          "pop_fn_wrong_singleton_rate": 0.6,
+          "pop_fn_wilson_ci95": [
+            0.45451854590351387,
+            0.7297511343499083
+          ],
+          "fp_wrong_singleton_count": 17,
+          "pop_fp_wrong_singleton_rate": 0.17894736842105263,
+          "pop_fp_wilson_ci95": [
+            0.1148357456826421,
+            0.2680143181690195
+          ],
+          "selective_fn_rate_decided_only": 0.6,
+          "selective_fn_denom": 45,
+          "selective_fn_wilson_ci95": [
+            0.45451854590351387,
+            0.7297511343499083
+          ],
+          "selective_fp_rate_decided_only": 0.17894736842105263,
+          "selective_fp_denom": 95,
+          "selective_fp_wilson_ci95": [
+            0.1148357456826421,
+            0.2680143181690195
+          ],
+          "decided_accuracy": 0.6857142857142857,
+          "decided_acc_wilson_ci95": [
+            0.6047278731107846,
+            0.7567812524662907
+          ],
+          "mean_acquisition_cost": 1.1500000000000004,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 1.0142857142857142,
+          "mean_total_utility_loss": 2.1642857142857146,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 2.1642857142857146,
+            "c_ref_0.20": 2.1642857142857146,
+            "c_ref_0.35": 2.1642857142857146,
+            "c_ref_0.60": 2.1642857142857146
+          },
+          "stage_stop_counts": {}
+        },
+        "P0c_always_abbreviated": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 140,
+          "n_abstained": 0,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 1.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 28,
+          "pop_fn_wrong_singleton_rate": 0.6222222222222222,
+          "pop_fn_wilson_ci95": [
+            0.47629934480889535,
+            0.7489191532786209
+          ],
+          "fp_wrong_singleton_count": 15,
+          "pop_fp_wrong_singleton_rate": 0.15789473684210525,
+          "pop_fp_wilson_ci95": [
+            0.09808516244102737,
+            0.24429605313861202
+          ],
+          "selective_fn_rate_decided_only": 0.6222222222222222,
+          "selective_fn_denom": 45,
+          "selective_fn_wilson_ci95": [
+            0.47629934480889535,
+            0.7489191532786209
+          ],
+          "selective_fp_rate_decided_only": 0.15789473684210525,
+          "selective_fp_denom": 95,
+          "selective_fp_wilson_ci95": [
+            0.09808516244102737,
+            0.24429605313861202
+          ],
+          "decided_accuracy": 0.6928571428571428,
+          "decided_acc_wilson_ci95": [
+            0.6121436386170994,
+            0.7632696840975556
+          ],
+          "mean_acquisition_cost": 1.0,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 1.0142857142857142,
+          "mean_total_utility_loss": 2.0142857142857142,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 2.0142857142857142,
+            "c_ref_0.20": 2.0142857142857142,
+            "c_ref_0.35": 2.0142857142857142,
+            "c_ref_0.60": 2.0142857142857142
+          },
+          "stage_stop_counts": {}
+        },
+        "P0d_fixed_confidence": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 55,
+          "n_abstained": 85,
+          "n_upgraded_phase": 109,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.39285714285714285,
+          "coverage_pos": 0.26666666666666666,
+          "coverage_neg": 0.45263157894736844,
+          "abstain_rate": 0.6071428571428571,
+          "early_stop_rate": 0.22142857142857142,
+          "upgrade_phase_rate": 0.7785714285714286,
+          "fn_wrong_singleton_count": 12,
+          "pop_fn_wrong_singleton_rate": 0.26666666666666666,
+          "pop_fn_wilson_ci95": [
+            0.1596490352106652,
+            0.4103883775313494
+          ],
+          "fp_wrong_singleton_count": 0,
+          "pop_fp_wrong_singleton_rate": 0.0,
+          "pop_fp_wilson_ci95": [
+            0.0,
+            0.038864853539472964
+          ],
+          "selective_fn_rate_decided_only": 1.0,
+          "selective_fn_denom": 12,
+          "selective_fn_wilson_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "selective_fp_rate_decided_only": 0.0,
+          "selective_fp_denom": 43,
+          "selective_fp_wilson_ci95": [
+            0.0,
+            0.08200980322579117
+          ],
+          "decided_accuracy": 0.7818181818181819,
+          "decided_acc_wilson_ci95": [
+            0.6562996597815998,
+            0.8705397595887698
+          ],
+          "mean_acquisition_cost": 1.1167857142857145,
+          "mean_referral_cost": 0.21250000000000005,
+          "mean_error_cost": 0.34285714285714286,
+          "mean_total_utility_loss": 1.6721428571428572,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.4596428571428572,
+            "c_ref_0.20": 1.5810714285714282,
+            "c_ref_0.35": 1.6721428571428572,
+            "c_ref_0.60": 1.8239285714285713
+          },
+          "stage_stop_counts": {}
+        },
+        "AlwaysAbstain_sanity": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 0,
+          "n_abstained": 140,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.0,
+          "coverage_pos": 0.0,
+          "coverage_neg": 0.0,
+          "abstain_rate": 1.0,
+          "early_stop_rate": 0.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.07865159873288836
+          ],
+          "fp_wrong_singleton_count": 0,
+          "pop_fp_wrong_singleton_rate": 0.0,
+          "pop_fp_wilson_ci95": [
+            0.0,
+            0.038864853539472964
+          ],
+          "selective_fn_rate_decided_only": null,
+          "selective_fn_denom": 0,
+          "selective_fn_wilson_ci95": [
+            null,
+            null
+          ],
+          "selective_fp_rate_decided_only": null,
+          "selective_fp_denom": 0,
+          "selective_fp_wilson_ci95": [
+            null,
+            null
+          ],
+          "decided_accuracy": null,
+          "decided_acc_wilson_ci95": [
+            null,
+            null
+          ],
+          "mean_acquisition_cost": 1.0,
+          "mean_referral_cost": 0.3500000000000001,
+          "mean_error_cost": 0.0,
+          "mean_total_utility_loss": 1.3499999999999996,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.0,
+            "c_ref_0.20": 1.2,
+            "c_ref_0.35": 1.3499999999999996,
+            "c_ref_0.60": 1.5999999999999996
+          },
+          "stage_stop_counts": {}
+        },
+        "RandomUpgrade_sanity": {
+          "n_total": 140,
+          "n_pos": 45,
+          "n_neg": 95,
+          "n_decided": 140,
+          "n_abstained": 0,
+          "n_upgraded_phase": 139,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 0.007142857142857143,
+          "upgrade_phase_rate": 0.9928571428571429,
+          "fn_wrong_singleton_count": 27,
+          "pop_fn_wrong_singleton_rate": 0.6,
+          "pop_fn_wilson_ci95": [
+            0.45451854590351387,
+            0.7297511343499083
+          ],
+          "fp_wrong_singleton_count": 17,
+          "pop_fp_wrong_singleton_rate": 0.17894736842105263,
+          "pop_fp_wilson_ci95": [
+            0.1148357456826421,
+            0.2680143181690195
+          ],
+          "selective_fn_rate_decided_only": 0.6,
+          "selective_fn_denom": 45,
+          "selective_fn_wilson_ci95": [
+            0.45451854590351387,
+            0.7297511343499083
+          ],
+          "selective_fp_rate_decided_only": 0.17894736842105263,
+          "selective_fp_denom": 95,
+          "selective_fp_wilson_ci95": [
+            0.1148357456826421,
+            0.2680143181690195
+          ],
+          "decided_accuracy": 0.6857142857142857,
+          "decided_acc_wilson_ci95": [
+            0.6047278731107846,
+            0.7567812524662907
+          ],
+          "mean_acquisition_cost": 1.1489285714285715,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 1.0142857142857142,
+          "mean_total_utility_loss": 2.163214285714286,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 2.163214285714286,
+            "c_ref_0.20": 2.163214285714286,
+            "c_ref_0.35": 2.163214285714286,
+            "c_ref_0.60": 2.163214285714286
+          },
+          "stage_stop_counts": {}
+        }
+      },
+      "paired_utility_loss_contrasts_cref035": {
+        "P6_vs_P5_pred_only": {
+          "point_diff": -0.02000000000000024,
+          "ci95_low": -0.0864285714285713,
+          "ci95_high": 0.03107142857142864,
+          "p_boot_two_sided": 0.633,
+          "n_paired": 140
+        },
+        "P6_vs_P3_unequal": {
+          "point_diff": -0.05607142857142877,
+          "ci95_low": -0.20145535714285723,
+          "ci95_high": 0.08036607142857131,
+          "p_boot_two_sided": 0.431,
+          "n_paired": 140
+        },
+        "P6_vs_P2_equal": {
+          "point_diff": -0.02642857142857169,
+          "ci95_low": -0.1646428571428571,
+          "ci95_high": 0.10501785714285725,
+          "p_boot_two_sided": 0.72,
+          "n_paired": 140
+        },
+        "P6_vs_P0b_always_full": {
+          "point_diff": -0.586071428571429,
+          "ci95_low": -0.861857142857143,
+          "ci95_high": -0.3224375000000004,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        },
+        "P8_vs_P6": {
+          "point_diff": 0.05750000000000011,
+          "ci95_low": -0.07500000000000018,
+          "ci95_high": 0.19893750000000007,
+          "p_boot_two_sided": 0.46,
+          "n_paired": 140
+        },
+        "P8_vs_P2_equal": {
+          "point_diff": 0.031071428571428417,
+          "ci95_low": -0.06357142857142861,
+          "ci95_high": 0.13074999999999964,
+          "p_boot_two_sided": 0.597,
+          "n_paired": 140
+        },
+        "P8_vs_P0b_always_full": {
+          "point_diff": -0.5285714285714289,
+          "ci95_low": -0.7782321428571431,
+          "ci95_high": -0.30178571428571477,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        }
+      }
+    },
+    "ispy1": {
+      "previously_viewed_status": "previously_viewed_exploratory",
+      "policies": {
+        "P6_propagated_mask_pred": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 23,
+          "n_abstained": 137,
+          "n_upgraded_phase": 159,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.14375,
+          "coverage_pos": 0.25,
+          "coverage_neg": 0.10344827586206896,
+          "abstain_rate": 0.85625,
+          "early_stop_rate": 0.00625,
+          "upgrade_phase_rate": 0.99375,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.08029560375848066
+          ],
+          "fp_wrong_singleton_count": 12,
+          "pop_fp_wrong_singleton_rate": 0.10344827586206896,
+          "pop_fp_wilson_ci95": [
+            0.06017269863017608,
+            0.17214639273160637
+          ],
+          "selective_fn_rate_decided_only": 0.0,
+          "selective_fn_denom": 11,
+          "selective_fn_wilson_ci95": [
+            0.0,
+            0.2588329669680317
+          ],
+          "selective_fp_rate_decided_only": 1.0,
+          "selective_fp_denom": 12,
+          "selective_fp_wilson_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "decided_accuracy": 0.4782608695652174,
+          "decided_acc_wilson_ci95": [
+            0.29237157416646653,
+            0.6703726266357259
+          ],
+          "mean_acquisition_cost": 1.1490625,
+          "mean_referral_cost": 0.2996875,
+          "mean_error_cost": 0.15,
+          "mean_total_utility_loss": 1.5987499999999997,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2990625000000002,
+            "c_ref_0.20": 1.4703125,
+            "c_ref_0.35": 1.5987499999999997,
+            "c_ref_0.60": 1.8128124999999997
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 137,
+            "stage2_full_STOP_1": 22,
+            "stage1_early_STOP_1": 1
+          }
+        },
+        "P5_pred_unc_only": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 24,
+          "n_abstained": 136,
+          "n_upgraded_phase": 158,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.15,
+          "coverage_pos": 0.2727272727272727,
+          "coverage_neg": 0.10344827586206896,
+          "abstain_rate": 0.85,
+          "early_stop_rate": 0.0125,
+          "upgrade_phase_rate": 0.9875,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.08029560375848066
+          ],
+          "fp_wrong_singleton_count": 12,
+          "pop_fp_wrong_singleton_rate": 0.10344827586206896,
+          "pop_fp_wilson_ci95": [
+            0.06017269863017608,
+            0.17214639273160637
+          ],
+          "selective_fn_rate_decided_only": 0.0,
+          "selective_fn_denom": 12,
+          "selective_fn_wilson_ci95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ],
+          "selective_fp_rate_decided_only": 1.0,
+          "selective_fp_denom": 12,
+          "selective_fp_wilson_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "decided_accuracy": 0.5,
+          "decided_acc_wilson_ci95": [
+            0.3142742581957335,
+            0.6857257418042665
+          ],
+          "mean_acquisition_cost": 1.1481250000000003,
+          "mean_referral_cost": 0.29750000000000004,
+          "mean_error_cost": 0.15,
+          "mean_total_utility_loss": 1.595625,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2981250000000002,
+            "c_ref_0.20": 1.468125,
+            "c_ref_0.35": 1.595625,
+            "c_ref_0.60": 1.8081249999999998
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 136,
+            "stage2_full_STOP_1": 22,
+            "stage1_early_STOP_1": 2
+          }
+        },
+        "P3_unequal_split": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 58,
+          "n_abstained": 102,
+          "n_upgraded_phase": 143,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.3625,
+          "coverage_pos": 0.5,
+          "coverage_neg": 0.3103448275862069,
+          "abstain_rate": 0.6375,
+          "early_stop_rate": 0.10625,
+          "upgrade_phase_rate": 0.89375,
+          "fn_wrong_singleton_count": 1,
+          "pop_fn_wrong_singleton_rate": 0.022727272727272728,
+          "pop_fn_wilson_ci95": [
+            0.004023252060053224,
+            0.11807709698213287
+          ],
+          "fp_wrong_singleton_count": 27,
+          "pop_fp_wrong_singleton_rate": 0.23275862068965517,
+          "pop_fp_wilson_ci95": [
+            0.16518201488970735,
+            0.3174678075497547
+          ],
+          "selective_fn_rate_decided_only": 0.045454545454545456,
+          "selective_fn_denom": 22,
+          "selective_fn_wilson_ci95": [
+            0.00806942762126385,
+            0.21798045838657332
+          ],
+          "selective_fp_rate_decided_only": 0.75,
+          "selective_fp_denom": 36,
+          "selective_fp_wilson_ci95": [
+            0.5892954623327166,
+            0.8624952233700517
+          ],
+          "decided_accuracy": 0.5172413793103449,
+          "decided_acc_wilson_ci95": [
+            0.3916226178340948,
+            0.6407181457594501
+          ],
+          "mean_acquisition_cost": 1.1340625000000002,
+          "mean_referral_cost": 0.22312500000000002,
+          "mean_error_cost": 0.3625,
+          "mean_total_utility_loss": 1.7196874999999998,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.4965625000000002,
+            "c_ref_0.20": 1.6240625000000002,
+            "c_ref_0.35": 1.7196874999999998,
+            "c_ref_0.60": 1.8790624999999999
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 102,
+            "stage2_full_STOP_1": 39,
+            "stage1_early_STOP_0": 8,
+            "stage1_early_STOP_1": 9,
+            "stage2_full_STOP_0": 2
+          }
+        },
+        "P2_equal_split": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 55,
+          "n_abstained": 105,
+          "n_upgraded_phase": 132,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.34375,
+          "coverage_pos": 0.4772727272727273,
+          "coverage_neg": 0.29310344827586204,
+          "abstain_rate": 0.65625,
+          "early_stop_rate": 0.175,
+          "upgrade_phase_rate": 0.825,
+          "fn_wrong_singleton_count": 1,
+          "pop_fn_wrong_singleton_rate": 0.022727272727272728,
+          "pop_fn_wilson_ci95": [
+            0.004023252060053224,
+            0.11807709698213287
+          ],
+          "fp_wrong_singleton_count": 25,
+          "pop_fp_wrong_singleton_rate": 0.21551724137931033,
+          "pop_fp_wilson_ci95": [
+            0.1504567064564578,
+            0.29881568517264695
+          ],
+          "selective_fn_rate_decided_only": 0.047619047619047616,
+          "selective_fn_denom": 21,
+          "selective_fn_wilson_ci95": [
+            0.008455987809826399,
+            0.22669360074122563
+          ],
+          "selective_fp_rate_decided_only": 0.7352941176470589,
+          "selective_fp_denom": 34,
+          "selective_fp_wilson_ci95": [
+            0.5688285871705534,
+            0.8539880932278825
+          ],
+          "decided_accuracy": 0.5272727272727272,
+          "decided_acc_wilson_ci95": [
+            0.3979154435522611,
+            0.6530690163868067
+          ],
+          "mean_acquisition_cost": 1.12375,
+          "mean_referral_cost": 0.2296875,
+          "mean_error_cost": 0.3375,
+          "mean_total_utility_loss": 1.6909375,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.4612500000000002,
+            "c_ref_0.20": 1.5925,
+            "c_ref_0.35": 1.6909375,
+            "c_ref_0.60": 1.855
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 105,
+            "stage2_full_STOP_1": 25,
+            "stage1_early_STOP_1": 20,
+            "stage1_early_STOP_0": 8,
+            "stage2_full_STOP_0": 2
+          }
+        },
+        "P1_naive_invalid": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 83,
+          "n_abstained": 77,
+          "n_upgraded_phase": 108,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.51875,
+          "coverage_pos": 0.6590909090909091,
+          "coverage_neg": 0.46551724137931033,
+          "abstain_rate": 0.48125,
+          "early_stop_rate": 0.325,
+          "upgrade_phase_rate": 0.675,
+          "fn_wrong_singleton_count": 2,
+          "pop_fn_wrong_singleton_rate": 0.045454545454545456,
+          "pop_fn_wilson_ci95": [
+            0.012555109949594967,
+            0.15134998437629657
+          ],
+          "fp_wrong_singleton_count": 33,
+          "pop_fp_wrong_singleton_rate": 0.28448275862068967,
+          "pop_fp_wilson_ci95": [
+            0.21032013962697085,
+            0.37246197524356317
+          ],
+          "selective_fn_rate_decided_only": 0.06896551724137931,
+          "selective_fn_denom": 29,
+          "selective_fn_wilson_ci95": [
+            0.019121266169433354,
+            0.21964580150275695
+          ],
+          "selective_fp_rate_decided_only": 0.6111111111111112,
+          "selective_fp_denom": 54,
+          "selective_fp_wilson_ci95": [
+            0.47788298538207685,
+            0.7295806617088351
+          ],
+          "decided_accuracy": 0.5783132530120482,
+          "decided_acc_wilson_ci95": [
+            0.4709282330502335,
+            0.6787698509817465
+          ],
+          "mean_acquisition_cost": 1.10125,
+          "mean_referral_cost": 0.16843750000000002,
+          "mean_error_cost": 0.4625,
+          "mean_total_utility_loss": 1.7321874999999998,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.56375,
+            "c_ref_0.20": 1.6600000000000001,
+            "c_ref_0.35": 1.7321874999999998,
+            "c_ref_0.60": 1.8524999999999998
+          },
+          "stage_stop_counts": {
+            "stage1_early_STOP_0": 16,
+            "stage2_full_ABSTAIN_REFER": 77,
+            "stage1_early_STOP_1": 36,
+            "stage2_full_STOP_1": 24,
+            "stage2_full_STOP_0": 7
+          },
+          "validity_label": "INVALID_NEGATIVE_CONTROL_UNCORRECTED_SEQUENTIAL"
+        },
+        "P8_coins_vopt": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 33,
+          "n_abstained": 127,
+          "n_upgraded_phase": 96,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.20625,
+          "coverage_pos": 0.29545454545454547,
+          "coverage_neg": 0.1724137931034483,
+          "abstain_rate": 0.79375,
+          "early_stop_rate": 0.125,
+          "upgrade_phase_rate": 0.6,
+          "fn_wrong_singleton_count": 1,
+          "pop_fn_wrong_singleton_rate": 0.022727272727272728,
+          "pop_fn_wilson_ci95": [
+            0.004023252060053224,
+            0.11807709698213287
+          ],
+          "fp_wrong_singleton_count": 12,
+          "pop_fp_wrong_singleton_rate": 0.10344827586206896,
+          "pop_fp_wilson_ci95": [
+            0.06017269863017608,
+            0.17214639273160637
+          ],
+          "selective_fn_rate_decided_only": 0.07692307692307693,
+          "selective_fn_denom": 13,
+          "selective_fn_wilson_ci95": [
+            0.013710421242556586,
+            0.3331395092109959
+          ],
+          "selective_fp_rate_decided_only": 0.6,
+          "selective_fp_denom": 20,
+          "selective_fp_wilson_ci95": [
+            0.38658150076225317,
+            0.7811934676271829
+          ],
+          "decided_accuracy": 0.6060606060606061,
+          "decided_acc_wilson_ci95": [
+            0.43683440819940234,
+            0.7531689256552291
+          ],
+          "mean_acquisition_cost": 1.0900000000000003,
+          "mean_referral_cost": 0.2778125,
+          "mean_error_cost": 0.175,
+          "mean_total_utility_loss": 1.5428125,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2650000000000001,
+            "c_ref_0.20": 1.4237499999999996,
+            "c_ref_0.35": 1.5428125,
+            "c_ref_0.60": 1.7412500000000002
+          },
+          "stage_stop_counts": {
+            "stage1_early_ABSTAIN_REFER": 44,
+            "stage1_early_STOP_1": 11,
+            "stage2_full_ABSTAIN_REFER": 83,
+            "stage1_early_STOP_0": 9,
+            "stage2_full_STOP_1": 13
+          }
+        },
+        "P4_weighted_exploratory": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 21,
+          "n_abstained": 139,
+          "n_upgraded_phase": 155,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.13125,
+          "coverage_pos": 0.20454545454545456,
+          "coverage_neg": 0.10344827586206896,
+          "abstain_rate": 0.86875,
+          "early_stop_rate": 0.03125,
+          "upgrade_phase_rate": 0.96875,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.08029560375848066
+          ],
+          "fp_wrong_singleton_count": 12,
+          "pop_fp_wrong_singleton_rate": 0.10344827586206896,
+          "pop_fp_wilson_ci95": [
+            0.06017269863017608,
+            0.17214639273160637
+          ],
+          "selective_fn_rate_decided_only": 0.0,
+          "selective_fn_denom": 9,
+          "selective_fn_wilson_ci95": [
+            0.0,
+            0.2991450484195441
+          ],
+          "selective_fp_rate_decided_only": 1.0,
+          "selective_fp_denom": 12,
+          "selective_fp_wilson_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "decided_accuracy": 0.42857142857142855,
+          "decided_acc_wilson_ci95": [
+            0.24469968925375957,
+            0.6345344563069328
+          ],
+          "mean_acquisition_cost": 1.1453125000000002,
+          "mean_referral_cost": 0.3040625,
+          "mean_error_cost": 0.15,
+          "mean_total_utility_loss": 1.5993749999999998,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2953125,
+            "c_ref_0.20": 1.4690625,
+            "c_ref_0.35": 1.5993749999999998,
+            "c_ref_0.60": 1.8165624999999999
+          },
+          "stage_stop_counts": {
+            "stage2_full_ABSTAIN_REFER": 139,
+            "stage2_full_STOP_1": 16,
+            "stage1_early_STOP_1": 5
+          },
+          "p4_diagnostics": {
+            "ess_y0": 9.933447137978941,
+            "ess_y1": 3.1760615716914598,
+            "cal_weight_range": [
+              0.1,
+              10.0
+            ],
+            "test_weight_range": [
+              0.8396035074865723,
+              10.0
+            ],
+            "inf_quantile_rate_stage1": 1.0,
+            "inf_quantile_rate_stage2": 0.8875,
+            "scope_label": "EXPLORATORY_TRANSDUCTIVE_STAGE1_COVARIATE_SHIFT_SENSITIVITY"
+          }
+        },
+        "P0a_always_clinical": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 160,
+          "n_abstained": 0,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 1.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 15,
+          "pop_fn_wrong_singleton_rate": 0.3409090909090909,
+          "pop_fn_wilson_ci95": [
+            0.21875819519344444,
+            0.48860858782061756
+          ],
+          "fp_wrong_singleton_count": 37,
+          "pop_fp_wrong_singleton_rate": 0.31896551724137934,
+          "pop_fp_wilson_ci95": [
+            0.2411218311506212,
+            0.40841514534062734
+          ],
+          "selective_fn_rate_decided_only": 0.3409090909090909,
+          "selective_fn_denom": 44,
+          "selective_fn_wilson_ci95": [
+            0.21875819519344444,
+            0.48860858782061756
+          ],
+          "selective_fp_rate_decided_only": 0.31896551724137934,
+          "selective_fp_denom": 116,
+          "selective_fp_wilson_ci95": [
+            0.2411218311506212,
+            0.40841514534062734
+          ],
+          "decided_accuracy": 0.675,
+          "decided_acc_wilson_ci95": [
+            0.5990613789197846,
+            0.7427324527701887
+          ],
+          "mean_acquisition_cost": 0.0,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 0.8375,
+          "mean_total_utility_loss": 0.8375,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 0.8375,
+            "c_ref_0.20": 0.8375,
+            "c_ref_0.35": 0.8375,
+            "c_ref_0.60": 0.8375
+          },
+          "stage_stop_counts": {}
+        },
+        "P0b_always_full_phase": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 160,
+          "n_abstained": 0,
+          "n_upgraded_phase": 160,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 0.0,
+          "upgrade_phase_rate": 1.0,
+          "fn_wrong_singleton_count": 22,
+          "pop_fn_wrong_singleton_rate": 0.5,
+          "pop_fn_wilson_ci95": [
+            0.35831760539989393,
+            0.641682394600106
+          ],
+          "fp_wrong_singleton_count": 27,
+          "pop_fp_wrong_singleton_rate": 0.23275862068965517,
+          "pop_fp_wilson_ci95": [
+            0.16518201488970735,
+            0.3174678075497547
+          ],
+          "selective_fn_rate_decided_only": 0.5,
+          "selective_fn_denom": 44,
+          "selective_fn_wilson_ci95": [
+            0.35831760539989393,
+            0.641682394600106
+          ],
+          "selective_fp_rate_decided_only": 0.23275862068965517,
+          "selective_fp_denom": 116,
+          "selective_fp_wilson_ci95": [
+            0.16518201488970735,
+            0.3174678075497547
+          ],
+          "decided_accuracy": 0.69375,
+          "decided_acc_wilson_ci95": [
+            0.6184822211553903,
+            0.7599323782156514
+          ],
+          "mean_acquisition_cost": 1.1500000000000001,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 0.8875,
+          "mean_total_utility_loss": 2.0375,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 2.0375,
+            "c_ref_0.20": 2.0375,
+            "c_ref_0.35": 2.0375,
+            "c_ref_0.60": 2.0375
+          },
+          "stage_stop_counts": {}
+        },
+        "P0c_always_abbreviated": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 160,
+          "n_abstained": 0,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 1.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 23,
+          "pop_fn_wrong_singleton_rate": 0.5227272727272727,
+          "pop_fn_wilson_ci95": [
+            0.3793546556062164,
+            0.662450089677489
+          ],
+          "fp_wrong_singleton_count": 26,
+          "pop_fp_wrong_singleton_rate": 0.22413793103448276,
+          "pop_fp_wilson_ci95": [
+            0.15779761353649713,
+            0.3081634934977863
+          ],
+          "selective_fn_rate_decided_only": 0.5227272727272727,
+          "selective_fn_denom": 44,
+          "selective_fn_wilson_ci95": [
+            0.3793546556062164,
+            0.662450089677489
+          ],
+          "selective_fp_rate_decided_only": 0.22413793103448276,
+          "selective_fp_denom": 116,
+          "selective_fp_wilson_ci95": [
+            0.15779761353649713,
+            0.3081634934977863
+          ],
+          "decided_accuracy": 0.69375,
+          "decided_acc_wilson_ci95": [
+            0.6184822211553903,
+            0.7599323782156514
+          ],
+          "mean_acquisition_cost": 1.0,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 0.9,
+          "mean_total_utility_loss": 1.9,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.9,
+            "c_ref_0.20": 1.9,
+            "c_ref_0.35": 1.9,
+            "c_ref_0.60": 1.9
+          },
+          "stage_stop_counts": {}
+        },
+        "P0d_fixed_confidence": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 62,
+          "n_abstained": 98,
+          "n_upgraded_phase": 144,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.3875,
+          "coverage_pos": 0.20454545454545456,
+          "coverage_neg": 0.45689655172413796,
+          "abstain_rate": 0.6125,
+          "early_stop_rate": 0.1,
+          "upgrade_phase_rate": 0.9,
+          "fn_wrong_singleton_count": 5,
+          "pop_fn_wrong_singleton_rate": 0.11363636363636363,
+          "pop_fn_wilson_ci95": [
+            0.04952780601092492,
+            0.23979152416608285
+          ],
+          "fp_wrong_singleton_count": 1,
+          "pop_fp_wrong_singleton_rate": 0.008620689655172414,
+          "pop_fp_wilson_ci95": [
+            0.0015233877766386086,
+            0.04721983412817875
+          ],
+          "selective_fn_rate_decided_only": 0.5555555555555556,
+          "selective_fn_denom": 9,
+          "selective_fn_wilson_ci95": [
+            0.26665129349549305,
+            0.8112214789023355
+          ],
+          "selective_fp_rate_decided_only": 0.018867924528301886,
+          "selective_fp_denom": 53,
+          "selective_fp_wilson_ci95": [
+            0.0033384533882637665,
+            0.09942912052501235
+          ],
+          "decided_accuracy": 0.9032258064516129,
+          "decided_acc_wilson_ci95": [
+            0.8045118138769257,
+            0.9548881279768061
+          ],
+          "mean_acquisition_cost": 1.1350000000000002,
+          "mean_referral_cost": 0.21437500000000004,
+          "mean_error_cost": 0.1375,
+          "mean_total_utility_loss": 1.4868750000000002,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.2725000000000002,
+            "c_ref_0.20": 1.395,
+            "c_ref_0.35": 1.4868750000000002,
+            "c_ref_0.60": 1.6400000000000001
+          },
+          "stage_stop_counts": {}
+        },
+        "AlwaysAbstain_sanity": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 0,
+          "n_abstained": 160,
+          "n_upgraded_phase": 0,
+          "n_deferred_visit": 0,
+          "coverage_overall": 0.0,
+          "coverage_pos": 0.0,
+          "coverage_neg": 0.0,
+          "abstain_rate": 1.0,
+          "early_stop_rate": 0.0,
+          "upgrade_phase_rate": 0.0,
+          "fn_wrong_singleton_count": 0,
+          "pop_fn_wrong_singleton_rate": 0.0,
+          "pop_fn_wilson_ci95": [
+            0.0,
+            0.08029560375848066
+          ],
+          "fp_wrong_singleton_count": 0,
+          "pop_fp_wrong_singleton_rate": 0.0,
+          "pop_fp_wilson_ci95": [
+            0.0,
+            0.032054506499638716
+          ],
+          "selective_fn_rate_decided_only": null,
+          "selective_fn_denom": 0,
+          "selective_fn_wilson_ci95": [
+            null,
+            null
+          ],
+          "selective_fp_rate_decided_only": null,
+          "selective_fp_denom": 0,
+          "selective_fp_wilson_ci95": [
+            null,
+            null
+          ],
+          "decided_accuracy": null,
+          "decided_acc_wilson_ci95": [
+            null,
+            null
+          ],
+          "mean_acquisition_cost": 1.0,
+          "mean_referral_cost": 0.35000000000000003,
+          "mean_error_cost": 0.0,
+          "mean_total_utility_loss": 1.3499999999999999,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 1.0,
+            "c_ref_0.20": 1.1999999999999997,
+            "c_ref_0.35": 1.3499999999999999,
+            "c_ref_0.60": 1.5999999999999999
+          },
+          "stage_stop_counts": {}
+        },
+        "RandomUpgrade_sanity": {
+          "n_total": 160,
+          "n_pos": 44,
+          "n_neg": 116,
+          "n_decided": 160,
+          "n_abstained": 0,
+          "n_upgraded_phase": 160,
+          "n_deferred_visit": 0,
+          "coverage_overall": 1.0,
+          "coverage_pos": 1.0,
+          "coverage_neg": 1.0,
+          "abstain_rate": 0.0,
+          "early_stop_rate": 0.0,
+          "upgrade_phase_rate": 1.0,
+          "fn_wrong_singleton_count": 22,
+          "pop_fn_wrong_singleton_rate": 0.5,
+          "pop_fn_wilson_ci95": [
+            0.35831760539989393,
+            0.641682394600106
+          ],
+          "fp_wrong_singleton_count": 27,
+          "pop_fp_wrong_singleton_rate": 0.23275862068965517,
+          "pop_fp_wilson_ci95": [
+            0.16518201488970735,
+            0.3174678075497547
+          ],
+          "selective_fn_rate_decided_only": 0.5,
+          "selective_fn_denom": 44,
+          "selective_fn_wilson_ci95": [
+            0.35831760539989393,
+            0.641682394600106
+          ],
+          "selective_fp_rate_decided_only": 0.23275862068965517,
+          "selective_fp_denom": 116,
+          "selective_fp_wilson_ci95": [
+            0.16518201488970735,
+            0.3174678075497547
+          ],
+          "decided_accuracy": 0.69375,
+          "decided_acc_wilson_ci95": [
+            0.6184822211553903,
+            0.7599323782156514
+          ],
+          "mean_acquisition_cost": 1.1500000000000001,
+          "mean_referral_cost": 0.0,
+          "mean_error_cost": 0.8875,
+          "mean_total_utility_loss": 2.0375,
+          "utility_loss_sensitivity": {
+            "c_ref_0.00": 2.0375,
+            "c_ref_0.20": 2.0375,
+            "c_ref_0.35": 2.0375,
+            "c_ref_0.60": 2.0375
+          },
+          "stage_stop_counts": {}
+        }
+      },
+      "paired_utility_loss_contrasts_cref035": {
+        "P6_vs_P5_pred_only": {
+          "point_diff": 0.0031249999999996003,
+          "ci95_low": -0.02563281250000023,
+          "ci95_high": 0.03312499999999985,
+          "p_boot_two_sided": 0.822,
+          "n_paired": 160
+        },
+        "P6_vs_P3_unequal": {
+          "point_diff": -0.12093750000000014,
+          "ci95_low": -0.2281484374999999,
+          "ci95_high": -0.025617187500000263,
+          "p_boot_two_sided": 0.006,
+          "n_paired": 160
+        },
+        "P6_vs_P2_equal": {
+          "point_diff": -0.09218750000000031,
+          "ci95_low": -0.19532812499999955,
+          "ci95_high": -0.00030468749999976554,
+          "p_boot_two_sided": 0.05,
+          "n_paired": 160
+        },
+        "P6_vs_P0b_always_full": {
+          "point_diff": -0.4387500000000004,
+          "ci95_low": -0.6715937500000003,
+          "ci95_high": -0.21498437499999995,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "P8_vs_P6": {
+          "point_diff": -0.05593749999999975,
+          "ci95_low": -0.1221874999999999,
+          "ci95_high": 0.017812500000000016,
+          "p_boot_two_sided": 0.115,
+          "n_paired": 160
+        },
+        "P8_vs_P2_equal": {
+          "point_diff": -0.14812500000000006,
+          "ci95_low": -0.23253125000000016,
+          "ci95_high": -0.07062499999999994,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "P8_vs_P0b_always_full": {
+          "point_diff": -0.49468750000000017,
+          "ci95_low": -0.7187734375000002,
+          "ci95_high": -0.2780468750000006,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        }
+      }
+    }
+  }
+}

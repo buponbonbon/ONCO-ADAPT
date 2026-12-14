@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-12-10T17:14:00.522059+00:00",
+  "ispy2_partition_counts": {
+    "train": 590,
+    "val": 147,
+    "calibration": 99,
+    "internal_test": 146
+  },
+  "pairwise_overlaps": {
+    "train_val": 0,
+    "train_cal": 0,
+    "val_cal": 0,
+    "cal_test": 0,
+    "train_test": 0,
+    "ispy2_ispy1": 0
+  },
+  "zero_leakage_splits_verified": true,
+  "mama_mia_overlap_disclosure": "MAMA-MIA (Garrucho et al., Sci Data 2025) aggregates I-SPY1, I-SPY2, Duke, and NACT-Pilot; NEVER counted as an independent cohort and its pretrained weights are strictly banned."
+}

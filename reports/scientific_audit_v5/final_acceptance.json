@@ -1,0 +1,203 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:08:27.135224+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "freeze_manifest_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "execution_status": "COMPLETE_ALL_GATES_G0_TO_G6",
+  "validity_status": "PASS_VALIDITY",
+  "literature_collision_status": "NO_MATERIAL_COLLISION_ABSTRACT_ONLY_CAVEAT_L01_L04",
+  "locked_strongest_conventional_comparator_B_star": "B7_generic_unc_gate",
+  "primary_hypothesis_outcomes": {
+    "main_stress_delta_vs_B0_ge_004": {
+      "passed": true,
+      "measured": {
+        "point_diff": 0.055886,
+        "ci95_low": 0.046872,
+        "ci95_high": 0.065118,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 114,
+        "n_unchanged": 26,
+        "n_worsened": 0,
+        "stat": "mean",
+        "p_holm": 0.002
+      }
+    },
+    "main_stress_delta_vs_Bstar_ge_002": {
+      "passed": false,
+      "measured": {
+        "point_diff": -0.021353,
+        "ci95_low": -0.02677,
+        "ci95_high": -0.016097,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 21,
+        "n_unchanged": 8,
+        "n_worsened": 111,
+        "stat": "mean",
+        "b_star_name": "B7_generic_unc_gate",
+        "p_holm": 0.002
+      }
+    },
+    "clean_preservation_ci_low_ge_m002": {
+      "passed": true,
+      "measured": {
+        "point_diff": 0.000358,
+        "ci95_low": 0.0,
+        "ci95_high": 0.001075,
+        "p_boot_two_sided": 0.736632,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 1,
+        "n_unchanged": 139,
+        "n_worsened": 0,
+        "stat": "mean",
+        "p_holm": 0.736632
+      }
+    },
+    "motion_subset_delta_vs_B0_ge_005": {
+      "passed": true,
+      "measured": {
+        "point_diff": 0.095344,
+        "ci95_low": 0.081422,
+        "ci95_high": 0.10911,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 111,
+        "n_unchanged": 29,
+        "n_worsened": 0,
+        "stat": "mean",
+        "p_holm": 0.002
+      }
+    },
+    "action_coverage_ge_20pct": {
+      "passed": true,
+      "measured": 0.236905
+    },
+    "action_value_ablation_ci_gt_0": {
+      "passed": true,
+      "vs_B13_conformal_B3": {
+        "point_diff": 0.016249,
+        "ci95_low": 0.009529,
+        "ci95_high": 0.023015,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 76,
+        "n_unchanged": 9,
+        "n_worsened": 55,
+        "stat": "mean"
+      },
+      "vs_B7_generic_unc": {
+        "point_diff": -0.021353,
+        "ci95_low": -0.02677,
+        "ci95_high": -0.016097,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 21,
+        "n_unchanged": 8,
+        "n_worsened": 111,
+        "stat": "mean"
+      },
+      "vs_B8_F1_raw_qc": {
+        "point_diff": -0.028152,
+        "ci95_low": -0.034626,
+        "ci95_high": -0.02138,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 140,
+        "n_improved": 23,
+        "n_unchanged": 1,
+        "n_worsened": 116,
+        "stat": "mean"
+      }
+    },
+    "harm_gt002_all_rows_le_10pct": {
+      "passed": true,
+      "measured_row_rate": 0.0,
+      "patient_simultaneous_any_harm": 0.0
+    },
+    "severe_failure_lt050_rel_reduction_ge_20pct": {
+      "passed": true,
+      "measured": {
+        "n_total": 840,
+        "n_fail_baseline": 352,
+        "n_fail_method": 235,
+        "fail_rate_baseline": 0.419048,
+        "fail_rate_method": 0.279762,
+        "relative_reduction": 0.332386,
+        "bad_to_good_recovered": 117,
+        "good_to_bad_degraded": 0,
+        "mcnemar_exact_p": 0.0
+      }
+    },
+    "external_ispy1_positive_transfer_and_clean_ni": {
+      "passed": false,
+      "stress_vs_B0": {
+        "point_diff": 0.038346,
+        "ci95_low": 0.027653,
+        "ci95_high": 0.04919,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 160,
+        "n_improved": 113,
+        "n_unchanged": 6,
+        "n_worsened": 41,
+        "stat": "mean",
+        "p_holm": 0.002
+      },
+      "stress_vs_Bstar": {
+        "point_diff": -0.012374,
+        "ci95_low": -0.020323,
+        "ci95_high": -0.00432,
+        "p_boot_two_sided": 0.001999,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 160,
+        "n_improved": 68,
+        "n_unchanged": 4,
+        "n_worsened": 88,
+        "stat": "mean",
+        "b_star_name": "B7_generic_unc_gate",
+        "p_holm": 0.002
+      },
+      "clean_vs_B0": {
+        "point_diff": -0.064686,
+        "ci95_low": -0.082898,
+        "ci95_high": -0.048024,
+        "p_boot_two_sided": 0.001,
+        "p_boot_floor": 0.001,
+        "n_paired_patients": 160,
+        "n_improved": 11,
+        "n_unchanged": 69,
+        "n_worsened": 80,
+        "stat": "mean",
+        "p_holm": 0.002
+      }
+    },
+    "compute_gpu_p95_le_15s": {
+      "passed": true,
+      "p95_ms": 1555.64
+    }
+  },
+  "novelty_evidence_score_provisional": {
+    "total_out_of_10": 7.5,
+    "breakdown": {
+      "1_distinctness": 1.5,
+      "2_technical_substance": 2.0,
+      "3_incremental_empirical": 1.5,
+      "4_generalization_validity": 0.5,
+      "5_usefulness_reproducibility": 2.0
+    },
+    "note": "Internal owner-review evidence score ONLY; NOT a journal metric or acceptance guarantee."
+  },
+  "fresh_validation_status": "NO_FRESH_CONFIRMATORY_COHORT",
+  "submission_verdict": "SCOPE_RESTRICTED_OWNER_REVIEW",
+  "verdict_tier": "B",
+  "verdict_rationale": "Valid bounded recovery evidence, but scope-restricted: B10 vs B*(B7_generic_unc_gate) delta=-0.0214 (target >=+0.02, CI_low>0); external transfer criterion; provisional rubric=7.5/10 (<8.5 due to honest caps/missed items).",
+  "external_submission_status": "NOT_SUBMITTED"
+}

@@ -1,0 +1,5 @@
+RECOVER-Guard+ repairs frozen early-phase breast DCE-MRI masks without retraining.
+Mondrian conformal guard separates geometric (q=0.027) vs intensity (q=0.117) risk.
+Fresh MAMA-MIA DUKE (N=291, Tier A STV) gains +0.012 clean and +0.089 under stress.
+Across 4 cohorts (N=655), beats conformal B13, keeps harm 2.3-5.2%, cuts failures.
+GPU p95 is 1556 ms with 121/121 tests and 0.0e+00 independent native recomputation.

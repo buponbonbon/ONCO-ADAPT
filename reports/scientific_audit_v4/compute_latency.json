@@ -1,0 +1,175 @@
+{
+  "generated_utc": "2026-12-10T17:13:09.140123+00:00",
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.32,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "gpu_vram_gb": 4.0
+  },
+  "input_volume_grid_dhw": [
+    48,
+    128,
+    128
+  ],
+  "typical_early_to_late_mri_window_sec": [
+    180.0,
+    360.0
+  ],
+  "profiles": {
+    "gpu_full_coherent_S4_K9": {
+      "device": "cuda",
+      "n_models": 3,
+      "mc_per_model": 3,
+      "coherent_samples_K": 9,
+      "total_seg_params": 1415427,
+      "total_seg_ckpt_mb": 5.47,
+      "n_warm_scans": 15,
+      "cold_first_scan_ms": 1836.56,
+      "stage_breakdown_warm": {
+        "disk_load_decode": {
+          "mean_ms": 42.59,
+          "p50_ms": 41.94,
+          "p95_ms": 50.33,
+          "max_ms": 53.13
+        },
+        "gain_invariant_transform": {
+          "mean_ms": 39.64,
+          "p50_ms": 38.04,
+          "p95_ms": 49.74,
+          "max_ms": 52.98
+        },
+        "segmentation_ensemble": {
+          "mean_ms": 455.83,
+          "p50_ms": 432.51,
+          "p95_ms": 634.31,
+          "max_ms": 676.27
+        },
+        "edt_habitats_and_uncertainty": {
+          "mean_ms": 679.43,
+          "p50_ms": 684.26,
+          "p95_ms": 955.64,
+          "max_ms": 1013.89
+        },
+        "pcr_and_conformal_policy": {
+          "mean_ms": 2.71,
+          "p50_ms": 2.68,
+          "p95_ms": 3.38,
+          "max_ms": 3.72
+        },
+        "total_end_to_end": {
+          "mean_ms": 1220.2,
+          "p50_ms": 1231.45,
+          "p95_ms": 1565.21,
+          "max_ms": 1618.07
+        }
+      },
+      "peak_gpu_vram_allocated_mb": 89.43,
+      "peak_gpu_vram_reserved_mb": 118.0,
+      "peak_process_ram_mb": 1053.9
+    },
+    "gpu_fast_single_seed_S3_K1": {
+      "device": "cuda",
+      "n_models": 1,
+      "mc_per_model": 1,
+      "coherent_samples_K": 1,
+      "total_seg_params": 471809,
+      "total_seg_ckpt_mb": 1.82,
+      "n_warm_scans": 15,
+      "cold_first_scan_ms": 269.57,
+      "stage_breakdown_warm": {
+        "disk_load_decode": {
+          "mean_ms": 36.96,
+          "p50_ms": 36.55,
+          "p95_ms": 39.52,
+          "max_ms": 41.29
+        },
+        "gain_invariant_transform": {
+          "mean_ms": 35.59,
+          "p50_ms": 35.38,
+          "p95_ms": 40.71,
+          "max_ms": 42.92
+        },
+        "segmentation_ensemble": {
+          "mean_ms": 99.36,
+          "p50_ms": 90.61,
+          "p95_ms": 161.2,
+          "max_ms": 168.02
+        },
+        "edt_habitats_and_uncertainty": {
+          "mean_ms": 120.9,
+          "p50_ms": 115.04,
+          "p95_ms": 165.77,
+          "max_ms": 166.11
+        },
+        "pcr_and_conformal_policy": {
+          "mean_ms": 2.45,
+          "p50_ms": 2.11,
+          "p95_ms": 3.6,
+          "max_ms": 3.9
+        },
+        "total_end_to_end": {
+          "mean_ms": 295.27,
+          "p50_ms": 286.96,
+          "p95_ms": 343.0,
+          "max_ms": 352.85
+        }
+      },
+      "peak_gpu_vram_allocated_mb": 85.8,
+      "peak_gpu_vram_reserved_mb": 118.0,
+      "peak_process_ram_mb": 1001.9
+    },
+    "cpu_fallback_full_coherent_S4_K9": {
+      "device": "cpu",
+      "n_models": 3,
+      "mc_per_model": 3,
+      "coherent_samples_K": 9,
+      "total_seg_params": 1415427,
+      "total_seg_ckpt_mb": 5.47,
+      "n_warm_scans": 5,
+      "cold_first_scan_ms": 3478.75,
+      "stage_breakdown_warm": {
+        "disk_load_decode": {
+          "mean_ms": 37.52,
+          "p50_ms": 37.46,
+          "p95_ms": 39.3,
+          "max_ms": 39.73
+        },
+        "gain_invariant_transform": {
+          "mean_ms": 43.72,
+          "p50_ms": 39.36,
+          "p95_ms": 59.64,
+          "max_ms": 64.37
+        },
+        "segmentation_ensemble": {
+          "mean_ms": 2635.13,
+          "p50_ms": 2632.45,
+          "p95_ms": 2742.14,
+          "max_ms": 2763.39
+        },
+        "edt_habitats_and_uncertainty": {
+          "mean_ms": 547.93,
+          "p50_ms": 510.73,
+          "p95_ms": 687.96,
+          "max_ms": 701.46
+        },
+        "pcr_and_conformal_policy": {
+          "mean_ms": 2.59,
+          "p50_ms": 2.84,
+          "p95_ms": 2.91,
+          "max_ms": 2.92
+        },
+        "total_end_to_end": {
+          "mean_ms": 3266.89,
+          "p50_ms": 3353.92,
+          "p95_ms": 3410.64,
+          "max_ms": 3413.8
+        }
+      },
+      "peak_gpu_vram_allocated_mb": 0.0,
+      "peak_gpu_vram_reserved_mb": 0.0,
+      "peak_process_ram_mb": 1284.8
+    }
+  }
+}

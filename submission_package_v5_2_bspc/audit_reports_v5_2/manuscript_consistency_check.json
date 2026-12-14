@@ -1,0 +1,18 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T15:44:49.504860+00:00",
+  "main_pages": 13,
+  "supp_pages": 3,
+  "abstract_word_count": 250,
+  "abstract_le_250": true,
+  "unresolved_citations_main": 0,
+  "unresolved_citations_supp": 0,
+  "graphical_abstract_px": [
+    3000,
+    1200
+  ],
+  "graphical_abstract_ok": true,
+  "highlights_count": 5,
+  "highlights_max_chars": 83,
+  "highlights_ok": true
+}

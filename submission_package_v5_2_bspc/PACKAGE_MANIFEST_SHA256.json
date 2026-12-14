@@ -1,0 +1,369 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T15:44:50.569298+00:00",
+  "verdict": "SCOPE_RESTRICTED_GO_OWNER_REVIEW",
+  "external_submission_status": "NOT_SUBMITTED",
+  "n_files": 72,
+  "files": [
+    {
+      "path": "audit_reports_v5_2/chronology_and_reference_access.md",
+      "size_bytes": 2846,
+      "sha256": "f8ff84c10bdf5049ba207ad950eb20b40ac10284518ffbde3978e29997d99cb9"
+    },
+    {
+      "path": "audit_reports_v5_2/claim_evidence_matrix_v5_2.csv",
+      "size_bytes": 1718,
+      "sha256": "f7f02ac78061a212d03d0301447493996e98468eccb59dc32908464d2244dbb2"
+    },
+    {
+      "path": "audit_reports_v5_2/claim_novelty_map.csv",
+      "size_bytes": 1594,
+      "sha256": "c381c01b3888e8fbe8e0086d2c7ccd31777b9c51bf1862b1a8f0e33104481a94"
+    },
+    {
+      "path": "audit_reports_v5_2/closest_prior_art_fulltext_notes.md",
+      "size_bytes": 7275,
+      "sha256": "b77f1e66011ec927981649d38f1670484a219b5735f3e67b81d3e7b947240ab9"
+    },
+    {
+      "path": "audit_reports_v5_2/cohort_flow_v5_2.json",
+      "size_bytes": 1230,
+      "sha256": "e3e84f48f1801c96cb2f6623e9b0c2e86597e338e0a97c9db5733e7b6f095dd4"
+    },
+    {
+      "path": "audit_reports_v5_2/cohort_provenance_v5_2.md",
+      "size_bytes": 2506,
+      "sha256": "2bb3bc4e743ca3ac4ad7fe24f0de8f85e19c1438b3434152e59e8c00e2396b9b"
+    },
+    {
+      "path": "audit_reports_v5_2/conformal_assumption_and_proof_audit.md",
+      "size_bytes": 3218,
+      "sha256": "9a157ae560b18ba0ebb02eb22a48c0fa678ac2ab3205415aeba2bff0f64feef4"
+    },
+    {
+      "path": "audit_reports_v5_2/data_license_and_access_audit.md",
+      "size_bytes": 1477,
+      "sha256": "ca7543cd57992abcd6b897c4b614ea192ae6def216da24ffcb516a9e75288e4f"
+    },
+    {
+      "path": "audit_reports_v5_2/feature_units_and_invariance.csv",
+      "size_bytes": 5190,
+      "sha256": "8caa89c8c049b80bea8e95a8f5152e7b271331c617a44a7bcc542276bd8753f2"
+    },
+    {
+      "path": "audit_reports_v5_2/final_acceptance_v5_2.json",
+      "size_bytes": 3297,
+      "sha256": "dd7d18c7814e6ee3d07885413a0a19b9cfd337c2b3db3c06d800514d1ca34564"
+    },
+    {
+      "path": "audit_reports_v5_2/FINAL_OWNER_REVIEW_V5_2.md",
+      "size_bytes": 3118,
+      "sha256": "f98a10f81a5374f15a35b5020e7f0ee45e51b2f44c3a54b83b35d3f6931d79e0"
+    },
+    {
+      "path": "audit_reports_v5_2/fresh_ambl_staging_audit.json",
+      "size_bytes": 514,
+      "sha256": "a84a1bfe60925be7f8532f6026b56c1905ef755bf1f1ca9e161f2b18e9bf24d7"
+    },
+    {
+      "path": "audit_reports_v5_2/fresh_cohort_access_and_license.md",
+      "size_bytes": 1322,
+      "sha256": "bb2f1796980dc5c0b95e12d6f142adc7b67882a21db96fec19d29aaa03ef8c56"
+    },
+    {
+      "path": "audit_reports_v5_2/fresh_cohort_feasibility.csv",
+      "size_bytes": 2284,
+      "sha256": "1b228fd899c91d23e7e558c02d4ad3fd64abe85f5c921b2c6aa17059c162c927"
+    },
+    {
+      "path": "audit_reports_v5_2/fresh_evaluation_results.json",
+      "size_bytes": 8521,
+      "sha256": "d42e13f9ab99d60c8af74e851caa990b5aab1c9c9971a81799429d7cd45f05ad"
+    },
+    {
+      "path": "audit_reports_v5_2/frozen_prediction_manifest_v5_2.json",
+      "size_bytes": 753,
+      "sha256": "672487b6789a33b9f2d5a5dbd826509a438637af3a2976351b5a076d06d21c47"
+    },
+    {
+      "path": "audit_reports_v5_2/gate_decisions_v5_2.csv",
+      "size_bytes": 1845,
+      "sha256": "694c0e6b7c357bc767b9542b1383bd4ba4cd3bbcfc1cacd5df62b453ee80b908"
+    },
+    {
+      "path": "audit_reports_v5_2/harm_coverage_full.csv",
+      "size_bytes": 23160,
+      "sha256": "63302532267264bf742835101c35642a911015294501f1319615013918ad47d7"
+    },
+    {
+      "path": "audit_reports_v5_2/historical_cohort_registry_summary.json",
+      "size_bytes": 3414,
+      "sha256": "b2048a22798fcbd7ce3a0a08a1093a2a2eef7e860aeadc0f8c70d2357ed92a5e"
+    },
+    {
+      "path": "audit_reports_v5_2/historical_overlap_matrix.csv",
+      "size_bytes": 880,
+      "sha256": "68075714b1b722f4b0be3ac502d2a9f98b18fcf17e34e77ddd8dc344dd2317c0"
+    },
+    {
+      "path": "audit_reports_v5_2/holdout_governance_plan.md",
+      "size_bytes": 1438,
+      "sha256": "f753e78fc4b65e9fb8c1c1c2dcb39b2be00595b9049763eb05ee3e006a3623d3"
+    },
+    {
+      "path": "audit_reports_v5_2/independent_recomputation_v5_2.json",
+      "size_bytes": 475,
+      "sha256": "ed932afee424b570930a0967f9cf4e623238a11914b0af6a0df953c77ee449b3"
+    },
+    {
+      "path": "audit_reports_v5_2/issue_register.json",
+      "size_bytes": 7462,
+      "sha256": "6391988eb79542d44c0c7dee2b907fc9f12721d21eea12d744f2c696f67d4cb4"
+    },
+    {
+      "path": "audit_reports_v5_2/journal_scope_and_submission_requirements.md",
+      "size_bytes": 1347,
+      "sha256": "45d62d0284798afc7861a7c9b028b0cb6370c6cfdfdb31fc63c774f5aace3306"
+    },
+    {
+      "path": "audit_reports_v5_2/literature_overlap_v5_2.csv",
+      "size_bytes": 6178,
+      "sha256": "471a2f865dcb5c63e316cb76fa4da678dd65863222c86345b6ef5fe3cb679af1"
+    },
+    {
+      "path": "audit_reports_v5_2/literature_search_log.csv",
+      "size_bytes": 1371,
+      "sha256": "74b023a7844ce4d572274a9a2322f92b13de0a51e2f7362c5f0dfe05662c8263"
+    },
+    {
+      "path": "audit_reports_v5_2/manuscript_consistency_check.json",
+      "size_bytes": 432,
+      "sha256": "5e0268f95d9af4927cea707835731e72f9b7ec7a1188adb829a0d3551fbc6ee3"
+    },
+    {
+      "path": "audit_reports_v5_2/matched_ablation_results.json",
+      "size_bytes": 65731,
+      "sha256": "a85faf2ba2ef44358319abd3925957c127234ce03995d1f8905ff2cab7a5ce4f"
+    },
+    {
+      "path": "audit_reports_v5_2/multiplicity_audit.json",
+      "size_bytes": 2492,
+      "sha256": "1aed7d50c9d31b4bd6bdabad0f75744fbdf4211926e50fe0a9e23ce8eb341d98"
+    },
+    {
+      "path": "audit_reports_v5_2/NO_REFORM_REQUIRED.md",
+      "size_bytes": 2249,
+      "sha256": "9cd1185fc4ecf47a97f7a0fed33a9ccdb4bad9c4ea79ea9d1d296f31a86950f9"
+    },
+    {
+      "path": "audit_reports_v5_2/novelty_collision_decision.md",
+      "size_bytes": 1403,
+      "sha256": "9ceeecd7181349238ee573ae7ec5241d5dfd737236d9937e6b04fc06f30f9adb"
+    },
+    {
+      "path": "audit_reports_v5_2/novelty_rubric_v5_2.md",
+      "size_bytes": 3790,
+      "sha256": "73cbb60b1c46e288924758cf1daaa7ab39e54ebdb34e8019e57b7a69aab1af5b"
+    },
+    {
+      "path": "audit_reports_v5_2/original_protocol_gate_matrix.csv",
+      "size_bytes": 5166,
+      "sha256": "93f5b7dc0103191d20d51c6108a3d3558b275086f48aaee7dc2f7252fccbc64c"
+    },
+    {
+      "path": "audit_reports_v5_2/paired_contrasts.csv",
+      "size_bytes": 16073,
+      "sha256": "f656d6aa52ad9501c5ba9b4560d4123f4b92ce16cd37dd2f8a60fdeebf11978d"
+    },
+    {
+      "path": "audit_reports_v5_2/patient_cluster_results.json",
+      "size_bytes": 474287,
+      "sha256": "2064d39a2ffeb73afff38e7eb1f93c3e120caf5251171e051b711459abb64e61"
+    },
+    {
+      "path": "audit_reports_v5_2/patient_crosswalk_schema.json",
+      "size_bytes": 807,
+      "sha256": "b3cd20c438410400c3018416a90ab3d8969da9ac95226d81f5edb57dc3b53fe6"
+    },
+    {
+      "path": "audit_reports_v5_2/physical_identifiability_and_phantom_audit.md",
+      "size_bytes": 1931,
+      "sha256": "8657f90ecf9df12c7ab83c0783958b0ea48383914cbb61fed21fd3021393317c"
+    },
+    {
+      "path": "audit_reports_v5_2/power_and_precision_plan.md",
+      "size_bytes": 2293,
+      "sha256": "b4db7c09cbb4dbe47c9e22a1df5678c2d9386e83d5bdb9494273bd4689951d87"
+    },
+    {
+      "path": "audit_reports_v5_2/preflight.json",
+      "size_bytes": 665,
+      "sha256": "bf17adb9582d1e4cd3012d2895ae4072b26643b9ca7e14ada7e90f01a2b65bc6"
+    },
+    {
+      "path": "audit_reports_v5_2/prospective_gate_matrix.csv",
+      "size_bytes": 847,
+      "sha256": "5547d26f9d3bfbd79bd8cb62bf1b91a4f908c1863be6a69f7541bf3d391fbb2d"
+    },
+    {
+      "path": "audit_reports_v5_2/resource_budget.json",
+      "size_bytes": 550,
+      "sha256": "d9e34a2b8eff600913c54c9fd73e8746b1e63039fba4e7b630041ebe4c9d2d71"
+    },
+    {
+      "path": "audit_reports_v5_2/resource_usage_v5_2.json",
+      "size_bytes": 1342,
+      "sha256": "aac7813882543817f49b4b4236d1a49261ff4dad9cafd83b1927e4f66961ee11"
+    },
+    {
+      "path": "audit_reports_v5_2/risk_coverage_utility.csv",
+      "size_bytes": 5742,
+      "sha256": "6a83ac564ce0a2aea8d7cc770438f6f7c51d4e965043ae0fb8dac28289f5594d"
+    },
+    {
+      "path": "audit_reports_v5_2/severe_failure_clustered.csv",
+      "size_bytes": 2989,
+      "sha256": "580689f9b7cda6621fff5471489be2666c782a4c3fd70f20764975902e1eb0c1"
+    },
+    {
+      "path": "audit_reports_v5_2/skeptical_reviewer_report_v5_2.md",
+      "size_bytes": 2439,
+      "sha256": "fde135f225c8455c2ccd11240c25ff37fba501ba01821eff314bd52aff3db9b3"
+    },
+    {
+      "path": "audit_reports_v5_2/source_artifact_integrity.json",
+      "size_bytes": 6479,
+      "sha256": "8fab402fd6fd16f3a28e598801fa3e01a0b1ec6ade225c7920e2c913180fc903"
+    },
+    {
+      "path": "audit_reports_v5_2/standalone_latency_v5_2.json",
+      "size_bytes": 895,
+      "sha256": "821a9e2b2349aeb8623b928fdcc30779e4355e6359d6fa0b48e0444c0d503c29"
+    },
+    {
+      "path": "audit_reports_v5_2/statistical_analysis_plan_v5_2.md",
+      "size_bytes": 2410,
+      "sha256": "5fd3824ed6c5ede1a3d815fe177b380576cde4ae9714fa97bb394f3f71c8316a"
+    },
+    {
+      "path": "audit_reports_v5_2/subgroup_results.csv",
+      "size_bytes": 999,
+      "sha256": "ec9a496fda2888f3a92fc466add81e0ea41a9a697c81a582739c8addee07b1c3"
+    },
+    {
+      "path": "audit_reports_v5_2/test_results_v5_2.json",
+      "size_bytes": 215,
+      "sha256": "2c4a09147ad2946b525947656583c5289e7f29af52b4d5acc6dd8453a0bee3fa"
+    },
+    {
+      "path": "CLAIM_TRIPOD_PROBAST_Checklist_V5_2.md",
+      "size_bytes": 3913,
+      "sha256": "ee7ba67d568182a3b802fea0f08d5728ec8552a602003301af63e31072b6cf38"
+    },
+    {
+      "path": "Cover_Letter_BSPC.md",
+      "size_bytes": 3811,
+      "sha256": "43d9529168221c1d1167d88fa6bf16019f71a9f235c93d706a6561bcf700c42c"
+    },
+    {
+      "path": "FINAL_OWNER_REVIEW_V5_2.md",
+      "size_bytes": 3118,
+      "sha256": "f98a10f81a5374f15a35b5020e7f0ee45e51b2f44c3a54b83b35d3f6931d79e0"
+    },
+    {
+      "path": "freeze_manifest_v5_2.json",
+      "size_bytes": 559,
+      "sha256": "3a6564950cdb9a2c1e5ec3620c9a2ad26623bda2659cf035242f9df1c629085f"
+    },
+    {
+      "path": "Graphical_Abstract_300dpi.pdf",
+      "size_bytes": 61738,
+      "sha256": "be2ff1411ecdb8b08f6842a4af72a5686e9d642c102ff9c890ca667a55a18529"
+    },
+    {
+      "path": "Graphical_Abstract_300dpi.tiff",
+      "size_bytes": 14400206,
+      "sha256": "bd21d598c34e19f3cf5a458ef53ccd291fa4258f2e32cfe1d07067f2197c1013"
+    },
+    {
+      "path": "Highlights_BSPC.txt",
+      "size_bytes": 414,
+      "sha256": "76b051c785e6ee873a53bcacb82af16126e739d13602dfe716f8d6e8cc1c45dc"
+    },
+    {
+      "path": "Manuscript_RECOVER_Guard_V5_2_BSPC.pdf",
+      "size_bytes": 293278,
+      "sha256": "06509dfad1928701f725601eaf6025bb44ae148d81374ddb6774ef32f342f325"
+    },
+    {
+      "path": "prospective_protocol_v5_2.yaml",
+      "size_bytes": 3346,
+      "sha256": "780022839968c697af206e86bedc11b178c5b31560c72f0ba29a0894be2665b3"
+    },
+    {
+      "path": "protocol_v5_2_audit.yaml",
+      "size_bytes": 3877,
+      "sha256": "2594a17c071d0fe6379c41fe8c88f43320d63a9dcfa9623b6910334fd1edfb6a"
+    },
+    {
+      "path": "source/fig1_architecture_v5_2.pdf",
+      "size_bytes": 34399,
+      "sha256": "78a2bd4eead1e623f7ad122bcde113b5084483c84d7fa328a955c957974237c1"
+    },
+    {
+      "path": "source/fig1_architecture_v5_2.tex",
+      "size_bytes": 4112,
+      "sha256": "768f3eb9f00cafdd85871f5117afb5b591c63498aaf7fde3fab1c6cfa934b7e4"
+    },
+    {
+      "path": "source/fig2_five_cohort_forest_v5_2.pdf",
+      "size_bytes": 37957,
+      "sha256": "c5751ff8b167868f00ca4b16623d796545b1b9a01a473788a64c5441c68f2174"
+    },
+    {
+      "path": "source/fig3_risk_coverage_utility_v5_2.pdf",
+      "size_bytes": 38514,
+      "sha256": "0697a3d0ca4aadb7e8f34d04749ccf06fa292c88d1a41b59c1ebea84d1adf30f"
+    },
+    {
+      "path": "source/fig4_ablation_failures_phantom_v5_2.pdf",
+      "size_bytes": 36495,
+      "sha256": "7ec3cf26ce97c71bc5f8ccf10106c758cf9afaf7dd113475badd6e3df3f12f9a"
+    },
+    {
+      "path": "source/fig5_duke_representative_overlays_v5_2.pdf",
+      "size_bytes": 204918,
+      "sha256": "4ecd790fe9247b3408af5e26b8ea1c16b5e8701d4bce10241fcec2fb072ae4c4"
+    },
+    {
+      "path": "source/generated_metrics_v5_2.tex",
+      "size_bytes": 6126,
+      "sha256": "4df91dda3159abce4d8aced7b145b7ecb07228745f36527075859c8f35dccf7d"
+    },
+    {
+      "path": "source/generated_tables_v5_2.tex",
+      "size_bytes": 5788,
+      "sha256": "40a6d64f2848b49e1d66f198dbed50c4701046d886ce9e8d5e8e781236c55614"
+    },
+    {
+      "path": "source/pk_stop_v5_2_bspc.tex",
+      "size_bytes": 38542,
+      "sha256": "64b0603e813cc280c232a349012dbf1ecf2e668cf1a23304463f530d26b2928a"
+    },
+    {
+      "path": "source/pk_stop_v5_2_bspc_supplement.tex",
+      "size_bytes": 7736,
+      "sha256": "20768e86ee6b5a31852a44c05a0ad6e3a62cf8dbee4947856c7a2e06b82eb02b"
+    },
+    {
+      "path": "source/references_v5_2_bspc.bib",
+      "size_bytes": 15397,
+      "sha256": "eec6fdf96e3f913f368782493f62bf0f94b5f774f08cd4deec04f7860895740d"
+    },
+    {
+      "path": "Supplementary_Material_V5_2_BSPC.pdf",
+      "size_bytes": 293665,
+      "sha256": "d0155297f5a7fd6ab02caf1387ef642fcf337da6e7f24a98d7828563ac33740e"
+    }
+  ]
+}

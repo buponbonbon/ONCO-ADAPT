@@ -1,0 +1,61 @@
+{
+  "schema_version": "v5.1",
+  "generated_utc": "2026-12-12T14:18:48.598999+00:00",
+  "status": "PASS_ALL_355_VERIFIED_ZERO_OVERLAP",
+  "fresh_confirmatory_cohorts": {
+    "mamamia_duke": {
+      "n_patients": 291,
+      "all_affines_verified_clean": true,
+      "max_affine_diff": 1.3877787807814457e-17,
+      "axcodes_counts": {
+        "LAI": 291
+      },
+      "flip_h_applied_count": 291,
+      "manufacturer_counts": {
+        "GE": 176,
+        "SIEMENS": 115
+      },
+      "field_strength_counts": {
+        "3.0": 155,
+        "1.5": 136
+      },
+      "parquet_path": "data/v5_1_early_inputs/mamamia_duke_label_free.parquet",
+      "parquet_sha256": "b8d846c012e34fcf9b96fc5afcca93140880ec308e494e145ebbe674b117b877"
+    },
+    "mamamia_nact": {
+      "n_patients": 64,
+      "all_affines_verified_clean": true,
+      "max_affine_diff": 0.0,
+      "axcodes_counts": {
+        "PSL": 64
+      },
+      "flip_h_applied_count": 0,
+      "manufacturer_counts": {
+        "GE": 64
+      },
+      "field_strength_counts": {
+        "1.5": 64
+      },
+      "parquet_path": "data/v5_1_early_inputs/mamamia_nact_label_free.parquet",
+      "parquet_sha256": "6101ff2b4e00d2629c7f79e6928a985ff8b08cd54c6e2357d738330844ad97ae"
+    }
+  },
+  "pairwise_overlaps_all_6_splits": {
+    "ispy1_external__vs__ispy2_calibration": 0,
+    "ispy1_external__vs__ispy2_internal_test": 0,
+    "ispy1_external__vs__ispy2_val": 0,
+    "ispy1_external__vs__mamamia_duke": 0,
+    "ispy1_external__vs__mamamia_nact": 0,
+    "ispy2_calibration__vs__ispy2_internal_test": 0,
+    "ispy2_calibration__vs__ispy2_val": 0,
+    "ispy2_calibration__vs__mamamia_duke": 0,
+    "ispy2_calibration__vs__mamamia_nact": 0,
+    "ispy2_internal_test__vs__ispy2_val": 0,
+    "ispy2_internal_test__vs__mamamia_duke": 0,
+    "ispy2_internal_test__vs__mamamia_nact": 0,
+    "ispy2_val__vs__mamamia_duke": 0,
+    "ispy2_val__vs__mamamia_nact": 0,
+    "mamamia_duke__vs__mamamia_nact": 0
+  },
+  "elapsed_sec": 175.83
+}

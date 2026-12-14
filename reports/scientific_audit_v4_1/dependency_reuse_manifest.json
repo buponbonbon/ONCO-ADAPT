@@ -1,0 +1,120 @@
+{
+  "generated_utc": "2026-12-10T18:07:13.332246+00:00",
+  "historical_v3_v4_immutable_hashes": {
+    "splits/freeze_manifest_v3.json": "10af01a65fd8faa39cf31158c319cc1624d305ee6619deac456b0cfbb4a470ff",
+    "splits/freeze_manifest_v4.json": "f0f66428f5b83986e42697a07e169110df1407bb9f1a4bd29b1daf0bac764187",
+    "configs/protocol_v3.yaml": "cbf84365e9f86b3dabd21312b70c811a392b853127f199390b5ccbaa6a727f9c",
+    "configs/protocol_v4.yaml": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+    "reports/scientific_audit_v3/ablation_results.json": "d32824526dd8b4f95c05130ce261c288bc169c4025bd21056109fe4def05be5f",
+    "reports/scientific_audit_v3/claim_evidence_matrix.csv": "99f9abd1bce389615b440b57f99b2a1bb4b6ba3d62a028f029c441d5a71a21c8",
+    "reports/scientific_audit_v3/cohort_flow.json": "6733bdfe32d0e09d7bf0543a11a4d5641b2a1dfd12f21b0b27014e7f44142ae8",
+    "reports/scientific_audit_v3/data_lineage_and_landmarks.csv": "967cfc8a9025aea19045cae26f6b83c14deded245978be2bc452c136ef6b5f1d",
+    "reports/scientific_audit_v3/external_access_history.md": "727bef597a21d8cfc58e801fede9559f6327222be8c81e3bcd94e800c5c132be",
+    "reports/scientific_audit_v3/g1_idc_clinical_tables_audit.json": "979f2353e463d963afa4fe5512fb8d8ab6d54352ee49c6c07b7cbbc7bed4e5bd",
+    "reports/scientific_audit_v3/g1_nact_pilot_blinded_extraction.json": "b6b2c48141716f3e95d4c77c7df6330330d662716727d62c200117207ba203c6",
+    "reports/scientific_audit_v3/g1_sci07_and_nact_audit.json": "c87e8e9926ef7f15dae9b5455f367f6254b91625f88b282b82950f4d00cb6ec9",
+    "reports/scientific_audit_v3/g5_edge_latency_v3_matched.json": "781ba3eb10d1b7d4abbb664e17e58991c3558f36ad39a8484706f173e9ffe4bb",
+    "reports/scientific_audit_v3/g5_v3_external_evaluation_results.json": "dd3f7cd6de720200f734b82e72147dbe496ba231e3f3feffb4f52c7a5dcaa43b",
+    "reports/scientific_audit_v3/gate_decisions.json": "c87be5493324488bc9a59e00655ec5558f223386567ff2222b4299723ffecfd3",
+    "reports/scientific_audit_v3/issue_register.json": "0fdc48e561825497028cbbaa9436f9f924678eb8dba47e77d732d386ab28c7ad",
+    "reports/scientific_audit_v3/protocol_amendments.md": "8e676b063a8a98ca7b4b3a4b5dc4e65732dc64dae4a827ef42c289488c808d82",
+    "reports/scientific_audit_v3/regimen_time_availability.json": "ce33e8e26413e041a81afe4caf71feed4971451ef0ee73a078d820caac6f0b4e",
+    "reports/scientific_audit_v3/reproducibility_log.md": "38280109a6bea3930191d5c1626a5c45c5cec076f956a967438da341297345b8",
+    "reports/scientific_audit_v4/baseline_v3_snapshot.json": "ecf0bd9268bd153e208760b68918d595d6833759d1d094217612763ede794b55",
+    "reports/scientific_audit_v4/claim_evidence_matrix.csv": "fd0f32ffe69648f6563106091b6b1524c84f1e72420a7f5b51a3a96155a611a8",
+    "reports/scientific_audit_v4/cohort_flow.json": "48739809f7a55c942dea42c0aeacefed25625b80ee7407eeafda6675b933f173",
+    "reports/scientific_audit_v4/compute_latency.json": "93ef262fd509625a797110f9c114e75e0585f19cec2228e1e57d0ce3c59c091f",
+    "reports/scientific_audit_v4/data_availability.json": "92b41af60b5fcf207a51738b2a3a973761b7820199f5085418a6e548f6228754",
+    "reports/scientific_audit_v4/dev_segmentation_selection.json": "24068c9fa0f5fbacddcee5ca69591ae67cd33356e651c54367a4070e6a97ff07",
+    "reports/scientific_audit_v4/external_access_history.md": "ec17f6e4fbf44e77c51d1fe87bc308a65d56483e0cc9c10926986a11356fc5b0",
+    "reports/scientific_audit_v4/external_evaluation.json": "b31e2837ac5c0e1799bb9a7714234fc9b66a654ff6dc14d4585359a7d3098a52",
+    "reports/scientific_audit_v4/gate_decisions.json": "cdea54e734d525188accf8e038e1e4e51c75bd63a59b13d4de7925d2fd7a6b07",
+    "reports/scientific_audit_v4/issue_register.json": "9baca32e74b013eeefcfc6180f2efacdd47c20d9d82c7f858ac95e2c35d64fb8",
+    "reports/scientific_audit_v4/literature_overlap_v4.csv": "6646bb530c438f886645adf3e72a86a0aa1db23072bc9f117c540cba6482724b",
+    "reports/scientific_audit_v4/mask_uncertainty_ablations.json": "db0bfe9434ab8733e22d40a075583061d90ed219dac60337aab0000d855e0ccb",
+    "reports/scientific_audit_v4/oof_provenance_audit.json": "8c0567d512c984f0e60ced314c9f166d537f8a4a3875df7a465c5d0c87974c78",
+    "reports/scientific_audit_v4/pcr_results.json": "8fb8368bb6563e111f9aed6a7f044c264cb194fcaa8f0bcc813f1124f5256e01",
+    "reports/scientific_audit_v4/phase_access_and_perturbation.json": "b159737b0fc8488870cb1db3b1e0d7777f9af832c7e0515814280f03078e2d86",
+    "reports/scientific_audit_v4/protocol_amendments.md": "642669bc3c1bf0a90cfdcd1b5fda718799585c5d98108b98d54365a0721637a7",
+    "reports/scientific_audit_v4/reference_quality_summary.json": "195776a9b96613a0e420bb8bd5bc6474c2224f056c2b3c330051ccb4caeb4c38",
+    "reports/scientific_audit_v4/regimen_support_and_dynamics.json": "c576465d61bf26f84a53660f06eb81ef93388a929ee6cf801daf23a17197c469",
+    "reports/scientific_audit_v4/reproducibility_log.md": "345964ef98ef49c00c2dc4db9b59e850caa76f6e4bfdf2806b1c69f4d33244f5",
+    "reports/scientific_audit_v4/risk_coverage_cost.json": "9f3e5417236b05b478f2fd0afb06c6fbcbcc469e545b9f8ad9bd6f2eebf2eee0",
+    "reports/scientific_audit_v4/segmentation_failure_summary.json": "696a6fbe3896eddca06804d51792887741016af9389f61369e0159f2449cd9b7",
+    "reports/scientific_audit_v4/segmentation_results.json": "d1aa51a9e1ece8a9f8a9f4bdcbfb00a7c082b85ebf73c85066b1d17fe06ae6ea",
+    "reports/scientific_audit_v4/split_overlap_audit.json": "448615f8c532f8dab47b5895c6784df31db70fc6e88bef33e4e796d3bdf2e3e4",
+    "reports/scientific_audit_v4/submission_verdict.md": "5ecb372580ba800d1e10011672033b72d328d52d8d2429948de5830f92c19828"
+  },
+  "reused_full_train_segmenters_count": 12,
+  "reused_full_train_segmenters": {
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed17.pt": {
+      "sha256": "5fbeb65c89551c5e5dcc85a85ce76008c3ec482d0213c722cc3d31f9677e0d73",
+      "size_bytes": 1159286,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed29.pt": {
+      "sha256": "b9971e84aa545f3c6c87d3f52409a1346cc162271dbd4755fc8af8dca9e86ab3",
+      "size_bytes": 1159286,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed43.pt": {
+      "sha256": "e4f18ade2572e9d84ee96f69a524cba5ea7d88480cc3fda58725619d98451105",
+      "size_bytes": 1159286,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed17.pt": {
+      "sha256": "7e436b3f904c557bc4f434373ea4868b3f10044ae5340c3caec3c395fe5894a1",
+      "size_bytes": 1910744,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed29.pt": {
+      "sha256": "1fa1c2d11643f0d7757d533401be482a940d29b6ca01846595cdacea4ddc864c",
+      "size_bytes": 1910744,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed43.pt": {
+      "sha256": "3c267d5b8f060d0c20b7911395dd17eea5e943a0eeff346da922a0c99c8b2780",
+      "size_bytes": 1910744,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed17.pt": {
+      "sha256": "6a44952371462359abe5e9263c3d7316974c4fed87641a25f6f825c3650061f4",
+      "size_bytes": 1910814,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed29.pt": {
+      "sha256": "7631d17d2115e596cee83c6f3a69f8dc0da335f49f300385759c6f5dea06729e",
+      "size_bytes": 1910814,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed43.pt": {
+      "sha256": "8f0e2afdbadb21e4a49091ae8d4a2733c9f57f1c3ae744b50a40b24cd882706d",
+      "size_bytes": 1910814,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed17.pt": {
+      "sha256": "464ef5c789a9709ff6eeee965d69b9fe3585061699ef209864cf02572cf4df7c",
+      "size_bytes": 1913020,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed29.pt": {
+      "sha256": "0ffe966920998b219c4a6526b982d73b65a963596a686de227b9e3e8b1db4337",
+      "size_bytes": 1913020,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed43.pt": {
+      "sha256": "52670769ee25d1bff3c0cd85c2fd2490837b630d47d0ed85ab1de86ef339675f",
+      "size_bytes": 1913020,
+      "status": "REUSE_VALID_IF_R06_R08_PASS"
+    }
+  },
+  "invalidated_v4_oof_segmenters_r01": [
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold0.pt",
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold1.pt",
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold2.pt",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold0.pt",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold1.pt",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold2.pt"
+  ],
+  "invalidated_reason": "R01: V4 OOF models selected best-epoch checkpoint using outer held-out target fold Dice; replaced in V4.1 with 9 strict fixed-epoch OOF models trained strictly on non-target folds in artifacts/v4_1/."
+}

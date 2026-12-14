@@ -1,0 +1,75 @@
+\begin{table*}[!t]
+\centering
+\caption{True Native-Grid Full-FOV Early Segmentation Evaluation Against Untouched Tier B Clinical FTV References (R08). All Missed/Empty Scans Included as $\mathrm{Dice}{=}0$; HD95 Conditionally Finite Only.}
+\label{tab:native_seg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{I-SPY2 Internal ($N{=}140$, Previously Viewed)}} & \multicolumn{4}{c}{\textbf{I-SPY1 External ($N{=}160$, Previously Viewed)}} \\
+\textbf{Model / Input Phases} & Mean (Med) Dice & SD@5mm & HD95 (mm) & Empty & Mean (Med) Dice & SD@5mm & HD95 (mm) & Empty \\
+\midrule
+S0b: Val-Selected PE Threshold & 0.078 (0.000) & 0.111 & 110.1 & 0/140 & 0.097 (0.000) & 0.139 & 104.8 & 0/160 \\
+S1: 2.5D Gain-Inv U-Net (3-seed) & 0.612 (0.639) & 0.792 & 15.6 & 1/140 & 0.432 (0.475) & 0.608 & 38.7 & 4/160 \\
+S2: 3D Z-Score U-Net (3-seed) & 0.618 (0.642) & 0.805 & 12.5 & 0/140 & 0.564 (0.629) & 0.772 & 12.1 & 2/160 \\
+S3: 3D Gain-Inv Single-Seed & 0.605 (0.632) & 0.784 & 13.2 & 1/140 & 0.556 (0.606) & 0.760 & 13.9 & 2/160 \\
+\textbf{S4: 3D Gain-Inv Ensemble (3-seed)} & 0.616 (0.647) & 0.791 & 13.6 & 1/140 & 0.575 (0.627) & 0.780 & 12.9 & 3/160 \\
+S6: Authorized Full-Phase 6ch (3-seed) & 0.601 (0.625) & 0.793 & 12.6 & 1/140 & 0.570 (0.616) & 0.789 & 11.1 & 2/160 \\
+\midrule
+\multicolumn{9}{l}{\footnotesize Native paired $\Delta$ (mean Dice, 2,000-rep bootstrap): S4$-$S0b $= +0.538\;[+0.502,+0.574]$ (I-SPY2), $+0.478\;[+0.434,+0.521]$ (I-SPY1); S4$-$S2 $= -0.002\;[-0.010,+0.006]$ (I-SPY2), $+0.011\;[-0.001,+0.025]$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Strict Fixed-Epoch OOF Downstream Surgical pCR Discrimination and Calibration Suite (R01, R03, R04, R12). Prevalence: I-SPY2 $45/140$ ($32.1\%$), I-SPY1 $44/160$ ($27.5\%$). Strict Noninferiority Criterion ($\Delta\mathrm{AUROC}$ CI Lower $\ge -0.02$) Is \textbf{Not Met} on Either Cohort.}
+\label{tab:pcr_suite}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{I-SPY2 Internal ($N{=}140$)}} & \multicolumn{4}{c}{\textbf{I-SPY1 External ($N{=}160$)}} \\
+\textbf{Downstream Predictor Family} & AUROC [95\% CI] & AUPRC & Brier & ECE$_{10}$ & AUROC [95\% CI] & AUPRC & Brier & ECE$_{10}$ \\
+\midrule
+Clinical/Regimen Context Ensemble & 0.656 [0.55,0.75] & 0.517 & 0.208 & 0.106 & 0.725 [0.64,0.81] & 0.477 & 0.188 & 0.132 \\
+Clinical/Regimen Simple Logistic & 0.664 [0.55,0.76] & 0.522 & 0.204 & 0.102 & 0.751 [0.67,0.83] & 0.475 & 0.193 & 0.139 \\
+Clinical + Pred. Early Volume & 0.639 [0.54,0.74] & 0.473 & 0.211 & 0.102 & 0.744 [0.66,0.82] & 0.503 & 0.172 & 0.080 \\
+S2: Independent Z-Score Early OOF & 0.664 [0.55,0.76] & 0.554 & 0.201 & 0.082 & 0.722 [0.64,0.80] & 0.500 & 0.187 & 0.111 \\
+S2 $\to$ S5 Crossed Sensitivity & 0.658 [0.55,0.76] & 0.559 & 0.201 & 0.066 & 0.756 [0.67,0.83] & 0.531 & 0.174 & 0.078 \\
+\textbf{S5: Strict OOF Gain-Inv Early} & 0.655 [0.55,0.75] & 0.513 & 0.203 & 0.058 & 0.743 [0.65,0.82] & 0.511 & 0.175 & 0.086 \\
+S5: Simple Logistic Early & 0.626 [0.52,0.73] & 0.507 & 0.210 & 0.118 & 0.736 [0.65,0.81] & 0.477 & 0.189 & 0.124 \\
+S5: Hard-Consensus Mask Ablation & 0.647 [0.54,0.75] & 0.530 & 0.206 & 0.072 & 0.742 [0.65,0.82] & 0.536 & 0.175 & 0.069 \\
+S6: Strict OOF Authorized Full-Phase & 0.676 [0.57,0.78] & 0.580 & 0.197 & 0.074 & 0.734 [0.65,0.81] & 0.480 & 0.190 & 0.123 \\
+S7: Oracle Ref. Early (Non-Deploy.) & 0.665 [0.57,0.76] & 0.507 & 0.202 & 0.055 & 0.734 [0.64,0.82] & 0.528 & 0.181 & 0.119 \\
+\midrule
+\multicolumn{9}{l}{\footnotesize Paired $\Delta\mathrm{AUROC}$ (S5$-$S6): I-SPY2 $-0.021\;[-0.075,+0.034]$ (NI: \textbf{No}); I-SPY1 $+0.009\;[-0.039,+0.057]$ (NI: \textbf{No}). S5$-$S2$_{\mathrm{indep}}$: $-0.009$ (I-SPY2), $+0.021$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Retrospective Stopping Policy Risk--Coverage--Cost Evaluation at Primary Hypothetical Cost Oracle ($c_{\mathrm{early}}{=}1.00, c_{\mathrm{upg}}{=}0.15, c_{\mathrm{ref}}{=}0.35, c_{\mathrm{FN}}{=}4, c_{\mathrm{FP}}{=}2$; Budgets $\alpha_{\mathrm{FN}}{=}12\%, \alpha_{\mathrm{FP}}{=}15\%$). Break-Even $c_{\mathrm{ref}}^*$ vs Always-Abstain Shown in Parentheses.}
+\label{tab:policy_eval}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc|ccccc}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{I-SPY2 Internal ($N{=}140$)}} & \multicolumn{5}{c}{\textbf{I-SPY1 External ($N{=}160$)}} \\
+\textbf{Policy} & Cov. & Upg. & Pop FN/FP & Sel. FP & Loss ($c_{\mathrm{ref}}^*$) & Cov. & Upg. & Pop FN/FP & Sel. FP & Loss ($c_{\mathrm{ref}}^*$) \\
+\midrule
+Always-Abstain (Post-Early Ref.) & 0.0\% & 0.0\% & 0.0/0.0 & -- & 1.350 (--) & 0.0\% & 0.0\% & 0.0/0.0 & -- & 1.350 (--) \\
+P0a: Pre-Imaging Clinical ($c_{\mathrm{img}}{=}0$) & 100.0\% & 0.0\% & 66.7/8.4 & 8.4\% & 0.971 (--) & 100.0\% & 0.0\% & 34.1/31.9 & 31.9\% & 0.838 (--) \\
+Clinical Selective Conformal (Post-Early) & 40.7\% & 0.0\% & 2.2/20.0 & 52.8\% & 1.507 (0.74) & 41.9\% & 0.0\% & 0.0/31.9 & 100.0\% & 1.666 (1.10) \\
+Early-Only No-Upgrade Conformal & 39.3\% & 0.0\% & 22.2/10.5 & 27.8\% & 1.641 (1.09) & 17.5\% & 0.0\% & 0.0/6.0 & 38.9\% & 1.376 (0.50) \\
+P0b: Always Full-Phase ($\tau{=}0.5$) & 100.0\% & 100.0\% & 60.0/10.5 & 10.5\% & 2.064 (1.06) & 100.0\% & 100.0\% & 47.7/22.4 & 22.4\% & 2.000 (1.00) \\
+P2: Equal-Split Conformal & 34.3\% & 77.1\% & 13.3/6.3 & 21.4\% & 1.603 (1.09) & 33.8\% & 83.8\% & 0.0/16.4 & 52.8\% & 1.595 (1.08) \\
+P5: Predictor-Only Uncertainty & 30.7\% & 83.6\% & 8.9/13.7 & 50.0\% & 1.668 (1.38) & 28.7\% & 92.5\% & 0.0/19.0 & 84.6\% & 1.663 (1.44) \\
+P6: Propagated Mask + Predictor & 29.3\% & 85.0\% & 8.9/13.7 & 50.0\% & 1.675 (1.46) & 24.4\% & 93.8\% & 0.0/15.5 & 81.8\% & 1.630 (1.50) \\
+P8: DevUtility-AlphaSplit-Entropy & 39.3\% & 39.3\% & 22.2/9.5 & 25.7\% & 1.686 (1.20) & 16.9\% & 44.4\% & 0.0/6.0 & 38.9\% & 1.445 (0.91) \\
+P9a: Predictor/Clin-Only Ridge VoI & 32.1\% & 2.1\% & 20.0/6.3 & 21.4\% & 1.584 (1.08) & 13.8\% & 69.4\% & 0.0/6.0 & 43.8\% & 1.493 (1.39) \\
+\textbf{P9b: SRC-VoI (Mask Reliability)} & 17.1\% & 7.1\% & 6.7/7.4 & 50.0\% & 1.486 (1.15) & 7.5\% & 83.1\% & 0.0/3.4 & 66.7\% & 1.498 (2.33) \\
+P9-Shuf: Shuffled-Mask Neg. Ctrl & 32.1\% & 2.9\% & 20.0/6.3 & 21.4\% & 1.585 (1.08) & 15.0\% & 73.1\% & 0.0/6.0 & 43.8\% & 1.495 (1.31) \\
+\midrule
+\multicolumn{11}{l}{\footnotesize Paired utility loss $\Delta$ at $c_{\mathrm{ref}}{=}0.35$: P9b$-$P9a $= -0.097\;[-0.238,+0.022]$ (I-SPY2), $+0.005\;[-0.036,+0.041]$ (I-SPY1); P6$-$P5 $= +0.007\;[-0.025,+0.040]$ (I-SPY2), $-0.033\;[-0.078,+0.003]$ (I-SPY1).} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "v5.2_fresh_ambl",
+  "generated_utc": "2026-12-13T14:11:13.509412+00:00",
+  "total_csv_patients": 88,
+  "eligible_malignant_patients": 63,
+  "staged_early_only_patients": 63,
+  "skipped": [],
+  "reference_masks_accessed_during_staging": false,
+  "delayed_phases_discarded": true,
+  "axcodes_counts": {
+    "RAS": 63
+  },
+  "flip_h_count": 0,
+  "max_pre_early_affine_diff": 0.0,
+  "label_free_parquet_sha256": "e3b52232a8cfa6f592ddc9c5add138a4c3b088d26ca26e1ab1b0051e22c91315"
+}

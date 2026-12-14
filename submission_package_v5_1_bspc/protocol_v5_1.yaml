@@ -1,0 +1,111 @@
+schema_version: "v5.1"
+project: "ONCO-ADAPT V5.1 — RECOVER-Guard+ (Domain-Invariant Action Recoverability & Mondrian Conformal Harm Guard)"
+target_journal: "Biomedical Signal Processing and Control (Elsevier, Hybrid Subscription $0 APC)"
+author:
+  name: "Tran An Khang"
+  short_header: "T.A. Khang"
+  affiliation: "FPT University, Ho Chi Minh City 700000, Vietnam"
+  email: "khangtase201860@fpt.edu.vn"
+  orcid: "0009-0004-7530-1104"
+
+predecessor_preserved:
+  v4_1_commit: "b15b40d49bb8e1f3dc8cf5c937d7509f44e490c8"
+  v5_0_commit: "5f17d6a"
+  v5_0_reports_dir: "reports/scientific_audit_v5"
+  backbone_retraining_jobs: 0
+  longitudinal_retraining_jobs: 0
+
+documented_v5_0_software_bug_fix:
+  root_cause: >
+    Forensic audit of V5.0 frozen Ridge weights revealed that encoding missing I-SPY1
+    injection timing as early_delay_norm=0.0 (vs I-SPY2 val 0.756 +/- 0.045 -> -16.8 sigma)
+    combined with BreastDCEDL unit header spacing_d_mm=1.0 (vs 3.43 +/- 0.23 -> -10.5 sigma)
+    injected a +0.231 phantom gain bias into RG_seq and -0.103 penalty into R_weighted_ngf
+    on every unperturbed I-SPY1 scan, causing clean I-SPY1 Dice to drop by -0.0647.
+  remediation_locked_before_mamamia_inference:
+    - "Drop all 10 protocol/metadata/absolute-scale shortcut features (F3_domain_invariant: 37 dimensionless features; F2_domain_invariant: 25 features for matched B13)."
+    - "Apply symmetric Z-score winsorization z_clip=3.5 inside StandardScaler before linear Ridge prediction (prevents OOD linear extrapolation)."
+    - "Upgrade SplitConformalHarmGuard to MondrianSplitConformalHarmGuard separating geometric (R) vs intensity-modifying ({G, RG}) strata with exact union-bound budget alpha/2=0.05 per stratum across all n=92 unique calibration patients."
+    - "Verify via automated tests T45 (bit-exact invariance to missing timing & 10x spacing), T46 (z_clip OOD bound), T47 (Mondrian exact inclusion & +inf edge cases), T48 (zero overlap across all 6 cohorts/splits)."
+
+selector_and_guard:
+  candidate_actions: ["0_identity", "G_robust_gain", "R_weighted_ngf", "RG_seq"]
+  selector_feature_variant: "F3_domain_invariant"
+  b8_feature_variant: "F1_domain_invariant"
+  b13_feature_variant: "F2_domain_invariant"
+  z_clip: 3.5
+  alpha_grid: [0.1, 1.0, 10.0]
+  lambda_cost: 0.0
+  conformal_alpha: 0.10
+  conformal_eta_primary: 0.00
+  conformal_eta_sensitivity: 0.01
+  primary_guard_rule: "mondrian_single_draw_stratified_alpha_half"
+  sensitivity_guard_rules:
+    - "mondrian_patient_max_stratified_alpha_half"
+    - "unstratified_single_draw_mixture"
+    - "unstratified_patient_level_max"
+  locked_strongest_conventional_comparator_B_star: "B7_generic_unc_gate"
+  random_seed: 42
+
+cohorts:
+  dev_fit:
+    name: "ispy2_val"
+    n_patients: 140
+    reference_tier: "Tier_B_Clinical_FTV"
+    role: "5-fold patient-grouped CV fit of F3_domain_invariant, F1_domain_invariant, B7, B13"
+  calibration:
+    name: "ispy2_calibration"
+    n_patients: 92
+    reference_tier: "Tier_B_Clinical_FTV"
+    role: "Single-pass independent Split-Conformal & Mondrian guard calibration (n=92 unique patients)"
+  retrospective_benchmarks:
+    - name: "ispy2_internal_test"
+      n_patients: 140
+      reference_tier: "Tier_B_Clinical_FTV"
+      previously_viewed: true
+      role: "Retrospective internal in-domain benchmark (direct V5.0 -> V5.1 comparison)"
+    - name: "ispy1_external"
+      n_patients: 160
+      reference_tier: "Tier_B_Clinical_FTV"
+      previously_viewed: true
+      role: "Retrospective cross-protocol shift benchmark (sagittal 1.5T; verifies V5.0 bug fix)"
+  fresh_unviewed_confirmatory_cohorts:
+    - name: "mamamia_duke"
+      source: "Synapse syn60868042 (MAMA-MIA DUKE)"
+      n_patients_expected: 291
+      reference_tier: "Tier_A_Expert_Radiologist_STV"
+      previously_viewed: false
+      fov_type: "bilateral_axial_full_fov"
+      role: "PRIMARY FRESH UNVIEWED MULTI-VENDOR CONFIRMATORY COHORT (1.5T & 3.0T, GE + Siemens)"
+    - name: "mamamia_nact"
+      source: "Synapse syn60868042 (MAMA-MIA NACT)"
+      n_patients_expected: 64
+      reference_tier: "Tier_A_Expert_Radiologist_STV"
+      previously_viewed: false
+      fov_type: "unilateral_sagittal_full_fov"
+      role: "PRIMARY FRESH UNVIEWED SAGITTAL 1.5T CONFIRMATORY COHORT"
+
+perturbation_schedule:
+  primary_locked_stress_6:
+    - {id: "trans_6mm", family: "translation", trans_mm: 6.0}
+    - {id: "rot_4deg", family: "rotation", rot_deg: 4.0}
+    - {id: "rel_gain_075", family: "relative_gain", rel_gain: 0.75}
+    - {id: "rel_gain_125", family: "relative_gain", rel_gain: 1.25}
+    - {id: "noise_008_bias_030", family: "noise_bias", noise_std: 0.08, bias_amp: 0.30}
+    - {id: "mix_t4_g25", family: "mixed_motion_gain", trans_mm: 4.0, rel_gain_mag: 0.25}
+  held_out_ood_stress_5:
+    - {id: "ood_trans_8mm_oblique", family: "translation_oblique", trans_mm: 8.0}
+    - {id: "ood_rigid_t4_r4", family: "rigid_combined", trans_mm: 4.0, rot_deg: 4.0}
+    - {id: "ood_rel_gain_30pct", family: "relative_gain_signed", rel_gain_mag: 0.30}
+    - {id: "ood_noise_010", family: "noise", noise_std: 0.10}
+    - {id: "ood_mix_t4_n006", family: "mixed_motion_noise", trans_mm: 4.0, noise_std: 0.06}
+
+locked_acceptance_criteria:
+  main_stress_delta_vs_B0_min: 0.04
+  main_stress_delta_vs_Bstar_min: 0.00
+  clean_noninferiority_margin: -0.02
+  motion_subset_delta_vs_B0_min: 0.05
+  min_stress_action_coverage: 0.20
+  target_max_all_patient_harm_gt002: 0.10
+  target_relative_reduction_dice_lt050: 0.20
+  gpu_p95_max_ms: 15000.0

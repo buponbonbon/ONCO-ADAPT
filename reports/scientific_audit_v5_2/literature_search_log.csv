@@ -1,0 +1,7 @@
+date_utc,database,query,year_filter,hits_screened,screening_note
+2026-12-13,PubMed/OpenAlex/Web,DCE MRI inter-phase motion correction enhancement preserving registration gain bias tumor segmentation,2020-2027,42,Screened for two-phase abbreviated DCE registration & gain
+2026-12-13,PubMed/OpenAlex/Web,medical image segmentation test-time preprocessing selection predicted Dice quality estimation correction benefit,2019-2027,38,Screened for passive QC vs active correction selection
+2026-12-13,PubMed/OpenAlex/Web,test time adaptation selective safe fallback uncertainty medical segmentation SicTTA Karani,2020-2027,51,"Screened Karani 2021, Zhu CTTA 2025, SicTTA 2026, Chun TTO 2025"
+2026-12-13,PubMed/OpenAlex/arXiv,conformal prediction medical image registration displacement uncertainty CONReg split Mondrian RCPS,2021-2027,29,"Screened CONReg 2026 (PMID 41814074), CRC 2024, RCPS 2021, Cortes-Gomez 2025"
+2026-12-13,PMLR/arXiv/Web,safe policy improvement baseline bootstrapping SPIBB Laroche 2019 individualized action selection,2017-2026,18,Screened SPIBB ICML 2019 (offline baseline-fallback safe policy improvement precedent)
+2026-12-13,Elsevier/Web,Biomedical Signal Processing and Control scope author guidelines highlights graphical abstract subscription,2026,5,"Verified BSPC hybrid subscription ($0 APC), 3-5 highlights <=85 chars, GA >=1328x531 px"

@@ -1,0 +1,57 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T13:37:41.010211+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "frozen_selector_artifact": "artifacts/v5_frozen_policy/frozen_selectors_v5.json",
+  "frozen_selector_sha256": "5280dca680f780acad3580a85b3b042ff3d2fad600e514c8d439891249e8a9cc",
+  "locked_primary_selector": "B9_B10_F3_action_response",
+  "locked_strongest_conventional_comparator_B_star": "B7_generic_unc_gate",
+  "B_star_selection_rule": "Max patient-averaged stress Dice on dev val N=140 among conventional comparators {B2_nmi, B3_ngf_unweighted, B4_gain_only, B6_tta9, B6_tta36, B7_generic_unc_gate} subject to clean delta >= -0.02 (proposed B5_R/B5_RG excluded from B* per Section 6.2 and reported separately; B13 calibrated with same conformal rule reported alongside).",
+  "conventional_comparator_dev_table": {
+    "B2_nmi": {
+      "clean_mean": 0.60038,
+      "stress_mean": 0.54738,
+      "clean_delta_vs_B0": -0.00668,
+      "stress_delta_vs_B0": 0.06226,
+      "passes_clean_margin_ge_m002": true
+    },
+    "B3_ngf_unweighted": {
+      "clean_mean": 0.60442,
+      "stress_mean": 0.55212,
+      "clean_delta_vs_B0": -0.00264,
+      "stress_delta_vs_B0": 0.067,
+      "passes_clean_margin_ge_m002": true
+    },
+    "B4_gain_only": {
+      "clean_mean": 0.57191,
+      "stress_mean": 0.50705,
+      "clean_delta_vs_B0": -0.03515,
+      "stress_delta_vs_B0": 0.02193,
+      "passes_clean_margin_ge_m002": false
+    },
+    "B6_tta9": {
+      "clean_mean": 0.60632,
+      "stress_mean": 0.48565,
+      "clean_delta_vs_B0": -0.00075,
+      "stress_delta_vs_B0": 0.00053,
+      "passes_clean_margin_ge_m002": true
+    },
+    "B6_tta36": {
+      "clean_mean": 0.60729,
+      "stress_mean": 0.4863,
+      "clean_delta_vs_B0": 0.00022,
+      "stress_delta_vs_B0": 0.00118,
+      "passes_clean_margin_ge_m002": true
+    },
+    "B7_generic_unc_gate": {
+      "clean_mean": 0.60078,
+      "stress_mean": 0.57025,
+      "clean_delta_vs_B0": -0.00629,
+      "stress_delta_vs_B0": 0.08513,
+      "passes_clean_margin_ge_m002": true
+    }
+  },
+  "B12_random_dev_matched_exec_rate": 0.90357,
+  "status": "LOCKED_BEFORE_CALIBRATION_AND_TEST"
+}

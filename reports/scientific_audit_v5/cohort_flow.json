@@ -1,0 +1,12 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T12:33:07.224879+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "ispy2_extracted_total": 942,
+  "ispy1_extracted_total": 160,
+  "v5_dev_selector_n": 140,
+  "v5_calibration_guard_n": 92,
+  "v5_internal_test_n": 140,
+  "v5_external_test_n": 160,
+  "fresh_confirmatory_cohort": "NO_FRESH_CONFIRMATORY_COHORT"
+}

@@ -1,0 +1,122 @@
+{
+  "generated_utc": "2026-12-11T09:41:51.838948+00:00",
+  "auditor_note": "Automated independent recomputation script from raw frozen parquets/pickles (NOT external human replication).",
+  "max_abs_diff_across_all_recomputed_metrics": 0.0,
+  "all_exact_within_1e_12": true,
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_verified": 140,
+      "model_diffs": {
+        "S5_StrictOOF_Early_Coherent": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "S2_Independent_OOF_Early": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "S6_StrictOOF_FullPhase": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "ClinicalContextOnly": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        }
+      },
+      "policy_diffs": {
+        "P9b_SRC_VoI": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P9a_PredOnly_VoI": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P6_propagated_mask_pred": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P2_equal_split": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "AlwaysAbstain_sanity": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        }
+      }
+    },
+    "ispy1": {
+      "n_verified": 160,
+      "model_diffs": {
+        "S5_StrictOOF_Early_Coherent": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "S2_Independent_OOF_Early": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "S6_StrictOOF_FullPhase": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        },
+        "ClinicalContextOnly": {
+          "auroc_abs_diff": 0.0,
+          "auprc_abs_diff": 0.0,
+          "brier_abs_diff": 0.0
+        }
+      },
+      "policy_diffs": {
+        "P9b_SRC_VoI": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P9a_PredOnly_VoI": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P6_propagated_mask_pred": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "P2_equal_split": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        },
+        "AlwaysAbstain_sanity": {
+          "loss_abs_diff": 0.0,
+          "cov_abs_diff": 0.0,
+          "fn_abs_diff": 0.0,
+          "fp_abs_diff": 0.0
+        }
+      }
+    }
+  }
+}

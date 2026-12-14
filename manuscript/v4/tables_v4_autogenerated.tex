@@ -1,0 +1,84 @@
+% Auto-generated strictly from reports/scientific_audit_v4/*.json (V4-T35 compliant)
+\newcommand{\VFourTableSeg}{%
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Full-FOV Automated Early-Only 3D Lesion Segmentation Benchmark (All Patients Included; Detection Failures Scored Dice=0; Clinical Tier~B FTV Supervision Target).}
+\label{tab:v4_seg}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Model (Matched Full-FOV $[48\times128\times128]$) & I-SPY2 Dice Mean (Med) & I-SPY2 Det.\ ($\ge$0.1) & I-SPY2 HD95 mm (Fail) & I-SPY2 Vol $\rho$ & I-SPY1 Dice Mean (Med) & I-SPY1 Det. \\
+\midrule
+S0b: Whole-FOV PE Threshold & 0.077 (0.000) & 15.0\% & 112.2 (0) & 0.12 & 0.096 (0.000) & 17.5\% \\
+S1: 2.5D U-Net (Gain-Inv, 3x) & 0.606 (0.641) & 97.9\% & 13.4 (1) & 0.92 & 0.430 (0.474) & 80.0\% \\
+S2: 3D U-Net (Z-Score, 3x) & 0.613 (0.638) & 99.3\% & 11.3 (0) & 0.92 & 0.562 (0.630) & 91.9\% \\
+S3: 3D U-Net (Gain-Inv, 1x) & 0.605 (0.633) & 97.9\% & 12.4 (1) & 0.92 & 0.559 (0.611) & 94.4\% \\
+\textbf{S4: Gain-Inv 3D Ens. (K=9)} & 0.612 (0.639) & 99.3\% & 12.0 (1) & 0.93 & 0.575 (0.635) & 94.4\% \\
+S6$^*$: Full-Phase 6ch 3D Ens. & 0.598 (0.617) & 99.3\% & 11.5 (1) & 0.93 & 0.571 (0.617) & 95.0\% \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\tiny $^*$S6 is a separately authorized full-phase 6-channel comparator (never executed during early-only inference). HD95 reports conditional median over finite scans with infinite/empty failure count in parentheses.
+\end{table*}}
+
+\newcommand{\VFourTablePCR}{%
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Downstream OOF-Trained pCR Discrimination and Calibration (Previously-Viewed Exploratory Cohorts; Zero Oracle ROI in S2/S5/S6).}
+\label{tab:v4_pcr}
+\begin{tabular}{lcccc}
+\toprule
+Pipeline Configuration & I-SPY2 Int.\ AUROC [95\% CI] & I-SPY2 Brier & I-SPY1 Ext.\ AUROC [95\% CI] & I-SPY1 Brier \\
+\midrule
+Clinical + Regimen Only (P0a) & 0.657 [0.550,0.755] & 0.208 & 0.727 [0.640,0.809] & 0.188 \\
+S2 Automated Early (Z-Score) & 0.667 [0.562,0.763] & 0.201 & 0.712 [0.619,0.794] & 0.187 \\
+\textbf{S5 PK-SegStop Auto Early (OOF)} & 0.678 [0.578,0.770] & 0.199 & 0.695 [0.602,0.781] & 0.195 \\
+S6$^*$ Authorized Auto Full-Phase & 0.674 [0.570,0.768] & 0.201 & 0.714 [0.625,0.798] & 0.193 \\
+S7$^\dagger$ Oracle-Mask Early Ceiling & 0.665 [0.566,0.762] & 0.202 & 0.738 [0.645,0.821] & 0.181 \\
+S7$^\dagger$ Oracle-Mask Full Ceiling & 0.663 [0.564,0.758] & 0.206 & 0.698 [0.602,0.783] & 0.200 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\tiny $^*$Separately authorized full-phase automated comparator. $^\dagger$Oracle reference-mask ceiling evaluated strictly post-inference for gap quantification.
+\end{table*}}
+
+\newcommand{\VFourTablePolicy}{%
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Two-Stage Risk--Utility Conformal Stopping Policies on Automated S5/S6 Predictions ($\alpha_{\text{FN}}=0.12$, $\alpha_{\text{FP}}=0.15$, Explicit Referral Cost $c_{\text{ref}}=0.35$).}
+\label{tab:v4_policy}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Policy (Independent Cal $N=92$) & I-SPY2 Cov. & Upgrade & Pop.\ FN (Sel.\ FN) & Pop.\ FP (Sel.\ FP) & I-SPY2 Loss & I-SPY1 Loss \\
+\midrule
+P0b: Always Full-Phase & 100.0\% & 100.0\% & 0.600 (0.600) & 0.179 (0.179) & 2.164 & 2.038 \\
+P0c: Always Abbreviated & 100.0\% & 0.0\% & 0.622 (0.622) & 0.158 (0.158) & 2.014 & 1.900 \\
+P1: Naive Uncorrected (Invalid) & 52.9\% & 58.6\% & 0.089 (0.167) & 0.232 (0.440) & 1.681 & 1.732 \\
+P2: Equal Split Sequential & 41.4\% & 66.4\% & 0.089 (0.190) & 0.137 (0.351) & 1.605 & 1.691 \\
+P3: Unequal Split Sequential & 43.6\% & 72.1\% & 0.089 (0.182) & 0.158 (0.385) & 1.634 & 1.720 \\
+P4: Weighted Shift (Exploratory) & 36.4\% & 81.4\% & 0.067 (0.150) & 0.137 (0.419) & 1.616 & 1.599 \\
+P5: Predictor-Only Conformal & 20.0\% & 97.9\% & 0.022 (0.071) & 0.105 (0.714) & 1.598 & 1.596 \\
+\textbf{P6: Propagated Mask+Pred Unc.} & 17.9\% & 98.6\% & 0.000 (0.000) & 0.105 (0.714) & 1.578 & 1.599 \\
+\textbf{P8: Dev-Utility Opt. (COINS-Vopt)} & 43.6\% & 35.0\% & 0.133 (0.261) & 0.158 (0.395) & 1.636 & 1.543 \\
+Always-Abstain (Sanity Control) & 0.0\% & 0.0\% & 0.000 (NA) & 0.000 (NA) & 1.350 & 1.350 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\tiny Pop.\ FN/FP is population wrong-singleton rate $P(\text{wrong},\text{decided}|Y=y)$; Sel.\ FN/FP is selective error among decided patients (NA when denominator $=0$). Utility loss uses hypothetical research weights ($c_{\text{abbrev}}=1.0, c_{\text{upg}}=0.15, c_{\text{ref}}=0.35, c_{\text{FN}}=4.0, c_{\text{FP}}=2.0$).
+\end{table*}}
+
+\newcommand{\VFourTableLatency}{%
+\begin{table}[t]
+\centering\scriptsize
+\caption{Measured End-to-End Whole-Pipeline Latency and Peak VRAM (Batch=1, Full-FOV $48\times128\times128$).}
+\label{tab:v4_latency}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Runtime Profile & Params (Size) & Seg (ms) & EDT (ms) & Total p50/p95 & VRAM (MB) \\
+\midrule
+RTX 2050 4GB: S3 Fast (K=1) & 471,809 (1.8 MB) & 90.6 & 115.0 & 287.0 / 343.0 & 85.8 \\
+\textbf{RTX 2050 4GB: S4 Coherent (K=9)} & 1,415,427 (5.5 MB) & 432.5 & 684.3 & 1231.5 / 1565.2 & 89.4 \\
+CPU Fallback: S4 Coherent (K=9) & 1,415,427 (5.5 MB) & 2632.4 & 510.7 & 3353.9 / 3410.6 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}}

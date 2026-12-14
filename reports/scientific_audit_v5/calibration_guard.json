@@ -1,0 +1,97 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T14:14:10.781628+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "calibration_cohort": "I-SPY2 calibration split (N=92 unique patients; historically viewed in V4.1 -> exchangeability explicitly qualified as retrospective replay!)",
+  "n_calibration_patients": 92,
+  "n_calibration_scan_conditions": 644,
+  "guards": {
+    "B10_primary": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_over_clean_plus_6_locked_stress",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.16713138014888276,
+      "s_min": 0.0,
+      "s_median": 0.06880412377165446,
+      "s_max": 0.3134674615541666
+    },
+    "B10_sensitivity_eta001": {
+      "alpha": 0.1,
+      "eta": 0.01,
+      "rule_name": "patient_level_max_eta_001",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.16713138014888276,
+      "s_min": 0.0,
+      "s_median": 0.06880412377165446,
+      "s_max": 0.3134674615541666
+    },
+    "B10_sensitivity_alpha005": {
+      "alpha": 0.05,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_alpha_005",
+      "n_cal_patients": 92,
+      "rank_k": 89,
+      "q_quantile": 0.22090502378461319,
+      "s_min": 0.0,
+      "s_median": 0.06880412377165446,
+      "s_max": 0.3134674615541666
+    },
+    "B10_sensitivity_alpha020": {
+      "alpha": 0.2,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_alpha_020",
+      "n_cal_patients": 92,
+      "rank_k": 75,
+      "q_quantile": 0.12087287202754785,
+      "s_min": 0.0,
+      "s_median": 0.06880412377165446,
+      "s_max": 0.3134674615541666
+    },
+    "B10_diagnostic_clean_only": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "clean_only_cal",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.08375132312362506,
+      "s_min": -0.2289707590226207,
+      "s_median": 0.010901412457941177,
+      "s_max": 0.22076430750931691
+    },
+    "B10_diagnostic_mixture_single_draw": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "mixture_single_draw_per_patient",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.08417985699029895,
+      "s_min": -0.4105492722224581,
+      "s_median": 0.0,
+      "s_max": 0.22090502378461319
+    },
+    "B13_matched_primary": {
+      "alpha": 0.1,
+      "eta": 0.0,
+      "rule_name": "patient_level_max_over_clean_plus_6_locked_stress",
+      "n_cal_patients": 92,
+      "rank_k": 84,
+      "q_quantile": 0.14438346742086972,
+      "s_min": 0.0,
+      "s_median": 0.06289354768703385,
+      "s_max": 0.2162975449727476
+    }
+  },
+  "dev_coverage_diagnostic_post_calibration": {
+    "dev_clean_action_coverage": 0.0,
+    "dev_stress_action_coverage": 0.25,
+    "non_trivial_guard": true
+  },
+  "guarantee_scope_statement": "Finite-sample marginal upper bound on P(executed_correction AND H > -eta) <= alpha under patient exchangeability for the locked schedule ONLY; NOT conditional, NOT external shift guaranteed.",
+  "historical_inspection_qualification": "The 92 I-SPY2 calibration patients were used in V4.1 pCR/risk calibration; although completely untouched during V5 selector fitting, finite-sample exchangeability is explicitly qualified as conditional on historical pipeline independence and empirical replay.",
+  "status": "PASS_CALIBRATED_AND_FROZEN",
+  "elapsed_sec": 2181.39
+}

@@ -1,0 +1,78 @@
+{
+  "gate": "G7_FROZEN_V4_DEVELOPMENT_MANIFEST",
+  "protocol_version": "4.0",
+  "feature_schema_version": "v4_early_hab22_late6_unc9_clin4_reg6_v1",
+  "git_commit": "d21b4c409dae474419e9f806a68e87156fafa679",
+  "frozen_utc": "2026-12-10T16:34:32.681934+00:00",
+  "external_or_internal_test_accessed": false,
+  "disjoint_splits": {
+    "train_n": 570,
+    "val_n": 140,
+    "calibration_n": 92,
+    "train_ids_sha256": "fb59dbafad81a6ead259ecbdf055a8cc9e1387d2922688e5094012f92d6f2cf7",
+    "val_ids_sha256": "f20d976b8bec25d5dfe93e7bfd081c413f053e1c056d17ea0b6919054bc2a24c",
+    "cal_ids_sha256": "d1c64f186787ffc02a8d1aea3666bc38eaf2ae8f2f23d53adee3f3fec9ab6bb3"
+  },
+  "temperatures_val": {
+    "clinical_only": 1.0767,
+    "s5_early": 1.1232,
+    "s6_full": 1.3704,
+    "s7_oracle_early": 1.1558,
+    "s7_oracle_full": 1.1875
+  },
+  "thresholds_seg_val": {
+    "S0b_pe": 0.85,
+    "S1": 0.5,
+    "S2": 0.5,
+    "S4": 0.5,
+    "S6": 0.5
+  },
+  "p6_hyperparams_val": {
+    "w_mask": 1.0,
+    "w_seg": 0.15,
+    "tau": 0.05,
+    "val_loss": 1.5589285714285717
+  },
+  "p8_vopt_config_val": {
+    "objective": 1.4707142857142856,
+    "val_cv_loss": 1.4707142857142856,
+    "val_cv_coverage": 0.37857142857142856,
+    "frac_fn_stage1": 0.8,
+    "frac_fp_stage1": 0.5,
+    "stage_alphas_fn": [
+      0.096,
+      0.024
+    ],
+    "stage_alphas_fp": [
+      0.075,
+      0.075
+    ],
+    "voi_entropy_threshold": 0.6,
+    "tau": 0.05
+  },
+  "sha256_manifest": {
+    "configs/protocol_v4.yaml": "994b78aee8fc5e23bfc6129fb36fc29673aad73b92a15dd910f0d21df3d76de7",
+    "reports/scientific_audit_v4/dev_segmentation_selection.json": "24068c9fa0f5fbacddcee5ca69591ae67cd33356e651c54367a4070e6a97ff07",
+    "reports/scientific_audit_v4/oof_provenance_audit.json": "8c0567d512c984f0e60ced314c9f166d537f8a4a3875df7a465c5d0c87974c78",
+    "artifacts/v4_frozen_models/v4_pcr_and_conformal_bundle.pkl": "8cd51860e5eed3c6ad21729ac1a2c827401a95f7c92b3e56cae100dac369e2fd",
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed17.pt": "5fbeb65c89551c5e5dcc85a85ce76008c3ec482d0213c722cc3d31f9677e0d73",
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed29.pt": "b9971e84aa545f3c6c87d3f52409a1346cc162271dbd4755fc8af8dca9e86ab3",
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed43.pt": "e4f18ade2572e9d84ee96f69a524cba5ea7d88480cc3fda58725619d98451105",
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed17.pt": "7e436b3f904c557bc4f434373ea4868b3f10044ae5340c3caec3c395fe5894a1",
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed29.pt": "1fa1c2d11643f0d7757d533401be482a940d29b6ca01846595cdacea4ddc864c",
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed43.pt": "3c267d5b8f060d0c20b7911395dd17eea5e943a0eeff346da922a0c99c8b2780",
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed17.pt": "6a44952371462359abe5e9263c3d7316974c4fed87641a25f6f825c3650061f4",
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed29.pt": "7631d17d2115e596cee83c6f3a69f8dc0da335f49f300385759c6f5dea06729e",
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed43.pt": "8f0e2afdbadb21e4a49091ae8d4a2733c9f57f1c3ae744b50a40b24cd882706d",
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed17.pt": "464ef5c789a9709ff6eeee965d69b9fe3585061699ef209864cf02572cf4df7c",
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed29.pt": "0ffe966920998b219c4a6526b982d73b65a963596a686de227b9e3e8b1db4337",
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed43.pt": "52670769ee25d1bff3c0cd85c2fd2490837b630d47d0ed85ab1de86ef339675f",
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold0.pt": "15ecf5329b87e8200ae0ea27b88bddfc52da7246c0471d14f944b012d48f4f30",
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold1.pt": "63b2aff0af727719f4dc524d2482ff31a0c78e680ed0e9e5a59d018e4f01124c",
+    "artifacts/v4_seg_oof_early/OOF_early_3d_gaininv_fold2.pt": "a75d5ef0c32d6839b43b8907aea12e7aabaa76c25eaa5b5acbf94ea8a115b3e6",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold0.pt": "14549870f34115cafaad71026c08635261710098739ab9a2b23ebc57420bd50b",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold1.pt": "28a53199d3956fb48fd7bb59b6a7f727d4b4935d20aa6b33ed2737aa41571fc1",
+    "artifacts/v4_seg_oof_fullphase_authorized/OOF_fullphase6ch_fold2.pt": "e76511e93fda72c046256181937d914f206b614500a63b9dcc747004f04265a2"
+  },
+  "elapsed_sec": 2504.92
+}

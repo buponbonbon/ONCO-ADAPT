@@ -1,0 +1,25 @@
+{
+  "schema_version": "v5.0",
+  "frozen_utc": "2026-12-11T14:14:10.829670+00:00",
+  "v5_frozen_source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "source_tree_dirty_at_freeze": false,
+  "dirty_source_paths": [],
+  "protocol_path": "configs/protocol_v5.yaml",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c",
+  "label_free_manifest_sha256": "335ac3189f789f7e1ea15387c6eaadba8cee4cb18e4de8564d5e6a882278585b",
+  "frozen_selector_path": "artifacts/v5_frozen_policy/frozen_selectors_v5.json",
+  "frozen_selector_sha256": "5280dca680f780acad3580a85b3b042ff3d2fad600e514c8d439891249e8a9cc",
+  "frozen_conformal_guard_path": "artifacts/v5_frozen_policy/frozen_conformal_guard_v5.json",
+  "frozen_conformal_guard_sha256": "f99bec31eacc92466eafc5685381eaef4dc8e30ded84572a637b58313a02296e",
+  "locked_strongest_conventional_comparator_B_star": "B7_generic_unc_gate",
+  "reused_v4_1_checkpoint_sha256": {
+    "S3_3d_gaininv_seed17.pt": "6a44952371462359abe5e9263c3d7316974c4fed87641a25f6f825c3650061f4",
+    "S3_3d_gaininv_seed29.pt": "7631d17d2115e596cee83c6f3a69f8dc0da335f49f300385759c6f5dea06729e",
+    "S3_3d_gaininv_seed43.pt": "8f0e2afdbadb21e4a49091ae8d4a2733c9f57f1c3ae744b50a40b24cd882706d",
+    "S2_3d_zscore_seed17.pt": "7e436b3f904c557bc4f434373ea4868b3f10044ae5340c3caec3c395fe5894a1",
+    "S2_3d_zscore_seed29.pt": "1fa1c2d11643f0d7757d533401be482a940d29b6ca01846595cdacea4ddc864c",
+    "S2_3d_zscore_seed43.pt": "3c267d5b8f060d0c20b7911395dd17eea5e943a0eeff346da922a0c99c8b2780"
+  },
+  "backbone_retraining_jobs": 0,
+  "longitudinal_retraining_jobs": 0
+}

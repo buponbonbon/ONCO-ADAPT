@@ -1,0 +1,595 @@
+{
+  "generated_utc": "2026-12-11T07:12:48.175048+00:00",
+  "geometry_note": "True native-grid evaluation: frozen canonical [48,128,128] masks inverse-mapped via nearest-neighbor onto untouched native NIfTI reference masks with native physical spacing (mm), paired alongside canonical-grid comparison (resolves R08).",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_segmentation_denominator": 140,
+      "previously_viewed_status": "previously_viewed_exploratory_for_pcr_native_fullfov_eval",
+      "native_grid_models": {
+        "S0b_val": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 21,
+          "detection_sensitivity_iou10": 0.15,
+          "centroid_in_ref_rate": 0.10714285714285714,
+          "dice_mean_all": 0.07792392060011329,
+          "dice_mean_ci95": [
+            0.04645866580561043,
+            0.1115212988899251
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            0.0
+          ],
+          "iou_mean_all": 0.05493891895521043,
+          "surface_dice_2mm_mean": 0.08607210822922493,
+          "surface_dice_5mm_mean": 0.11075154161765581,
+          "fp_components_per_scan_mean": 0.7928571428571428,
+          "hd95_n_finite": 140,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 110.07730485921824,
+          "hd95_mm_mean_conditional_finite": 109.29638304051119,
+          "vol_mae_cc": 345.21841389187665,
+          "vol_rel_err_median": 14.595586699217208,
+          "vol_pearson_r": 0.026113576153073595,
+          "vol_spearman_rho": 0.12150619929588244,
+          "vol_icc_2_1": 0.0017948665086011484
+        },
+        "S1": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 137,
+          "detection_sensitivity_iou10": 0.9785714285714285,
+          "centroid_in_ref_rate": 0.6428571428571429,
+          "dice_mean_all": 0.6123246737715123,
+          "dice_mean_ci95": [
+            0.5869511151234267,
+            0.6367284236023717
+          ],
+          "dice_median_all": 0.639333316452009,
+          "dice_median_ci95": [
+            0.6063953990802948,
+            0.6781603720787256
+          ],
+          "dice_iqr_all": [
+            0.5523412559430074,
+            0.7280631144305014
+          ],
+          "iou_mean_all": 0.45640551921562783,
+          "surface_dice_2mm_mean": 0.6024923983081044,
+          "surface_dice_5mm_mean": 0.7915551671977457,
+          "fp_components_per_scan_mean": 0.4357142857142857,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 15.552073657272308,
+          "hd95_mm_mean_conditional_finite": 23.847191381086915,
+          "vol_mae_cc": 6.680977059682722,
+          "vol_rel_err_median": 0.23975552371218437,
+          "vol_pearson_r": 0.867504509629452,
+          "vol_spearman_rho": 0.9263431807745295,
+          "vol_icc_2_1": 0.8424936425438093
+        },
+        "S2": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.6357142857142857,
+          "dice_mean_all": 0.6179466164973982,
+          "dice_mean_ci95": [
+            0.593476347218391,
+            0.640326856820467
+          ],
+          "dice_median_all": 0.642272168863576,
+          "dice_median_ci95": [
+            0.6222836305125358,
+            0.6664317085072927
+          ],
+          "dice_iqr_all": [
+            0.5571909759777942,
+            0.7232068231826319
+          ],
+          "iou_mean_all": 0.46080958882381945,
+          "surface_dice_2mm_mean": 0.5967985876406875,
+          "surface_dice_5mm_mean": 0.8052090195882371,
+          "fp_components_per_scan_mean": 0.2642857142857143,
+          "hd95_n_finite": 140,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 12.469453045676303,
+          "hd95_mm_mean_conditional_finite": 18.4181612255008,
+          "vol_mae_cc": 6.051032592314925,
+          "vol_rel_err_median": 0.27183247189371224,
+          "vol_pearson_r": 0.9116972440916158,
+          "vol_spearman_rho": 0.9221272222343707,
+          "vol_icc_2_1": 0.9068599107705633
+        },
+        "S3_seed17": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 137,
+          "detection_sensitivity_iou10": 0.9785714285714285,
+          "centroid_in_ref_rate": 0.6428571428571429,
+          "dice_mean_all": 0.6053453925722493,
+          "dice_mean_ci95": [
+            0.579680226735687,
+            0.6289910074288855
+          ],
+          "dice_median_all": 0.6323739929699369,
+          "dice_median_ci95": [
+            0.6078111045318422,
+            0.6599434084411284
+          ],
+          "dice_iqr_all": [
+            0.5330832074265484,
+            0.7155974793308796
+          ],
+          "iou_mean_all": 0.4492614805144611,
+          "surface_dice_2mm_mean": 0.5761168263658024,
+          "surface_dice_5mm_mean": 0.7838408719321405,
+          "fp_components_per_scan_mean": 0.22857142857142856,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 13.233260135266773,
+          "hd95_mm_mean_conditional_finite": 18.336630109473013,
+          "vol_mae_cc": 5.786464035800519,
+          "vol_rel_err_median": 0.22958898725135268,
+          "vol_pearson_r": 0.9123304715546345,
+          "vol_spearman_rho": 0.9165904965996808,
+          "vol_icc_2_1": 0.9127171499183525
+        },
+        "S4": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.65,
+          "dice_mean_all": 0.6160678770676589,
+          "dice_mean_ci95": [
+            0.5911987650682909,
+            0.6394317304005158
+          ],
+          "dice_median_all": 0.6472968327976872,
+          "dice_median_ci95": [
+            0.6113967448878187,
+            0.6738448306944664
+          ],
+          "dice_iqr_all": [
+            0.55248354444283,
+            0.7248200891451612
+          ],
+          "iou_mean_all": 0.45967437240809883,
+          "surface_dice_2mm_mean": 0.5914004978422497,
+          "surface_dice_5mm_mean": 0.7910212024647172,
+          "fp_components_per_scan_mean": 0.2642857142857143,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 13.572544610703392,
+          "hd95_mm_mean_conditional_finite": 18.81405601533104,
+          "vol_mae_cc": 5.765241146386218,
+          "vol_rel_err_median": 0.22665840589812963,
+          "vol_pearson_r": 0.9116315956920058,
+          "vol_spearman_rho": 0.9279307253285519,
+          "vol_icc_2_1": 0.909606117877024
+        },
+        "S6": {
+          "n_total": 140,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 1,
+          "empty_prediction_rate": 0.007142857142857143,
+          "n_detected_iou10": 139,
+          "detection_sensitivity_iou10": 0.9928571428571429,
+          "centroid_in_ref_rate": 0.6357142857142857,
+          "dice_mean_all": 0.6012042305828297,
+          "dice_mean_ci95": [
+            0.5770129912595353,
+            0.6234327440670109
+          ],
+          "dice_median_all": 0.6249330670279192,
+          "dice_median_ci95": [
+            0.5906984177720953,
+            0.6549870416087951
+          ],
+          "dice_iqr_all": [
+            0.532064381967794,
+            0.7103954941937584
+          ],
+          "iou_mean_all": 0.44287616037076116,
+          "surface_dice_2mm_mean": 0.5613234985260599,
+          "surface_dice_5mm_mean": 0.7929130604750534,
+          "fp_components_per_scan_mean": 0.35,
+          "hd95_n_finite": 139,
+          "hd95_n_failed_infinite": 1,
+          "hd95_mm_median_conditional_finite": 12.62475448937894,
+          "hd95_mm_mean_conditional_finite": 19.522524596365386,
+          "vol_mae_cc": 6.3508123317283385,
+          "vol_rel_err_median": 0.2913417007472665,
+          "vol_pearson_r": 0.9234720683146642,
+          "vol_spearman_rho": 0.9318274255975161,
+          "vol_icc_2_1": 0.9129122842046916
+        }
+      },
+      "canonical_grid_reference_S4": {
+        "dice_mean_all": 0.6122367439657767,
+        "dice_median_all": 0.6389844646022312,
+        "canon_minus_native_mean_dice": -0.00383
+      },
+      "paired_contrasts_native": {
+        "S4_vs_S2_primary_learned_mean": {
+          "point_diff": -0.0018787394297393734,
+          "ci95_low": -0.009643732019839413,
+          "ci95_high": 0.006464526953974974,
+          "p_boot_two_sided": 0.622,
+          "n_paired": 140
+        },
+        "S4_vs_S2_primary_learned_median": {
+          "point_diff": 0.005024663934111273,
+          "ci95_low": -0.014741036358356968,
+          "ci95_high": 0.015927759283621112,
+          "p_boot_two_sided": 0.901,
+          "n_paired": 140
+        },
+        "S4_vs_S0b_automation_mean": {
+          "point_diff": 0.5381439564675455,
+          "ci95_low": 0.5022175581677119,
+          "ci95_high": 0.5737178991858574,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        },
+        "S4_vs_S1_25d_mean": {
+          "point_diff": 0.0037432032961465245,
+          "ci95_low": -0.004619350236943093,
+          "ci95_high": 0.013092797842837064,
+          "p_boot_two_sided": 0.42,
+          "n_paired": 140
+        },
+        "S3_single_vs_S2_ens_mean": {
+          "point_diff": -0.012601223925148952,
+          "ci95_low": -0.02357285151965106,
+          "ci95_high": -0.002197134094804307,
+          "p_boot_two_sided": 0.02,
+          "n_paired": 140
+        },
+        "S4_early_vs_S6_full_mean": {
+          "point_diff": 0.014863646484829185,
+          "ci95_low": 0.008996973212662487,
+          "ci95_high": 0.020280145873070265,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 140
+        }
+      },
+      "size_strata_native": {
+        "small_lt_2cc": {
+          "n": 8,
+          "S4_native_mean_dice": 0.6486,
+          "S4_native_median_dice": 0.6663,
+          "S2_native_mean_dice": 0.5976,
+          "S4_empty_count": 0
+        },
+        "medium_2_to_10cc": {
+          "n": 48,
+          "S4_native_mean_dice": 0.6167,
+          "S4_native_median_dice": 0.6717,
+          "S2_native_mean_dice": 0.6073,
+          "S4_empty_count": 1
+        },
+        "large_ge_10cc": {
+          "n": 84,
+          "S4_native_mean_dice": 0.6126,
+          "S4_native_median_dice": 0.63,
+          "S2_native_mean_dice": 0.6259,
+          "S4_empty_count": 0
+        }
+      }
+    },
+    "ispy1": {
+      "n_segmentation_denominator": 160,
+      "previously_viewed_status": "previously_viewed_exploratory_for_pcr_native_fullfov_eval",
+      "native_grid_models": {
+        "S0b_val": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 0,
+          "empty_prediction_rate": 0.0,
+          "n_detected_iou10": 28,
+          "detection_sensitivity_iou10": 0.175,
+          "centroid_in_ref_rate": 0.05625,
+          "dice_mean_all": 0.09660402475518699,
+          "dice_mean_ci95": [
+            0.06588109675152841,
+            0.13249629998526152
+          ],
+          "dice_median_all": 0.0,
+          "dice_median_ci95": [
+            0.0,
+            0.0
+          ],
+          "dice_iqr_all": [
+            0.0,
+            0.0
+          ],
+          "iou_mean_all": 0.06853067663934392,
+          "surface_dice_2mm_mean": 0.10211493777292739,
+          "surface_dice_5mm_mean": 0.13929446418465083,
+          "fp_components_per_scan_mean": 0.86875,
+          "hd95_n_finite": 160,
+          "hd95_n_failed_infinite": 0,
+          "hd95_mm_median_conditional_finite": 104.77334439922615,
+          "hd95_mm_mean_conditional_finite": 98.39652254715372,
+          "vol_mae_cc": 237.95031613460228,
+          "vol_rel_err_median": 7.5280744439909615,
+          "vol_pearson_r": 0.5340548743944296,
+          "vol_spearman_rho": 0.2823098558537443,
+          "vol_icc_2_1": 0.12411718703946045
+        },
+        "S1": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 4,
+          "empty_prediction_rate": 0.025,
+          "n_detected_iou10": 129,
+          "detection_sensitivity_iou10": 0.80625,
+          "centroid_in_ref_rate": 0.29375,
+          "dice_mean_all": 0.4316407120748895,
+          "dice_mean_ci95": [
+            0.3949010356852453,
+            0.46887610481427217
+          ],
+          "dice_median_all": 0.4748245048572494,
+          "dice_median_ci95": [
+            0.3927773522269012,
+            0.5320056247051581
+          ],
+          "dice_iqr_all": [
+            0.2403995680863751,
+            0.6401616064072952
+          ],
+          "iou_mean_all": 0.30437077658835376,
+          "surface_dice_2mm_mean": 0.3901987785514047,
+          "surface_dice_5mm_mean": 0.6076924430265229,
+          "fp_components_per_scan_mean": 2.3375,
+          "hd95_n_finite": 156,
+          "hd95_n_failed_infinite": 4,
+          "hd95_mm_median_conditional_finite": 38.7009522292921,
+          "hd95_mm_mean_conditional_finite": 47.875153573469454,
+          "vol_mae_cc": 40.73140905591039,
+          "vol_rel_err_median": 1.0503895028339243,
+          "vol_pearson_r": 0.7420960416580615,
+          "vol_spearman_rho": 0.5410402338144208,
+          "vol_icc_2_1": 0.6334886605100833
+        },
+        "S2": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 147,
+          "detection_sensitivity_iou10": 0.91875,
+          "centroid_in_ref_rate": 0.48125,
+          "dice_mean_all": 0.5639753224613818,
+          "dice_mean_ci95": [
+            0.5293760903916114,
+            0.5969541138114257
+          ],
+          "dice_median_all": 0.6289130165747003,
+          "dice_median_ci95": [
+            0.5924822726565452,
+            0.6681719011619057
+          ],
+          "dice_iqr_all": [
+            0.4673980946793266,
+            0.7293153587445436
+          ],
+          "iou_mean_all": 0.42194059862194794,
+          "surface_dice_2mm_mean": 0.541481511352689,
+          "surface_dice_5mm_mean": 0.7723905773736274,
+          "fp_components_per_scan_mean": 0.54375,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 12.105327578172517,
+          "hd95_mm_mean_conditional_finite": 23.33276105316653,
+          "vol_mae_cc": 19.878448517328486,
+          "vol_rel_err_median": 0.5181975550091966,
+          "vol_pearson_r": 0.762346785800925,
+          "vol_spearman_rho": 0.7433118065979717,
+          "vol_icc_2_1": 0.7308095231533975
+        },
+        "S3_seed17": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 150,
+          "detection_sensitivity_iou10": 0.9375,
+          "centroid_in_ref_rate": 0.525,
+          "dice_mean_all": 0.5560748789347641,
+          "dice_mean_ci95": [
+            0.5242881381177527,
+            0.5880752205351446
+          ],
+          "dice_median_all": 0.606173248049624,
+          "dice_median_ci95": [
+            0.5727904315389343,
+            0.6444010301038984
+          ],
+          "dice_iqr_all": [
+            0.4288495772140632,
+            0.7079737320492362
+          ],
+          "iou_mean_all": 0.41102977278507813,
+          "surface_dice_2mm_mean": 0.5205441017188621,
+          "surface_dice_5mm_mean": 0.7603254146309105,
+          "fp_components_per_scan_mean": 0.64375,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 13.915630184543076,
+          "hd95_mm_mean_conditional_finite": 25.955941917239446,
+          "vol_mae_cc": 20.873819050062906,
+          "vol_rel_err_median": 0.4841466204190964,
+          "vol_pearson_r": 0.718231791846235,
+          "vol_spearman_rho": 0.7440222840901182,
+          "vol_icc_2_1": 0.7073114125096203
+        },
+        "S4": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 3,
+          "empty_prediction_rate": 0.01875,
+          "n_detected_iou10": 151,
+          "detection_sensitivity_iou10": 0.94375,
+          "centroid_in_ref_rate": 0.51875,
+          "dice_mean_all": 0.5750204020350373,
+          "dice_mean_ci95": [
+            0.5446694769356618,
+            0.6057083509394259
+          ],
+          "dice_median_all": 0.627300917044286,
+          "dice_median_ci95": [
+            0.5932698836500063,
+            0.6669044197447824
+          ],
+          "dice_iqr_all": [
+            0.4764049241265984,
+            0.7183195555292565
+          ],
+          "iou_mean_all": 0.4283680531666924,
+          "surface_dice_2mm_mean": 0.5361515796877089,
+          "surface_dice_5mm_mean": 0.7796480646321047,
+          "fp_components_per_scan_mean": 0.6375,
+          "hd95_n_finite": 157,
+          "hd95_n_failed_infinite": 3,
+          "hd95_mm_median_conditional_finite": 12.906710048355016,
+          "hd95_mm_mean_conditional_finite": 23.413370576231124,
+          "vol_mae_cc": 19.454025495244906,
+          "vol_rel_err_median": 0.4926947135738764,
+          "vol_pearson_r": 0.7787557135292991,
+          "vol_spearman_rho": 0.7826725145718421,
+          "vol_icc_2_1": 0.7685478499777664
+        },
+        "S6": {
+          "n_total": 160,
+          "reference_type": "clinical_ftv_tier_b",
+          "n_empty_predictions": 2,
+          "empty_prediction_rate": 0.0125,
+          "n_detected_iou10": 152,
+          "detection_sensitivity_iou10": 0.95,
+          "centroid_in_ref_rate": 0.51875,
+          "dice_mean_all": 0.5699322450621246,
+          "dice_mean_ci95": [
+            0.5399292154963073,
+            0.5989640446636219
+          ],
+          "dice_median_all": 0.616309655100147,
+          "dice_median_ci95": [
+            0.5911050226375387,
+            0.6426008060805712
+          ],
+          "dice_iqr_all": [
+            0.48620084878791536,
+            0.7069076836945025
+          ],
+          "iou_mean_all": 0.42038076915917505,
+          "surface_dice_2mm_mean": 0.5091000949008191,
+          "surface_dice_5mm_mean": 0.7888384580416116,
+          "fp_components_per_scan_mean": 0.60625,
+          "hd95_n_finite": 158,
+          "hd95_n_failed_infinite": 2,
+          "hd95_mm_median_conditional_finite": 11.079904479348922,
+          "hd95_mm_mean_conditional_finite": 21.190134484057165,
+          "vol_mae_cc": 21.045387147963595,
+          "vol_rel_err_median": 0.5846483084128169,
+          "vol_pearson_r": 0.7407477016510601,
+          "vol_spearman_rho": 0.8169568271395804,
+          "vol_icc_2_1": 0.7139772136143244
+        }
+      },
+      "canonical_grid_reference_S4": {
+        "dice_mean_all": 0.5746966027871597,
+        "dice_median_all": 0.6345181747472408,
+        "canon_minus_native_mean_dice": -0.00032
+      },
+      "paired_contrasts_native": {
+        "S4_vs_S2_primary_learned_mean": {
+          "point_diff": 0.011045079573655525,
+          "ci95_low": -0.0011480264043790655,
+          "ci95_high": 0.025042477285803916,
+          "p_boot_two_sided": 0.085,
+          "n_paired": 160
+        },
+        "S4_vs_S2_primary_learned_median": {
+          "point_diff": -0.0016120995304143015,
+          "ci95_low": -0.026795718552420855,
+          "ci95_high": 0.020563224544839435,
+          "p_boot_two_sided": 0.795,
+          "n_paired": 160
+        },
+        "S4_vs_S0b_automation_mean": {
+          "point_diff": 0.47841637727985037,
+          "ci95_low": 0.43438539078971056,
+          "ci95_high": 0.5209893373325111,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "S4_vs_S1_25d_mean": {
+          "point_diff": 0.14337968996014783,
+          "ci95_low": 0.11501004271149767,
+          "ci95_high": 0.17196646985163494,
+          "p_boot_two_sided": 0.0,
+          "n_paired": 160
+        },
+        "S3_single_vs_S2_ens_mean": {
+          "point_diff": -0.007900443526617673,
+          "ci95_low": -0.02379982420267122,
+          "ci95_high": 0.00987470028781806,
+          "p_boot_two_sided": 0.404,
+          "n_paired": 160
+        },
+        "S4_early_vs_S6_full_mean": {
+          "point_diff": 0.005088156972912761,
+          "ci95_low": -0.010925519162999522,
+          "ci95_high": 0.021255578674073138,
+          "p_boot_two_sided": 0.511,
+          "n_paired": 160
+        }
+      },
+      "size_strata_native": {
+        "small_lt_2cc": {
+          "n": 7,
+          "S4_native_mean_dice": 0.3638,
+          "S4_native_median_dice": 0.3186,
+          "S2_native_mean_dice": 0.2895,
+          "S4_empty_count": 0
+        },
+        "medium_2_to_10cc": {
+          "n": 53,
+          "S4_native_mean_dice": 0.5696,
+          "S4_native_median_dice": 0.6137,
+          "S2_native_mean_dice": 0.5491,
+          "S4_empty_count": 0
+        },
+        "large_ge_10cc": {
+          "n": 100,
+          "S4_native_mean_dice": 0.5927,
+          "S4_native_median_dice": 0.6469,
+          "S2_native_mean_dice": 0.5911,
+          "S4_empty_count": 3
+        }
+      }
+    }
+  },
+  "elapsed_sec": 455.53
+}

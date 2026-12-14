@@ -1,0 +1,65 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{teal}{HTML}{00796B}
+\definecolor{coral}{HTML}{C65102}
+\definecolor{slate}{HTML}{455A64}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    node distance=0.50cm and 0.65cm,
+    box/.style={draw=#1, thick, rounded corners=3pt, fill=#1!8, align=center, inner sep=4.8pt, minimum height=1.0cm},
+    hdr/.style={fill=#1, text=white, font=\sffamily\bfseries\footnotesize, rounded corners=2pt, inner sep=3.5pt, align=center},
+    arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, thick, color=slate},
+    dashbox/.style={draw=slate!65, dashed, rounded corners=4pt, inner sep=6.5pt}
+]
+
+% Stage 1
+\node[hdr=navy, minimum width=3.05cm] (h1) {Stage 1: Early-Only Input};
+\node[box=navy, below=0.22cm of h1, text width=2.90cm] (inp) {\textbf{Label-Free Pair}\\$(Y_0, Y_1)$\\Pre + single early phase\\Header-canonical orientation\\[-1pt]\textit{Zero delayed / ROI / labels}};
+
+% Stage 2
+\node[hdr=teal, right=0.75cm of h1, minimum width=3.80cm] (h2) {Stage 2: Physical Actions $\mathcal{A}$};
+\node[box=teal, below=0.22cm of h2, text width=3.65cm] (c0) {$a=0$: \textbf{Identity}\\(unmodified pair)};
+\node[box=teal, below=0.16cm of c0, text width=3.65cm] (cr) {\textbf{Geometric Stratum} ($a=R$)\\Weighted NGF+Huber 6-DOF\\($\pm 12$ mm, $\pm 5^\circ$, $w\!\ge\!0.2$)};
+\node[box=teal, below=0.16cm of cr, text width=3.65cm] (cg) {\textbf{Intensity Stratum} ($a=G, RG$)\\Non-enh. $P_{15}$ gain ($[0.72,1.38]$)\\\& sequential $G(R(Y_1))$};
+
+% Stage 3
+\node[hdr=navy, right=0.75cm of h2, minimum width=4.15cm] (h3) {Stage 3: Frozen $f$ \& Selector};
+\node[box=navy, below=0.22cm of h3, text width=4.00cm] (seg) {\textbf{Frozen S4 3D U-Net Ensemble}\\3 seeds $\times$ 3 MC passes ($K=9$, 1.42M)\\\textit{0 retraining jobs; shared $\tau=0.50$}};
+\node[box=navy, below=0.22cm of seg, text width=4.00cm] (feat) {\textbf{Domain-Invariant} $z_a$ (37 dims)\\No timing / spacing / abs-vol shortcuts\\Winsorized $z \in [-3.5, +3.5]$};
+\node[box=navy, below=0.22cm of feat, text width=4.00cm] (sel) {\textbf{Bounded Ridge Selector}\\(5-fold patient CV on dev)\\$\hat{g}_a(z_a)\!\approx\!\mathbb{E}[\mathrm{Dice}_a\!-\!\mathrm{Dice}_0 \mid z_a]$\\$a^*(x)=\arg\max_{a\neq 0,\text{valid}}\hat{g}_a(z_a)$};
+
+% Stage 4
+\node[hdr=coral, right=0.75cm of h3, minimum width=3.95cm] (h4) {Stage 4: Mondrian Harm Guard};
+\node[box=coral, below=0.22cm of h4, text width=3.80cm] (cal) {\textbf{Action-Stratified Conformal}\\I-SPY2 cal ($n=92$, $\alpha_m=\alpha/2=0.05$)\\$q_{\text{geo}} = 0.0273$ ($R$)\\$q_{\text{int}} = 0.1167$ ($G, RG$)};
+\node[box=coral, below=0.22cm of cal, text width=3.80cm] (guard) {\textbf{Union-Bound Harm Check}\\$U(x) = -\hat{g}_{a^*}(z) + q_{c(a^*)} \le 0$\\$\mathbb{P}(E_{\text{geo}}\!\cup\!E_{\text{int}}) \le \alpha = 0.10$};
+\node[box=teal, below=0.28cm of guard, xshift=-0.98cm, text width=1.68cm] (exec) {\textbf{Execute $a^*$}\\Return $M_{a^*}$\\($U \le 0$)};
+\node[box=slate, below=0.28cm of guard, xshift=0.98cm, text width=1.68cm] (keep) {\textbf{Retain $0$}\\Return $M_0$\\($U > 0$)};
+
+\begin{scope}[on background layer]
+  \node[dashbox, fit=(h1)(inp), fill=navy!3] {};
+  \node[dashbox, fit=(h2)(c0)(cr)(cg), fill=teal!3] {};
+  \node[dashbox, fit=(h3)(seg)(feat)(sel), fill=navy!3] {};
+  \node[dashbox, fit=(h4)(cal)(guard)(exec)(keep), fill=coral!3] {};
+\end{scope}
+
+\draw[arr] (inp.east) -- ++(0.32,0) |- (c0.west);
+\draw[arr] (inp.east) -- ++(0.32,0) |- (cr.west);
+\draw[arr] (inp.east) -- ++(0.32,0) |- (cg.west);
+\draw[arr] (c0.east) -- ++(0.28,0) |- (seg.west);
+\draw[arr] (cr.east) -- ++(0.28,0) |- (seg.west);
+\draw[arr] (cg.east) -- ++(0.28,0) |- (seg.west);
+\draw[arr] (seg.south) -- (feat.north);
+\draw[arr] (feat.south) -- (sel.north);
+\draw[arr] (sel.east) -- ++(0.32,0) |- (guard.west);
+\draw[arr] (cal.south) -- (guard.north);
+\draw[arr] (guard.south) -- ++(0,-0.12) -| (exec.north);
+\draw[arr] (guard.south) -- ++(0,-0.12) -| (keep.north);
+
+\end{tikzpicture}
+\end{document}

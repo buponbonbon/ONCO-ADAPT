@@ -1,0 +1,58 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:06:37.851060+00:00",
+  "tolerance": 1e-10,
+  "max_abs_diff": 0.0,
+  "status": "PASS",
+  "diffs_by_metric": {
+    "ispy2_internal_test__stress_B0_mean": 0.0,
+    "ispy2_internal_test__stress_B10_mean": 0.0,
+    "ispy2_internal_test__stress_delta_B10_B0": 0.0,
+    "ispy2_internal_test__stress_delta_B10_Bstar": 0.0,
+    "ispy2_internal_test__clean_delta_B10_B0": 0.0,
+    "ispy2_internal_test__stress_coverage": 0.0,
+    "ispy2_internal_test__stress_harm_gt002": 0.0,
+    "ispy1_external__stress_B0_mean": 0.0,
+    "ispy1_external__stress_B10_mean": 0.0,
+    "ispy1_external__stress_delta_B10_B0": 0.0,
+    "ispy1_external__stress_delta_B10_Bstar": 0.0,
+    "ispy1_external__clean_delta_B10_B0": 0.0,
+    "ispy1_external__stress_coverage": 0.0,
+    "ispy1_external__stress_harm_gt002": 0.0
+  },
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_patients_recomputed": 140,
+      "n_rows_recomputed": 980,
+      "recomputed": {
+        "stress_B0_mean": 0.509915,
+        "stress_B10_mean": 0.565801,
+        "stress_delta_B10_B0": 0.055886,
+        "stress_delta_B10_Bstar": -0.021353,
+        "clean_delta_B10_B0": 0.000358,
+        "stress_coverage": 0.236905,
+        "stress_harm_gt002": 0.0
+      },
+      "max_abs_diff": 0.0,
+      "full3d_tensor_crosscheck_max_diff": 0.0
+    },
+    "ispy1_external": {
+      "n_patients_recomputed": 160,
+      "n_rows_recomputed": 1120,
+      "recomputed": {
+        "stress_B0_mean": 0.473495,
+        "stress_B10_mean": 0.51184,
+        "stress_delta_B10_B0": 0.038346,
+        "stress_delta_B10_Bstar": -0.012374,
+        "clean_delta_B10_B0": -0.064686,
+        "stress_coverage": 0.679167,
+        "stress_harm_gt002": 0.182292
+      },
+      "max_abs_diff": 0.0,
+      "full3d_tensor_crosscheck_max_diff": 0.0
+    }
+  },
+  "elapsed_sec": 125.4,
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "protocol_sha256": "f9a94d777c51c6bb731d5399771c789f9d000c35c85046aac77cdd4d2baf422c"
+}

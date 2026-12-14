@@ -1,0 +1,5 @@
+RECOVER-Guard repairs frozen early-phase breast DCE-MRI masks without retraining.
+Bounded enhancement-preserving R/G/RG actions retain >92% phantom lesion contrast.
+I-SPY2 stress Dice improves +0.056 (OOD +0.092) with 0.0% observed harm.
+External I-SPY1 sagittal shift exposes gain-anchor and conformal bound breakdown.
+GPU p95 is 1556 ms with 117/117 tests and zero-diff recomputation.

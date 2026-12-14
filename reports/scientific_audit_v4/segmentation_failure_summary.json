@@ -1,0 +1,145 @@
+{
+  "generated_utc": "2026-12-10T16:57:50.399143+00:00",
+  "cohorts": {
+    "ispy2_internal_test": {
+      "n_total": 140,
+      "n_empty_pred_S4": 1,
+      "n_dice_lt_010_miss_S4": 1,
+      "n_dice_lt_050_poor_S4": 25,
+      "worst_5_cases": [
+        {
+          "patient_key": "ISPY2-377460",
+          "dice": 0.0,
+          "ref_vol_cc": 2.99,
+          "pred_vol_cc": 0.0,
+          "empty": true
+        },
+        {
+          "patient_key": "ISPY2-974181",
+          "dice": 0.2043,
+          "ref_vol_cc": 6.13,
+          "pred_vol_cc": 11.65,
+          "empty": false
+        },
+        {
+          "patient_key": "ISPY2-493519",
+          "dice": 0.2064,
+          "ref_vol_cc": 16.4,
+          "pred_vol_cc": 13.13,
+          "empty": false
+        },
+        {
+          "patient_key": "ISPY2-235995",
+          "dice": 0.2325,
+          "ref_vol_cc": 10.02,
+          "pred_vol_cc": 50.86,
+          "empty": false
+        },
+        {
+          "patient_key": "ISPY2-151980",
+          "dice": 0.2418,
+          "ref_vol_cc": 10.9,
+          "pred_vol_cc": 3.44,
+          "empty": false
+        }
+      ],
+      "mask_uncertainty_predicts_seg_error": {
+        "seg_dice_disagreement": {
+          "spearman_rho_vs_1_minus_dice": 0.6954065025987654,
+          "auroc_detect_dice_lt_050": 0.9130434782608695,
+          "auroc_detect_miss_lt_010": 0.9280575539568345
+        },
+        "seg_prob_entropy": {
+          "spearman_rho_vs_1_minus_dice": 0.7522651508446809,
+          "auroc_detect_dice_lt_050": 0.8855652173913043,
+          "auroc_detect_miss_lt_010": 0.5611510791366907
+        },
+        "seg_centroid_spread_mm": {
+          "spearman_rho_vs_1_minus_dice": 0.45028585673405663,
+          "auroc_detect_dice_lt_050": 0.7648695652173914,
+          "auroc_detect_miss_lt_010": 0.9928057553956835
+        },
+        "seg_vol_cv": {
+          "spearman_rho_vs_1_minus_dice": 0.5953757794232631,
+          "auroc_detect_dice_lt_050": 0.8893913043478261,
+          "auroc_detect_miss_lt_010": 0.9928057553956835
+        },
+        "u_mask_early": {
+          "spearman_rho_vs_1_minus_dice": 0.15362681072674414,
+          "auroc_detect_dice_lt_050": 0.6726956521739131,
+          "auroc_detect_miss_lt_010": 0.841726618705036
+        }
+      }
+    },
+    "ispy1": {
+      "n_total": 160,
+      "n_empty_pred_S4": 3,
+      "n_dice_lt_010_miss_S4": 8,
+      "n_dice_lt_050_poor_S4": 44,
+      "worst_5_cases": [
+        {
+          "patient_key": "ISPY1_1038",
+          "dice": 0.0,
+          "ref_vol_cc": 11.99,
+          "pred_vol_cc": 0.0,
+          "empty": true
+        },
+        {
+          "patient_key": "ISPY1_1104",
+          "dice": 0.0,
+          "ref_vol_cc": 62.15,
+          "pred_vol_cc": 12.29,
+          "empty": false
+        },
+        {
+          "patient_key": "ISPY1_1156",
+          "dice": 0.0,
+          "ref_vol_cc": 38.04,
+          "pred_vol_cc": 0.0,
+          "empty": true
+        },
+        {
+          "patient_key": "ISPY1_1230",
+          "dice": 0.0,
+          "ref_vol_cc": 26.89,
+          "pred_vol_cc": 0.0,
+          "empty": true
+        },
+        {
+          "patient_key": "ISPY1_1144",
+          "dice": 0.017,
+          "ref_vol_cc": 30.44,
+          "pred_vol_cc": 40.51,
+          "empty": false
+        }
+      ],
+      "mask_uncertainty_predicts_seg_error": {
+        "seg_dice_disagreement": {
+          "spearman_rho_vs_1_minus_dice": 0.5782445963224688,
+          "auroc_detect_dice_lt_050": 0.810344827586207,
+          "auroc_detect_miss_lt_010": 0.8273026315789473
+        },
+        "seg_prob_entropy": {
+          "spearman_rho_vs_1_minus_dice": 0.6750752598568217,
+          "auroc_detect_dice_lt_050": 0.8734326018808777,
+          "auroc_detect_miss_lt_010": 0.8914473684210527
+        },
+        "seg_centroid_spread_mm": {
+          "spearman_rho_vs_1_minus_dice": 0.48103452065717167,
+          "auroc_detect_dice_lt_050": 0.7823275862068966,
+          "auroc_detect_miss_lt_010": 0.8560855263157894
+        },
+        "seg_vol_cv": {
+          "spearman_rho_vs_1_minus_dice": 0.44674093770196427,
+          "auroc_detect_dice_lt_050": 0.7439263322884011,
+          "auroc_detect_miss_lt_010": 0.810032894736842
+        },
+        "u_mask_early": {
+          "spearman_rho_vs_1_minus_dice": 0.1764544742113005,
+          "auroc_detect_dice_lt_050": 0.5668103448275862,
+          "auroc_detect_miss_lt_010": 0.6480263157894736
+        }
+      }
+    }
+  }
+}

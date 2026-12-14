@@ -1,0 +1,44 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-12T04:08:27.132162+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "issues": [
+    {
+      "id": "V5-I01",
+      "severity": "MEDIUM",
+      "status": "OPEN_EXPLICITLY_DISCLOSED",
+      "description": "NO_FRESH_CONFIRMATORY_COHORT: MAMA-MIA (Synapse syn60868042) & TCIA I-SPY1-SEG require authenticated external accounts; BreastDCEDL_AMBL (Zenodo 17253223, 15.46 GB) contains mixed benign+malignant STV masks outside budget/target tier. External I-SPY1 (N=160) was previously viewed in V4.1 and is explicitly labeled exploratory transfer."
+    },
+    {
+      "id": "V5-I02",
+      "severity": "MEDIUM",
+      "status": "OPEN_EXPLICITLY_DISCLOSED",
+      "description": "Publisher paywalled full texts of L01 (BSPC 10.1016/j.bspc.2026.111588) and L04 (EJRAI 10.1016/j.ejrai.2026.100132) verified at ABSTRACT_ONLY / metadata level; owner should perform final institutional full-text check prior to journal submission."
+    },
+    {
+      "id": "V5-I03",
+      "severity": "LOW",
+      "status": "OPEN_EXPLICITLY_DISCLOSED",
+      "description": "I-SPY2 calibration split (N=92) was previously viewed in V4.1 pCR/risk calibration; although completely untouched during V5 selector fitting, finite-sample split-conformal exchangeability is qualified as retrospective replay."
+    },
+    {
+      "id": "V5-I04",
+      "severity": "LOW",
+      "status": "RESOLVED_IN_V5",
+      "description": "Complete 160/160 I-SPY1 native NIfTI affine verification completed (max_diff=0.0e+00, 0 mismatches), upgrading V4.1's 25-scan sample check."
+    },
+    {
+      "id": "V5-I05",
+      "severity": "LOW",
+      "status": "RESOLVED_IN_V5",
+      "description": "All manuscript tables/macros auto-generated strictly from frozen JSONs with exact parameter counts (471,809 single / 1,415,427 3-seed) and measured latency."
+    },
+    {
+      "id": "V5-I06",
+      "severity": "LOW",
+      "status": "OPEN_EXPLICITLY_DISCLOSED",
+      "description": "Reference masks are Tier B clinical FTV enhancement targets (not expert structural tumor STV masks), and primary robustness uses controlled synthetic physical perturbations rather than measured clinical motion prevalence."
+    }
+  ],
+  "status": "DOCUMENTED"
+}

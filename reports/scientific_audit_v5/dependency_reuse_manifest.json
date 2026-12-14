@@ -1,0 +1,129 @@
+{
+  "schema_version": "v5.0",
+  "generated_utc": "2026-12-11T12:33:07.145578+00:00",
+  "source_commit": "fe79e0f20e18210e9aba49e5f97df8b779f0aa16",
+  "immutable_historical_hashes_count": 58,
+  "immutable_historical_hashes": {
+    "configs/protocol_v4_1.yaml": "89d3c5233a8a88f086ce3aabad66c395793ded8af2fdaa2f3f9ff6672bddab98",
+    "reports/scientific_audit_v4/baseline_v3_snapshot.json": "ecf0bd9268bd153e208760b68918d595d6833759d1d094217612763ede794b55",
+    "reports/scientific_audit_v4/claim_evidence_matrix.csv": "fd0f32ffe69648f6563106091b6b1524c84f1e72420a7f5b51a3a96155a611a8",
+    "reports/scientific_audit_v4/cohort_flow.json": "48739809f7a55c942dea42c0aeacefed25625b80ee7407eeafda6675b933f173",
+    "reports/scientific_audit_v4/compute_latency.json": "93ef262fd509625a797110f9c114e75e0585f19cec2228e1e57d0ce3c59c091f",
+    "reports/scientific_audit_v4/data_availability.json": "92b41af60b5fcf207a51738b2a3a973761b7820199f5085418a6e548f6228754",
+    "reports/scientific_audit_v4/dev_segmentation_selection.json": "24068c9fa0f5fbacddcee5ca69591ae67cd33356e651c54367a4070e6a97ff07",
+    "reports/scientific_audit_v4/external_access_history.md": "ec17f6e4fbf44e77c51d1fe87bc308a65d56483e0cc9c10926986a11356fc5b0",
+    "reports/scientific_audit_v4/external_evaluation.json": "b31e2837ac5c0e1799bb9a7714234fc9b66a654ff6dc14d4585359a7d3098a52",
+    "reports/scientific_audit_v4/gate_decisions.json": "cdea54e734d525188accf8e038e1e4e51c75bd63a59b13d4de7925d2fd7a6b07",
+    "reports/scientific_audit_v4/issue_register.json": "9baca32e74b013eeefcfc6180f2efacdd47c20d9d82c7f858ac95e2c35d64fb8",
+    "reports/scientific_audit_v4/literature_overlap_v4.csv": "6646bb530c438f886645adf3e72a86a0aa1db23072bc9f117c540cba6482724b",
+    "reports/scientific_audit_v4/mask_uncertainty_ablations.json": "db0bfe9434ab8733e22d40a075583061d90ed219dac60337aab0000d855e0ccb",
+    "reports/scientific_audit_v4/oof_provenance_audit.json": "8c0567d512c984f0e60ced314c9f166d537f8a4a3875df7a465c5d0c87974c78",
+    "reports/scientific_audit_v4/pcr_results.json": "8fb8368bb6563e111f9aed6a7f044c264cb194fcaa8f0bcc813f1124f5256e01",
+    "reports/scientific_audit_v4/phase_access_and_perturbation.json": "b159737b0fc8488870cb1db3b1e0d7777f9af832c7e0515814280f03078e2d86",
+    "reports/scientific_audit_v4/protocol_amendments.md": "642669bc3c1bf0a90cfdcd1b5fda718799585c5d98108b98d54365a0721637a7",
+    "reports/scientific_audit_v4/reference_quality_summary.json": "195776a9b96613a0e420bb8bd5bc6474c2224f056c2b3c330051ccb4caeb4c38",
+    "reports/scientific_audit_v4/regimen_support_and_dynamics.json": "c576465d61bf26f84a53660f06eb81ef93388a929ee6cf801daf23a17197c469",
+    "reports/scientific_audit_v4/reproducibility_log.md": "345964ef98ef49c00c2dc4db9b59e850caa76f6e4bfdf2806b1c69f4d33244f5",
+    "reports/scientific_audit_v4/risk_coverage_cost.json": "9f3e5417236b05b478f2fd0afb06c6fbcbcc469e545b9f8ad9bd6f2eebf2eee0",
+    "reports/scientific_audit_v4/segmentation_failure_summary.json": "696a6fbe3896eddca06804d51792887741016af9389f61369e0159f2449cd9b7",
+    "reports/scientific_audit_v4/segmentation_results.json": "d1aa51a9e1ece8a9f8a9f4bdcbfb00a7c082b85ebf73c85066b1d17fe06ae6ea",
+    "reports/scientific_audit_v4/split_overlap_audit.json": "448615f8c532f8dab47b5895c6784df31db70fc6e88bef33e4e796d3bdf2e3e4",
+    "reports/scientific_audit_v4/submission_verdict.md": "5ecb372580ba800d1e10011672033b72d328d52d8d2429948de5830f92c19828",
+    "reports/scientific_audit_v4_1/cache_invalidation_log.json": "360a4b839e10b41b193f33aec54b3498d1e1f62801d27b22e5182017882f152c",
+    "reports/scientific_audit_v4_1/claim_evidence_matrix.csv": "0200b1986c465a298212e4cd553223bfaec93e8925d59811442031c6eac50083",
+    "reports/scientific_audit_v4_1/cohort_flow.json": "12193d9ba4b46a395cb42e8aa86d9a4189b74e4d5b2af80009adf605bc76bc45",
+    "reports/scientific_audit_v4_1/compute_latency.json": "b8c47532a2822abd29d3c38c6d49964aa9208ebb250ab559a07f344474927bd5",
+    "reports/scientific_audit_v4_1/dependency_reuse_manifest.json": "f05425cc64ae96acf2195e90c3d544b797b6f6e4125e742ffb29cc7dd703ba1f",
+    "reports/scientific_audit_v4_1/external_access_history.md": "8e62fda4da8ec0d9ba02afcad6a73e9f24caecb73937c0fd2dffc679adf0a3ed",
+    "reports/scientific_audit_v4_1/external_evaluation.json": "d60e0a993907c4ec1581d03a849fda6de65f3ebd2cfe6dec60fb3fd21ced0080",
+    "reports/scientific_audit_v4_1/final_acceptance.json": "23763786fb0395dfeb6135841a38fe4cb880fcae1d3084cafd513693a01e6448",
+    "reports/scientific_audit_v4_1/FINAL_OWNER_REVIEW.md": "457ae740e6079c3e016eea042012f6e31462138a725c10c3da083aabf9e93196",
+    "reports/scientific_audit_v4_1/gate_decisions.json": "f942b30a325d9a9ba28ae52c09c71661f6e992b4a31f84589df87985d445b6b6",
+    "reports/scientific_audit_v4_1/independent_recomputation.json": "6e36be95f53a5908814ce698a0c8706f3c12d4e43935c75b8d162c798c2335c0",
+    "reports/scientific_audit_v4_1/issue_register.json": "854c945109d20df88e7ce74c709099c5db1222f6a7c27cc90923e9f165f6b7da",
+    "reports/scientific_audit_v4_1/mask_uncertainty_ablations.json": "49989140ea98f1f66be6628734f07c06b370423d7c2a2012b08db78e99de9fa4",
+    "reports/scientific_audit_v4_1/native_geometry_audit.json": "65c0d089ce04a226d27d31cf06c6f886243ac0cff4b2524f6d8e7fd3eee86dd3",
+    "reports/scientific_audit_v4_1/oof_provenance_audit.json": "50844f65daac369a0a0593a96e46e9f372627245318ee768a579c7f3fda14594",
+    "reports/scientific_audit_v4_1/pcr_results.json": "eac938d5a817ee7f8a467cbc5744e3ed54b274cdab599b16ed4ad72d6caba7f8",
+    "reports/scientific_audit_v4_1/phase_access_audit.json": "ad9045f839ab0d0903df217549a34886c5912c857b29c28cb6e288379e399884",
+    "reports/scientific_audit_v4_1/policy_dev_selection.json": "a2ea898f7d149f5dbcb6cfb67c22bd62f028e1a179b5f4565a40c35b1a96abed",
+    "reports/scientific_audit_v4_1/preflight_and_compute_budget.json": "8d1edfcd08f22086f5362930178afdbd1c052d087d9d24e1acfeb72f0767cf96",
+    "reports/scientific_audit_v4_1/protocol_amendments.md": "7a69c18f73723c182fb60cc61d1c5545ada1d65f91cdc5adfc028765e6d8bd7a",
+    "reports/scientific_audit_v4_1/reference_and_phase_audit.json": "50d4fc8641b197e41a76a7943dc0ab0c10f258ee8547ce6f313f02e4fc7abfb5",
+    "reports/scientific_audit_v4_1/reproducibility_log.md": "d7c20660682a1dc995312c004515b6c750fae254d18df54efd0f880e912c6925",
+    "reports/scientific_audit_v4_1/risk_coverage_cost.json": "b9156167f87f615ea1b7080ef6aa416fbd9359793fe211c2e69c574f301efcee",
+    "reports/scientific_audit_v4_1/run_commands.md": "9570d362f95724938695b06cefa248dac89fd85af2aad135c19422bfe3e958e2",
+    "reports/scientific_audit_v4_1/segmentation_failure_summary.json": "dfe581c7e5af3da737937fda72f0db8842ca94920072adaa389a1bf5589fcaee",
+    "reports/scientific_audit_v4_1/segmentation_results.json": "f8521bb234a25cb027241eca86da169f2d01aa736691cde8ca8a87a4af8db2e7",
+    "reports/scientific_audit_v4_1/segmentation_robustness.json": "15661bdb7c419d1ad0b859b4fae2b1ef4c378e33da82f4ee74b9635a8baf9381",
+    "reports/scientific_audit_v4_1/split_overlap_audit.json": "53d5f6eba1bfe5e89e7b9e90c80fe872de65905e77d16e6fb538510623d597be",
+    "reports/scientific_audit_v4_1/submission_verdict.md": "57156f588a5e1c7b1f380732d6ce585cb101235eda24f7f600cc2167e8fb89c4",
+    "reports/scientific_audit_v4_1/test_results.json": "7a56de40eb5fcd288de7ada91b98b50acdd16a59c888c4fcd42c26eaa7b97d82",
+    "splits/freeze_manifest_v3.json": "10af01a65fd8faa39cf31158c319cc1624d305ee6619deac456b0cfbb4a470ff",
+    "splits/freeze_manifest_v4.json": "f0f66428f5b83986e42697a07e169110df1407bb9f1a4bd29b1daf0bac764187",
+    "splits/freeze_manifest_v4_1.json": "ec639b412cb1b39b5e45d9297224730b753f5809524fa30cbd216b5f7b469c39"
+  },
+  "reused_frozen_segmenters_count": 12,
+  "reused_frozen_segmenters": {
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed17.pt": {
+      "sha256": "5fbeb65c89551c5e5dcc85a85ce76008c3ec482d0213c722cc3d31f9677e0d73",
+      "size_bytes": 1159286,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed29.pt": {
+      "sha256": "b9971e84aa545f3c6c87d3f52409a1346cc162271dbd4755fc8af8dca9e86ab3",
+      "size_bytes": 1159286,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S1_25d_gaininv_seed43.pt": {
+      "sha256": "e4f18ade2572e9d84ee96f69a524cba5ea7d88480cc3fda58725619d98451105",
+      "size_bytes": 1159286,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed17.pt": {
+      "sha256": "7e436b3f904c557bc4f434373ea4868b3f10044ae5340c3caec3c395fe5894a1",
+      "size_bytes": 1910744,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed29.pt": {
+      "sha256": "1fa1c2d11643f0d7757d533401be482a940d29b6ca01846595cdacea4ddc864c",
+      "size_bytes": 1910744,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S2_3d_zscore_seed43.pt": {
+      "sha256": "3c267d5b8f060d0c20b7911395dd17eea5e943a0eeff346da922a0c99c8b2780",
+      "size_bytes": 1910744,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed17.pt": {
+      "sha256": "6a44952371462359abe5e9263c3d7316974c4fed87641a25f6f825c3650061f4",
+      "size_bytes": 1910814,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed29.pt": {
+      "sha256": "7631d17d2115e596cee83c6f3a69f8dc0da335f49f300385759c6f5dea06729e",
+      "size_bytes": 1910814,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_early_only/S3_3d_gaininv_seed43.pt": {
+      "sha256": "8f0e2afdbadb21e4a49091ae8d4a2733c9f57f1c3ae744b50a40b24cd882706d",
+      "size_bytes": 1910814,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed17.pt": {
+      "sha256": "464ef5c789a9709ff6eeee965d69b9fe3585061699ef209864cf02572cf4df7c",
+      "size_bytes": 1913020,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed29.pt": {
+      "sha256": "0ffe966920998b219c4a6526b982d73b65a963596a686de227b9e3e8b1db4337",
+      "size_bytes": 1913020,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    },
+    "artifacts/v4_seg_fullphase_authorized/S6_3d_fullphase6ch_seed43.pt": {
+      "sha256": "52670769ee25d1bff3c0cd85c2fd2490837b630d47d0ed85ab1de86ef339675f",
+      "size_bytes": 1913020,
+      "reuse_status": "REUSED_FROZEN_NO_RETRAINING"
+    }
+  }
+}

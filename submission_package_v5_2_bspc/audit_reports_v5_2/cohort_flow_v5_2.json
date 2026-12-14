@@ -1,0 +1,39 @@
+{
+  "schema_version": "v5.2",
+  "generated_utc": "2026-12-13T10:44:45.476676+00:00",
+  "cohorts": {
+    "I-SPY2": {
+      "v1_total_split_table": 982,
+      "v4_1_extracted_full_fov": 942,
+      "train_backbone_only": 570,
+      "val_selector_dev": 140,
+      "cal_conformal": 92,
+      "internal_test_eval": 140,
+      "attrition_missing_raw_nifti": 40
+    },
+    "I-SPY1": {
+      "v1_locked_table": 172,
+      "breastdcedl_extracted_full_fov": 160,
+      "attrition_absent_from_archive": 12
+    },
+    "MAMA-MIA_DUKE": {
+      "mamamia_duke_total_downloaded": 291,
+      "verified_native_affines": 291,
+      "previously_in_v1_v3_pcr_locked_298": 278,
+      "previously_in_v1_v3_pcr_eval_240": 225,
+      "strictly_fresh_patient_pre_v5_1": 13,
+      "expert_stv_unviewed_pre_v5_1": 291,
+      "training_leakage": 0
+    },
+    "MAMA-MIA_NACT": {
+      "mamamia_nact_total_downloaded": 64,
+      "verified_native_affines": 64,
+      "previously_in_v3_pcr_extracted_60": 60,
+      "previously_in_v3_clinical_only_4": 4,
+      "strictly_fresh_patient_pre_v5_1": 0,
+      "expert_stv_unviewed_pre_v5_1": 64,
+      "training_leakage": 0
+    }
+  },
+  "total_v5_1_evaluated_unique_patients": 655
+}
