@@ -1,0 +1,29 @@
+{
+  "models": 6,
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "shape": [
+    24,
+    64,
+    64
+  ],
+  "masks": {
+    "0_identity": 87,
+    "R_weighted_ngf": 87,
+    "G_robust_gain": 87,
+    "RG_seq": 87,
+    "B2_nmi": 87,
+    "B3_ngf_unweighted": 87,
+    "B1_s2_zscore": 129,
+    "B6_tta9": 89
+  },
+  "valid": {
+    "0_identity": true,
+    "R_weighted_ngf": true,
+    "G_robust_gain": true,
+    "RG_seq": true
+  },
+  "seconds": 7.478877364000255
+}

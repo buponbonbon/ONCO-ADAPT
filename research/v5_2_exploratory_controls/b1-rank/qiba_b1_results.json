@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "e50fdb2303bcf8dd1e8cd0e982d4f5b0e5c46c02fe460dde0b51ddd2080f6898",
+  "pre": 1,
+  "post": [
+    120,
+    240,
+    480
+  ],
+  "flip_scale": [
+    0.8,
+    0.9,
+    1.1,
+    1.2
+  ],
+  "matched_patch_times": 90,
+  "conditions_independent_patients": 0,
+  "median_raw_flip_spread": 0.015983257085623093,
+  "median_nominal_flip_spread": 0.000870574994302431,
+  "max_nominal_flip_spread": 0.0022968778907928034,
+  "zero_patch_max_abs_ratio_deviation": 0.0,
+  "pair_angle_time_cells": 5220,
+  "certified_shared": 5195,
+  "certified_separate": 2926,
+  "certified_wrong_vs_known_parameter_corrected": 0
+}

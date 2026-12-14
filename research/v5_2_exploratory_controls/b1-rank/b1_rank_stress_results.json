@@ -1,0 +1,83 @@
+{
+  "N_timepoints_per_angle": 146,
+  "data_independent_objects": 1,
+  "reference": "Leave-angle-out SPGR-normalized consensus, no independent truth mask",
+  "results": [
+    {
+      "scale": 0.8,
+      "evaluable": 4380,
+      "raw": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "joint": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "separate": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      }
+    },
+    {
+      "scale": 0.9,
+      "evaluable": 4380,
+      "raw": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "joint": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "separate": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      }
+    },
+    {
+      "scale": 1.1,
+      "evaluable": 4380,
+      "raw": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "joint": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "separate": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      }
+    },
+    {
+      "scale": 1.2,
+      "evaluable": 4380,
+      "raw": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "joint": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      },
+      "separate": {
+        "certified": 4380,
+        "wrong": 0,
+        "correct_changes_vs_raw": 0
+      }
+    }
+  ]
+}

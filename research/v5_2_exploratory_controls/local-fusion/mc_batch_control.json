@@ -1,0 +1,38 @@
+{
+  "one_deterministic": {
+    "0": {
+      "max_abs_prob_diff": 0.0,
+      "mean_abs_prob_diff": 0.0,
+      "mask_voxel_xor": 0
+    },
+    "1": {
+      "max_abs_prob_diff": 0.0,
+      "mean_abs_prob_diff": 0.0,
+      "mask_voxel_xor": 0
+    }
+  },
+  "original_mc": {
+    "0": {
+      "max_abs_prob_diff": 0.05182790756225586,
+      "mean_abs_prob_diff": 2.5959751212451887e-05,
+      "mask_voxel_xor": 0
+    },
+    "1": {
+      "max_abs_prob_diff": 0.05520224571228027,
+      "mean_abs_prob_diff": 2.1898026927878217e-05,
+      "mask_voxel_xor": 2
+    }
+  },
+  "shared_mc_control": {
+    "0": {
+      "max_abs_prob_diff": 0.0,
+      "mean_abs_prob_diff": 0.0,
+      "mask_voxel_xor": 0
+    },
+    "1": {
+      "max_abs_prob_diff": 0.0,
+      "mean_abs_prob_diff": 0.0,
+      "mask_voxel_xor": 0
+    }
+  }
+}

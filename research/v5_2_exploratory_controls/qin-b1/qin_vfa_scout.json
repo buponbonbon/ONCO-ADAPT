@@ -1,0 +1,66 @@
+{
+  "single_study_only": true,
+  "candidate_B1_factor_limits": [
+    0.65,
+    1.35
+  ],
+  "fit_T1_limits_ms": [
+    250,
+    2500
+  ],
+  "interpretation": "width sensitivity, not a confidence interval or true B1/T1",
+  "results": {
+    "published_angles_descending_hypothesis": {
+      "n_patches": 576,
+      "error_min_p10_p50_p90": [
+        0.011634859393835451,
+        0.030553222313445177,
+        0.10565266261606159
+      ],
+      "profile_width_at_relative_residual_plus005": {
+        "p10_p50_p90": [
+          0.37249999999999994,
+          0.7000000000000001,
+          0.7000000000000001
+        ],
+        "fraction_boundary": 1.0,
+        "proportion_width_less_0_02": 0.012152777777777778
+      },
+      "profile_width_at_relative_residual_plus010": {
+        "p10_p50_p90": [
+          0.4,
+          0.7000000000000001,
+          0.7000000000000001
+        ],
+        "fraction_boundary": 1.0,
+        "proportion_width_less_0_02": 0.0
+      }
+    },
+    "ascending_negative_control": {
+      "n_patches": 576,
+      "error_min_p10_p50_p90": [
+        0.1406876263936221,
+        0.16132234784129573,
+        0.21135129046865336
+      ],
+      "profile_width_at_relative_residual_plus005": {
+        "p10_p50_p90": [
+          0.41500000000000004,
+          0.6900000000000001,
+          0.7000000000000001
+        ],
+        "fraction_boundary": 1.0,
+        "proportion_width_less_0_02": 0.0
+      },
+      "profile_width_at_relative_residual_plus010": {
+        "p10_p50_p90": [
+          0.45250000000000007,
+          0.7000000000000001,
+          0.7000000000000001
+        ],
+        "fraction_boundary": 1.0,
+        "proportion_width_less_0_02": 0.0
+      }
+    }
+  }
+}

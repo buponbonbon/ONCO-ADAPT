@@ -1,0 +1,17 @@
+{
+  "series": 34,
+  "raw_codes_per_series": {
+    "3": 34
+  },
+  "slices_every_series": [
+    10
+  ],
+  "phase_slices_every_series": [
+    10
+  ],
+  "rescale_units": [
+    "%"
+  ],
+  "n_voxels_in_exported_map_geometry": 12533760,
+  "n_B1_percent_gt0_lt199_9": 0
+}

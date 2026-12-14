@@ -1,0 +1,79 @@
+{
+  "N_per_regime": 48000,
+  "column_order": [
+    "certified",
+    "wrong_vs_nominal_truth",
+    "reversed_vs_raw_rank"
+  ],
+  "result": {
+    "shared_exact_t1": {
+      "shared": [
+        46389,
+        0,
+        0
+      ],
+      "independent": [
+        0,
+        0,
+        0
+      ],
+      "bounded_local": [
+        15338,
+        0,
+        0
+      ],
+      "raw": [
+        48000,
+        284,
+        0
+      ],
+      "physically_feasible": 48000
+    },
+    "uncertain_t1": {
+      "shared": [
+        46077,
+        0,
+        0
+      ],
+      "independent": [
+        0,
+        0,
+        0
+      ],
+      "bounded_local": [
+        14991,
+        0,
+        0
+      ],
+      "raw": [
+        48000,
+        284,
+        0
+      ],
+      "physically_feasible": 48000
+    },
+    "spatial_nonshared": {
+      "shared": [
+        46325,
+        2784,
+        0
+      ],
+      "independent": [
+        32,
+        0,
+        0
+      ],
+      "bounded_local": [
+        15943,
+        0,
+        0
+      ],
+      "raw": [
+        48000,
+        3496,
+        0
+      ],
+      "physically_feasible": 48000
+    }
+  }
+}

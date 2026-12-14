@@ -1,0 +1,91 @@
+{
+  "cohort": "previously used public AMBL; archive prefix convenience subset; no fresh/clinical inference",
+  "cases_inferred": 6,
+  "scored_conditions": 12,
+  "prediction_digest_before_reference_scoring": "3ba965c110a5599e1bdc869271c9a7050695534c65db0d68e663fa0f57ea3a53",
+  "aggregate": {
+    "clean": {
+      "n": 6,
+      "mean_dice": {
+        "0_identity": 0.22092049007722078,
+        "R_weighted_ngf": 0.22092049007722078,
+        "G_robust_gain": 0.27934014268263513,
+        "RG_seq": 0.27934014268263513,
+        "vote_tie_rg": 0.27934014268263513,
+        "union": 0.27934014268263513,
+        "intersection": 0.22092049007722078,
+        "local_vote": 0.27934014268263513,
+        "local_rank": 0.27934014268263513,
+        "pattern_oracle": 0.28658163205833703,
+        "voxel_oracle_unrestricted_in_union": 0.4010844603896547,
+        "voxel_oracle_keep_unanimous": 0.3571127500208216,
+        "component_oracle": 0.2877791615248932,
+        "global_action_oracle": 0.28658163205833703
+      },
+      "versus_rg_seq": {
+        "local_vote": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0
+        },
+        "local_rank": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0
+        },
+        "vote_tie_rg": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0
+        },
+        "component_oracle": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 0
+        }
+      }
+    },
+    "trans_6mm": {
+      "n": 6,
+      "mean_dice": {
+        "0_identity": 0.08841294650125363,
+        "R_weighted_ngf": 0.15998481576337678,
+        "G_robust_gain": 0.09591007666697211,
+        "RG_seq": 0.2513864295338624,
+        "vote_tie_rg": 0.16109399431107652,
+        "union": 0.2301789883725841,
+        "intersection": 0.08577240366143067,
+        "local_vote": 0.24950868282802538,
+        "local_rank": 0.2513864295338624,
+        "pattern_oracle": 0.2513864295338624,
+        "voxel_oracle_unrestricted_in_union": 0.324841759116919,
+        "voxel_oracle_keep_unanimous": 0.31967729682597495,
+        "component_oracle": 0.25280037047919984,
+        "global_action_oracle": 0.2513864295338624
+      },
+      "versus_rg_seq": {
+        "local_vote": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 1
+        },
+        "local_rank": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0
+        },
+        "vote_tie_rg": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 3
+        },
+        "component_oracle": {
+          "wins": 1,
+          "ties": 5,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 187.4
+}
