@@ -1,0 +1,67 @@
+{
+  "status": "EXPLORATORY_NOT_ACCEPTED",
+  "geometry": {
+    "n": 63,
+    "identity_affines": 63,
+    "legacy_transpose_count": 0,
+    "grids": [
+      "32x96x96",
+      "48x128x128",
+      "64x160x160",
+      "96x192x192",
+      "96x256x256"
+    ],
+    "mean_oracle": [
+      0.6824483662678171,
+      0.7553790177864267,
+      0.8025024486883005,
+      0.8510329469890309,
+      0.8803440319435518
+    ],
+    "below_dice_08": [
+      57,
+      39,
+      24,
+      9,
+      2
+    ]
+  },
+  "pilot": {
+    "n": 5,
+    "K": 9,
+    "means": [
+      0.07588263855170979,
+      0.21578303634135548
+    ],
+    "wins": 3,
+    "ties": 2,
+    "losses": 0
+  },
+  "budget": {
+    "n_primary": 58,
+    "n_all": 63,
+    "K": 3,
+    "low": 0.1951126815476029,
+    "high": 0.36426665357639176,
+    "wins": 40,
+    "ties": 21,
+    "losses": 2,
+    "primary_low": 0.2052782171713017,
+    "primary_high": 0.3772696028603643,
+    "high_calls": 19,
+    "PE_alias": 0.2643183917170625,
+    "entropy": 0.286566817760469,
+    "pre_alias": 0.26858233113770164,
+    "low_confidence": 0.2515321576514226,
+    "random_expected": 0.2616202228280636,
+    "oracle_budget": 0.3458924314489811,
+    "gate": false,
+    "delta_vs_best_control": -0.02224842604340649,
+    "exploratory_fixed_allocation_bootstrap_CI": [
+      -0.06909788931939188,
+      0.02362402891359693
+    ],
+    "prediction_sha256": "d9a6a51246b433ebe7505307d20da172b49e1d87b9151cfd856de7905f1fb31b",
+    "original_protocol_sha256": "d3ff28c41e8d392d7a19edc5a3e9fd12fc95a3fe104acac4c469e49e131ac1b1"
+  }
+}

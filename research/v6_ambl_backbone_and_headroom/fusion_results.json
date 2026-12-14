@@ -1,0 +1,27 @@
+{
+  "status": "EXPLORATORY_GT_ORACLE_ONLY",
+  "n": 63,
+  "synthetic_exhaustive_checks": 2000,
+  "prediction_sha256": "d9a6a51246b433ebe7505307d20da172b49e1d87b9151cfd856de7905f1fb31b",
+  "means": {
+    "low": 0.1951126815476029,
+    "high": 0.36426665357639165,
+    "intersection": 0.2043918676905742,
+    "union": 0.32949769941739876,
+    "whole_mask_oracle": 0.3650356273172683,
+    "component_oracle": 0.3863496170787718,
+    "cell_oracle": 0.39268916073948734,
+    "union_truth_recall": 0.3519346227191499
+  },
+  "gains_vs_high": {
+    "intersection": -0.15987478588581752,
+    "union": -0.034768954158993115,
+    "whole_mask_oracle": 0.0007689737408766008,
+    "component_oracle": 0.022082963502380076,
+    "cell_oracle": 0.028422507163095558
+  },
+  "component_gain_over_high_ge_0.02": 14,
+  "cell_gain_over_high_ge_0.02": 18,
+  "union_truth_recall_below_half": 39,
+  "scope": "Previously viewed AMBL; frozen deterministic K=3 B0 masks; legacy nearest mapping; GT-dependent oracle, not deployable; no Yunnan."
+}
