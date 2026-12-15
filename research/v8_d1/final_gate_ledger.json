@@ -1,0 +1,20 @@
+{
+  "decision": "NO_GO_SCIENTIFIC_FOR_TWO_TESTED_MECHANISMS",
+  "scope": "Development-only; stop further prototype tuning on these 32 exposed cases; do not declare entire V8 impossible.",
+  "scientific_GO": false,
+  "screen_D1": "FAIL_3_OF_6",
+  "screen_D2": "FAIL_2_OF_7",
+  "gates": {
+    "G0": "PARTIAL",
+    "G1": "NOT_PASSED_CLOSE_PRIOR_ART_AND_NO_UNIQUE_GAIN",
+    "G2": "PARTIAL_TOY_COUNTEREXAMPLE_ONLY",
+    "G3": "BLOCKED_FULL_MATCHED_COMPARATORS_AND_NEW_DEV; D2_HEADROOM_SCREEN_FAIL",
+    "G4": "NOT_PASSED_EXPLORATORY_VS_POINT",
+    "G5": "FAIL_SCREEN_BOTH_PROTOTYPES",
+    "G6": "FAIL_SCREEN_BOTH_PROTOTYPES",
+    "G7": "FAIL_HARM_SCREEN_BOTH_PROTOTYPES",
+    "G8": "BLOCKED_DATA_NOT_RUN",
+    "G9": "PARTIAL_HASH_AND_AGGREGATE_CHECK_ONLY"
+  },
+  "next": "Pivot to recoverability-limit analysis with full lawful development cohort, locked full S3/S4/B7/A2/RG controls, physical reference or multiphase metadata; no new experiment on these same 32 to rescue gates. Yunnan remains untouched. No clinical or publication acceptance claim."
+}
