@@ -1,0 +1,18 @@
+{
+  "thresholds": {
+    "frozen": -3.5,
+    "supervised": 1.5,
+    "consistency": 1.5,
+    "paired_worst_rank": 1.25
+  },
+  "train_mean_dice": {
+    "frozen": 0.39723670216073276,
+    "supervised": 0.28487070091661065,
+    "consistency": 0.2885722284560479,
+    "paired_worst_rank": 0.3595884734228901
+  },
+  "protocol_sha256": "bdc2a233fd534de8b42b8fb852d6e5ceb4ae2e2bd803e0d4ea95ac8f0c2d90dd",
+  "code_sha256": "353e03b6e0dae9511b521c42b348decc177514cf30538e0dc9040461941cd33d",
+  "original_prediction_sha256": "afef8afe99a47c21901a83b477cd6d6cc0a6a37e0110683baee37a1307f3dfea",
+  "n_train": 32
+}

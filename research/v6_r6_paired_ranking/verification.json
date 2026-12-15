@@ -1,0 +1,34 @@
+{
+  "n": 16,
+  "metrics_checked": 32,
+  "max_abs_error": 0.0,
+  "hashes": "PASS",
+  "calibrated_candidate_vs_original_frozen": {
+    "stress_delta": -0.032864796506787905,
+    "stress_ci": [
+      -0.07261301233101074,
+      0.003523106929237295
+    ],
+    "clean_delta": -0.07976029973028517,
+    "clean_ci": [
+      -0.13015774537337452,
+      -0.036741271870032156
+    ],
+    "motion_delta": -0.055135465515887265,
+    "motion_ci": [
+      -0.09514488671833872,
+      -0.02021465029105543
+    ],
+    "harm": 10,
+    "harm_upper95": 0.8222341483124115,
+    "severe_base": 45,
+    "severe_candidate": 48,
+    "severe_relative_reduction": -0.06666666666666667,
+    "mean_fp_delta": -1189.171875
+  },
+  "zero_harm_upper95_n16": 0.17074972298248092,
+  "minimum_n_zero_harm": 29,
+  "minimum_n_one_harm": 46,
+  "minimum_n_two_harm": 61,
+  "scope": "same viewed development patients; not independent confirmation"
+}

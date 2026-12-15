@@ -1,0 +1,106 @@
+{
+  "scope": "POST_HOC_TRAIN_ONLY_CALIBRATION_VIEWED_VAL",
+  "status": "FAIL_DIAGNOSTIC",
+  "results": {
+    "frozen": {
+      "clean": 0.48008308908142894,
+      "stress": 0.3617449984438857,
+      "motion": 0.43230189902024485,
+      "mean_fp": 8693.734375
+    },
+    "supervised": {
+      "clean": 0.3325686787868542,
+      "stress": 0.29719851538929726,
+      "motion": 0.3145805773793412,
+      "mean_fp": 6229.734375
+    },
+    "consistency": {
+      "clean": 0.33315142723110924,
+      "stress": 0.2950758875095875,
+      "motion": 0.3140879858562783,
+      "mean_fp": 6372.953125
+    },
+    "paired_worst_rank": {
+      "clean": 0.3938672089821884,
+      "stress": 0.38234684094898325,
+      "motion": 0.3766601922838385,
+      "mean_fp": 2833.875
+    }
+  },
+  "contrasts": {
+    "frozen_stress": {
+      "delta": 0.020601842505097598,
+      "ci": [
+        -0.02038060049614144,
+        0.058829385398369835
+      ]
+    },
+    "frozen_motion": {
+      "delta": -0.05564170673640634,
+      "ci": [
+        -0.09525269135517916,
+        -0.019827866483716317
+      ]
+    },
+    "frozen_clean": {
+      "delta": -0.08621588009924049,
+      "ci": [
+        -0.12867223483689352,
+        -0.04752603729432662
+      ]
+    },
+    "supervised_stress": {
+      "delta": 0.08514832555968602,
+      "ci": [
+        0.050422428821628465,
+        0.11958866911692947
+      ]
+    },
+    "supervised_motion": {
+      "delta": 0.06207961490449733,
+      "ci": [
+        0.025513592198285726,
+        0.09879670837059873
+      ]
+    },
+    "supervised_clean": {
+      "delta": 0.06129853019533423,
+      "ci": [
+        0.01910020734710345,
+        0.10517236587933233
+      ]
+    },
+    "consistency_stress": {
+      "delta": 0.0872709534393958,
+      "ci": [
+        0.051470407985131396,
+        0.12283795620627141
+      ]
+    },
+    "consistency_motion": {
+      "delta": 0.06257220642756027,
+      "ci": [
+        0.025478098575281143,
+        0.10049481073009978
+      ]
+    },
+    "consistency_clean": {
+      "delta": 0.06071578175107922,
+      "ci": [
+        0.017830062510268876,
+        0.10546549085715541
+      ]
+    }
+  },
+  "gates": {
+    "frozen_stress": false,
+    "frozen_motion": false,
+    "frozen_clean": false,
+    "supervised_stress": true,
+    "supervised_motion": true,
+    "supervised_clean": true,
+    "consistency_stress": true,
+    "consistency_motion": true,
+    "consistency_clean": true
+  }
+}

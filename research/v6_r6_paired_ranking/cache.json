@@ -1,0 +1,6 @@
+{
+  "train_cache_sha256": "034eda3f0a07f914b503bb1564a2570bfb18482e544a799d2ad79ba34b589940",
+  "n_train": 32,
+  "n_val": 16,
+  "val_feature_sha256": "bcd1da8ca07f5407a284689fc86efb7ccc49883ab8f75cb7397bd51d00241bf0"
+}
