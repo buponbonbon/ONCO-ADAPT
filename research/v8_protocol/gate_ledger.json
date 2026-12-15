@@ -1,0 +1,64 @@
+{
+  "status": "DEVELOPMENT_DIAGNOSTIC",
+  "scientific_acceptance": false,
+  "protocol_freeze_commit": "80af3ae57b1fa287004c1f43c60e4add2a5800ef",
+  "D0": {
+    "status": "PASS_SCREEN_ONLY",
+    "mean_gain": 0.16224089959457322,
+    "ci95": [
+      0.12263809908198336,
+      0.20329073183203095
+    ],
+    "n_gain_ge_002": 29,
+    "n": 32
+  },
+  "ordinary_blind_control": {
+    "status": "NOT_ACCEPTABLE_AS_CANDIDATE",
+    "reason": "Exploratory clean degradation and harm; no claim of novelty or superiority over B7/A2.",
+    "clean_delta": -0.1132802013806685,
+    "harm_upper95": 0.300841694265448
+  },
+  "scientific_gates": {
+    "G0": {
+      "status": "PARTIAL",
+      "reason": "Pilot and three S3 member hashes verified; exact original split, site overlap, local V7, licensing/DUA and confirmatory cohort not audited."
+    },
+    "G1": {
+      "status": "NOT_RUN",
+      "reason": "Full adversarial literature audit and distinct algorithm pending."
+    },
+    "G2": {
+      "status": "NOT_RUN",
+      "reason": "Formal identifiability and feasibility-set validation pending."
+    },
+    "G3": {
+      "status": "NOT_RUN",
+      "reason": "D0 only vs no-action, no matched full ensemble/B7/A2."
+    },
+    "G4": {
+      "status": "NOT_RUN",
+      "reason": "No novel candidate or locked evaluation."
+    },
+    "G5": {
+      "status": "NOT_RUN",
+      "reason": "No unique mechanism or matched ablation."
+    },
+    "G6": {
+      "status": "NOT_RUN",
+      "reason": "Blind baseline diagnostic fails proposed clean margin; novel candidate untested."
+    },
+    "G7": {
+      "status": "NOT_RUN",
+      "reason": "Blind baseline diagnostic fails proposed harm margin; novel candidate and full condition coverage untested."
+    },
+    "G8": {
+      "status": "BLOCKED_DATA",
+      "reason": "No eligible independently confirmed cohort or locked confirmatory protocol; Yunnan untouched in this run."
+    },
+    "G9": {
+      "status": "PARTIAL",
+      "reason": "Strict checkpoint loads and diagnostic source blob match; no independent metric reproduction or clean-checkout rerun."
+    }
+  },
+  "next": "G1/G2 prior-art and identifiability audit; obtain lawful development data and original full comparator artifacts for G3 before selecting mechanism. Stop if nonredundancy, identifiability or headroom fails."
+}
