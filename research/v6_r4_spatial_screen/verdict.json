@@ -1,0 +1,20 @@
+{
+  "status": "NO_GO_SCIENTIFIC",
+  "matched_metric_verification": "PASS",
+  "methods": 5,
+  "patients": 8,
+  "gates": {
+    "recall_gain": false,
+    "dice_NI": false,
+    "wins_minus_losses": false,
+    "matched_fp": true
+  },
+  "source_and_protocol_hashes": "PASS",
+  "prediction_digest": "PASS",
+  "originality_score": null,
+  "evidence_score": null,
+  "independent_holdout_used": false,
+  "F01_to_F14": "NOT_EVALUATED_ON_INDEPENDENT_COHORT",
+  "pr_url": null,
+  "reason": "A/B/C rejected; R4 known weighted 3D head fails three effect gates; full strong comparator and prospective holdout absent"
+}
