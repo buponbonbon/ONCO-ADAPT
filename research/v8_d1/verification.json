@@ -1,0 +1,15 @@
+{
+  "none_max_abs_common_mean_diff": 0,
+  "point_max_abs_common_mean_diff": 0,
+  "compat_max_abs_common_mean_diff": 0,
+  "oracle_known_max_abs_common_mean_diff": 0,
+  "maximin_minus_matched_mean_recompute": -0.008001095479113096,
+  "maximin_vs_matched_mean_abs_error": 1.0408340855860843e-17,
+  "compat_harm_upper95_recompute": 0.3718990594309925,
+  "D2_coverage_counts_match": true,
+  "D1_coverage_counts_match": true,
+  "gate_recompute_matches": true,
+  "scope": "Aggregate arithmetic and common-arm consistency only; not independent patient-level metric verification.",
+  "pre_run_hashes_verified_locally": true,
+  "remote_blob_ids_match_local_source": true
+}
