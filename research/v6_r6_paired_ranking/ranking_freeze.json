@@ -1,0 +1,8 @@
+{
+  "prediction_sha256": "acebd710d1b3cb77f2c1f5bf518a12b83ada4d7fbacaecfc1b2f9489a0ada53a",
+  "threshold": 1.75,
+  "train_mean_dice": 0.33947460779345046,
+  "protocol_sha256": "6e491dc0156a7dea9171c1f52305835f6d8e624fe04fc44417a0eee15fdd65e6",
+  "code_sha256": "d9c8d9fda03641a401835714f63d3009ff0c1d666ac255b6941e2aa65e952b8f",
+  "original_prediction_sha256": "afef8afe99a47c21901a83b477cd6d6cc0a6a37e0110683baee37a1307f3dfea"
+}

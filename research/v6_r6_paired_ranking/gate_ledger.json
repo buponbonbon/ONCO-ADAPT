@@ -1,0 +1,23 @@
+{
+  "status": "NO_GO_SCIENTIFIC_FOR_TESTED_MECHANISM",
+  "originality_score": null,
+  "evidence_score": null,
+  "independent_holdout_accessed": false,
+  "scope": "R6/R6b/R6c viewed dev diagnostic; F01-F14 are NOT confirmed on independent data",
+  "gates": {
+    "F01": "FAIL_DEV: stress -0.032865 vs original frozen; not full strongest comparator",
+    "F02": "FAIL_DEV: clean lower95 -0.130158",
+    "F03": "FAIL_DEV: motion -0.055135",
+    "F04": "FAIL_DEV: unique worst vs mean ranking stress +.004280 CI crosses 0",
+    "F05": "FAIL_R6: 0 gain outside selected union at GT-matched FP; not retested as prospective R6b endpoint",
+    "F06": "FAIL_DEV: 45 to 48 severe patient-condition failures",
+    "F07": "FAIL_DEV: 10/16 harm upper .822234; zero harms would still fail exact bound",
+    "F08": "ALWAYS_ON_DEV_ONLY: no selective guard, utility not confirmed",
+    "F09": "NOT_PASSED: R6 FP safety fails; R6b aggregate FP lower but not prospective component/volume NI",
+    "F10": "PARTIAL: manifest role isolation, frozen hashes; original split crosswalk and independent cohort not verified",
+    "F11": "FAIL_SCOPE: K1 coarse grid; RG/B7/A2 K9 and closest full prior implementation absent",
+    "F12": "PARTIAL: 32 metrics exactly verified and hashes; full legacy/integration/GPU tests absent",
+    "F13": "NOT_EVALUATED: no measured end-to-end 30-scan timing or GPU deployment",
+    "F14": "FAIL: close robust ranking prior art + failed unique term, independent evidence absent"
+  }
+}

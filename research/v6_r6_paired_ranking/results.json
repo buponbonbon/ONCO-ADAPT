@@ -1,0 +1,136 @@
+{
+  "status": "FAIL_SCREEN",
+  "results": {
+    "frozen": {
+      "clean": 0.4736275087124736,
+      "stress": 0.4152116374557712,
+      "motion": 0.4317956577997258,
+      "mean_fp": 4023.046875
+    },
+    "supervised": {
+      "clean": 0.20265702025201965,
+      "stress": 0.1261504812212205,
+      "motion": 0.18326280055443106,
+      "mean_fp": 41971.46875
+    },
+    "consistency": {
+      "clean": 0.19117418141478626,
+      "stress": 0.11870680090696169,
+      "motion": 0.17274906105010288,
+      "mean_fp": 45552.890625
+    },
+    "paired_worst_rank": {
+      "clean": 0.18877389756061533,
+      "stress": 0.11639984695990711,
+      "motion": 0.17057032180007053,
+      "mean_fp": 46276.015625
+    }
+  },
+  "contrasts": {
+    "frozen_stress": {
+      "delta": -0.2988117904958641,
+      "ci": [
+        -0.3853003354424726,
+        -0.2111431540488062
+      ]
+    },
+    "frozen_motion": {
+      "delta": -0.26122533599965525,
+      "ci": [
+        -0.36539636864694175,
+        -0.14610602876618947
+      ]
+    },
+    "frozen_clean": {
+      "delta": -0.2848536111518583,
+      "ci": [
+        -0.3964978518293431,
+        -0.16099263403643008
+      ]
+    },
+    "supervised_stress": {
+      "delta": -0.009750634261313396,
+      "ci": [
+        -0.01680410296215443,
+        -0.0037670613124302444
+      ]
+    },
+    "supervised_motion": {
+      "delta": -0.012692478754360512,
+      "ci": [
+        -0.02326318582005959,
+        -0.003227124702910649
+      ]
+    },
+    "supervised_clean": {
+      "delta": -0.01388312269140434,
+      "ci": [
+        -0.025714467902929174,
+        -0.0028111488385211512
+      ]
+    },
+    "consistency_stress": {
+      "delta": -0.002306953947054571,
+      "ci": [
+        -0.007202960262163231,
+        0.002063150018127264
+      ]
+    },
+    "consistency_motion": {
+      "delta": -0.0021787392500323506,
+      "ci": [
+        -0.009264659053413801,
+        0.004306829270814499
+      ]
+    },
+    "consistency_clean": {
+      "delta": -0.002400283854170945,
+      "ci": [
+        -0.010510748951321987,
+        0.005311998221742851
+      ]
+    }
+  },
+  "matched_fp_budget": 245149,
+  "outside_recall": {
+    "frozen": {
+      "recall": 0.0,
+      "fp": 245149
+    },
+    "supervised": {
+      "recall": 0.0,
+      "fp": 245149
+    },
+    "consistency": {
+      "recall": 0.0,
+      "fp": 245149
+    },
+    "paired_worst_rank": {
+      "recall": 0.0,
+      "fp": 245149
+    }
+  },
+  "harm": 15,
+  "harm_upper95": 0.9967993022898115,
+  "severe_relative_reduction": -0.4222222222222222,
+  "fp_delta_ci": [
+    34718.200390625,
+    50529.54101562499
+  ],
+  "gates": {
+    "frozen_stress": false,
+    "frozen_motion": false,
+    "frozen_clean": false,
+    "supervised_stress": false,
+    "supervised_motion": false,
+    "supervised_clean": false,
+    "consistency_stress": false,
+    "consistency_motion": false,
+    "consistency_clean": true,
+    "harm": false,
+    "severe": false,
+    "fp_safety": false,
+    "outside": false,
+    "fp_match": true
+  }
+}
