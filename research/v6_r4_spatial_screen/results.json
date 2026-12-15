@@ -1,0 +1,86 @@
+{
+  "status": "FAIL_SCREEN",
+  "n_fit": 24,
+  "n_screen": 8,
+  "n_missed": 8,
+  "fp_budget": 6743,
+  "results": {
+    "B0": {
+      "matched": {
+        "dice": 0.4321503559189275,
+        "outside_recall": 0.0,
+        "fp": 6743
+      },
+      "fixed_uncalibrated": {
+        "dice": 0.4321503559189275,
+        "outside_recall": 0.0,
+        "fp": 6743
+      },
+      "GT_only_threshold": 0.0001363513874821365
+    },
+    "G": {
+      "matched": {
+        "dice": 0.44878270847666935,
+        "outside_recall": 0.053986052215956565,
+        "fp": 6743
+      },
+      "fixed_uncalibrated": {
+        "dice": 0.4406093009229418,
+        "outside_recall": 0.0,
+        "fp": 4617
+      },
+      "GT_only_threshold": -1.6506270170211792
+    },
+    "BCE": {
+      "matched": {
+        "dice": 0.07009361913304714,
+        "outside_recall": 0.0430844305629937,
+        "fp": 6743
+      },
+      "fixed_uncalibrated": {
+        "dice": 0.24326161003901994,
+        "outside_recall": 0.287871462130658,
+        "fp": 46919
+      },
+      "GT_only_threshold": 0.970629096031189
+    },
+    "positive_weight": {
+      "matched": {
+        "dice": 0.32585541915674976,
+        "outside_recall": 0.05306497332191931,
+        "fp": 6743
+      },
+      "fixed_uncalibrated": {
+        "dice": 0.17719013796287159,
+        "outside_recall": 0.7126027552394124,
+        "fp": 209968
+      },
+      "GT_only_threshold": 0.8795140981674194
+    },
+    "missed_weight": {
+      "matched": {
+        "dice": 0.04155380113775409,
+        "outside_recall": 0.021743014540498304,
+        "fp": 6743
+      },
+      "fixed_uncalibrated": {
+        "dice": 0.0910299614378026,
+        "outside_recall": 0.9159744818077261,
+        "fp": 587505
+      },
+      "GT_only_threshold": 2.3606629371643066
+    }
+  },
+  "recall_gain": -0.03224303767545826,
+  "dice_gain": -0.40722890733891526,
+  "best_dice_control": "G",
+  "wins": 0,
+  "losses": 8,
+  "gates": {
+    "recall_gain": false,
+    "dice_NI": false,
+    "wins_minus_losses": false,
+    "matched_fp": true
+  },
+  "seconds": 29.721604305000255
+}
