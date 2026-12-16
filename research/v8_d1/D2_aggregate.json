@@ -1,0 +1,222 @@
+{
+  "status": "EXPLORATORY_TRAIN_ONLY",
+  "source_result_sha256": "e664b75f36ba44860f2774b0a8e65c401745a3907b8e1965e5f67d5a5f0d352a",
+  "note": "Compact aggregate transcription; exact local result archived separately. No individual predictions.",
+  "n": 32,
+  "n_val_semantic_reads": 0,
+  "unique_forward_calls": 1131,
+  "elapsed_seconds": 205.33776993700002,
+  "conditions": [
+    "clean",
+    "gain",
+    "motion",
+    "joint",
+    "joint_opposite"
+  ],
+  "policies": {
+    "none": {
+      "means": [
+        0.45013552541440205,
+        0.3466506360107541,
+        0.390412747081068,
+        0.3195578379274372,
+        0.3143725712870358
+      ],
+      "stress_delta_vs_none": 0,
+      "coverage": 0
+    },
+    "point": {
+      "means": [
+        0.43464719147014635,
+        0.434322045187051,
+        0.43581857858071327,
+        0.4397631328359476,
+        0.4344168601124382
+      ],
+      "stress_delta_vs_none": 0.09333170610246364,
+      "stress_ci": [
+        0.046951764306271696,
+        0.13889206001039453
+      ],
+      "harm_n": 10,
+      "harm_upper95": 0.47214043929769656,
+      "coverage": 0.984375
+    },
+    "compat": {
+      "means": [
+        0.4410720443987922,
+        0.4285034668938475,
+        0.4252284487818331,
+        0.4087311692588464,
+        0.41402681373534345
+      ],
+      "stress_delta_vs_none": 0.07637402659089379,
+      "stress_ci": [
+        0.03510116327362601,
+        0.11774977399343142
+      ],
+      "harm_n": 7,
+      "harm_upper95": 0.3718990594309925,
+      "coverage": 0.8671875
+    },
+    "known_inverse": {
+      "means": [
+        0.45013552541440205,
+        0.45013552541440205,
+        0.4520653060321376,
+        0.4520653060321376,
+        0.4501314175512227
+      ],
+      "stress_delta_vs_none": 0.10835094068090115,
+      "stress_ci": [
+        0.06236329314700358,
+        0.15264662484805416
+      ],
+      "stress_delta_vs_point": 0.01501923457843752,
+      "harm_n": 6,
+      "harm_upper95": 0.3368739185089907,
+      "coverage": 1
+    },
+    "gt_oracle": {
+      "means": [
+        0.493928081151649,
+        0.483543992310007,
+        0.4949686938001226,
+        0.4818825176828684,
+        0.48283366440698283
+      ],
+      "stress_delta_vs_none": 0.14305876897342137,
+      "stress_ci": [
+        0.11197967512884135,
+        0.17594351675156536
+      ],
+      "clean_delta": 0.04379255573724698,
+      "clean_ci": [
+        0.018615585937489167,
+        0.074612408923225
+      ],
+      "harm_n": 0,
+      "harm_upper95": 0.08936819898626475,
+      "coverage": 0.9296875
+    },
+    "maximin_mask": {
+      "means": [
+        0.4410720443987922,
+        0.4166790827395761,
+        0.4210704347270523,
+        0.40808871702508903,
+        0.4142311825490701
+      ],
+      "stress_delta_vs_none": 0.07226890618362306,
+      "stress_ci": [
+        0.0317785138528102,
+        0.11252311858715253
+      ],
+      "stress_delta_vs_point": -0.021062799918840573,
+      "stress_vs_point_ci": [
+        -0.044855936318180835,
+        -0.0033916748640542738
+      ],
+      "clean_delta": -0.009063481015609848,
+      "clean_ci": [
+        -0.025247344120222375,
+        0
+      ],
+      "harm_n": 7,
+      "harm_upper95": 0.3718990594309925,
+      "coverage": 0.8125,
+      "severe_reduction": 0.24509803921568626,
+      "severe_abs_delta": 0.1953125,
+      "severe_abs_ci": [
+        0.0625,
+        0.3359375
+      ],
+      "action_counts": [
+        2,
+        25,
+        24,
+        27,
+        28
+      ]
+    },
+    "mean_mask": {
+      "means": [
+        0.4410720443987922,
+        0.4285034668938475,
+        0.4370196156302518,
+        0.42052233610726514,
+        0.41402681373534345
+      ],
+      "stress_delta_vs_none": 0.08226961001510318,
+      "stress_ci": [
+        0.03787906550654809,
+        0.12676534621366403
+      ],
+      "harm_n": 7,
+      "harm_upper95": 0.3718990594309925,
+      "coverage": 0.875
+    },
+    "matched_mean": {
+      "means": [
+        0.4410720443987922,
+        0.4268736307935166,
+        0.4321591494456279,
+        0.41880983616902523,
+        0.4142311825490701
+      ],
+      "stress_delta_vs_none": 0.08027000166273615,
+      "stress_ci": [
+        0.03565491089856709,
+        0.12475291250036329
+      ],
+      "harm_n": 7,
+      "harm_upper95": 0.3718990594309925,
+      "coverage": 0.8125,
+      "severe_reduction": 0.23529411764705882,
+      "action_counts": [
+        2,
+        25,
+        24,
+        27,
+        28
+      ]
+    }
+  },
+  "oracle_vs_point": {
+    "delta": 0.049727062870957725,
+    "ci95": [
+      0.02151658590053184,
+      0.08299498024812854
+    ],
+    "n_gain_ge_002": 12
+  },
+  "oracle_vs_known_inverse": {
+    "delta": 0.03470782829252021,
+    "ci95": [
+      0.011128046413479278,
+      0.0648390534757927
+    ],
+    "n_gain_ge_002": 8
+  },
+  "n_patient_conditions_oracle_beats_known_ge_002": 27,
+  "n_patient_conditions_oracle_beats_known_gt_eps": 46,
+  "n_patient_conditions": 128,
+  "maximin_vs_matched_mean": {
+    "delta": -0.008001095479113086,
+    "ci95": [
+      -0.026423347713484858,
+      0.0018749383344871275
+    ],
+    "n_gain_ge_002": 0
+  },
+  "gates": {
+    "headroom_vs_point": false,
+    "stress_vs_point": false,
+    "clean_NI": false,
+    "harm": false,
+    "coverage": true,
+    "unique_vs_matched_mean": false,
+    "severe": true
+  },
+  "screen_pass": false
+}
